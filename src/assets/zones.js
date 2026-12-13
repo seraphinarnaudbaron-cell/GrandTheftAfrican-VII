@@ -27,6 +27,11 @@ export const DEFAULTS = Object.freeze({
   maxPerZone: {},          // { zone: nombre } : plafond d'entrées par zone du terrain (rien par défaut)
 });
 
+/** Noms d'assets de référence (décision D2 du 2026-12-11, ceux du code de Xavier : `PROP_KINDS` de `src/art/props/index.js`). */
+export const REFERENCE_ASSETS = Object.freeze(["palm", "bus_shelter", "tree_broadleaf", "tree_conifer", "rock", "rock_granite", "rock_sandstone", "rock_basalt"]);
+/** Proposition de Ben (2026-12-12, arbitraire, à contester) ; pas appliquée par défaut : à passer dans `maxPerZone`. */
+export const SUGGESTED_MAX_PER_ZONE = Object.freeze({ countryside: 600, hills: 150, mountain: 150, desert: 150, beach: 80 });
+
 const SAMPLES = 8; // directions testées pour les marges d'eau
 
 const isNum = Number.isFinite;
@@ -101,29 +106,35 @@ function restrictedBoxes(terrain) {
 
 /**
  * Valide un fichier de placement.
+ * Options par asset : la fiche du catalogue peut porter `minNormalY`, `minSpacing`, `roadMargin`, `waterMargin` (ils remplacent les
+ * valeurs globales pour cet asset ; entre deux assets l'espacement exigé est le plus grand des deux).
+ * `isUrban(x, z)` (ex. `(x, z) => game.city.zoneOf(x, z).zone !== "outside"`) : les entrées urbaines ne subissent pas la distance à la route
+ * ni la pente ; elles sont listées dans `delegated` (et pas dans `accepted`) pour être confiées à `game.city.validateLayout`.
  * @param {Array|{entrees:Array}|{entries:Array}} layout  liste d'entrées, ou objet qui la contient (`entrees` chez Ben)
  * @param {object} ctx
  * @param {Array|Set|Map|object} ctx.catalogue  ids d'assets connus (voir `normalizeCatalogue`) ; absent = on ne vérifie pas les ids
  * @param {object} ctx.terrain  requêtes du terrain (voir en-tête) ; absent = seul le schéma est vérifié
- * @returns {{ ok: boolean, violations: object[], warnings: object[], problems: string[], accepted: number[], stats: object }}
+ * @returns {{ ok: boolean, violations: object[], warnings: object[], problems: string[], accepted: number[], delegated: number[], stats: object }}
  */
 export function validateLayout(layout, { catalogue, terrain, ...options } = {}) {
   const o = { ...DEFAULTS, ...options };
+  const isUrban = typeof options.isUrban === "function" ? options.isUrban : null;
   const violations = [], warnings = [];
   const entries = Array.isArray(layout) ? layout : Array.isArray(layout?.entrees) ? layout.entrees : Array.isArray(layout?.entries) ? layout.entries : null;
   if (!entries) {
     violations.push({ index: -1, reason: "fichier-invalide", detail: "le fichier doit être une liste d'entrées (ou un objet avec « entrees »)" });
-    return finish([], violations, warnings, [], {}, 0, 0, o);
+    return finish([], violations, warnings, [], [], {}, 0, 0, o);
   }
   const cat = normalizeCatalogue(catalogue);
   const checkCatalogue = cat.size > 0;
-  const roads = terrain && typeof terrain.getRoadGraph === "function" && o.roadMargin > 0 ? roadIndex(terrain.getRoadGraph()) : null;
+  const maxRoadMargin = Math.max(o.roadMargin, ...[...cat.values()].map((f) => f.roadMargin ?? 0));
+  const roads = terrain && typeof terrain.getRoadGraph === "function" && maxRoadMargin > 0 ? roadIndex(terrain.getRoadGraph()) : null;
   const boxes = terrain ? restrictedBoxes(terrain) : [];
   const forbidden = new Set(o.forbiddenZones);
 
-  const byAsset = {}, byZone = {}, accepted = [];
-  const cells = new Map(); // espacement : cases de minSpacing
-  const cs = Math.max(o.minSpacing, 1);
+  const byAsset = {}, byZone = {}, accepted = [], delegated = [];
+  const cells = new Map(); // espacement : cases de la plus grande distance exigée
+  const cs = Math.max(1, o.minSpacing, ...[...cat.values()].map((f) => f.minSpacing ?? 0));
   let tris = 0, unknownTriangles = 0;
 
   entries.forEach((e, index) => {
@@ -143,16 +154,20 @@ export function validateLayout(layout, { catalogue, terrain, ...options } = {}) 
     if (violations.length > n0) return; // schéma ou catalogue faux : inutile d'interroger le terrain
 
     const { x, z } = e;
+    const urban = isUrban ? !!isUrban(x, z) : false;
+    const spacing = fiche?.minSpacing ?? o.minSpacing, minNy = fiche?.minNormalY ?? o.minNormalY;
+    const roadM = fiche?.roadMargin ?? o.roadMargin, waterM = fiche?.waterMargin ?? o.waterMargin;
     // Espacement (aussi entre deux entrées déjà acceptées ou non : un doublon est une faute du fichier).
     const ci = Math.floor(x / cs), cj = Math.floor(z / cs);
     let clash = null;
-    for (let i = ci - 1; i <= ci + 1 && !clash; i++) for (let j = cj - 1; j <= cj + 1 && !clash; j++) {
-      for (const p of cells.get(`${i},${j}`) ?? []) if (Math.hypot(p.x - x, p.z - z) < o.minSpacing) { clash = p; break; }
+    const reach = Math.ceil(Math.max(spacing, cs) / cs);
+    for (let i = ci - reach; i <= ci + reach && !clash; i++) for (let j = cj - reach; j <= cj + reach && !clash; j++) {
+      for (const p of cells.get(`${i},${j}`) ?? []) if (Math.hypot(p.x - x, p.z - z) < Math.max(spacing, p.spacing)) { clash = p; break; }
     }
     if (clash) bad("trop-proche", { with: `entrée ${clash.index}`, x, z });
     const ck = `${ci},${cj}`;
     if (!cells.has(ck)) cells.set(ck, []);
-    cells.get(ck).push({ x, z, index });
+    cells.get(ck).push({ x, z, index, spacing });
 
     if (terrain) {
       if (typeof terrain.isInsideMap === "function" && !terrain.isInsideMap(x, z)) { bad("hors-carte", { x, z }); return; }
@@ -164,10 +179,10 @@ export function validateLayout(layout, { catalogue, terrain, ...options } = {}) 
       }
       if (typeof terrain.isWater === "function") {
         if (terrain.isWater(x, z)) { bad("eau", { x, z }); return; }
-        if (o.waterMargin > 0) {
+        if (waterM > 0) {
           for (let k = 0; k < SAMPLES; k++) {
             const a = (k / SAMPLES) * Math.PI * 2;
-            if (terrain.isWater(x + Math.cos(a) * o.waterMargin, z + Math.sin(a) * o.waterMargin)) { bad("trop-pres-de-l-eau", { margin: o.waterMargin, x, z }); break; }
+            if (terrain.isWater(x + Math.cos(a) * waterM, z + Math.sin(a) * waterM)) { bad("trop-pres-de-l-eau", { margin: waterM, x, z }); break; }
           }
         }
       }
@@ -176,16 +191,16 @@ export function validateLayout(layout, { catalogue, terrain, ...options } = {}) 
         if (x >= r.minX - m && x <= r.maxX + m && z >= r.minZ - m && z <= r.maxZ + m) { bad("zone-restreinte", { zone: r.id ?? r.name, x, z }); break; }
       }
       if (!boxes.length && typeof terrain.isRestricted === "function" && terrain.isRestricted(x, z)) bad("zone-restreinte", { x, z });
-      if (roads) {
-        const d = roads.edgeDistance(x, z, o.roadMargin + 1);
-        if (d < o.roadMargin) bad("trop-pres-de-la-route", { distance: Math.round(d * 10) / 10, margin: o.roadMargin, x, z });
+      if (roads && !urban && roadM > 0) {
+        const d = roads.edgeDistance(x, z, roadM + 1);
+        if (d < roadM) bad("trop-pres-de-la-route", { distance: Math.round(d * 10) / 10, margin: roadM, x, z });
       }
-      if (typeof terrain.getNormalAt === "function") {
+      if (typeof terrain.getNormalAt === "function" && !urban) {
         const n = terrain.getNormalAt(x, z);
-        if (n && isNum(n.y) && n.y < o.minNormalY) bad("pente", { normalY: Math.round(n.y * 1000) / 1000, min: o.minNormalY, x, z });
+        if (n && isNum(n.y) && n.y < minNy) bad("pente", { normalY: Math.round(n.y * 1000) / 1000, min: minNy, x, z });
       }
     }
-    if (violations.length === n0) accepted.push(index);
+    if (violations.length === n0) (urban ? delegated : accepted).push(index);
   });
 
   for (const [zone, max] of Object.entries(o.maxPerZone)) {
@@ -193,7 +208,7 @@ export function validateLayout(layout, { catalogue, terrain, ...options } = {}) 
   }
   if (entries.length > o.maxEntries) warnings.push({ reason: "budget-instances", detail: `${entries.length} > ${o.maxEntries}` });
   if (tris > o.maxTriangles) warnings.push({ reason: "budget-triangles", detail: `${tris} > ${o.maxTriangles}` });
-  return finish(entries, violations, warnings, accepted, byAsset, tris, unknownTriangles, o, byZone);
+  return finish(entries, violations, warnings, accepted, delegated, byAsset, tris, unknownTriangles, o, byZone);
 }
 
 function describe(v) {
@@ -226,13 +241,13 @@ function describe(v) {
   return `${where} : ${msg}${bits.length ? ` — ${bits.join(", ")}` : ""}`;
 }
 
-function finish(entries, violations, warnings, accepted, byAsset, triangles, unknownTriangles, o, byZone = {}) {
+function finish(entries, violations, warnings, accepted, delegated, byAsset, triangles, unknownTriangles, o, byZone = {}) {
   return {
     ok: violations.length === 0,
     violations, warnings,
     problems: violations.map(describe),
-    accepted,
-    stats: { total: entries.length, accepted: accepted.length, byAsset, byZone, triangles, unknownTriangles },
+    accepted, delegated,
+    stats: { total: entries.length, accepted: accepted.length, delegated: delegated.length, byAsset, byZone, triangles, unknownTriangles },
   };
 }
 
@@ -259,11 +274,11 @@ export async function loadZone(path, { fetchFn, readFile, catalogue, terrain, ..
     try { layout = JSON.parse(text); } catch (e) { failure = `${path} : JSON invalide (${String(e.message).split("\n")[0]})`; }
   }
   if (failure !== null) {
-    const result = finish([], [{ index: -1, reason: "fichier-illisible", detail: failure }], [], [], {}, 0, 0, DEFAULTS);
+    const result = finish([], [{ index: -1, reason: "fichier-illisible", detail: failure }], [], [], [], {}, 0, 0, DEFAULTS);
     result.problems = [`fichier : ${failure}`];
-    return { path, layout: null, entries: [], accepted: [], result };
+    return { path, layout: null, entries: [], accepted: [], delegated: [], result };
   }
   const result = validateLayout(layout, { catalogue, terrain, ...options });
   const entries = Array.isArray(layout) ? layout : layout.entrees ?? layout.entries ?? [];
-  return { path, layout, entries, accepted: result.accepted.map((i) => entries[i]), result };
+  return { path, layout, entries, accepted: result.accepted.map((i) => entries[i]), delegated: result.delegated.map((i) => entries[i]), result };
 }

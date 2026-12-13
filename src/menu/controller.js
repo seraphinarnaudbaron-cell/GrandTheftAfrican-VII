@@ -1,7 +1,18 @@
 // Logique du menu (Rosa), sans DOM : pause, sauvegarde / chargement, réglages.
 // N'utilise que les API documentées des autres modules (claude/ada.md, cleo.md, boris.md).
 
-const KEY_ACTIONS = ["forward", "back", "left", "right", "sprint", "crouch", "jump", "interact", "handbrake", "wheel"];
+// Toutes les actions de Cleo qui ont une touche (clavier ou souris). Les croix directionnelles et « sirenPad »
+// n'existent qu'à la manette : on ne les propose pas ici.
+const KEY_ACTIONS = [
+  "forward", "back", "left", "right", "sprint", "crouch", "jump", "interact", "aim", "fire", "reload", "wheel",
+  "characterWheel", "characterNext", "special",
+  "handbrake", "horn", "lights", "siren", "radioNext", "radioPrev", "radioOff",
+];
+// Contexte d'utilisation : une même touche peut servir à pied ET en voiture (ex. Espace = saut / frein à main,
+// R = recharger / radio suivante). Deux actions du même contexte, ou une action valable partout, restent en conflit.
+const ON_FOOT = new Set(["jump", "reload", "aim", "fire", "crouch", "sprint"]);
+const IN_CAR = new Set(["handbrake", "horn", "lights", "siren", "radioNext", "radioPrev", "radioOff"]);
+const compatible = (a, b) => (ON_FOOT.has(a) && IN_CAR.has(b)) || (IN_CAR.has(a) && ON_FOOT.has(b));
 import { AUTO_SLOT, PIXEL_RATIOS, SENSITIVITIES } from "./storage.js";
 
 const BUSES = ["master", "sfx", "ambience", "radio"]; // bus de Leo (claude/leo.md)
@@ -206,11 +217,9 @@ export function createController(game, storage) {
   /** Remplace la touche clavier principale d'une action ; garde la manette et la souris. */
   function rebindKey(action, code) {
     const map = bindings();
-    if (!map || !KEY_ACTIONS.includes(action)) return { ok: false, error: "Action inconnue." };
+    if (!map || !KEY_ACTIONS.includes(action) || !map[action]) return { ok: false, error: "Action inconnue." };
     if (RESERVED.has(code)) return { ok: false, error: "Cette touche est réservée au menu." };
     applyBindings();
-    // « jump » et « handbrake » partagent Espace d'origine (à pied / en voiture) : ce n'est pas un conflit.
-    const compatible = (a, b) => (a === "handbrake") !== (b === "handbrake");
     const clash = KEY_ACTIONS.find((a) => a !== action && map[a]?.includes(code) && !compatible(a, action));
     if (clash) return { ok: false, error: "Touche déjà utilisée.", clash };
     const codes = [code, ...map[action].filter((c) => !isKeyboard(c))];
@@ -239,7 +248,7 @@ export function createController(game, storage) {
     setOption, hasSubtitles, cycleSensitivity, cyclePixelRatio, hasResolution, rebindKey, resetBindings, setVolume, audioVolumes,
     keyBindings() {
       const map = bindings();
-      return map ? KEY_ACTIONS.filter((a) => map[a]).map((a) => ({ action: a, codes: map[a].filter(isKeyboard) })) : [];
+      return map ? KEY_ACTIONS.filter((a) => map[a]).map((a) => ({ action: a, codes: map[a].filter((c) => !c.startsWith("Pad")) })) : [];
     },
     /** Applique les réglages dès que les modules concernés existent. À appeler à chaque image. */
     apply() { applyBindings(); applyGraphics(); applyVolumes(); applySensitivity(); applySubtitles(); },

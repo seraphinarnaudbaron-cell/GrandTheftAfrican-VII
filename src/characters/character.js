@@ -9,6 +9,8 @@ import { STATES, ARMED_STATES, RIDE_STATES, ONE_HANDED_SLOTS, ACTIONS, RELEASE, 
 let nextId = 1;
 const rad9 = (9 * Math.PI) / 180, rad3 = (3 * Math.PI) / 180;
 const ARMED = ARMED_STATES; // arme visible et bras en position de combat seulement dans ces états
+// Activités au repos qui tiennent un objet (src/art/characters/props.js, D5) ; ailleurs : mains vides
+const HELD_STATES = new Set(["smoke", "tablet", "eat", "drink", "photo", "phone"]);
 const FLOATING = new Set(["swim", "swimidle", "dive", "diveidle", "dead", "ride", "pillion", "cycle"]); // hauteur de bassin propre (rootHeight)
 
 export function createCharacter(THREE, opts = {}) {
@@ -26,6 +28,8 @@ export function createCharacter(THREE, opts = {}) {
   let weaponHidden = false;        // arme consommée (grenade en main épuisée) : masquée jusqu'à la suivante
   let kickAmt = 0;                 // recul de tir (décroît seul)
   let actName = null, actT = 0, actDur = 0; // action ponctuelle en cours (coup, lancer)
+  // Objets tenus par les activités au repos (bibliothèque de D5 : { sync(THREE, rig, state, {low}), clear(rig) }), optionnelle
+  let held = opts.heldProps || null, heldState = null;
   let gripW = 0;                   // poids de la main gauche sur le garde-main (0 = pose d'animation, 1 = cinématique inverse)
   const tmpV = new THREE.Vector3();
   let speed = 0;                   // m/s, pour la cadence des pas
@@ -68,8 +72,8 @@ export function createCharacter(THREE, opts = {}) {
     }
   }
   function leftHandOnGrip(dt) {
-    j0().shoulderR.rotation.z = weaponNode ? cur.adductR : 0; // bras droit rapproché du centre
-    if (!weaponNode) cur.adductR = 0;
+    // Bras droit rapproché du centre (adductR) et tourné autour de son axe (twistR) : armes longues, objets portés au visage
+    j0().shoulderR.rotation.z = cur.adductR; j0().shoulderR.rotation.y = cur.twistR;
     levelBarrel();
     const want = gripWanted() ? 1 : 0;
     gripW = dt === null ? want : gripW + (want - gripW) * (1 - Math.exp(-12 * dt));
@@ -84,6 +88,13 @@ export function createCharacter(THREE, opts = {}) {
     j.shoulderL.rotation.x = -(cur.shoulderL + (sol.shoulder - cur.shoulderL) * gripW);
     j.shoulderL.rotation.z = sol.adduction * gripW;
     j.elbowL.rotation.x = -(cur.elbowL + (sol.elbow - cur.elbowL) * gripW);
+  }
+  // Accroche / retire l'objet de l'activité quand l'état change (la bibliothèque ignore les rappels répétés)
+  function syncHeld() {
+    const want = held && HELD_STATES.has(state) ? state : null;
+    if (want === heldState) return;
+    if (held) { if (want) held.sync(THREE, rig, want, { low: false }); else held.clear(rig); }
+    heldState = want;
   }
   const h = {
     id: opts.id ?? `char${nextId++}`,
@@ -124,6 +135,13 @@ export function createCharacter(THREE, opts = {}) {
     // Recul d'un tir (0..1) : épaules et buste réagissent un instant.
     kick(strength = 1) { kickAmt = Math.min(1.5, kickAmt + strength); },
     get weaponNode() { return weaponNode; },
+    // Bibliothèque d'objets tenus ({ sync, clear }) ou null ; applicable à tout moment
+    setHeldProps(lib) {
+      if (held && heldState) held.clear(rig);
+      held = lib || null; heldState = null;
+      syncHeld();
+    },
+    get heldState() { return heldState; },
     // Action ponctuelle du bras droit : "swing" (batte), "stab" (couteau), "throw" (grenade). Sans effet hors des états
     // de combat au sol. Renvoie false si le nom est inconnu.
     act(name, duration = 0.4) {
@@ -184,6 +202,7 @@ export function createCharacter(THREE, opts = {}) {
       blendPose(cur, target, dt, rate);
       const hipTarget = FLOATING.has(state) ? rootHeight(state, cur) : groundHip() + cur.bob;
       hipY += (hipTarget - hipY) * (1 - Math.exp(-CONFIG.blendRate * dt));
+      syncHeld();
       rig.setPose(cur, hipY);
       leftHandOnGrip(dt);
     },
@@ -195,12 +214,13 @@ export function createCharacter(THREE, opts = {}) {
       Object.assign(cur, t);
       Object.assign(base, t);
       hipY = FLOATING.has(state) ? rootHeight(state, cur) : groundHip() + cur.bob;
+      syncHeld();
       rig.setPose(cur, hipY);
       leftHandOnGrip(null);
     },
     get pose() { return cur; },
     rig,
-    dispose() { if (weaponNode && weaponNode.parent) weaponNode.parent.remove(weaponNode); disposeRig(rig); },
+    dispose() { if (held && heldState) held.clear(rig); if (weaponNode && weaponNode.parent) weaponNode.parent.remove(weaponNode); disposeRig(rig); },
   };
   h.snap();
   return h;

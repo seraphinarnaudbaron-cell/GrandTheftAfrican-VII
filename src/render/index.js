@@ -237,6 +237,8 @@ export function setPixelRatioMax(n) {
 }
 export function setShadows(on) { if (render.sky) render.sky.sun.castShadow = !!on; }
 export function setPostProcessing(on) { if (render.post) { render.post.enabled = !!on; render.adaptive = !!on; } }
+/** Bloom (halo des lumières) : `{ strength: 0..1, threshold }` ; `strength: 0` (défaut) = désactivé et sans aucune passe. Coupé en premier si le jeu est lent. */
+export function setBloom(o) { render.post?.setBloom(o); }
 export function setClouds(on) { render.sky?.setClouds(!!on); }
 
 /** Effets d'écran : { vignette, saturation, contrast, tint: 0xRRGGBB, tintAmount: 0..1 } (ex. dégâts = tint rouge). */
@@ -257,7 +259,7 @@ export function draw() {
   const r = render.renderer;
   r.info.reset();
   if (render.post) render.post.render(render.scene, render.camera); else r.render(render.scene, render.camera);
-  const extra = render.post && render.post.enabled ? 1 : 0;   // la passe plein écran n'est pas de la scène
+  const extra = render.post && render.post.enabled ? 1 + render.post.bloomPasses : 0;   // les passes plein écran (finale + bloom) ne sont pas de la scène
   render.stats.calls = r.info.render.calls - extra;
   render.stats.triangles = r.info.render.triangles - 2 * extra;
   // Mémoire GPU suivie par Three (doit redescendre quand un objet est retiré et libéré) : overlay de Tess, mesures de d1.
@@ -320,13 +322,15 @@ const LOW_FPS = 28, LOW_SECONDS = 3;
 let lowFor = 0;
 function adaptQuality(step) {
   if (!render.adaptive) { lowFor = 0; return; }
+  const bloomOn = render.post && render.post.uniforms.uBloom.value > 0;
   const postOn = render.post && render.post.enabled, cloudsOn = render.sky && render.sky.dome.material.uniforms.uCloudQ.value > 0.5;
-  if (!postOn && !cloudsOn) { lowFor = 0; return; }
+  if (!postOn && !cloudsOn && !bloomOn) { lowFor = 0; return; }
   lowFor = render.stats.fps < LOW_FPS ? lowFor + step : 0;
   if (lowFor < LOW_SECONDS) return;
   lowFor = 0;
   // Étape 1 : post-traitement ; étape 2 : nuages (le ciel reste un dégradé avec soleil / lune) ; jamais de remontée automatique.
-  if (postOn) { render.post.enabled = false; emit('render:quality', { post: false, reason: 'fps', fps: render.stats.fps }); }
+  if (bloomOn && postOn) { render.post.setBloom({ strength: 0 }); emit('render:quality', { bloom: false, reason: 'fps', fps: render.stats.fps }); }
+  else if (postOn) { render.post.enabled = false; emit('render:quality', { post: false, reason: 'fps', fps: render.stats.fps }); }
   else { render.sky.setClouds(false); emit('render:quality', { clouds: false, reason: 'fps', fps: render.stats.fps }); }
 }
 
@@ -344,4 +348,4 @@ export function dispose() {
   render.canvas?.remove();
 }
 
-Object.assign(render, { addToScene, removeFromScene, setCameraTarget, setCameraMode, getCameraYaw, getCameraForward, getCameraRight, shakeCamera, setTimeOfDay, setWeather, setRain, setUnderwater, flashLightning, freezeStatic, isVisible, registerLOD, useArt, setExternalPolicy, setVehicleDetail, setPixelRatioMax, setShadows, setPostProcessing, setClouds, setScreenEffects, setCameraCollisionProbe, draw, update, lateUpdate, dispose });
+Object.assign(render, { addToScene, removeFromScene, setCameraTarget, setCameraMode, getCameraYaw, getCameraForward, getCameraRight, shakeCamera, setTimeOfDay, setWeather, setRain, setUnderwater, flashLightning, freezeStatic, isVisible, registerLOD, useArt, setExternalPolicy, setVehicleDetail, setPixelRatioMax, setShadows, setPostProcessing, setClouds, setBloom, setScreenEffects, setCameraCollisionProbe, draw, update, lateUpdate, dispose });

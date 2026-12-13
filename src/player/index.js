@@ -344,7 +344,13 @@ function onExternalSkillGain(d) {
   const skill = canonicalSkill(d.skill);
   const amount = Number(d.amount);
   if (!skill || !(amount > 0) || !Number.isFinite(amount)) return;
-  const id = d.characterId && d.characterId !== PLAYER_ID && isCharacter(roster, d.characterId) ? d.characterId : roster.active;
+  // Sans `characterId` ou « player » : le personnage actif ; un des trois protagonistes : sa fiche ; tout autre id (un PNJ, un
+  // conducteur du trafic) n'est pas pour le joueur : ignoré
+  const cid = d.characterId;
+  let id;
+  if (cid === undefined || cid === null || cid === PLAYER_ID) id = roster.active;
+  else if (isCharacter(roster, cid)) id = cid;
+  else return;
   if (id === roster.active) { addSkillLive(skill, amount); return; }
   const r = roster.records[id];
   if (skill === "lungs" || skill === "endurance") r[skill] = Math.min(100, r[skill] + amount);

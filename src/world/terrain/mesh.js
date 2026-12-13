@@ -18,9 +18,10 @@ const COL = {
   sidewalk: C(GROUND.sidewalk), curb: C(GROUND.curb), concrete: C(0x8d8c86), asphalt: C(GROUND.asphalt), dashWhite: C(GROUND.roadMarking), dashYellow: C(GROUND.roadMarkingYellow),
 };
 const tmp = new THREE.Color();
+const urbanTmp = new THREE.Color();
 
 /** Couleur du sol en (x, z) : écrit dans `out`. */
-function groundColor(t, x, z, h, normal, out) {
+export function groundColor(t, x, z, h, normal, out) { // exportée pour test/ground-profile.mjs et les tests
   const zone = t.bare.getZoneAt(x, z);
   const slope = 1 - normal.y;
   const d = t._field.detail(x, z); // [-1,1]
@@ -39,10 +40,6 @@ function groundColor(t, x, z, h, normal, out) {
     out.copy(COL.seabedShallow).lerp(COL.seabedDeep, clamp(-h / 18, 0, 1));
   } else if (zone === "beach" || zone === "sea") {
     out.copy(COL.sand);
-  } else if (zone === "downtown") {
-    out.copy(COL.downtown);
-  } else if (zone === "residential") {
-    out.copy(COL.residential);
   } else {
     // campagne / collines / montagne : herbe -> herbe sèche -> roche selon l'altitude et la pente
     const dryness = clamp(0.35 + h / 60 + d * 0.25, 0, 1);
@@ -50,6 +47,18 @@ function groundColor(t, x, z, h, normal, out) {
     const rockiness = clamp(smoothstep(0.12, 0.4, slope) + smoothstep(90, 170, h), 0, 1);
     out.lerp(COL.rock, rockiness);
     out.lerp(COL.highRock, smoothstep(170, 230, h) * 0.6);
+    // Sol « construit » (ville, village) fondu dans la campagne, sans coupure de teinte (Issue #204 : bandes grises). Le sol
+    // urbain ne doit pas déborder des derniers blocs : plein jusqu'à 330 m du centre (le dernier bloc finit à ~392 m, ses
+    // bâtiments plus tôt), nul à 480 m (périphérique). Le gris du centre se fond dans le vert résidentiel entre 220 et 280 m.
+    const c = t.map.city, box = Math.max(Math.abs(x - c.x), Math.abs(z - c.z));
+    const cityW = 1 - smoothstep(330, 480, box);
+    const townW = 1 - smoothstep(90, 140, t._field.townBox(x, z)); // village : plateau de ±130 m, blocs jusqu'à ±82 m
+    const urbanW = Math.max(cityW, townW);
+    if (urbanW > 0) {
+      if (townW > cityW) urbanTmp.copy(COL.residential);
+      else urbanTmp.copy(COL.downtown).lerp(COL.residential, smoothstep(220, 280, box));
+      out.lerp(urbanTmp, urbanW);
+    }
   }
   const v = 1 + d * 0.06; // légère variation de détail
   out.r *= v; out.g *= v; out.b *= v;

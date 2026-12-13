@@ -23,7 +23,11 @@ const STYLE = `
 const ACTION_LABELS = {
   forward: "Avancer", back: "Reculer", left: "Gauche", right: "Droite", sprint: "Sprint",
   crouch: "Accroupi", jump: "Saut", interact: "Interaction", handbrake: "Frein à main", wheel: "Roue d'armes",
+  aim: "Viser", fire: "Tirer", reload: "Recharger", characterWheel: "Roue des personnages", characterNext: "Personnage suivant",
+  special: "Capacité spéciale", horn: "Klaxon", lights: "Phares", siren: "Sirène", radioNext: "Radio suivante",
+  radioPrev: "Radio précédente", radioOff: "Éteindre la radio",
 };
+const MOUSE_NAMES = { Mouse0: "Clic gauche", Mouse1: "Clic molette", Mouse2: "Clic droit" };
 
 const BUS_LABELS = { master: "Volume général", sfx: "Effets sonores", ambience: "Ambiance", radio: "Radio" };
 
@@ -98,7 +102,7 @@ export function createUi(doc, controller, { onNewGame }) {
       () => { controller.setOption(name, !controller.settings[name]); draw(); });
     const keys = controller.keyBindings().map(({ action, codes }) => button(
       waiting === action ? `${ACTION_LABELS[action]} : appuie sur une touche (Échap annule)`
-        : `${ACTION_LABELS[action]} : ${codes.map(keyName).join(", ")}`,
+        : `${ACTION_LABELS[action]} : ${codes.map((c) => MOUSE_NAMES[c] ?? keyName(c)).join(", ")}`,
       () => { waiting = action; note = ""; draw(); }));
     const reset = keys.length ? [button("Touches par défaut", () => { controller.resetBindings(); note = "Touches réinitialisées."; draw(); })] : [];
     const volumes = controller.audioVolumes().map(({ bus, value }) => {

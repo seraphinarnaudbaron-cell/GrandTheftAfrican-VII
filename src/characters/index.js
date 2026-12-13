@@ -86,7 +86,7 @@ export function init(g) {
   playerOutfitId = null;
   const opts = (g.options && g.options.characters) || {};
   // Option `rigFactory` (voir character.js) : bibliothèque de personnages alternative ; absente = boîtes (défaut).
-  const defaults = opts.rigFactory ? { rigFactory: opts.rigFactory } : {};
+  const defaults = { ...(opts.rigFactory ? { rigFactory: opts.rigFactory } : {}), ...(opts.heldProps ? { heldProps: opts.heldProps } : {}) };
 
   const api = {
     states: STATES,
@@ -116,6 +116,14 @@ export function init(g) {
     attach(h, vehicleId, seat = 0) { attached.set(h, { id: vehicleId, seat }); return syncAttached(h, attached.get(h)); },
     detach(h) { attached.delete(h); h.setLean(0); },
     isAttached(h) { return attached.has(h); },
+    // Objets tenus (cigarette, téléphone, tablette, gobelet, repas, appareil photo) : la bibliothèque de D5
+    // `{ sync: syncHeldProps, clear: clearHeldProps }` de src/art/characters/. Sans appel, mains vides. Aussi par
+    // game.options.characters.heldProps. S'applique aux personnages existants et futurs.
+    setHeldProps(lib) {
+      defaults.heldProps = lib || undefined;
+      if (playerChar) playerChar.setHeldProps(lib);
+      for (const h of handles) h.setHeldProps(lib);
+    },
     remove(h) {
       for (const [k, v] of bound) if (v === h) bound.delete(k);
       reloadLeft.delete(h);

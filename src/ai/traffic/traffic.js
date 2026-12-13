@@ -86,6 +86,9 @@ export function createTraffic(game, opts = {}) {
   // Types de météo d'Opale (`game.state.get("weather")`) : le brouillard et l'orage s'ajoutent à la pluie, le smog ralentit un peu.
   const weatherType = () => game.state.get("weather");
   const speedFactor = () => Math.max(0.4, 1 - 0.2 * rain() - 0.1 * (game.state.get("wetness") ?? 0) - ({ fog: 0.2, smog: 0.08, storm: 0.1 }[weatherType()] ?? 0));
+  // Phares : la nuit et dès que la visibilité baisse (pluie, brouillard, orage, smog). Boris les allume déjà la nuit au rendu ;
+  // `state.lights` sert surtout à la pluie et au brouillard de jour (et aux autres modules qui lisent l'état).
+  const lightsWanted = () => { const h = getHour(); return h < 6.5 || h >= 19.5 || rain() > 0.25 || ({ fog: 1, smog: 1, storm: 1 }[weatherType()] ?? 0) === 1; };
   const densityFactor = () => Math.max(0.4, 1 - 0.35 * rain() - ({ fog: 0.15, storm: 0.1 }[weatherType()] ?? 0));
 
   function pickType() {
@@ -111,6 +114,7 @@ export function createTraffic(game, opts = {}) {
     };
     d.next = pickNext(net, rng, seg, d);
     drivers.set(veh.id, d);
+    if (game.vehicles.setLights && lightsWanted()) game.vehicles.setLights(veh.id, true);
     const sp = Math.min(seg.speed * d.cruise, veh.params.maxSpeed * 0.8) * speedFactor;
     game.vehicles.setState(veh.id, { vx: Math.sin(seg.heading) * sp, vz: Math.cos(seg.heading) * sp, vf: sp, speed: sp });
     stats.spawned++;
@@ -276,6 +280,7 @@ export function createTraffic(game, opts = {}) {
     const ring = spawnRing(focus);
     desired = capByRoad(game.budget ? game.budget.allow(Math.round(cfg.maxCars * curve() * densityFactor()), { min: 4 }) : cfg.maxCars, ring);
     const far2 = cfg.despawnRadius ** 2;
+    if (game.vehicles.setLights) { const want = lightsWanted(); for (const d of drivers.values()) { const v = game.vehicles.get(d.vehicleId); if (v && v.state.lights !== want && !v.state.destroyed) game.vehicles.setLights(v.id, want); } }
     for (const d of [...drivers.values()]) {
       const v = game.vehicles.get(d.vehicleId);
       if (!v) { removeDriver(d, { keepVehicle: true }); continue; }

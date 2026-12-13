@@ -9,6 +9,7 @@ import { adaptVehicle, isAdapted, measure } from "./adapt.js";
 import { loadEnvironment } from "./env.js";
 import { createAssets } from "./adapters.js";   // contrat des adaptateurs bâtiment / décor / personnage (#245) : lire l'en-tête de adapters.js
 import { adaptDecor, decorFallback } from "./decor.js";
+import { adaptBatiment, batimentFallback } from "./batiment.js";
 
 const BASE = new URL("./files/", import.meta.url).href;
 
@@ -60,17 +61,26 @@ export function init(game) {
     return d5Build(spec);                  // repli : modèles procéduraux de D5
   };
 
-  // Registre des adaptateurs (#245). Seul le décor a un adaptateur pour l'instant ; `build("batiment"|"personnage", ...)` rend null tant qu'aucun
+  // Registre des adaptateurs (#245). Décor et bâtiment ont un adaptateur ; `build("batiment"|"personnage", ...)` rend null tant qu'aucun
   // n'est enregistré (l'appelant garde sa maquette).
-  const ASSETS_BASE = new URL("../../assets/", import.meta.url).href, DIRS = { batiment: "batiments", decor: "decor", personnage: "personnages" };
+  const REPO_ROOT = new URL("../../", import.meta.url).href, ASSETS_BASE = new URL("../../assets/", import.meta.url).href, DIRS = { batiment: "batiments", decor: "decor", personnage: "personnages" };
   const assets = createAssets({ load: (kind, e) => new Promise((res) => {
-    const url = e.chemin ? BASE + e.chemin : `${ASSETS_BASE}${DIRS[kind]}/${e.dossier || e.id}/${e.fichier}`;
+    const url = e.chemin ? BASE + e.chemin : /^assets\//.test(e.dossier || "") ? `${REPO_ROOT}${e.dossier}/${e.fichier}` : `${ASSETS_BASE}${DIRS[kind]}/${e.dossier || e.id}/${e.fichier}`;   // `dossier` d'un catalogue du dépôt = chemin depuis la racine (assets/README.md)
     loader.load(url, (g) => res(g.scene), undefined, () => res(null));
   }) });
   assets.registerAdapter("decor", { adapt: adaptDecor, fallback: decorFallback });
+  assets.registerAdapter("batiment", { adapt: adaptBatiment, fallback: batimentFallback });
   for (const k of Object.keys(ASSET_CATALOG)) assets.addCatalogue(k, ASSET_CATALOG[k]);
 
-  const ready = Promise.all([assets.preload("decor"), ...Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => load(t, e, i))), (ENVIRONMENT_FILE ? loadEnvironment(game, BASE + ENVIRONMENT_FILE) : Promise.resolve(false)).then((ok) => { state.env = ok; })]);
+  // Catalogues des autres comptes (assets/<catégorie>/catalogue.json, format de assets/README.md) : ajoutés puis préchargés ; absents ou vides : sans effet.
+  const repoCatalogues = Promise.all([["decor", "decor"], ["batiment", "batiments"]].map(async ([kind, dir]) => {
+    try {
+      const r = await fetch(`${ASSETS_BASE}${dir}/catalogue.json`); if (!r.ok) return;
+      const j = await r.json(), list = Array.isArray(j) ? j : (j.assets || j.entrees || []);
+      assets.addCatalogue(kind, list.filter((e) => e && e.id && e.fichier && e.en_depot !== false && !/^origin\//.test(e.dossier || "")));   // sans les modèles encore sur une autre branche (assets/README.md)
+    } catch (e) { /* pas de catalogue : rien à ajouter */ }
+  })).then(() => Promise.all([assets.preload("decor"), assets.preload("batiment")]));
+  const ready = Promise.all([repoCatalogues, ...Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => load(t, e, i))), (ENVIRONMENT_FILE ? loadEnvironment(game, BASE + ENVIRONMENT_FILE) : Promise.resolve(false)).then((ok) => { state.env = ok; })]);
   // Brancher dès maintenant : les véhicules créés avant la fin du chargement utilisent D5, les suivants le GLB.
   if (game.render && typeof game.render.useArt === "function") game.render.useArt({ buildVehicleModel: build });
   game.zinedine = { ready, state, build, catalog: VEHICLE_MODELS, forceVariant: {}, assets };   // forceVariant : { type: indice } pour la QA
@@ -99,7 +109,7 @@ export function init(game) {
               const o = assets.build("decor", e.id); if (!o) continue;
               const side = (i - 1) * 4.2 + (k - (entries.length - 1) / 2) * 1.5;
               o.position.set(P.x + fx * 9 + rx * side, P.y || 0, P.z + fz * 9 + rz * side); o.rotation.y = h + Math.PI;
-              game.render.addToScene(o);
+              game.render.addToScene(o, { castShadow: !!o.userData.ombres });   // addToScene écrase castShadow : on lui passe la politique de l'adaptateur
             } });
             if (typeof console !== "undefined") console.info(`[zinedine] showroom décor (${mode}) : ${entries.length} modèle(s) x3`, assets.stats());
             return;

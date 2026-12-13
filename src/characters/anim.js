@@ -19,7 +19,7 @@ export function neutralPose() {
   return {
     hipL: 0, hipR: 0, kneeL: 0, kneeR: 0,
     shoulderL: 0, shoulderR: 0, elbowL: rad(8), elbowR: rad(8),
-    torsoPitch: 0, torsoTwist: 0, headPitch: 0, adductR: 0,
+    torsoPitch: 0, torsoTwist: 0, headPitch: 0, adductR: 0, twistR: 0,
     rootPitch: 0, rootRoll: 0, bob: 0,
   };
 }
@@ -232,9 +232,9 @@ export function poseFor(state, phase = 0, opts = {}) {
       p.torsoPitch = rad(2) + rad(1) * b; p.headPitch = -rad(1) * b;
       break;
     }
-    case "phone": { // debout, une main au téléphone près de l'oreille
+    case "phone": { // debout, une main au téléphone près de l'oreille (poignet à ~1,3 cm de la cible, voir recherche numérique)
       const b = Math.sin(phase);
-      p.shoulderR = rad(38); p.elbowR = rad(125);
+      p.shoulderR = rad(112); p.elbowR = rad(135); p.twistR = rad(29);
       p.shoulderL = rad(3); p.elbowL = rad(12);
       p.headPitch = rad(4); p.torsoPitch = rad(1.5) * b; p.torsoTwist = rad(3) * b;
       break;
@@ -261,7 +261,8 @@ export function poseFor(state, phase = 0, opts = {}) {
     // --- Activités au repos (debout) ; la phase fait revenir la main à la bouche, etc.
     case "smoke": { // cigarette : main droite à la bouche par moments, coude gauche soutenu par l'autre bras
       const u = Math.max(0, Math.sin(phase * 0.55));
-      p.shoulderR = rad(24) + rad(34) * u; p.elbowR = rad(75) + rad(70) * u;
+      // main basse (u = 0) → poignet à la bouche (u = 1) : l'épaule se lève et tourne autour de l'axe du bras
+      p.shoulderR = rad(24) + rad(85) * u; p.elbowR = rad(75) + rad(54) * u; p.twistR = rad(52) * u; p.adductR = rad(3) * u;
       p.shoulderL = rad(16); p.elbowL = rad(100);
       p.headPitch = rad(4) - rad(8) * u; p.torsoPitch = rad(2);
       break;
@@ -272,21 +273,21 @@ export function poseFor(state, phase = 0, opts = {}) {
       break;
     case "eat": { // repas : la main va et vient vers la bouche, l'autre tient la nourriture
       const u = Math.max(0, Math.sin(phase * 1.3));
-      p.shoulderR = rad(20) + rad(32) * u; p.elbowR = rad(62) + rad(88) * u;
+      p.shoulderR = rad(20) + rad(83) * u; p.elbowR = rad(62) + rad(70) * u; p.twistR = rad(57) * u;
       p.shoulderL = rad(30); p.elbowL = rad(92);
       p.headPitch = rad(8) + rad(6) * u; p.torsoPitch = rad(4);
       break;
     }
     case "drink": { // boisson : la main monte, la tête se renverse un peu
       const u = Math.max(0, Math.sin(phase * 0.7));
-      p.shoulderR = rad(26) + rad(46) * u; p.elbowR = rad(70) + rad(98) * u;
+      p.shoulderR = rad(26) + rad(86) * u; p.elbowR = rad(70) + rad(53) * u; p.twistR = rad(46) * u; p.adductR = rad(3) * u;
       p.shoulderL = rad(6); p.elbowL = rad(14);
       p.headPitch = -rad(14) * u; p.torsoPitch = -rad(2) * u;
       break;
     }
     case "photo": // photographier : téléphone à deux mains devant le visage, léger balancement
-      p.shoulderL = rad(76) + rad(3) * Math.sin(phase); p.shoulderR = rad(80) + rad(3) * Math.sin(phase + 1);
-      p.elbowL = rad(84); p.elbowR = rad(78);
+      p.shoulderL = rad(76) + rad(3) * Math.sin(phase); p.shoulderR = rad(92) + rad(3) * Math.sin(phase + 1);
+      p.elbowL = rad(84); p.elbowR = rad(80); p.twistR = rad(23); p.adductR = rad(11);
       p.headPitch = -rad(2); p.torsoTwist = rad(3) * Math.sin(phase * 0.6);
       break;
     case "dead": // allongé sur le dos

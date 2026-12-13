@@ -4,15 +4,7 @@
 import * as THREE from "../render/three.js";
 import { applyEnv } from "./env.js";
 
-// Boîte exacte (sommets transformés) en cache par (source, yaw) : voir adapt.js (remarque de Ben, #245).
-const BOXES = new WeakMap();
-function exactBox(src, yaw, pivot) {
-  let per = BOXES.get(src); if (!per) BOXES.set(src, per = new Map());
-  if (!per.has(yaw)) per.set(yaw, new THREE.Box3().setFromObject(pivot, true));
-  return per.get(yaw).clone();
-}
-
-const YAW = { "+z": 0, "-z": Math.PI, "+x": -Math.PI / 2, "-x": Math.PI / 2 };
+import { exactBox, YAW } from "./box.js";
 
 export function adaptDecor(src, spec = {}, entry = {}) {
   const model = src.clone(true);                    // géométries et matériaux PARTAGÉS avec le fichier chargé (instanciation, mémoire)
@@ -37,6 +29,7 @@ export function adaptDecor(src, spec = {}, entry = {}) {
     collider: entry.collision || { type: "boite", w: s.x, h: s.y, l: s.z },
     fragilite: entry.fragilite || "fixe", poids_kg: entry.poids_kg_estime, instancier: !!entry.instancier, echelleDemandee: echelleSpec,
     instanceKey: `decor:${entry.id}`,
+    ombres: !entry.instancier && entry.ombre !== false,       // politique d'ombres voulue : à passer à render.addToScene(obj, { castShadow: obj.userData.ombres })
   };
   return root;
 }
@@ -47,6 +40,6 @@ export function decorFallback(spec = {}, entry = {}) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, l), new THREE.MeshLambertMaterial({ color: 0x8a8a84 }));
   m.position.y = h / 2; m.castShadow = true; m.receiveShadow = true;
   const root = new THREE.Group(); root.add(m);
-  root.userData = { kind: "decor", id: entry.id, external: false, size: { w, h, l }, collider: { type: "boite", w, h, l }, fragilite: entry.fragilite || "fixe", instanceKey: `decor-repli:${entry.id}` };
+  root.userData = { kind: "decor", id: entry.id, external: false, size: { w, h, l }, collider: { type: "boite", w, h, l }, fragilite: entry.fragilite || "fixe", instanceKey: `decor-repli:${entry.id}`, ombres: !entry.instancier };
   return root;
 }

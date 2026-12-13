@@ -221,15 +221,16 @@ export function createFleet(game, police, opts = {}) {
   }
 
   // Herses : retirées quand leur barrage ne tient plus (dépassé, recherche finie) ou après `stripLife` ; sinon, à chaque pas,
-  // les pneus qui les croisent crèvent. Les pneus de la police ne crèvent jamais (la voiture est réparée aussitôt).
+  // les pneus qui les croisent crèvent. La police est exclue par l'option `skip` de Dante (#272) : ses voitures ne sont ni crevées,
+  // ni signalées, ni touchées. (Avant, je les réparais après coup avec `repair`, qui soignait aussi la carrosserie et le moteur
+  // et laissait de fausses crevaisons à ceux qui écoutent `vehicle:tire-burst`.)
+  const isPoliceVehicle = (v) => v.type === cfg.type || (typeof v.driver === "string" && v.driver.startsWith("police-"));
   function updateStrips(dt) {
     for (const [id, st] of strips) {
       st.age += dt;
       const held = [...units.values()].some(u => u.mode === "block" && u.blockId === id);
       if (!held || st.age > cfg.stripLife) { strips.delete(id); game.emit("police:spikes-remove", { blockId: id }); continue; }
-      for (const hit of game.vehicles.puncturesOnSegment?.(st.a, st.b, { dt }) || []) {
-        const v = game.vehicles.get(hit.vehicleId);
-        if (v && (v.type === cfg.type || (typeof v.driver === "string" && v.driver.startsWith("police-")))) { game.vehicles.repair?.(hit.vehicleId); continue; }
+      for (const hit of game.vehicles.puncturesOnSegment?.(st.a, st.b, { dt, skip: isPoliceVehicle }) || []) {
         game.emit("police:spikes-hit", { blockId: id, vehicleId: hit.vehicleId, tires: hit.tires });
       }
     }

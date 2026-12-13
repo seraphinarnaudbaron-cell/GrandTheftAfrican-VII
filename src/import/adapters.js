@@ -30,6 +30,8 @@
 //  - `instancier: true` : l'objet est livré à l'ÉCHELLE DU CATALOGUE (mètres), sans l'`echelle` du placement ; celle-ci reste dans
 //    `userData.echelleDemandee` et va dans les matrices de `makeInstancedGridFromObject(object, transforms)` (rendu, Boris) : un InstancedMesh par
 //    maillage, matériaux partagés.
+//  - `render.addToScene(obj)` impose `castShadow = true` à TOUS les maillages (src/render/index.js, 155-156) et écrase le réglage de l'adaptateur :
+//    appeler `render.addToScene(obj, { castShadow: obj.userData.ombres })` (`userData.ombres` = politique voulue : faux pour le décor `instancier`).
 //  - Ne JAMAIS appeler `dispose()` sur un objet rendu par `build()` : il partage géométries et matériaux avec la source chargée.
 //
 // Budget et instanciation (Boris) : `setExternalPolicy({ max, near, far })` ne régit QUE les véhicules. Pour le décor et les bâtiments, le

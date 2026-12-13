@@ -13,7 +13,7 @@
 // et leurs données sont ceux de la décision 0008 (PROPOSÉ) : `combat:kill { victimKind, victimId, weaponId, ... }`
 // (Iris), `wanted:change { stars }`, `wanted:lost`, `wanted:cleared` (Jules).
 export const OBJECTIVE_TYPES = ["goto", "wait", "event", "inVehicle", "notInVehicle", "kill", "deliver", "wanted", "say", "all", "any"];
-export const WANTED_GOALS = ["reach", "lost", "cleared"];
+export const WANTED_GOALS = ["reach", "lost", "cleared", "none"];
 
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 
@@ -142,7 +142,10 @@ export function createObjective(spec, env = {}) {
         case "inVehicle": return p?.inVehicle != null && (spec.id === undefined || p.inVehicle === spec.id);
         case "notInVehicle": return !!p && p.inVehicle == null;
         // Recherche déjà en cours au début de l'étape : aucun événement ne viendra, on lit l'état (ctx.stars).
-        case "wanted": return spec.goal === "reach" && (ctx?.stars ?? 0) >= (spec.stars ?? 1);
+        case "wanted":
+          if (spec.goal === "reach") return (ctx?.stars ?? 0) >= (spec.stars ?? 1);
+          if (spec.goal === "none") return (ctx?.stars ?? 0) === 0; // pas (ou plus) recherché : état lu, sans événement
+          return false;
         // Véhicule à livrer : le joueur est AU VOLANT (du véhicule `id` si précisé) et dans le rayon du point.
         case "deliver": {
           const pos = p?.position;

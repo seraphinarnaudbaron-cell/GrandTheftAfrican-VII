@@ -30,7 +30,8 @@
 //     timeLimit: 30,                         // s pour CETTE étape (facultatif)
 //     checkpoint: true | { x, z, heading? },  // point de contrôle une fois l'étape réussie
 //     fail: [...],                           // échecs propres à l'étape (facultatif)
-//     emit: [{ name: "mon:evenement", data: {…} }],   // événements publiés au début de l'étape (facultatif)
+//     emit: [{ name: "mon:evenement", data: {…} }],   // événements publiés au début de l'étape (facultatif) ; `atPlayer: true` dans data
+//                                            // ajoute x, z = position du joueur (ex. crime:committed pour la police)
 //     cutscene: true | "id",                 // cinématique : HUD masqué (cutscene:start/end) et contrôles verrouillés ; un même
 //                                            // id sur des étapes consécutives = une seule cinématique
 //   // objectif { type: "say", lines: [{ speaker, text, duration?, voice? }] } : dialogue (dialogue:line), voir conditions.js
@@ -132,6 +133,13 @@ export function createRunner(def, host) {
 
   const emit = (name, data) => host.emit?.(name, data);
   const step = () => def.steps[stepIndex];
+  /** `data: { atPlayer: true, … }` : l'événement part avec x, z = position du joueur à cet instant (ex. crime:committed). */
+  const withPlayerPos = (data) => {
+    if (!data?.atPlayer) return data;
+    const { atPlayer, ...rest } = data;
+    const p = host.playerPos?.();
+    return p ? { ...rest, x: p.x, z: p.z } : rest;
+  };
   const partFailures = () => failuresByPart[checkpoint.step] ?? 0;
 
   function endCutscene() {
@@ -179,7 +187,7 @@ export function createRunner(def, host) {
       id: def.id, step: stepIndex, total: def.steps.length, text: s.text,
       target: objective.target(), timeLimit: s.timeLimit ?? null,
     });
-    for (const e of s.emit ?? []) emit(e.name, e.data);
+    for (const e of s.emit ?? []) emit(e.name, withPlayerPos(e.data));
     // Un événement publié ci-dessus a pu faire échouer la mission (ou la relancer) : on ne démarre l'objectif que s'il est toujours le courant.
     if (status === "running" && objective === obj) obj.begin?.();
   }
