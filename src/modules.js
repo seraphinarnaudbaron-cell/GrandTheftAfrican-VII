@@ -31,4 +31,5 @@ export const MODULES = [
   { name: "menu",        path: "./menu/index.js",                opts: { pausable: false } },
   { name: "assets",      path: "./assets/index.js",          opts: { pausable: false } },
   { name: "zinedine",    path: "./import/index.js",            opts: { deps: ["render"] } },
+  { name: "zones",       path: "./world/zones/index.js",         opts: { deps: ["render", "terrain"] } },
 ];

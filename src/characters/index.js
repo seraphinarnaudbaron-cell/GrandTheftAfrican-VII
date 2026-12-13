@@ -10,6 +10,7 @@ import { createCharacter } from "./character.js";
 import { STATES, stateFromSpeed, stateFromPed } from "./anim.js";
 import { CONFIG } from "./config.js";
 import { weaponKey } from "./weapons.js";
+import { syncHeldProps, clearHeldProps } from "../art/characters/props.js"; // objets tenus (D5, #172) : lecture seule
 
 let game = null;
 const handles = new Set();   // personnages mis à jour automatiquement (hors joueur)
@@ -86,7 +87,7 @@ export function init(g) {
   playerOutfitId = null;
   const opts = (g.options && g.options.characters) || {};
   // Option `rigFactory` (voir character.js) : bibliothèque de personnages alternative ; absente = boîtes (défaut).
-  const defaults = { ...(opts.rigFactory ? { rigFactory: opts.rigFactory } : {}), ...(opts.heldProps ? { heldProps: opts.heldProps } : {}) };
+  const defaults = { ...(opts.rigFactory ? { rigFactory: opts.rigFactory } : {}), ...(opts.heldProps === false ? {} : { heldProps: opts.heldProps || { sync: syncHeldProps, clear: clearHeldProps } }) };
 
   const api = {
     states: STATES,
@@ -117,8 +118,8 @@ export function init(g) {
     detach(h) { attached.delete(h); h.setLean(0); },
     isAttached(h) { return attached.has(h); },
     // Objets tenus (cigarette, téléphone, tablette, gobelet, repas, appareil photo) : la bibliothèque de D5
-    // `{ sync: syncHeldProps, clear: clearHeldProps }` de src/art/characters/. Sans appel, mains vides. Aussi par
-    // game.options.characters.heldProps. S'applique aux personnages existants et futurs.
+    // `{ sync: syncHeldProps, clear: clearHeldProps }` de src/art/characters/ : branchée PAR DÉFAUT ; `setHeldProps(null)`
+    // ou game.options.characters.heldProps = false pour des mains vides, ou une autre bibliothèque. S'applique aux personnages existants et futurs.
     setHeldProps(lib) {
       defaults.heldProps = lib || undefined;
       if (playerChar) playerChar.setHeldProps(lib);
