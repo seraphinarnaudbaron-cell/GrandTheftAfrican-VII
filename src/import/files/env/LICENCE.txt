@@ -1,0 +1,5 @@
+sky.hdr : « Pedestrian Overpass » (1k), HDRI équirectangulaire de ciel urbain de jour.
+Provenance : fichier distribué avec les exemples de three.js (examples/textures/equirectangular/pedestrian_overpass_1k.hdr,
+https://github.com/mrdoob/three.js). Ces HDRI proviennent de Poly Haven (https://polyhaven.com/a/pedestrian_overpass), dont les
+ressources sont publiées en CC0 1.0 (domaine public) : aucune attribution requise. Cette provenance n'a pas pu être revérifiée
+sur le site d'origine depuis la session qui a ajouté le fichier (accès réseau limité à GitHub, npm et PyPI) : à confirmer.

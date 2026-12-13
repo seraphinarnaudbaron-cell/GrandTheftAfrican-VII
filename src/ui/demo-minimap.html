@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Minimap (Kira) : banc d'essai</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #20262e; color: #fff; font-family: system-ui, sans-serif; }
+    #info { position: fixed; top: 12px; left: 12px; font-size: 13px; line-height: 1.5; z-index: 2000; background: rgba(0,0,0,.5); padding: 8px 10px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div id="info">ZQSD / flèches : avancer, tourner (A/E ou ← → : tourner, ↑ : avancer). Majuscule : x4.<br><span id="pos"></span></div>
+  <script type="module">
+    // Banc d'essai : vrai terrain d'Elsa (sans maillage 3D), faux joueur piloté au clavier, HUD + minimap réels.
+    import { createGame } from "../core/index.js";
+    import * as terrain from "../world/terrain/index.js";
+    import * as ui from "./index.js";
+
+    const game = createGame();
+    terrain.init(game, { mesh: false });
+    const spawn = terrain.getSpawnPoints().player;
+    const p = { health: 100, armor: 40, stamina: 100, status: "alive", position: { x: spawn.x, y: 0, z: spawn.z }, heading: spawn.heading || 0 };
+    game.player = p;
+    ui.init(game);
+    window.__game = game;
+
+    const keys = new Set();
+    addEventListener("keydown", (e) => keys.add(e.key.toLowerCase()));
+    addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+    const pos = document.getElementById("pos");
+    let last = performance.now();
+    (function frame(now) {
+      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      const speed = (keys.has("shift") ? 60 : 15) * dt;
+      if (keys.has("arrowleft") || keys.has("a") || keys.has("q")) p.heading += 1.8 * dt;
+      if (keys.has("arrowright") || keys.has("e") || keys.has("d")) p.heading -= 1.8 * dt;
+      if (keys.has("arrowup") || keys.has("w") || keys.has("z")) { p.position.x += Math.sin(p.heading) * speed; p.position.z += Math.cos(p.heading) * speed; }
+      if (keys.has("arrowdown") || keys.has("s")) { p.position.x -= Math.sin(p.heading) * speed; p.position.z -= Math.cos(p.heading) * speed; }
+      ui.update(dt);
+      pos.textContent = `x ${p.position.x.toFixed(0)}  z ${p.position.z.toFixed(0)}  cap ${p.heading.toFixed(2)}`;
+      requestAnimationFrame(frame);
+    })(last);
+  </script>
+</body>
+</html>

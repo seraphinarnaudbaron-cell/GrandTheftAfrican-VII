@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Banc d'essai joueur (Cleo)</title>
+  <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block}
+  #hud{position:fixed;left:8px;top:8px;color:#fff;font:12px monospace;background:#0008;padding:6px;white-space:pre}</style>
+</head>
+<body>
+<div id="hud"></div>
+<script type="module">
+  // Banc d'essai : python3 -m http.server puis /src/player/demo.html
+  // ZQSD/WASD ou flèches, Maj = sprint, Espace = saut, C = accroupi, F = monter/descendre de voiture, clic = souris.
+  import { createGame } from "../core/index.js";
+  import * as THREE from "../render/three.js";
+  import * as render from "../render/index.js";
+  import * as vehicles from "../vehicles/index.js";
+  import * as player from "./index.js";
+  import { enableDebugView } from "./debug.js";
+
+  const game = createGame();
+  game.register("render", render, { pausable: false });
+  game.register("vehicles", vehicles);
+  game.register("player", player, { deps: ["render", "vehicles"] });
+  await game.init();
+
+  // Sol et repères provisoires
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x4a6b3a }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+  game.render.addToScene(ground);
+  game.render.addToScene(new THREE.GridHelper(400, 100, 0x000000, 0x335533), { castShadow: false, receiveShadow: false });
+  for (let i = 0; i < 12; i++) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(2, 2 + i % 3, 2), new THREE.MeshStandardMaterial({ color: 0x8a8a8a }));
+    b.position.set(8 * Math.cos(i), 1 + (i % 3) / 2, 8 * Math.sin(i) + 12); game.render.addToScene(b);
+  }
+  game.render.setTimeOfDay(14);
+  game.vehicles.enableDebugView && game.vehicles.enableDebugView(game, THREE);
+  game.vehicles.spawn("city_hatch", { x: 4, z: 3, heading: 0.5 });
+  enableDebugView(game, THREE);
+
+  const hud = document.getElementById("hud");
+  game.on("player:state", () => {});
+  setInterval(() => {
+    const p = game.player;
+    hud.textContent = `état ${p.state}${p.inVehicle ? " (véhicule)" : ""}\npos ${p.position.x.toFixed(1)}, ${p.position.z.toFixed(1)}\nsanté ${p.health.toFixed(0)}  endurance barre ${p.stamina.toFixed(0)}`;
+  }, 100);
+  window.__game = game;
+  game.start();
+</script>
+</body>
+</html>

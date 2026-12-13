@@ -1,0 +1,1099 @@
+{
+ "zone": "campagne",
+ "lot": "C (rochers : montagne, collines, désert)",
+ "auteur": "ben",
+ "source": "généré par claude/reports/ben/gen-lot-c.mjs (graine fixe) ; coordonnées (x, z) seulement, y lu au chargement avec getHeightAt ; filtrées par l'API de terrain d'Elsa ; assets = noms de Xavier (src/art/props/rocks.js : rock_granite, rock_sandstone, rock_basalt) ; pas encore chargé par le jeu (#243, #245) ; le jeu démarre sans ce fichier",
+ "validation": {
+  "minNormalY": 0.75,
+  "minSpacing": 2.5,
+  "note": "réglages propres aux rochers (arbres : 0,93 et 5 m) ; validé 134/134 par validateLayout de Sacha avec ces options"
+ },
+ "rendu": {
+  "cellule_m": 500,
+  "masquage_m": 700,
+  "variantes": {
+   "tree_broadleaf": 3,
+   "tree_conifer": 3,
+   "palm": 2,
+   "rock_granite": 1,
+   "rock_sandstone": 1,
+   "rock_basalt": 1
+  },
+  "ombres": false,
+  "source": "règle de référence confirmée par D2 sur #228 (2026-12-12) ; plafond de Boris : 40 appels de dessin pour la végétation dans le champ ; mesuré par Ben sur 15 vues en rendu logiciel : au plus +19 appels (comptages, pas de FPS) ; le masquage à 700 m (distance au centre de la boundingSphere de la cellule) n'existe pas encore dans le code du jeu"
+ },
+ "entrees": [
+  {
+   "asset": "rock_basalt",
+   "x": 829.3,
+   "z": -439.5,
+   "ry": 1.42,
+   "echelle": 1.36,
+   "note": "amas rochers montagne 1"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 827.2,
+   "z": -437.7,
+   "ry": 6.02,
+   "echelle": 1.23,
+   "note": "amas rochers montagne 1"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 824,
+   "z": -432.8,
+   "ry": 2.94,
+   "echelle": 0.72,
+   "note": "amas rochers montagne 1"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 836.2,
+   "z": -423.7,
+   "ry": 3.27,
+   "echelle": 1.15,
+   "note": "amas rochers montagne 1"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 833,
+   "z": -442.5,
+   "ry": 3.79,
+   "echelle": 0.7,
+   "note": "amas rochers montagne 1"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 841.2,
+   "z": -426.5,
+   "ry": 2.8,
+   "echelle": 1.21,
+   "note": "amas rochers montagne 1"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 653.8,
+   "z": -642,
+   "ry": 3.84,
+   "echelle": 1.21,
+   "note": "amas rochers montagne 2"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 659.7,
+   "z": -646.9,
+   "ry": 2.11,
+   "echelle": 1.42,
+   "note": "amas rochers montagne 2"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 657.5,
+   "z": -652.6,
+   "ry": 3.27,
+   "echelle": 0.73,
+   "note": "amas rochers montagne 2"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 653.8,
+   "z": -651,
+   "ry": 2.29,
+   "echelle": 0.97,
+   "note": "amas rochers montagne 2"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 662.2,
+   "z": -650.6,
+   "ry": 5.27,
+   "echelle": 1.19,
+   "note": "amas rochers montagne 2"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 650.3,
+   "z": -646.9,
+   "ry": 0.63,
+   "echelle": 1,
+   "note": "amas rochers montagne 2"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 649.7,
+   "z": -649.6,
+   "ry": 4.78,
+   "echelle": 1.31,
+   "note": "amas rochers montagne 2"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 658.2,
+   "z": -639.5,
+   "ry": 1.99,
+   "echelle": 1.02,
+   "note": "amas rochers montagne 2"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 560.9,
+   "z": -582.6,
+   "ry": 3.37,
+   "echelle": 1.56,
+   "note": "amas rochers montagne 3"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 571,
+   "z": -573.9,
+   "ry": 3.5,
+   "echelle": 1.49,
+   "note": "amas rochers montagne 3"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 561.1,
+   "z": -575.7,
+   "ry": 6.26,
+   "echelle": 1.4,
+   "note": "amas rochers montagne 3"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 574,
+   "z": -577.2,
+   "ry": 4.71,
+   "echelle": 0.99,
+   "note": "amas rochers montagne 3"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 511.6,
+   "z": -968.7,
+   "ry": 5.15,
+   "echelle": 0.98,
+   "note": "amas rochers montagne 4"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 499.1,
+   "z": -969.6,
+   "ry": 3.7,
+   "echelle": 1.2,
+   "note": "amas rochers montagne 4"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 507.2,
+   "z": -974.7,
+   "ry": 5.17,
+   "echelle": 0.93,
+   "note": "amas rochers montagne 4"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 512.2,
+   "z": -965.9,
+   "ry": 0.17,
+   "echelle": 0.95,
+   "note": "amas rochers montagne 4"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 502,
+   "z": -972.7,
+   "ry": 5.96,
+   "echelle": 0.85,
+   "note": "amas rochers montagne 4"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 506.6,
+   "z": -962.4,
+   "ry": 5.68,
+   "echelle": 1.3,
+   "note": "amas rochers montagne 4"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 975,
+   "z": -589.8,
+   "ry": 3.67,
+   "echelle": 1.54,
+   "note": "amas rochers montagne 5"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 971.4,
+   "z": -591.6,
+   "ry": 1.32,
+   "echelle": 1.14,
+   "note": "amas rochers montagne 5"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 980.5,
+   "z": -586.9,
+   "ry": 0.64,
+   "echelle": 1.09,
+   "note": "amas rochers montagne 5"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 976.9,
+   "z": -579.5,
+   "ry": 3.12,
+   "echelle": 0.91,
+   "note": "amas rochers montagne 5"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 978.8,
+   "z": -581.9,
+   "ry": 4.29,
+   "echelle": 0.98,
+   "note": "amas rochers montagne 5"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 973.1,
+   "z": -578.5,
+   "ry": 2.88,
+   "echelle": 0.8,
+   "note": "amas rochers montagne 5"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 968.5,
+   "z": -588.1,
+   "ry": 2.51,
+   "echelle": 0.83,
+   "note": "amas rochers montagne 5"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 977.2,
+   "z": -591.2,
+   "ry": 5.07,
+   "echelle": 1.46,
+   "note": "amas rochers montagne 5"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1113.5,
+   "z": -831.1,
+   "ry": 1.04,
+   "echelle": 1.55,
+   "note": "amas rochers montagne 6"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1112.5,
+   "z": -836.3,
+   "ry": 1.97,
+   "echelle": 1.24,
+   "note": "amas rochers montagne 6"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1110.4,
+   "z": -829.5,
+   "ry": 4.46,
+   "echelle": 1.58,
+   "note": "amas rochers montagne 6"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1108.7,
+   "z": -837.7,
+   "ry": 3.83,
+   "echelle": 1.22,
+   "note": "amas rochers montagne 6"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1119.6,
+   "z": -829.4,
+   "ry": 0.87,
+   "echelle": 1.23,
+   "note": "amas rochers montagne 6"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 1123.1,
+   "z": -829.5,
+   "ry": 4.67,
+   "echelle": 1.08,
+   "note": "amas rochers montagne 6"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1108,
+   "z": -834.4,
+   "ry": 1.76,
+   "echelle": 1.53,
+   "note": "amas rochers montagne 6"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1004.1,
+   "z": -1155.7,
+   "ry": 1.95,
+   "echelle": 1.11,
+   "note": "amas rochers montagne 7"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1017.8,
+   "z": -1144.7,
+   "ry": 1.68,
+   "echelle": 0.72,
+   "note": "amas rochers montagne 7"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1008.9,
+   "z": -1139.2,
+   "ry": 5.36,
+   "echelle": 1.28,
+   "note": "amas rochers montagne 7"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1013.1,
+   "z": -1151.4,
+   "ry": 0.59,
+   "echelle": 0.9,
+   "note": "amas rochers montagne 7"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1011.5,
+   "z": -1140,
+   "ry": 3.27,
+   "echelle": 1.36,
+   "note": "amas rochers montagne 7"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 1008.3,
+   "z": -1153.3,
+   "ry": 4.59,
+   "echelle": 0.71,
+   "note": "amas rochers montagne 7"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 1013.2,
+   "z": -1137.3,
+   "ry": 4.51,
+   "echelle": 0.77,
+   "note": "amas rochers montagne 7"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 1003.2,
+   "z": -1137,
+   "ry": 2,
+   "echelle": 1.57,
+   "note": "amas rochers montagne 7"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 804.5,
+   "z": -916,
+   "ry": 2.33,
+   "echelle": 1.35,
+   "note": "amas rochers montagne 8"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 806.7,
+   "z": -918.5,
+   "ry": 3.75,
+   "echelle": 0.95,
+   "note": "amas rochers montagne 8"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 815.4,
+   "z": -916.3,
+   "ry": 5.85,
+   "echelle": 0.74,
+   "note": "amas rochers montagne 8"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 803.9,
+   "z": -919,
+   "ry": 1.95,
+   "echelle": 1.56,
+   "note": "amas rochers montagne 8"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 799.1,
+   "z": -910.6,
+   "ry": 3.33,
+   "echelle": 1.53,
+   "note": "amas rochers montagne 8"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 981.2,
+   "z": -452,
+   "ry": 1.76,
+   "echelle": 1.44,
+   "note": "amas rochers montagne 9"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 978,
+   "z": -458.6,
+   "ry": 4.64,
+   "echelle": 0.89,
+   "note": "amas rochers montagne 9"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 987,
+   "z": -463.1,
+   "ry": 2.82,
+   "echelle": 0.73,
+   "note": "amas rochers montagne 9"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 989.4,
+   "z": -465.2,
+   "ry": 4.53,
+   "echelle": 1.37,
+   "note": "amas rochers montagne 9"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 981.2,
+   "z": -466.1,
+   "ry": 2.01,
+   "echelle": 1.03,
+   "note": "amas rochers montagne 9"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 981.2,
+   "z": -459.4,
+   "ry": 4.08,
+   "echelle": 0.76,
+   "note": "amas rochers montagne 9"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 977.3,
+   "z": -453,
+   "ry": 3.2,
+   "echelle": 1.29,
+   "note": "amas rochers montagne 9"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 960.2,
+   "z": -942.2,
+   "ry": 5.66,
+   "echelle": 0.92,
+   "note": "amas rochers montagne 10"
+  },
+  {
+   "asset": "rock_basalt",
+   "x": 962,
+   "z": -948.5,
+   "ry": 1.83,
+   "echelle": 1.38,
+   "note": "amas rochers montagne 10"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 952.4,
+   "z": -935.8,
+   "ry": 4.92,
+   "echelle": 1.52,
+   "note": "amas rochers montagne 10"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 970.9,
+   "z": -937.7,
+   "ry": 3.6,
+   "echelle": 1.06,
+   "note": "amas rochers montagne 10"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 524,
+   "z": 816.1,
+   "ry": 1.24,
+   "echelle": 1.29,
+   "note": "amas rochers désert 1"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 532.4,
+   "z": 817.2,
+   "ry": 1.22,
+   "echelle": 0.82,
+   "note": "amas rochers désert 1"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 536.2,
+   "z": 810.9,
+   "ry": 0.71,
+   "echelle": 1.42,
+   "note": "amas rochers désert 1"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 525.3,
+   "z": 812.1,
+   "ry": 2.1,
+   "echelle": 1.54,
+   "note": "amas rochers désert 1"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 536.9,
+   "z": 816.6,
+   "ry": 4.58,
+   "echelle": 1.11,
+   "note": "amas rochers désert 1"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 846,
+   "z": 1171.6,
+   "ry": 0.84,
+   "echelle": 0.78,
+   "note": "amas rochers désert 2"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 853.3,
+   "z": 1173.7,
+   "ry": 3.03,
+   "echelle": 1.14,
+   "note": "amas rochers désert 2"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 849.9,
+   "z": 1170,
+   "ry": 2.02,
+   "echelle": 1.27,
+   "note": "amas rochers désert 2"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 847,
+   "z": 1173.9,
+   "ry": 3.84,
+   "echelle": 0.82,
+   "note": "amas rochers désert 2"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 853.7,
+   "z": 1178.2,
+   "ry": 0.34,
+   "echelle": 0.95,
+   "note": "amas rochers désert 2"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 849.9,
+   "z": 1179.3,
+   "ry": 4.67,
+   "echelle": 1.18,
+   "note": "amas rochers désert 2"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 735.4,
+   "z": 776.4,
+   "ry": 4.39,
+   "echelle": 0.74,
+   "note": "amas rochers désert 3"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 738,
+   "z": 780.5,
+   "ry": 1.19,
+   "echelle": 1.07,
+   "note": "amas rochers désert 3"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 726.8,
+   "z": 778.4,
+   "ry": 5.37,
+   "echelle": 1.1,
+   "note": "amas rochers désert 3"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 729.3,
+   "z": 774.6,
+   "ry": 3.84,
+   "echelle": 0.95,
+   "note": "amas rochers désert 3"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 733.7,
+   "z": 771.7,
+   "ry": 0.73,
+   "echelle": 1.2,
+   "note": "amas rochers désert 3"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 729.7,
+   "z": 781.3,
+   "ry": 1.35,
+   "echelle": 1.01,
+   "note": "amas rochers désert 3"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 602.3,
+   "z": 1186.8,
+   "ry": 2.91,
+   "echelle": 1.14,
+   "note": "amas rochers désert 4"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 598.3,
+   "z": 1186.5,
+   "ry": 5.2,
+   "echelle": 1.32,
+   "note": "amas rochers désert 4"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 599.3,
+   "z": 1195,
+   "ry": 3.6,
+   "echelle": 1.03,
+   "note": "amas rochers désert 4"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 590.4,
+   "z": 1166,
+   "ry": 3.93,
+   "echelle": 1.01,
+   "note": "amas rochers désert 5"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 585,
+   "z": 1172,
+   "ry": 3.01,
+   "echelle": 1.33,
+   "note": "amas rochers désert 5"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 582.7,
+   "z": 1166.9,
+   "ry": 3.38,
+   "echelle": 1.31,
+   "note": "amas rochers désert 5"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 590.9,
+   "z": 1169.1,
+   "ry": 4.18,
+   "echelle": 1.33,
+   "note": "amas rochers désert 5"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 588.1,
+   "z": 1167.9,
+   "ry": 0.05,
+   "echelle": 0.94,
+   "note": "amas rochers désert 5"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 865.5,
+   "z": 968.8,
+   "ry": 0.85,
+   "echelle": 1.57,
+   "note": "amas rochers désert 6"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 868.2,
+   "z": 965.2,
+   "ry": 5.82,
+   "echelle": 0.86,
+   "note": "amas rochers désert 6"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 859.8,
+   "z": 964.9,
+   "ry": 2.32,
+   "echelle": 1.21,
+   "note": "amas rochers désert 6"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 866.8,
+   "z": 960.5,
+   "ry": 2.13,
+   "echelle": 0.72,
+   "note": "amas rochers désert 6"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 670.9,
+   "z": 1072.7,
+   "ry": 4.23,
+   "echelle": 0.78,
+   "note": "amas rochers désert 7"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 674.8,
+   "z": 1070.6,
+   "ry": 1.02,
+   "echelle": 0.75,
+   "note": "amas rochers désert 7"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 677.9,
+   "z": 1066.9,
+   "ry": 3.25,
+   "echelle": 1.5,
+   "note": "amas rochers désert 7"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 674.1,
+   "z": 1064.4,
+   "ry": 0.35,
+   "echelle": 1.36,
+   "note": "amas rochers désert 7"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 674.5,
+   "z": 1068.1,
+   "ry": 5.09,
+   "echelle": 0.78,
+   "note": "amas rochers désert 7"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 679.6,
+   "z": 1069.6,
+   "ry": 5.77,
+   "echelle": 1,
+   "note": "amas rochers désert 7"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 339.5,
+   "z": 1101.4,
+   "ry": 3.72,
+   "echelle": 0.73,
+   "note": "amas rochers désert 8"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 337.4,
+   "z": 1097.4,
+   "ry": 5.23,
+   "echelle": 1.3,
+   "note": "amas rochers désert 8"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 348.7,
+   "z": 1094.1,
+   "ry": 1.96,
+   "echelle": 1.4,
+   "note": "amas rochers désert 8"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 344.3,
+   "z": 1097.7,
+   "ry": 2.81,
+   "echelle": 1.52,
+   "note": "amas rochers désert 8"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 339.5,
+   "z": 1095.9,
+   "ry": 2.96,
+   "echelle": 0.74,
+   "note": "amas rochers désert 8"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 350.6,
+   "z": 1098.2,
+   "ry": 5.51,
+   "echelle": 0.83,
+   "note": "amas rochers désert 8"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 322.4,
+   "z": 919.7,
+   "ry": 1.72,
+   "echelle": 1.05,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 511.1,
+   "z": 835.6,
+   "ry": 0.85,
+   "echelle": 0.98,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 716.8,
+   "z": 738.4,
+   "ry": 0.44,
+   "echelle": 1.19,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 774.7,
+   "z": 1059.5,
+   "ry": 3.22,
+   "echelle": 0.94,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 386.6,
+   "z": 779.4,
+   "ry": 4.14,
+   "echelle": 1.14,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 388.7,
+   "z": 1006.9,
+   "ry": 2.68,
+   "echelle": 1.4,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 382.2,
+   "z": 1015.2,
+   "ry": 1.32,
+   "echelle": 1.45,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 305.8,
+   "z": 1012.4,
+   "ry": 5.34,
+   "echelle": 0.78,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 404.6,
+   "z": 805.4,
+   "ry": 5.21,
+   "echelle": 0.85,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 569.2,
+   "z": 748.8,
+   "ry": 3.52,
+   "echelle": 1.41,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 796.3,
+   "z": 910.5,
+   "ry": 1.56,
+   "echelle": 1.48,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 588.6,
+   "z": 1046.1,
+   "ry": 1.22,
+   "echelle": 1.23,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 540.7,
+   "z": 1079.1,
+   "ry": 6,
+   "echelle": 1.35,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 353.1,
+   "z": 974.6,
+   "ry": 6,
+   "echelle": 1.18,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 486.5,
+   "z": 1133.3,
+   "ry": 2.34,
+   "echelle": 1.21,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 432.9,
+   "z": 771.3,
+   "ry": 4.85,
+   "echelle": 1.58,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 682.2,
+   "z": 946.2,
+   "ry": 1.54,
+   "echelle": 1.19,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 426.1,
+   "z": 1126.3,
+   "ry": 2.98,
+   "echelle": 1.53,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 628,
+   "z": 1156.6,
+   "ry": 0.17,
+   "echelle": 1.06,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 459.3,
+   "z": 758.1,
+   "ry": 5.61,
+   "echelle": 0.76,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 567.6,
+   "z": 814.6,
+   "ry": 4.66,
+   "echelle": 1.03,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 710.1,
+   "z": 982.1,
+   "ry": 3.17,
+   "echelle": 1.5,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 918.7,
+   "z": 992.7,
+   "ry": 0.8,
+   "echelle": 1.33,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_granite",
+   "x": 622.6,
+   "z": 962.7,
+   "ry": 1.13,
+   "echelle": 1.19,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 461.4,
+   "z": 1026.3,
+   "ry": 0.11,
+   "echelle": 1.42,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 515.8,
+   "z": 1190.4,
+   "ry": 2.37,
+   "echelle": 1.41,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 317,
+   "z": 1125.6,
+   "ry": 6.1,
+   "echelle": 1.5,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 654.6,
+   "z": 1105.7,
+   "ry": 1.39,
+   "echelle": 1.25,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 536.1,
+   "z": 1173.4,
+   "ry": 5.35,
+   "echelle": 1.35,
+   "note": "rocher isolé désert"
+  },
+  {
+   "asset": "rock_sandstone",
+   "x": 591.4,
+   "z": 737.7,
+   "ry": 0.18,
+   "echelle": 1.22,
+   "note": "rocher isolé désert"
+  }
+ ]
+}

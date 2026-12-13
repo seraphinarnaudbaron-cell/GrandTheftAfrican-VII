@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><title>Démo terrain — Elsa</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;font:13px/1.4 system-ui,sans-serif;color:#fff}
+  #hud{position:fixed;top:8px;left:8px;background:#0008;padding:8px 10px;border-radius:6px;pointer-events:none;white-space:pre}
+</style>
+</head>
+<body>
+<div id="hud">chargement…</div>
+<script type="module">
+// Démo autonome : serveur statique à la racine du repo, puis ouvrir /src/world/terrain/demo.html
+// Clic = capture souris · ZQSD/WASD marcher · Shift courir · Ctrl très vite (x8) · T/Y heure
+// 1 = centre-ville · 2 = plage · 3 = autoroute · 4 = montagne · 5 = route côtière · 6 = vue aérienne
+import * as THREE from '../../render/three.js';
+import * as R from '../../render/index.js';
+import * as T from './index.js';
+
+const game = {};
+R.init(game);
+const t0 = performance.now();
+T.init(game);
+const initMs = Math.round(performance.now() - t0); // init ne construit plus rien : le maillage arrive image par image
+const { render } = R;
+R.setTimeOfDay(12);
+
+const sp = T.getSpawnPoints();
+const player = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 1.0, 4, 8), new THREE.MeshStandardMaterial({ color: 0xe0503a }));
+player.position.set(sp.player.x, T.getHeightAt(sp.player.x, sp.player.z) + 0.85, sp.player.z);
+player.heading = sp.player.heading;
+R.addToScene(player);
+R.setCameraTarget(player, { snap: true });
+
+// Point d'intérêt -> téléportation
+const spots = {
+  Digit1: [0, 0],
+  Digit2: [T.terrain._field.coastX(0) + 25, 0],
+  Digit3: (() => { const n = T.getRoadGraph().nearestNode(730, 80); return [n.x, n.z]; })(),
+  Digit4: [900, -560],
+  Digit5: [T.terrain._field.coastX(300) + 170, 300],
+};
+function teleport(x, z, up = 0.85) { player.position.set(x, T.getHeightAt(x, z) + up, z); R.setCameraTarget(player, { snap: true }); }
+
+let hour = 12;
+const keys = {};
+addEventListener('keydown', (e) => {
+  keys[e.code] = true;
+  if (spots[e.code]) teleport(...spots[e.code]);
+  if (e.code === 'Digit6') teleport(0, 300, 260);
+  if (e.code === 'KeyT') { hour = (hour + 23) % 24; R.setTimeOfDay(hour); }
+  if (e.code === 'KeyY') { hour = (hour + 1) % 24; R.setTimeOfDay(hour); }
+});
+addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+const f = new THREE.Vector3(), r = new THREE.Vector3(), mv = new THREE.Vector3();
+const hud = document.getElementById('hud');
+let last = performance.now();
+(function loop(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  R.getCameraForward(f); R.getCameraRight(r); mv.set(0, 0, 0);
+  if (keys.KeyW || keys.KeyZ) mv.add(f); if (keys.KeyS) mv.sub(f);
+  if (keys.KeyD) mv.add(r); if (keys.KeyA || keys.KeyQ) mv.sub(r);
+  if (mv.lengthSq() > 0) {
+    mv.y = 0; mv.normalize();
+    player.heading = Math.atan2(mv.x, mv.z); player.rotation.y = player.heading;
+    const speed = keys.ControlLeft ? 60 : keys.ShiftLeft ? 7 : 3.5;
+    player.position.x = THREE.MathUtils.clamp(player.position.x + mv.x * speed * dt, -1199, 1199);
+    player.position.z = THREE.MathUtils.clamp(player.position.z + mv.z * speed * dt, -1199, 1199);
+  }
+  // Le joueur suit le sol (marche dans l'eau peu profonde, flotte à la surface sinon).
+  const gy = Math.max(T.getHeightAt(player.position.x, player.position.z), -1.2);
+  if (player.position.y > gy + 20) { /* vue aérienne : on ne recolle pas */ }
+  else player.position.y = gy + 0.85;
+  T.update(dt); R.update(dt); R.lateUpdate(dt);
+  const { x, z } = player.position;
+  const zone = T.getZoneInfo(x, z);
+  const road = T.getRoadGraph().roadAt(x, z);
+  hud.textContent = `FPS ${render.stats.fps}  |  draw calls ${render.stats.calls}  |  tris ${render.stats.triangles}  |  init terrain ${initMs} ms · maillage ${T.terrain.ready ? 'prêt' : Math.round(T.terrain.progress * 100) + ' %'}\n` +
+    `x ${x.toFixed(0)}  z ${z.toFixed(0)}  sol ${T.getHeightAt(x, z).toFixed(1)} m  |  zone : ${zone.label}${road ? '  |  route : ' + road.type : ''}\n` +
+    `clic: souris · WASD · Shift/Ctrl vitesse · T/Y heure · 1 ville 2 plage 3 autoroute 4 montagne 5 côte 6 aérien`;
+  requestAnimationFrame(loop);
+})(last);
+</script>
+</body>
+</html>

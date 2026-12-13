@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>HUD (Kira) : banc d'essai</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: linear-gradient(#5a7a99, #2c3a2a); color: #fff; font-family: system-ui, sans-serif; }
+    #panel { position: fixed; top: 12px; left: 12px; display: flex; flex-wrap: wrap; gap: 6px; max-width: 640px; z-index: 2000; }
+    button { padding: 6px 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="panel"></div>
+  <script type="module">
+    // Banc d'essai : faux joueur + noyau réel. Lancer : python3 -m http.server puis /src/ui/demo.html
+    import { createGame } from "../core/index.js";
+    import * as ui from "./index.js";
+
+    const game = createGame();
+    const p = { health: 100, armor: 60, stamina: 100, status: "alive" };
+    game.player = p;
+    ui.init(game);
+
+    const panel = document.getElementById("panel");
+    const add = (label, fn) => { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; panel.appendChild(b); };
+    add("Dégât -15", () => { const a = Math.min(p.armor, 15); p.armor -= a; p.health = Math.max(0, p.health - (15 - a)); game.emit("player:damaged", { amount: 15, health: p.health, armor: p.armor, cause: "demo" }); if (p.health <= 0) { p.status = "dead"; game.emit("player:death", { cause: "demo" }); } });
+    add("Santé 20", () => { p.health = 20; });
+    add("Armure 100", () => { p.armor = 100; });
+    add("Endurance 30", () => { p.stamina = 30; });
+    add("Endurance 100", () => { p.stamina = 100; });
+    add("Mort (WASTED)", () => { p.health = 0; p.status = "dead"; game.emit("player:death", { cause: "demo" }); });
+    add("Arrestation (BUSTED)", () => { p.status = "arrested"; game.emit("player:busted", {}); });
+    add("Réapparition", () => { p.health = 100; p.armor = 0; p.stamina = 100; p.status = "alive"; game.emit("player:respawn", { kind: "hospital" }); });
+    add("Solde $12 345", () => game.emit("economy:changed", { characterId: "michael", balance: 12345, delta: 0 }));
+    add("+$500", () => game.emit("economy:changed", { characterId: "michael", balance: 12845, delta: 500 }));
+    add("-$75", () => game.emit("economy:changed", { characterId: "michael", balance: 12770, delta: -75 }));
+    add("Arme : fusil", () => game.emit("weapon:ammo", { characterId: "michael", weaponId: "assault-rifle", mag: 30, reserve: 120 }));
+    add("Tir -1", () => game.emit("weapon:ammo", { characterId: "michael", weaponId: "assault-rifle", mag: 17, reserve: 120 }));
+    add("Rechargement", () => game.emit("weapon:reload", { characterId: "michael", weaponId: "assault-rifle", state: "start" }));
+    add("Fin recharge", () => { game.emit("weapon:reload", { characterId: "michael", state: "end" }); game.emit("weapon:ammo", { characterId: "michael", weaponId: "assault-rifle", mag: 30, reserve: 107 }); });
+    add("Arme : couteau", () => game.emit("weapon:switch", { characterId: "michael", weaponId: "knife" }));
+    add("Mission : début", () => { game.emit("mission:started", { id: "demo", title: "Premier travail" }); game.emit("mission:objective", { id: "demo", step: 0, total: 3, text: "Rejoins le garage", target: null, timeLimit: 45 }); });
+    add("Point de contrôle", () => game.emit("mission:checkpoint", { id: "demo", step: 1 }));
+    add("Mission réussie", () => game.emit("mission:passed", { id: "demo", title: "Premier travail", time: 95, gold: true, reward: { money: 1500 }, clearWanted: false, skipped: false }));
+    add("Mission ratée", () => game.emit("mission:failed", { id: "demo", title: "Premier travail", reason: "timeout", failures: 3, canSkip: true }));
+    game.on("mission:retry-request", () => { game.emit("mission:retry", { id: "demo", step: 1 }); game.emit("mission:objective", { id: "demo", step: 0, total: 3, text: "Rejoins le garage", target: null, timeLimit: 45 }); });
+    game.on("mission:skip-request", () => game.emit("mission:passed", { id: "demo", title: "Premier travail", time: 0, gold: false, reward: null, skipped: true }));
+    add("Sous-titre", () => game.emit("dialogue:line", { id: "d1", mission: "demo", speaker: "Léo", text: "Prends la route de la côte, je te couvre depuis le toit.", duration: 4 }));
+    add("Sous-titre long", () => game.emit("dialogue:line", { id: "d2", mission: "demo", speaker: "Mona", text: "Écoute bien : une fois sur place, tu ne touches à rien, tu ne parles à personne, et tu ressors par l'entrée de service avant que la relève n'arrive à l'étage.", duration: 6 }));
+    add("Cinématique début", () => game.emit("cutscene:start", { id: "c1", mission: "demo" }));
+    add("Cinématique fin", () => { game.emit("cutscene:end", { id: "c1", mission: "demo" }); game.emit("dialogue:clear", {}); });
+    add("Sous l'eau", () => { p.maxBreath = 10; p.breath = 3; p.underwater = true; });
+    add("Hors de l'eau", () => { p.breath = 10; p.underwater = false; });
+    add("Cacher / montrer", () => game.ui.setVisible(!game.ui.visible));
+
+    let last = performance.now();
+    (function frame(now) { ui.update((now - last) / 1000); last = now; requestAnimationFrame(frame); })(last);
+  </script>
+</body>
+</html>

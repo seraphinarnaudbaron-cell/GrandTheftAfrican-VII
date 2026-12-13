@@ -1,0 +1,278 @@
+// Ville et bâtiments (Fidel).
+// Bâtiments procéduraux sur les blocs d'Elsa, mobilier urbain, colliders AABB.
+//
+// Enregistrement (chef) : game.register("city", city, { deps: ["render", "terrain"] });
+// Après init : game.city = API complète (voir claude/fidel.md, « Infos pour les autres »).
+
+import { DEFAULT_SEED, QUARTERS, generateCity, generateProps, buildColliders, frontOf, lightingFactor, makeBaseBlock, quarterAt, sprinklerLevel } from "./layout.js";
+import { decorateBuilding, styleOfDistrict } from "../../art/buildings/index.js";
+import { fallbackBlocks } from "./blocks.js";
+import { createCityMeshes } from "./mesh.js";
+import { createSignalMeshes } from "./signals.js";
+import { createPlacementModel } from "./placement.js";
+import { deriveStreetLines, nameStreets, streetNameAt } from "./streets.js";
+
+export { DEFAULT_SEED, nightFactor } from "./layout.js";
+
+const CELL = 40; // m, taille des cases de l'index spatial
+
+// Camp Aiguebelle : prêt, testé, vu en capture, mais DÉSACTIVÉ par défaut. Raison : l'ajouter décale le pas fixe du test
+// `src/physics/test/vehicles.test.js` (13 cas valides sur 24 sans le camp, 11 avec, seuil 12) et rend `tools/check.mjs` rouge
+// pour tout le monde. À passer à `true` dès que ce test est corrigé (voir claude/fidel.md, Demandes @nils).
+export const CAMP_ENABLED_BY_DEFAULT = false;
+
+// Kit de façades (D5 / Walter, `src/art/buildings/`). On ne garde que ce qui manque à mes façades et qui ne dépend pas
+// de SA porte : mes murs portent déjà les fenêtres (texture), la porte, les auvents, vitrines, balcons, cheminées et
+// enseignes (mesuré : le kit complet multiplie les triangles d'architecture par ~10, surtout 23 000 fenêtres en 3D).
+// Pas de `pilaster` : ses bandes verticales sont calées sur les fenêtres du kit, pas sur ma texture (vu en capture : elles coupent
+// mes fenêtres et mes enseignes). Pas de `porch`/`sign` : placés par rapport à SA porte, pas à la mienne.
+const KIT_DETAILS = new Set(["plinth", "cornice", "parapet"]);
+const KIT_ROOFTOP = new Set(["stairs"]);
+
+/** Décorateur « kit » : copie du bâtiment avec les détails du kit retenus, ajoutés aux miens (jamais remplacés). */
+export function kitDecorator({ lod = "high" } = {}) {
+  return (b, block) => {
+    const style = block.district === "military" ? "industrial" : styleOfDistrict(block.district); // le camp prend le style industriel du kit
+    const o = decorateBuilding(b, { style, front: frontOf(b, block), replaceDetails: false, lod });
+    return {
+      ...o,
+      details: [...(b.details ?? []), ...o.details.slice((b.details ?? []).length).filter((d) => KIT_DETAILS.has(d.type))],
+      rooftop: [...(b.rooftop ?? []), ...o.rooftop.slice((b.rooftop ?? []).length).filter((r) => KIT_ROOFTOP.has(r.type))],
+    };
+  };
+}
+let state = null;
+
+function terrainBlocks(game, opts) {
+  const sources = [opts.terrain, game.terrain];
+  try { sources.push(game.get?.("terrain")); } catch { /* module absent */ }
+  for (const t of sources) {
+    if (t && typeof t.getBlocks === "function") {
+      const blocks = t.getBlocks();
+      if (blocks?.length) return blocks;
+    }
+  }
+  return null;
+}
+
+function buildIndex(colliders) {
+  const grid = new Map();
+  const key = (i, j) => i * 100003 + j;
+  for (const c of colliders) {
+    for (let i = Math.floor(c.minX / CELL); i <= Math.floor(c.maxX / CELL); i++) {
+      for (let j = Math.floor(c.minZ / CELL); j <= Math.floor(c.maxZ / CELL); j++) {
+        const k = key(i, j);
+        (grid.get(k) ?? grid.set(k, []).get(k)).push(c);
+      }
+    }
+  }
+  // Sans allocation : un tampon de sortie fourni par l'appelant, et un tampon d'estampilles (au lieu d'un `Set`) pour ne
+  // rendre chaque collider qu'une fois quand il couvre plusieurs cases. Demande d'Ada : Gaia et Hugo l'appellent en boucle.
+  const stamp = new Uint32Array(colliders.length);
+  let qid = 0;
+  function near(x, z, r, out = []) {
+    out.length = 0;
+    if (++qid >= 0xffffffff) { stamp.fill(0); qid = 1; }
+    const i1 = Math.floor((x + r) / CELL), j1 = Math.floor((z + r) / CELL);
+    for (let i = Math.floor((x - r) / CELL); i <= i1; i++) {
+      for (let j = Math.floor((z - r) / CELL); j <= j1; j++) {
+        const cell = grid.get(key(i, j));
+        if (!cell) continue;
+        for (let n = 0; n < cell.length; n++) {
+          const c = cell[n];
+          if (stamp[c.id] === qid) continue;
+          stamp[c.id] = qid;
+          if (x + r >= c.minX && x - r <= c.maxX && z + r >= c.minZ && z - r <= c.maxZ) out.push(c);
+        }
+      }
+    }
+    return out;
+  }
+  return { near };
+}
+
+/**
+ * init(game, opts)
+ * opts.seed   : graine (défaut DEFAULT_SEED)
+ * opts.blocks : blocs imposés (sinon terrain.getBlocks(), sinon grille de secours)
+ * opts.terrain: module terrain explicite
+ * opts.mesh   : false pour ne rien ajouter à la scène (tests, serveur)
+ * opts.base   : true = remplir le camp militaire (`terrain.base`) ; défaut : `CAMP_ENABLED_BY_DEFAULT` (désactivé pour l'instant)
+ * opts.kit    : kit de façades de D5 (défaut actif) ; false pour le désactiver, { lod: 'low'|'high' } pour le régler
+ * opts.decorate : (building, block) => copie du bâtiment habillée ; remplace le kit ; `tiers` et `id` inchangés, sinon ignorée
+ */
+export function init(game, opts = {}) {
+  dispose();
+  const seed = opts.seed ?? DEFAULT_SEED;
+  const blocks = opts.blocks ?? terrainBlocks(game, opts) ?? fallbackBlocks();
+  // Kit de façades : `opts.kit` (false = désactivé ; { lod:'low'|'high' }) ; actif par défaut.
+  const kit = opts.kit ?? true;
+  const decorate = opts.decorate ?? (kit === false ? undefined : kitDecorator(typeof kit === "object" ? kit : {}));
+  // Camp militaire d'Elsa (`terrain.base`) : bloc supplémentaire, hors `getBlocks()`.
+  const tsrc = opts.terrain ?? game.terrain;
+  const wantBase = opts.base ?? CAMP_ENABLED_BY_DEFAULT; // true / false ; `init(game, opts)` ne reçoit des options que depuis les tests et shoot.py
+  const base = wantBase ? (tsrc?.base ?? tsrc?.terrain?.base ?? null) : null;
+  const { buildings, parks, pois, grounds, baseProps } = generateCity(blocks, seed, { decorate, base });
+  const allBlocks = base ? [...blocks, makeBaseBlock(base)] : blocks;
+  // Noms de rues : lignes du graphe de routes d'Elsa (sinon déduites des blocs), nommées de façon déterministe.
+  let graph = opts.graph ?? null;
+  if (!graph) { try { graph = (opts.terrain ?? game.terrain)?.getRoadGraph?.() ?? null; } catch { graph = null; } }
+  const streets = nameStreets(deriveStreetLines(blocks, graph), seed);
+  const props = [...generateProps(blocks, seed, parks, streets), ...baseProps];
+  const trees = [...parks.flatMap((p) => p.trees), ...buildings.flatMap((b) => b.garden ?? [])]; // parcs + jardins des villas (Les Hauteurs)
+  const colliders = buildColliders(buildings);
+  const index = buildIndex(colliders);
+
+  let meshes = null;
+  if (opts.mesh !== false) {
+    meshes = createCityMeshes(buildings, props, parks, grounds);
+    if (game.render?.addToScene) {
+      game.render.addToScene(meshes.group, { castShadow: true, receiveShadow: true });
+      // Le mobilier ne projette pas d'ombre (coût inutile).
+      for (const o of meshes.group.children) if (o.isInstancedMesh) o.castShadow = false;
+    } else if (game.scene?.add) {
+      game.scene.add(meshes.group);
+    }
+  }
+
+  const unsub = [];
+  let hoursNow = 12, overcastNow = 0;
+  const relight = () => { meshes?.setNight(lightingFactor(hoursNow, overcastNow)); meshes?.setSprinklers(sprinklerLevel(hoursNow, overcastNow)); };
+  if (meshes && game.on) {
+    unsub.push(game.on("time:update", (d) => { if (d && typeof d.hours === "number") { hoursNow = d.hours; relight(); } }));
+    // Ciel très couvert (pluie, orage) : lampadaires et fenêtres s'allument même de jour (`weather:update { overcast }`).
+    unsub.push(game.on("weather:update", (d) => { if (d && typeof d.overcast === "number") { overcastNow = d.overcast; relight(); } }));
+  }
+
+  const pushRespawns = () => {
+    const player = game.player;
+    if (typeof player?.setRespawnPoints !== "function") return;
+    for (const kind of ["hospital", "police"]) player.setRespawnPoints(kind, api.getRespawnPoints(kind));
+  };
+  let placement = null; // construit à la demande (quelques ms), pas à l'init
+  const placementModel = () => (placement ??= createPlacementModel({ blocks: allBlocks, buildings, parks, props, trees }));
+  const scratch = []; // tampon interne de getBuildingAt / isInsideBuilding (pas d'allocation par appel)
+  const api = {
+    seed, blocks, buildings, parks, trees, props, colliders, pois, streets,
+    group: meshes?.group ?? null,
+    getBuildings: () => buildings,
+    getProps: () => props,
+    getParks: () => parks,
+    /** Rues nommées : [{ id, along:'x'|'z', coord, type:'avenue'|'street', area:'city'|'village', name }] (along:'z' = x constant). */
+    getStreets: () => streets,
+    /**
+     * Placement (concepteurs de zone) : peut-on poser un objet d'emprise `r` en (x, z) ?
+     * `canPlace(x, z, { r, allow, clearance })` -> { ok, zone, reason?, with? } ; zones : lot, park, plaza, sidewalk, corner, road, camp, outside.
+     */
+    canPlace: (x, z, o) => placementModel().canPlace(x, z, o),
+    zoneOf: (x, z) => placementModel().zoneOf(x, z),
+    /** Emplacements libres le long des trottoirs : [{ id, x, y, z, heading, blockId }]. */
+    getSidewalkSlots: (o) => placementModel().sidewalkSlots(o),
+    /** Côté rue d'un objet en (x, z) : { nx, nz, side, ry (degrés, pour un asset dont la façade `avant` vaut '+z' par défaut), blockId }. */
+    frontAt: (x, z, o) => placementModel().frontAt(x, z, o),
+    /** Remplissage glouton : combien d'objets d'emprise `r` tiennent (par `quarter`, `allow`, `gap`) : [{ id, x, y, z, blockId }]. */
+    packSlots: (o) => placementModel().packSlots(o),
+    /** Valide un fichier de placement `[{ asset, x, z, ry, echelle, note }]` : { ok, violations, warnings, stats }. */
+    validateLayout: (entries, o) => placementModel().validateLayout(entries, o),
+    /** Quartiers : [{ id:'downtown'|'heights'|'modest'|'suburb'|'village', name, note, blocks }] (nord = -z). */
+    getQuarters: () => Object.entries(QUARTERS).map(([id, q]) => ({ id, ...q, blocks: new Set(buildings.filter((x) => x.quarter === id).map((x) => x.blockId)).size })).filter((q) => q.blocks > 0),
+    /** Quartier au point (x, z) : { id, name, blockId } (bloc contenant ou le plus proche à moins de 40 m), sinon null. */
+    getQuarterAt: (x, z) => quarterAt(allBlocks, x, z),
+    /** Camp militaire d'Elsa (`terrain.base`) ou null ; ses bâtiments ont `quarter:'military'`, ses dalles sont dans `grounds`. */
+    base,
+    grounds,
+    /** Nom de la rue à moins de 12 m de (x, z), sinon null (utile pour minimap / GPS). */
+    getStreetName: (x, z) => streetNameAt(streets, x, z),
+    /** Lieux d'intérêt : [{ id, kind:'hospital'|'police', name, buildingId, x, y, z, heading }] (point sur le trottoir, face à la route). */
+    getPOIs: (kind) => (kind ? pois.filter((p) => p.kind === kind) : pois),
+    /** Format attendu par game.player.setRespawnPoints(kind, [...]). */
+    getRespawnPoints: (kind) => pois.filter((p) => p.kind === kind).map(({ x, y, z, heading }) => ({ x, y, z, heading })),
+    /** Arbres : { x, y, z, h, r } (tronc ~0,3 m de rayon, couronne de rayon r). */
+    getTrees: () => trees,
+    getColliders: () => colliders,
+    /**
+     * Colliders AABB dont la boîte touche le disque (x, z, r). `out` (facultatif) : tableau à réutiliser, vidé puis rempli et
+     * rendu : aucune allocation par appel (à privilégier dans une boucle par image). Sans `out`, un nouveau tableau.
+     */
+    getCollidersNear: (x, z, r = 0, out) => index.near(x, z, r, out),
+    /** Bâtiment dont l'emprise contient (x, z), sinon null. */
+    getBuildingAt(x, z) {
+      const hits = index.near(x, z, 0, scratch);
+      if (hits.length) return buildings[hits[0].buildingId];
+      return null;
+    },
+    /** Vrai si (x, z) est dans l'emprise d'un bâtiment (marge en m). */
+    isInsideBuilding: (x, z, margin = 0) => index.near(x, z, margin, scratch).length > 0,
+    /** 0 (jour) .. 1 (nuit) : allume fenêtres et lampadaires. Normalement piloté par time:update. */
+    setNight: (n) => meshes?.setNight(n),
+    /** Poteaux de feux posés (vide tant que le trafic n'a pas de réseau) : [{ nodeId, axis, x, y, z, heading, state }]. */
+    getSignalPoles: () => state?.signals?.poles ?? [],
+    dispose,
+  };
+
+  // Feux tricolores : le réseau de Gaia n'existe qu'après `terrain:ready` ; on réessaie jusqu'à le trouver.
+  const trySignals = () => {
+    const st = state;
+    // Par défaut les feux sont dessinés par le rendu de Boris (render/world.js) : pas de doublon.
+    // `opts.signals` : true = poteaux de la ville, false = jamais.
+    const want = opts.signals;
+    const enabled = want === true || (want !== false && !game.render?.world?.signals);
+    if (!st || st.signals || !enabled || opts.mesh === false || typeof game.traffic?.getSignalHeads !== "function") return !!st?.signals;
+    const heads = game.traffic.getSignalHeads(0, 0, 1e6);
+    if (!heads.length) return false;
+    st.signals = createSignalMeshes(heads);
+    if (game.render?.addToScene) game.render.addToScene(st.signals.group, { castShadow: false, receiveShadow: false });
+    else if (game.scene?.add) game.scene.add(st.signals.group);
+    return true;
+  };
+  if (game.on) {
+    unsub.push(game.on("traffic:signal-change", (d) => { if (d && state?.signals) state.signals.setState(d.nodeId, d.axis, d.state); else trySignals(); }));
+    unsub.push(game.on("terrain:ready", () => trySignals()));
+  }
+
+  pushRespawns(); // si le joueur est déjà là ; sinon dès qu'il est prêt
+  if (game.on) unsub.push(game.on("core:module-ready", (d) => { if (d?.name === "player") pushRespawns(); else if (d?.name === "traffic") trySignals(); }));
+  state = { api, meshes, unsub, game, signals: null, timer: 0, trySignals };
+  trySignals();
+  game.city = api;
+  game.emit?.("city:ready", { buildings: buildings.length, colliders: colliders.length, city: api });
+  return api;
+}
+
+/** Appelé à chaque image : resynchronise les feux proches de la caméra (le trafic n'émet que sous 300 m du joueur). */
+export function update(dt) {
+  if (!state) return;
+  state.meshes?.tick(dt);
+  state.timer += dt;
+  if (state.timer < 0.5) return;
+  state.timer = 0;
+  if (!state.signals) { state.trySignals(); return; }
+  const cam = state.game.camera?.position;
+  if (cam && typeof state.game.traffic?.getSignalHeads === "function") state.signals.sync(state.game.traffic.getSignalHeads(cam.x, cam.z, 250));
+}
+
+export function dispose() {
+  if (!state) return;
+  for (const u of state.unsub) u?.();
+  state.meshes?.dispose();
+  state.signals?.dispose();
+  if (state.game.city === state.api) state.game.city = null;
+  state = null;
+}
+
+// Raccourcis (renvoient du vide tant que init() n'a pas été appelé).
+export const getBuildings = () => state?.api.buildings ?? [];
+export const getProps = () => state?.api.props ?? [];
+export const getSignalPoles = () => state?.api.getSignalPoles() ?? [];
+export const getParks = () => state?.api.parks ?? [];
+export const getStreets = () => state?.api.streets ?? [];
+export const getQuarters = () => state?.api.getQuarters() ?? [];
+export const getQuarterAt = (x, z) => state?.api.getQuarterAt(x, z) ?? null;
+export const getStreetName = (x, z) => state?.api.getStreetName(x, z) ?? null;
+export const getPOIs = (kind) => state?.api.getPOIs(kind) ?? [];
+export const getRespawnPoints = (kind) => state?.api.getRespawnPoints(kind) ?? [];
+export const getTrees = () => state?.api.trees ?? [];
+export const getColliders = () => state?.api.colliders ?? [];
+export const getCollidersNear = (x, z, r = 0, out) => state?.api.getCollidersNear(x, z, r, out) ?? (out ? (out.length = 0, out) : []);
+export const getBuildingAt = (x, z) => state?.api.getBuildingAt(x, z) ?? null;
+export const isInsideBuilding = (x, z, margin = 0) => state?.api.isInsideBuilding(x, z, margin) ?? false;

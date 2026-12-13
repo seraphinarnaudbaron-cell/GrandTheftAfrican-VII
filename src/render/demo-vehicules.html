@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><script type="module">
+// Banc d'essai : les 10 modèles de véhicules sur sol plat. Ouvrir /src/render/demo-vehicules.html (?night=1 pour la nuit, ?d5=1 pour les modèles de D5).
+import * as THREE from './three.js';
+import { init, update, lateUpdate, setTimeOfDay, render } from './index.js';
+import { createVehicleMesh, syncVehicleMesh, isValidVehicleModel } from './world.js';
+import { buildVehicleModel } from '../art/vehicles/index.js';
+const useD5 = new URLSearchParams(location.search).get('d5') === '1';   // ?d5=1 : modèles de D5 quand ils existent (sinon notre maillage)
+const game = {}; init(game, { pointerLock: false });
+const gnd = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x4a4f55 })); gnd.rotation.x = -Math.PI/2; gnd.receiveShadow = true; render.scene.add(gnd);
+const M = { city_hatch:[1.7,1.45,3.9], sport_coupe:[1.9,1.25,4.4], suv:[2.0,1.8,4.8], taxi:[1.8,1.5,4.4], police_cruiser:[1.9,1.45,4.9], van:[2.0,2.4,5.4], truck:[2.5,3.2,8.0], bus:[2.55,3.2,11.5], street_bike:[0.8,1.2,2.1], bicycle:[0.6,1.1,1.7] };
+const night = new URLSearchParams(location.search).get('night') === '1';
+let x = 0; const ms = [];
+for (const [t,[w,h,l]] of Object.entries(M)) { const spec = { size:{w,h,l}, color: t==='city_hatch'?0xc03030:t==='sport_coupe'?0x2050c0:t==='suv'?0x3a7a4a:null, type:t, kind: /bike|bicycle/.test(t)?'moto':'car', seed: 7 };
+  let g = useD5 ? buildVehicleModel(spec) : null; if (!isValidVehicleModel(g)) g = createVehicleMesh(spec);
+  x += w/2 + 0.6; g.position.set(x, 0, 0); g.rotation.y = 0.5 * Math.PI * 0 + Math.PI; render.scene.add(g); ms.push([g,t]); x += w/2 + 0.6; }
+ms.find(([g,t])=>t==='police_cruiser')[0].userData.siren; 
+const mid = x/2; render.rig.setMode('free'); render.rig.setTarget(null);
+render.camera.position.set(mid, 6, -22); render.camera.lookAt(mid, 1, 0); render.camera.fov = 62; render.camera.updateProjectionMatrix();
+render.post.enabled = false; setTimeOfDay(night ? 22 : 12);
+for (const [g,t] of ms) syncVehicleMesh(g, { state: { x:g.position.x, y:0, z:0, heading: Math.PI, pitch:0, roll:0, vf:0, steer:0, gear:1, lights: night, siren: t==='police_cruiser', braking: t==='taxi' } }, night, 0, 0);
+render.sky.follow(new THREE.Vector3(mid,0,0), render.camera.position);
+render.autoRender = false; render.draw(); window.__done = true;
+</script></body></html>

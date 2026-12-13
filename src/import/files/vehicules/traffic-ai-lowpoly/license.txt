@@ -1,0 +1,11 @@
+Model Information:
+* title:	Traffic Ai Vehicles Lowpoly
+* source:	https://sketchfab.com/3d-models/traffic-ai-vehicles-lowpoly-98cc8ffa8b764482aab05df93fa91edc
+* author:	00amza (https://sketchfab.com/00amza)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Traffic Ai Vehicles Lowpoly" (https://sketchfab.com/3d-models/traffic-ai-vehicles-lowpoly-98cc8ffa8b764482aab05df93fa91edc) by 00amza (https://sketchfab.com/00amza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

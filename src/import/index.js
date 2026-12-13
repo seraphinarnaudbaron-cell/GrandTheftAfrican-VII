@@ -1,0 +1,117 @@
+// zinédine : intégration des assets externes (glTF/GLB, CC0) au moteur de rendu.
+// Principe : zéro modification chez les autres. On passe par le crochet existant `game.render.useArt()` de Boris ;
+// pour un type absent du catalogue ou un fichier manquant/invalide, on rend la main aux modèles procéduraux de D5.
+import * as THREE from "../render/three.js";
+import { GLTFLoader } from "./vendor/GLTFLoader.js";
+import { buildVehicleModel as d5Build } from "../art/vehicles/index.js";
+import { VEHICLE_MODELS, ENVIRONMENT_FILE, ASSET_CATALOG } from "./catalog.js";
+import { adaptVehicle, isAdapted, measure } from "./adapt.js";
+import { loadEnvironment } from "./env.js";
+import { createAssets } from "./adapters.js";   // contrat des adaptateurs bâtiment / décor / personnage (#245) : lire l'en-tête de adapters.js
+import { adaptDecor, decorFallback } from "./decor.js";
+
+const BASE = new URL("./files/", import.meta.url).href;
+
+// Niveau de détail : le modèle externe (10 000 à 31 000 triangles) de près, la maquette D5 (≈ 1 700) au-delà de `lod` mètres (25 par défaut).
+// Les roues et les lampes restent des enfants directs de la racine (contrat de Boris) : elles continuent d'être animées.
+function addLod(root, spec, entry) {
+  const detail = root.children.find((c) => !c.name && !c.isMesh && c.children.length);   // le pivot du modèle
+  if (!detail || !(entry.lod !== 0)) return;
+  const far = d5Build(spec);
+  if (!far) return;
+  far.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+  const lod = new THREE.LOD();
+  root.remove(detail);
+  lod.addLevel(detail, 0);
+  lod.addLevel(far, entry.lod || 25);
+  root.add(lod);
+  root.userData.lod = lod;
+}
+
+export function init(game) {
+  const loader = new GLTFLoader();
+  const cache = new Map();                 // type -> Group source (ou null si échec)
+  const state = { loaded: [], failed: [], budget: {} };   // budget[type] = {triangles, meshes, materials, textures}
+
+  const variants = (type) => [].concat(VEHICLE_MODELS[type] || []);
+  const load = (type, entry, i) => new Promise((res) => {
+    const key = `${type}#${i}`;
+    loader.load(BASE + entry.file, (g) => { cache.set(key, g.scene); state.loaded.push(key); state.budget[key] = measure(g.scene); res(true); },
+      undefined, (e) => { cache.set(key, null); state.failed.push({ type: key, message: String(e && e.message || e) }); res(false); });
+  });
+
+  const warned = new Set();
+  const build = (spec) => {
+    const list = variants(spec && spec.type).map((entry, i) => ({ entry, src: cache.get(`${spec.type}#${i}`) })).filter((v) => v.src);
+    if (list.length) {
+      // Variante : `game.zinedine.forceVariant[type]` (QA) sinon une fonction stable de `spec.seed` ou de la couleur de peinture.
+      const seed = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0);
+      const forced = game.zinedine && game.zinedine.forceVariant && game.zinedine.forceVariant[spec.type];
+      const idx = forced !== undefined && forced !== null ? forced : (Math.imul(seed | 0, 2654435761) >>> 0) % list.length;
+      const { entry, src } = list[idx % list.length];
+      try {
+        const m = adaptVehicle(src, spec, entry);
+        if (isAdapted(m)) { addLod(m, spec, entry); return m; }
+      } catch (e) {   // repli sur D5, mais JAMAIS en silence (#258/#259 : un ReferenceError avalé a caché l'absence de TOUTES les voitures importées)
+        if (!warned.has(spec.type)) { warned.add(spec.type); console.warn(`[zinedine] adaptation impossible pour « ${spec.type} », repli sur D5 :`, e); }
+        state.erreurs = (state.erreurs || 0) + 1;
+      }
+    }
+    return d5Build(spec);                  // repli : modèles procéduraux de D5
+  };
+
+  // Registre des adaptateurs (#245). Seul le décor a un adaptateur pour l'instant ; `build("batiment"|"personnage", ...)` rend null tant qu'aucun
+  // n'est enregistré (l'appelant garde sa maquette).
+  const ASSETS_BASE = new URL("../../assets/", import.meta.url).href, DIRS = { batiment: "batiments", decor: "decor", personnage: "personnages" };
+  const assets = createAssets({ load: (kind, e) => new Promise((res) => {
+    const url = e.chemin ? BASE + e.chemin : `${ASSETS_BASE}${DIRS[kind]}/${e.dossier || e.id}/${e.fichier}`;
+    loader.load(url, (g) => res(g.scene), undefined, () => res(null));
+  }) });
+  assets.registerAdapter("decor", { adapt: adaptDecor, fallback: decorFallback });
+  for (const k of Object.keys(ASSET_CATALOG)) assets.addCatalogue(k, ASSET_CATALOG[k]);
+
+  const ready = Promise.all([assets.preload("decor"), ...Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => load(t, e, i))), (ENVIRONMENT_FILE ? loadEnvironment(game, BASE + ENVIRONMENT_FILE) : Promise.resolve(false)).then((ok) => { state.env = ok; })]);
+  // Brancher dès maintenant : les véhicules créés avant la fin du chargement utilisent D5, les suivants le GLB.
+  if (game.render && typeof game.render.useArt === "function") game.render.useArt({ buildVehicleModel: build });
+  game.zinedine = { ready, state, build, catalog: VEHICLE_MODELS, forceVariant: {}, assets };   // forceVariant : { type: indice } pour la QA
+  ready.then(() => { if (typeof game.emit === "function") game.emit("zinedine:ready", { ...state }); });
+  // Option de test `?showroom` (ajoutée par le chef le 2026-12-09 à la demande du propriétaire) : une fois la partie lancée,
+  // pose les voitures importées (une de chaque variante du catalogue) devant le joueur, pour les voir tout de suite.
+  // Aucun effet sans le paramètre ; jamais d'exception (le jeu doit toujours démarrer).
+  try {
+    const wanted = typeof location !== "undefined" && /[?&]showroom(?:=|&|$)/.test(location.search || "");
+    if (wanted) ready.then(() => {
+      let tries = 0;
+      const timer = setInterval(() => {
+        try {
+          const P = game.player && game.player.position;
+          if (++tries > 600) return clearInterval(timer);                 // abandon après ~5 min
+          const st = game.state && typeof game.state.get === "function" ? game.state : null;
+          // Attendre le vrai début de partie (mode « playing », hors pause) : poser les modèles pendant l'écran de chargement le ralentit beaucoup.
+          if (!P || game.paused || !st || st.get("mode") !== "playing" || st.get("paused") || !game.vehicles || typeof game.vehicles.spawn !== "function") return;
+          clearInterval(timer);
+          const h = game.player.heading || 0, fx = Math.sin(h), fz = Math.cos(h), rx = Math.cos(h), rz = -Math.sin(h);
+          const mode = ((location.search || "").match(/[?&]showroom=([\w-]+)/) || [])[1] || "";
+          if (mode.startsWith("decor")) {                    // ?showroom=decor (importé) ou ?showroom=decor-avant (repli, pour la capture « avant »)
+            if (mode === "decor-avant") assets.force = "fallback";
+            const entries = assets.catalogue("decor");
+            entries.forEach((e, k) => { for (let i = 0; i < 3; i++) {
+              const o = assets.build("decor", e.id); if (!o) continue;
+              const side = (i - 1) * 4.2 + (k - (entries.length - 1) / 2) * 1.5;
+              o.position.set(P.x + fx * 9 + rx * side, P.y || 0, P.z + fz * 9 + rz * side); o.rotation.y = h + Math.PI;
+              game.render.addToScene(o);
+            } });
+            if (typeof console !== "undefined") console.info(`[zinedine] showroom décor (${mode}) : ${entries.length} modèle(s) x3`, assets.stats());
+            return;
+          }
+          const list = Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => ({ t, i })));
+          list.forEach(({ t, i }, k) => {
+            const side = (k - (list.length - 1) / 2) * 4.6;
+            game.vehicles.spawn(t, { x: P.x + fx * 10 + rx * side, z: P.z + fz * 10 + rz * side, heading: h + Math.PI, seed: i });
+          });
+          if (typeof console !== "undefined") console.info(`[zinedine] showroom : ${list.length} voitures importées posées devant le joueur`);
+        } catch (e) { clearInterval(timer); }
+      }, 500);
+    });
+  } catch (e) { /* option de test : sans conséquence */ }
+}

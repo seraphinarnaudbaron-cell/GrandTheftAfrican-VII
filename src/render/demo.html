@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><title>Démo rendu — Boris</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;font:13px/1.4 system-ui,sans-serif;color:#fff}
+  #hud{position:fixed;top:8px;left:8px;background:#0008;padding:8px 10px;border-radius:6px;pointer-events:none;white-space:pre}
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<script type="module">
+// Démo autonome : ouvrir via un serveur statique -> /src/render/demo.html
+// Clic = capture souris. ZQSD/WASD marcher, Shift courir, V = mode voiture, C = visée, T/Y = heure -/+
+import * as THREE from './three.js';
+import { makeInstanced, setWeather, init, update, lateUpdate, addToScene, setCameraTarget, setCameraMode, setTimeOfDay, render, getCameraForward, getCameraRight } from './index.js';
+
+const game = {}; init(game);
+
+// Décor de test : sol, damier, immeubles-boîtes.
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshStandardMaterial({ color: 0x55606a, roughness: 0.95 }));
+ground.rotation.x = -Math.PI / 2; addToScene(ground, { castShadow: false });
+const grid = new THREE.GridHelper(2000, 400, 0x222a31, 0x3a444c); grid.position.y = 0.01; render.scene.add(grid);
+for (let i = 0; i < 60; i++) {
+  const h = 8 + Math.random() * 40, b = new THREE.Mesh(new THREE.BoxGeometry(14, h, 14), new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(0.08 + Math.random() * 0.1, 0.15, 0.55) }));
+  b.position.set((Math.random() - 0.5) * 400, h / 2, (Math.random() - 0.5) * 400);
+  if (b.position.length() > 18) addToScene(b);
+}
+const pGeo = new THREE.CapsuleGeometry(0.35, 1.0, 4, 8); pGeo.translate(0, 0.85, 0); // origine aux pieds
+const player = new THREE.Mesh(pGeo, new THREE.MeshStandardMaterial({ color: 0xe0503a }));
+addToScene(player);
+const cGeo = new THREE.BoxGeometry(2, 1.2, 4.4); cGeo.translate(0, 0.7, 0); // origine au sol
+const car = new THREE.Mesh(cGeo, new THREE.MeshStandardMaterial({ color: 0x2f6fd0 }));
+car.position.set(6, 0, 0); addToScene(car);
+player.heading = 0; car.heading = 0;
+
+// 3000 lampadaires instanciés = 1 seul draw call.
+const lampGeo = new THREE.CylinderGeometry(0.08, 0.1, 5, 6); lampGeo.translate(0, 2.5, 0);
+const tr = []; for (let i = 0; i < 3000; i++) tr.push({ position: new THREE.Vector3((Math.random() - 0.5) * 900, 0, (Math.random() - 0.5) * 900) });
+render.scene.add(makeInstanced(lampGeo, new THREE.MeshStandardMaterial({ color: 0x333a40 }), tr));
+let overcast = 0;
+let driving = false, aiming = false, hour = 12;
+setCameraTarget(player, { snap: true });
+const keys = {};
+addEventListener('keydown', (e) => {
+  keys[e.code] = true;
+  if (e.code === 'KeyV') { driving = !driving; setCameraTarget(driving ? car : player); setCameraMode(driving ? 'car' : 'follow'); }
+  if (e.code === 'KeyC' && !driving) { aiming = !aiming; setCameraMode(aiming ? 'aim' : 'follow'); }
+  if (e.code === 'KeyT') { hour = (hour + 23) % 24; setTimeOfDay(hour); }
+  if (e.code === 'KeyY') { hour = (hour + 1) % 24; setTimeOfDay(hour); }
+  if (e.code === 'KeyF') setCameraMode(driving ? (render.rig.mode === 'cockpit' ? 'car' : 'cockpit') : (render.rig.mode === 'first' ? 'follow' : 'first'));
+  if (e.code === 'KeyP') render.post.enabled = !render.post.enabled;
+  if (e.code === 'KeyO') { overcast = overcast ? 0 : 1; setWeather({ overcast }); }
+  if (e.code === 'KeyB') render.rig.shake(0.4, 0.5);
+});
+addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+const f = new THREE.Vector3(), r = new THREE.Vector3(), mv = new THREE.Vector3();
+let last = performance.now(), hud = document.getElementById('hud');
+(function loop(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  if (!driving) {
+    getCameraForward(f); getCameraRight(r); mv.set(0, 0, 0);
+    if (keys.KeyW || keys.KeyZ) mv.add(f); if (keys.KeyS) mv.sub(f);
+    if (keys.KeyD) mv.add(r); if (keys.KeyA || keys.KeyQ) mv.sub(r);
+    if (mv.lengthSq() > 0) { mv.normalize(); player.heading = Math.atan2(mv.x, mv.z); player.rotation.y = player.heading;
+      player.position.addScaledVector(mv, (keys.ShiftLeft ? 7 : 3.5) * dt); }
+  } else {
+    const sp = (keys.KeyW || keys.KeyZ ? 1 : 0) - (keys.KeyS ? 0.5 : 0), turn = (keys.KeyA || keys.KeyQ ? 1 : 0) - (keys.KeyD ? 1 : 0);
+    car.heading += turn * 1.4 * dt * (sp ? 1 : 0); car.rotation.y = car.heading;
+    car.speed = (car.speed || 0) + (sp * 22 - (car.speed || 0)) * Math.min(1, 1.2 * dt);
+    car.position.x += Math.sin(car.heading) * car.speed * dt; car.position.z += Math.cos(car.heading) * car.speed * dt;
+  }
+  update(dt); lateUpdate(dt);
+  hud.textContent = `FPS ${render.stats.fps}  |  draw calls ${render.stats.calls}  |  tris ${render.stats.triangles}  |  heure ${hour}h\nclic: souris · WASD · Shift · V voiture · C visée · T/Y heure · F 1re pers. · P post · O couvert · B secousse`;
+  requestAnimationFrame(loop);
+})(last);
+</script>
+</body>
+</html>

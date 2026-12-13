@@ -1,0 +1,78 @@
+// Catalogue des modèles externes (glTF/GLB) : par type de véhicule (clé de src/vehicles/data/vehicles.js), UNE entrée
+// ou une LISTE de variantes (choisie selon `spec.seed` ou la couleur). Un type absent, ou un fichier introuvable ou
+// invalide, garde le modèle procédural de D5 : le jeu démarre toujours.
+//
+//   file        chemin relatif à src/import/files/ (un sous-dossier par pack, licence d'origine à côté)
+//   yaw         rotation (radians) autour de Y pour que l'avant regarde +Z (le contrat de Boris) ; à vérifier avec capture.mjs : si la voiture apparaît de FACE derrière la caméra de poursuite, mettre Math.PI
+//   length      longueur voulue en mètres ; sinon `size.l` des données de Dante
+//   paint       expressions (sur le nom du MATÉRIAU) de la carrosserie à repeindre ; une expression qui ne correspond à rien (« ^nopaint$ ») garde la peinture d'origine
+//   wheelRadius, wheelbase   rayon (m) et empattement (part de la longueur) des pivots de roue de remplacement
+//   envIntensity intensité des reflets du ciel (HDRI) sur les matériaux PBR du modèle (0,8 par défaut ; 0 = aucun)
+//   lod         distance (m) au-delà de laquelle on affiche la maquette D5 simple (25 par défaut ; 0 = pas de LOD)
+//   credit      crédit d'auteur affiché dans CREDITS.md
+//
+// Les modèles de ce catalogue sont préparés par `tools/prepare.mjs` (allègement, textures WebP 1024 px).
+// Carte d'environnement (HDR) à charger, relative à `src/import/files/` ; `null` = aucune livrée dans `main` (fichier lourd, décision 0014)
+// => aucune requête, pas de 404 dans la console (#229). Mettre "env/sky.hdr" quand le fichier sera ajouté. Changement du chef, 2026-12-09.
+export const ENVIRONMENT_FILE = "env/sky.hdr";   // livré avec 7572991 (1,4 Mo) ; remettre null pour ne plus le demander
+
+export const VEHICLE_MODELS = {
+  // Citadine : l'Opel GT (coupé de 4,1 m) pour que des modèles importés apparaissent dans la circulation normale, pas seulement
+  // pour les types `sport_coupe` et `police_cruiser` (rares). Provisoire, ajouté par le chef le 2026-12-09 : Zinedine ajuste.
+  // Le budget de Boris (`setExternalPolicy`, 6 modèles importés à la fois, près de la caméra) borne le coût.
+  city_hatch: [
+    { file: "vehicules/opel-gt/opel_gt.glb", yaw: 0, length: 4.1, paint: ["^bodyMAT$"], credit: "Opel GT Retopo, systmh (Sketchfab), CC-BY-NC-SA 4.0" },
+  ],
+  sport_coupe: [
+    { file: "vehicules/opel-gt/opel_gt.glb", yaw: 0, length: 4.1, paint: ["^bodyMAT$"], credit: "Opel GT Retopo, systmh (Sketchfab), CC-BY-NC-SA 4.0" },
+    { file: "vehicules/bentley-continental-supersports/bentley_supersports.glb", yaw: 0, paint: ["^body$"], credit: "2010 Bentley Continental Supersports, OUTPISTON (Sketchfab), CC-BY-NC-SA 4.0" },
+    { file: "vehicules/bentley-continental-gt-platinum/bentley_platinum.glb", yaw: 0, paint: ["^body(_2)?$"], credit: "2011 Bentley Continental GT Platinum Motorsports, OUTPISTON (Sketchfab), CC-BY-NC-SA 4.0" },
+    // Lotus Elise (plateau tournant retiré par DROP) et Mustang (tournée de 24,8° dans son fichier : yaw mesuré par ACP).
+    { file: "vehicules/lotus-elise/lotus_elise.glb", yaw: Math.PI, paint: ["^CAR\\.carros$"], credit: "Lotus Elise, Stéphane Agullo (Sketchfab), CC-BY 4.0" },
+    { file: "vehicules/mustang-288/mustang.glb", yaw: -0.4335, paint: ["^nopaint$"], credit: "Mustang, matisosanimation (Sketchfab), CC-BY 4.0" },
+  ],
+  bus: [
+    { file: "vehicules/traffic-ai-lowpoly/citybus.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+    { file: "vehicules/traffic-ai-lowpoly/bus.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+  ],
+  van: [
+    { file: "vehicules/traffic-ai-lowpoly/post_van_low.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+    { file: "vehicules/traffic-ai-lowpoly/ambulance.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+  ],
+  truck: [
+    { file: "vehicules/traffic-ai-lowpoly/garbagetruck.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+    { file: "vehicules/traffic-ai-lowpoly/rdservtruck.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+  ],
+  police_cruiser: [
+    { file: "vehicules/traffic-ai-lowpoly/policesedan.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+
+    { file: "vehicules/bentley-continental-gt-patrol/bentley_patrol.glb", yaw: 0, paint: ["^nopaint$"], credit: "2013 Bentley Continental GT V8 Patrol, Ddiaz Design (Sketchfab), CC-BY-NC-SA 4.0" },
+  ],
+  city_hatch: [
+    // Berline : habitacle retiré par prepare.mjs (DROP), ~42 000 triangles ; LOD court (18 m) car c'est la voiture de trafic la plus courante.
+    { file: "vehicules/volkswagen-jetta-gli-2025/jetta.glb", yaw: Math.PI, length: 4.75, lod: 18, paint: ["^nopaint$"], credit: "Volkswagen Jetta GLI 2025 (Sketchfab, licence Sketchfab Standard)" },
+
+    { file: "vehicules/traffic-ai-lowpoly/cubara.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+    { file: "vehicules/traffic-ai-lowpoly/liga.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+    // Petite voiture scannée puis retopologisée : 4 851 triangles, texture cuite (pas de repeinte).
+    { file: "vehicules/pirozhok-scan-retopo/pirozhok.glb", yaw: -Math.PI / 2, length: 4.0, lod: 0, paint: ["^nopaint$"], credit: "Pirozhok Scan Retopo (Sketchfab), CC-BY 4.0" },
+  ],
+  armored_truck: [
+    // Blindé : intérieur retiré (DROP), 65 759 → 29 964 triangles, couleurs unies sans texture ; longueur sur l'axe X du modèle, avant du côté −X (feux avant mesurés) donc yaw +π/2.
+    { file: "vehicules/sisu-gtp-4x4/sisu.glb", yaw: Math.PI / 2, paint: ["^GreenBase$"], credit: "SISU GTP 4x4 Armored Vehicle, tamminen (Sketchfab), CC-BY 4.0" },
+  ],
+};
+
+// Catalogue des assets NON véhicules propres à `src/import/` (QA et exemples ; les catalogues des autres comptes se branchent par
+// `game.zinedine.assets.addCatalogue(kind, entries)`). Format de assets/README.md ; `chemin` = relatif à src/import/files/.
+export const ASSET_CATALOG = {
+  decor: [
+    { id: "banc-parc", chemin: "decor/bench/bench.glb", nom: "Banc de parc à lattes", type: "mobilier", famille: "mobilier_rue",
+      taille_m: { l: 3.0, h: 1.16, p: 0.92 }, origine: "pieds", avant: "+z", fragilite: "fixe", poids_kg_estime: 90, instancier: false,   // 2 500 triangles : trop pour `instancier` (300 max, Boris) ; exemplaire unique
+     
+      etat: "pret", credit: "Bench, YouniqueIdeaStudio (Sketchfab), CC-BY 4.0 ; 96 000 → 2 500 triangles (prepare.mjs)" },
+  ],
+  batiment: [],
+  personnage: [],
+};
+
