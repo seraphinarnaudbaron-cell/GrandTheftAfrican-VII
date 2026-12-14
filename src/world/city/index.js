@@ -19,6 +19,9 @@ const CELL = 40; // m, taille des cases de l'index spatial
 // Camp Aiguebelle : prêt, testé, vu en capture, mais DÉSACTIVÉ par défaut. Raison : l'ajouter décale le pas fixe du test
 // `src/physics/test/vehicles.test.js` (13 cas valides sur 24 sans le camp, 11 avec, seuil 12) et rend `tools/check.mjs` rouge
 // pour tout le monde. À passer à `true` dès que ce test est corrigé (voir claude/fidel.md, Demandes @nils).
+/** Maillages de la ville qui projettent une ombre : l'architecture seulement. */
+export const SHADOW_CASTERS = /^city-(walls|roofs)/;
+
 export const CAMP_ENABLED_BY_DEFAULT = false;
 
 // Kit de façades (D5 / Walter, `src/art/buildings/`). On ne garde que ce qui manque à mes façades et qui ne dépend pas
@@ -127,9 +130,11 @@ export function init(game, opts = {}) {
   if (opts.mesh !== false) {
     meshes = createCityMeshes(buildings, props, parks, grounds);
     if (game.render?.addToScene) {
+      // `addToScene` applique la MÊME valeur d'ombre à tous les maillages du groupe : on la corrige ensuite. Seuls les murs et les
+      // toits (l'architecture) projettent une ombre ; pelouses, enseignes, vitrines, panneaux de rues, props instanciés (lampadaires,
+      // arbres, bancs…) non : gain par image sur la passe d'ombres, calculé sur mes maillages : −4 appels et ≈ −4 200 triangles (pelouses 500, enseignes 940, vitrines 570, noms de rues ≈ 2 200).
       game.render.addToScene(meshes.group, { castShadow: true, receiveShadow: true });
-      // Le mobilier ne projette pas d'ombre (coût inutile).
-      for (const o of meshes.group.children) if (o.isInstancedMesh) o.castShadow = false;
+      meshes.group.traverse((o) => { if (o.isMesh && !SHADOW_CASTERS.test(o.name)) o.castShadow = false; });
     } else if (game.scene?.add) {
       game.scene.add(meshes.group);
     }
