@@ -1,0 +1,204 @@
+[
+ {
+  "id": "pnj_19",
+  "dossier": "assets/personnages/pnj/cleo2/pnj_19",
+  "fichier": "pnj_19.glb",
+  "nom": "Noctambule en tenue de soirée",
+  "type": "pnj",
+  "source": "généré par script : MakeHuman (mhcore) + Blender (bpy), CC0",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.84,
+  "triangles": 5778,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "texture_max": "256x256",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1,
+   "h": 1.677,
+   "p": 0.418
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (même chaîne que Colin ; non vérifié visuellement ici : rendus de face = devant vers la caméra placée côté +z)",
+  "etat": "mesure",
+  "graine": 5019,
+  "genere_avec": {
+   "genre": 0.0,
+   "age": 27,
+   "poids": 0.42,
+   "muscles": 0.4,
+   "taille": 0.55,
+   "habits": [
+    "female_elegantsuit01.mhclo",
+    "shoes04.mhclo"
+   ],
+   "cheveux": "long01.mhclo",
+   "peau": "young_african_female.mhmat"
+  },
+  "profil": {
+   "role": "noctambule en tenue de soirée",
+   "age_apparent": "~27 ans",
+   "genre": "femme",
+   "demarche": "assurée, pas rapides",
+   "zones": [
+    "downtown"
+   ],
+   "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"
+  },
+  "remarques": "Pas de robe dans les 20 vêtements MakeHuman : le plus proche est female_elegantsuit01 (chemisier rayé bordeaux + jupe droite verte), avec chaussures noires shoes04. Pas de talons. Bras en T-pose large (l ≈ largeur bras écartés). Aucune animation. Budget respecté : voir triangles et poids_mo (limites 8 000 / 1,5 Mo)."
+ },
+ {
+  "id": "pnj_20",
+  "dossier": "assets/personnages/pnj/cleo2/pnj_20",
+  "fichier": "pnj_20.glb",
+  "nom": "Noctambule en costume",
+  "type": "pnj",
+  "source": "généré par script : MakeHuman (mhcore) + Blender (bpy), CC0",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.86,
+  "triangles": 7328,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.126,
+   "h": 1.789,
+   "p": 0.506
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (même chaîne que Colin ; non vérifié visuellement ici : rendus de face = devant vers la caméra placée côté +z)",
+  "etat": "mesure",
+  "graine": 5020,
+  "genere_avec": {
+   "genre": 1.0,
+   "age": 32,
+   "poids": 0.55,
+   "muscles": 0.5,
+   "taille": 0.5,
+   "habits": [
+    "male_elegantsuit01.mhclo",
+    "shoes04.mhclo"
+   ],
+   "cheveux": "short01.mhclo",
+   "peau": "young_caucasian_male.mhmat"
+  },
+  "profil": {
+   "role": "noctambule en costume",
+   "age_apparent": "~32 ans",
+   "genre": "homme",
+   "demarche": "détendue, mains dans les poches (non animé)",
+   "zones": [
+    "downtown"
+   ],
+   "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"
+  },
+  "remarques": "male_elegantsuit01 (costume noir, cravate), chaussures noires shoes04, coiffure short01. Aucune veste de smoking ni noeud papillon disponible. Bras en T-pose large (l ≈ largeur bras écartés). Aucune animation. Budget respecté : voir triangles et poids_mo (limites 8 000 / 1,5 Mo)."
+ },
+ {
+  "id": "pnj_21",
+  "dossier": "assets/personnages/pnj/cleo2/pnj_21",
+  "fichier": "pnj_21.glb",
+  "nom": "Musicien de rue",
+  "type": "pnj",
+  "source": "généré par script : MakeHuman (mhcore) + Blender (bpy), CC0",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.9,
+  "triangles": 6239,
+  "maillages": 6,
+  "materiaux": 6,
+  "textures": 8,
+  "texture_max": "256x256",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.152,
+   "h": 1.847,
+   "p": 0.521
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (même chaîne que Colin ; non vérifié visuellement ici : rendus de face = devant vers la caméra placée côté +z)",
+  "etat": "mesure",
+  "graine": 5021,
+  "genere_avec": {
+   "genre": 1.0,
+   "age": 35,
+   "poids": 0.45,
+   "muscles": 0.4,
+   "taille": 0.52,
+   "habits": [
+    "male_casualsuit05.mhclo",
+    "shoes03.mhclo",
+    "fedora_cocked.mhclo"
+   ],
+   "cheveux": "short02.mhclo",
+   "peau": "middleage_asian_male.mhmat"
+  },
+  "profil": {
+   "role": "musicien de rue",
+   "age_apparent": "~35 ans",
+   "genre": "homme",
+   "demarche": "flâneur, lente",
+   "zones": [
+    "downtown"
+   ],
+   "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"
+  },
+  "remarques": "male_casualsuit05 (veste verte sur chemise, jean), chapeau fedora_cocked, bottines shoes03. Aucun instrument de musique n'existe dans MakeHuman : le musicien n'est reconnaissable que par le chapeau et le contexte ; l'instrument serait un accessoire à ajouter par un autre compte. Bras en T-pose large (l ≈ largeur bras écartés). Aucune animation. Budget respecté : voir triangles et poids_mo (limites 8 000 / 1,5 Mo)."
+ },
+ {
+  "id": "pnj_22",
+  "dossier": "assets/personnages/pnj/cleo2/pnj_22",
+  "fichier": "pnj_22.glb",
+  "nom": "Artiste peintre",
+  "type": "pnj",
+  "source": "généré par script : MakeHuman (mhcore) + Blender (bpy), CC0",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.86,
+  "triangles": 6118,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 0.97,
+   "h": 1.586,
+   "p": 0.412
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (même chaîne que Colin ; non vérifié visuellement ici : rendus de face = devant vers la caméra placée côté +z)",
+  "etat": "mesure",
+  "graine": 5022,
+  "genere_avec": {
+   "genre": 0.0,
+   "age": 40,
+   "poids": 0.55,
+   "muscles": 0.35,
+   "taille": 0.45,
+   "habits": [
+    "female_casualsuit02.mhclo",
+    "shoes06.mhclo"
+   ],
+   "cheveux": "ponytail01.mhclo",
+   "peau": "middleage_caucasian_female.mhmat"
+  },
+  "profil": {
+   "role": "artiste peintre",
+   "age_apparent": "~40 ans",
+   "genre": "femme",
+   "demarche": "calme, regard en l'air",
+   "zones": [
+    "downtown",
+    "beach"
+   ],
+   "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"
+  },
+  "remarques": "female_casualsuit02 (t-shirt bleu avec logo + short en jean), baskets bleues shoes06, queue-de-cheval ponytail01. Pas de tablier, béret ni matériel de peintre dans MakeHuman : « artiste » repose sur le style décontracté seulement. Bras en T-pose large (l ≈ largeur bras écartés). Aucune animation. Budget respecté : voir triangles et poids_mo (limites 8 000 / 1,5 Mo)."
+ }
+]

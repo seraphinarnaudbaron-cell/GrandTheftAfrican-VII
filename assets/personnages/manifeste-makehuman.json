@@ -1,0 +1,267 @@
+{
+ "_doc": "Manifeste de génération des personnages MakeHuman (Issue #267). Régénérer avec assets/personnages/outils/regenere-makehuman.sh. Même graine = mêmes paramètres, mêmes triangles et même poids ; les fichiers ne sont pas identiques octet pour octet. Les 15 modèles sont produits avec --reduire-os (38 os).",
+ "outils": {
+  "makehuman": "makehuman-mcp (mhcore), voir tools/assets3d/setup.sh",
+  "blender": "bpy 5.0.1",
+  "script_generation": "tools/assets3d/makehuman_batch.py",
+  "script_allegement": "assets/personnages/outils/optimise-personnage.py (option --reduire-os : 104 -> 38 os)"
+ },
+ "lots": [
+  {
+   "nom": "pietons",
+   "n": 12,
+   "graine": 101,
+   "ratio_decimation": 0.15,
+   "texture_max_px": 256
+  },
+  {
+   "nom": "protagonistes",
+   "n": 3,
+   "graine": 202,
+   "ratio_decimation": 0.35,
+   "texture_max_px": 384
+  }
+ ],
+ "personnages": [
+  {
+   "id": "pieton_00",
+   "id_generation": "perso_00",
+   "graine": 101,
+   "genre": 0.58,
+   "age": 0.45,
+   "poids": 0.73,
+   "muscles": 0.75,
+   "taille": 0.56,
+   "vetements": [
+    "male_casualsuit03.mhclo",
+    "shoes01.mhclo"
+   ],
+   "cheveux": "afro01.mhclo",
+   "peau": "young_african_female.mhmat"
+  },
+  {
+   "id": "pieton_01",
+   "id_generation": "perso_01",
+   "graine": 101,
+   "genre": 0.49,
+   "age": 0.74,
+   "poids": 0.45,
+   "muscles": 0.46,
+   "taille": 0.46,
+   "vetements": [
+    "female_sportsuit01.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "long01.mhclo",
+   "peau": "old_african_male.mhmat"
+  },
+  {
+   "id": "pieton_02",
+   "id_generation": "perso_02",
+   "graine": 101,
+   "genre": 0.37,
+   "age": 0.59,
+   "poids": 0.45,
+   "muscles": 0.58,
+   "taille": 0.53,
+   "vetements": [
+    "female_sportsuit01.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "short04.mhclo",
+   "peau": "old_african_female.mhmat"
+  },
+  {
+   "id": "pieton_03",
+   "id_generation": "perso_03",
+   "graine": 101,
+   "genre": 0.3,
+   "age": 0.41,
+   "poids": 0.67,
+   "muscles": 0.61,
+   "taille": 0.65,
+   "vetements": [
+    "female_casualsuit02.mhclo",
+    "shoes06.mhclo"
+   ],
+   "cheveux": "short04.mhclo",
+   "peau": "old_caucasian_female.mhmat"
+  },
+  {
+   "id": "pieton_04",
+   "id_generation": "perso_04",
+   "graine": 101,
+   "genre": 0.42,
+   "age": 0.55,
+   "poids": 0.6,
+   "muscles": 0.2,
+   "taille": 0.56,
+   "vetements": [
+    "female_elegantsuit01.mhclo",
+    "shoes02.mhclo"
+   ],
+   "cheveux": "short01.mhclo",
+   "peau": "young_caucasian_male_special_suit.mhmat"
+  },
+  {
+   "id": "pieton_05",
+   "id_generation": "perso_05",
+   "graine": 101,
+   "genre": 0.7,
+   "age": 0.35,
+   "poids": 0.55,
+   "muscles": 0.29,
+   "taille": 0.37,
+   "vetements": [
+    "male_casualsuit05.mhclo",
+    "shoes02.mhclo"
+   ],
+   "cheveux": "bob01.mhclo",
+   "peau": "young_asian_male.mhmat"
+  },
+  {
+   "id": "pieton_06",
+   "id_generation": "perso_06",
+   "graine": 101,
+   "genre": 0.4,
+   "age": 0.85,
+   "poids": 0.67,
+   "muscles": 0.74,
+   "taille": 0.61,
+   "vetements": [
+    "female_sportsuit01.mhclo",
+    "shoes06.mhclo"
+   ],
+   "cheveux": "bob02.mhclo",
+   "peau": "young_african_female.mhmat"
+  },
+  {
+   "id": "pieton_07",
+   "id_generation": "perso_07",
+   "graine": 101,
+   "genre": 0.87,
+   "age": 0.44,
+   "poids": 0.54,
+   "muscles": 0.72,
+   "taille": 0.78,
+   "vetements": [
+    "male_casualsuit02.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "short02.mhclo",
+   "peau": "young_caucasian_male_special_suit.mhmat"
+  },
+  {
+   "id": "pieton_08",
+   "id_generation": "perso_08",
+   "graine": 101,
+   "genre": 0.53,
+   "age": 0.7,
+   "poids": 0.5,
+   "muscles": 0.69,
+   "taille": 0.65,
+   "vetements": [
+    "male_casualsuit01.mhclo",
+    "shoes05.mhclo"
+   ],
+   "cheveux": "short03.mhclo",
+   "peau": "middleage_african_female.mhmat"
+  },
+  {
+   "id": "pieton_09",
+   "id_generation": "perso_09",
+   "graine": 101,
+   "genre": 0.18,
+   "age": 0.75,
+   "poids": 0.63,
+   "muscles": 0.74,
+   "taille": 0.55,
+   "vetements": [
+    "female_sportsuit01.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "short03.mhclo",
+   "peau": "young_african_female.mhmat"
+  },
+  {
+   "id": "pieton_10",
+   "id_generation": "perso_10",
+   "graine": 101,
+   "genre": 0.34,
+   "age": 0.38,
+   "poids": 0.55,
+   "muscles": 0.61,
+   "taille": 0.51,
+   "vetements": [
+    "female_elegantsuit01.mhclo",
+    "shoes04.mhclo"
+   ],
+   "cheveux": "braid01.mhclo",
+   "peau": "middleage_african_female.mhmat"
+  },
+  {
+   "id": "pieton_11",
+   "id_generation": "perso_11",
+   "graine": 101,
+   "genre": 0.82,
+   "age": 0.4,
+   "poids": 0.72,
+   "muscles": 0.35,
+   "taille": 0.44,
+   "vetements": [
+    "male_casualsuit02.mhclo",
+    "shoes01.mhclo"
+   ],
+   "cheveux": "ponytail01.mhclo",
+   "peau": "old_caucasian_female.mhmat"
+  },
+  {
+   "id": "protagoniste_00",
+   "id_generation": "perso_00",
+   "graine": 202,
+   "genre": 0.76,
+   "age": 0.67,
+   "poids": 0.48,
+   "muscles": 0.32,
+   "taille": 0.65,
+   "vetements": [
+    "male_casualsuit06.mhclo",
+    "shoes06.mhclo"
+   ],
+   "cheveux": "long01.mhclo",
+   "peau": "old_african_female.mhmat"
+  },
+  {
+   "id": "protagoniste_01",
+   "id_generation": "perso_01",
+   "graine": 202,
+   "genre": 0.04,
+   "age": 0.61,
+   "poids": 0.39,
+   "muscles": 0.5,
+   "taille": 0.63,
+   "vetements": [
+    "female_sportsuit01.mhclo",
+    "shoes06.mhclo"
+   ],
+   "cheveux": "ponytail01.mhclo",
+   "peau": "middleage_caucasian_female.mhmat"
+  },
+  {
+   "id": "protagoniste_02",
+   "id_generation": "perso_02",
+   "graine": 202,
+   "genre": 0.13,
+   "age": 0.58,
+   "poids": 0.62,
+   "muscles": 0.62,
+   "taille": 0.37,
+   "vetements": [
+    "female_sportsuit01.mhclo",
+    "shoes02.mhclo"
+   ],
+   "cheveux": "long01.mhclo",
+   "peau": "middleage_caucasian_female.mhmat"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "_doc": "Manifeste de génération de pnj_23 à pnj_27 (Naël). Régénérer avec assets/personnages/pnj/nael/genere.sh. Même graine = mêmes réglages.",
+ "outils": {
+  "makehuman": "makehuman-mcp (mhcore)",
+  "blender": "bpy 5.0.x",
+  "script_generation": "assets/personnages/pnj/nael/genere_pnj.py",
+  "script_allegement": "assets/personnages/pnj/nael/optimise-pnj.py --ratio 0.20 --max-tex 256 --reduire-os (copie de celui de Colin + suppression des faces du corps recouvertes par un vêtement)"
+ },
+ "personnages": [
+  {
+   "id": "pnj_23",
+   "graine": 6023,
+   "genre": 1.0,
+   "age": 0.508,
+   "age_apparent_ans": 26,
+   "poids": 0.4,
+   "muscles": 0.5,
+   "taille": 0.55,
+   "vetements": [
+    "male_casualsuit05.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "short03.mhclo",
+   "peau": "young_african_male.mhmat",
+   "modificateurs_visage": {
+    "mouth/mouth-lowerlip-height-decr|incr": 0.26,
+    "forehead/forehead-nubian-decr|incr": 0.31,
+    "chin/chin-prognathism-decr|incr": -0.25,
+    "ears/l-ear-wing-decr|incr": 0.27,
+    "nose/nose-width1-decr|incr": 0.18,
+    "cheek/r-cheek-bones-decr|incr": -0.1,
+    "neck/neck-scale-horiz-decr|incr": -0.27,
+    "neck/neck-back-scale-depth-decr|incr": 0.11
+   }
+  },
+  {
+   "id": "pnj_24",
+   "graine": 6024,
+   "genre": 1.0,
+   "age": 0.692,
+   "age_apparent_ans": 50,
+   "poids": 0.62,
+   "muscles": 0.4,
+   "taille": 0.5,
+   "vetements": [
+    "male_casualsuit02.mhclo",
+    "shoes01.mhclo"
+   ],
+   "cheveux": "short01.mhclo",
+   "peau": "middleage_caucasian_male.mhmat",
+   "modificateurs_visage": {
+    "eyes/l-eye-bag-height-decr|incr": -0.08,
+    "ears/r-ear-flap-decr|incr": 0.03,
+    "ears/l-ear-wing-decr|incr": -0.14,
+    "mouth/mouth-upperlip-volume-decr|incr": -0.34,
+    "nose/nose-width2-decr|incr": -0.14,
+    "chin/chin-bones-decr|incr": -0.28,
+    "mouth/mouth-lowerlip-height-decr|incr": -0.12,
+    "forehead/forehead-nubian-decr|incr": -0.01
+   }
+  },
+  {
+   "id": "pnj_25",
+   "graine": 6025,
+   "genre": 1.0,
+   "age": 0.538,
+   "age_apparent_ans": 30,
+   "poids": 0.35,
+   "muscles": 0.4,
+   "taille": 0.55,
+   "vetements": [
+    "male_elegantsuit01.mhclo",
+    "shoes02.mhclo"
+   ],
+   "cheveux": "short04.mhclo",
+   "peau": "young_asian_male.mhmat",
+   "modificateurs_visage": {
+    "mouth/mouth-scale-depth-decr|incr": -0.13,
+    "cheek/l-cheek-volume-decr|incr": 0.19,
+    "ears/l-ear-scale-depth-decr|incr": 0.12,
+    "mouth/mouth-scale-vert-decr|incr": 0.19,
+    "ears/r-ear-scale-decr|incr": 0.22,
+    "eyes/r-eye-bag-decr|incr": -0.29,
+    "cheek/l-cheek-inner-decr|incr": 0.07,
+    "nose/nose-volume-decr|incr": 0.19
+   }
+  },
+  {
+   "id": "pnj_26",
+   "graine": 6026,
+   "genre": 1.0,
+   "age": 0.6,
+   "age_apparent_ans": 38,
+   "poids": 0.78,
+   "muscles": 0.9,
+   "taille": 0.66,
+   "vetements": [
+    "male_worksuit01.mhclo",
+    "shoes04.mhclo"
+   ],
+   "cheveux": "short02.mhclo",
+   "peau": "middleage_african_male.mhmat",
+   "modificateurs_visage": {
+    "head/head-scale-depth-decr|incr": -0.23,
+    "cheek/l-cheek-volume-decr|incr": 0.26,
+    "eyes/l-eye-height3-decr|incr": 0.1,
+    "chin/chin-prominent-decr|incr": -0.07,
+    "cheek/r-cheek-bones-decr|incr": -0.18,
+    "neck/neck-scale-vert-decr|incr": -0.07,
+    "nose/nose-width3-decr|incr": -0.16,
+    "cheek/r-cheek-volume-decr|incr": 0.21
+   }
+  },
+  {
+   "id": "pnj_27",
+   "graine": 6027,
+   "genre": 0.0,
+   "age": 0.677,
+   "age_apparent_ans": 48,
+   "poids": 0.55,
+   "muscles": 0.4,
+   "taille": 0.45,
+   "vetements": [
+    "female_casualsuit02.mhclo",
+    "shoes05.mhclo"
+   ],
+   "cheveux": "bob02.mhclo",
+   "peau": "middleage_asian_female.mhmat",
+   "modificateurs_visage": {
+    "nose/nose-hump-decr|incr": -0.2,
+    "nose/nose-scale-vert-decr|incr": -0.21,
+    "cheek/r-cheek-bones-decr|incr": -0.17,
+    "head/head-age-decr|incr": 0.21,
+    "mouth/mouth-scale-vert-decr|incr": 0.28,
+    "ears/l-ear-lobe-decr|incr": 0.07,
+    "ears/l-ear-scale-decr|incr": 0.17,
+    "nose/nose-point-width-decr|incr": -0.03
+   }
+  }
+ ]
+}

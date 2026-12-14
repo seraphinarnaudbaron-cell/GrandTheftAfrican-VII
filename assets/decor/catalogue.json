@@ -1,1 +1,1613 @@
-{"assets":[]}
+[
+  {
+    "id": "forest_mountains_landscape",
+    "dossier": "assets/decor/forest_mountains_landscape",
+    "fichier": "scene.glb",
+    "nom": "Paysage de forêt de montagne (allégé)",
+    "type": "paysage",
+    "source": "https://sketchfab.com/3d-models/the-landscape-is-a-forest-in-the-mountains-27b7e06431f244ef84e28bada7560c98",
+    "poids_mo": 1.42,
+    "triangles": 17626,
+    "maillages": 10,
+    "materiaux": 10,
+    "textures": 14,
+    "taille_m": {
+      "l": 33.658,
+      "h": 13.039,
+      "p": 23.402
+    },
+    "origine": "boîte de x -16.75 à 16.91, de z -2.44 à 20.96 ; sol à y -0.59 par rapport à l'origine",
+    "avant": "sans objet (paysage de fond, pas d'orientation)",
+    "etat": "mesure",
+    "famille": "paysage",
+    "collision": null,
+    "poids_kg_estime": null,
+    "pieces_separables": false,
+    "fragilite": "fixe",
+    "instancier": false,
+    "remarques": "Version allégée de src/import/files/decor/forest-mountains-landscape (branche zinédine, original conservé là-bas) par prepare.mjs de Zinedine, variante textures 512 px au lieu de 1024 pour passer sous 2 Mo ; 19 419 triangles ramenés à 17 626. Les 546 objets d'origine sont fusionnés en 10 maillages (un par matériau) : bloc de fond lointain, non découpable ni instanciable ; une version découpée demanderait un autre traitement. Même boîte englobante que l'original (33,66 x 13,04 x 23,40), mêmes amas d'objets vus de dessus et de face. Non rendu en 3D (pas de navigateur ici) : contrôle visuel à faire par Ben. 8 matériaux sur 10 en alpha MASK, doubleSided. Licence Sketchfab Standard (license.txt conservé)."
+  },
+  {
+    "id": "grass",
+    "dossier": "assets/decor/grass",
+    "fichier": "scene.glb",
+    "nom": "Herbe : disque de touffes et deux petits bouquets (allégé)",
+    "type": "herbe",
+    "source": "https://sketchfab.com/3d-models/grass-f2f2bddb2728483a9105c5f5114eb15e",
+    "poids_mo": 0.58,
+    "triangles": 11996,
+    "maillages": 4,
+    "materiaux": 4,
+    "textures": 16,
+    "taille_m": {
+      "l": 4.789,
+      "h": 1.001,
+      "p": 3.572
+    },
+    "origine": "boîte de x -1.91 à 2.88, de z -1.62 à 1.95 ; base à y -0.01 (pieds au sol)",
+    "avant": "sans objet (herbe, pas d'orientation)",
+    "etat": "mesure",
+    "famille": "herbe",
+    "collision": null,
+    "poids_kg_estime": null,
+    "pieces_separables": false,
+    "fragilite": "leger",
+    "instancier": true,
+    "remarques": "Version allégée de src/import/files/decor/grass (branche zinédine, original conservé là-bas) par prepare.mjs de Zinedine, variante textures 512 px ; 81 242 triangles ramenés à 11 996 (cible 12 000, tolérance 0,02). Les 9 objets d'origine sont fusionnés en 4 maillages : un disque de touffes d'environ 3,7 de diamètre plus deux petits bouquets, à poser comme un patch (instanciable, un modèle répété). 12 000 triangles par patch restent lourds pour de l'instanciation massive (arbre de Fidel : 75 triangles) : à réserver à des patchs choisis ou à alléger encore. Matériaux en alpha BLEND (4 sur 4) avec textures diffuse/specularGlossiness/normal/occlusion : le tri de transparence est coûteux, un passage en MASK serait à tester par Ben. Forme vérifiée par comparaison des nuages de sommets avant et après (même disque, mêmes bouquets, hauteur 1,00 contre 1,02) ; non rendu en 3D. Licence : license.txt conservé."
+  },
+  {
+    "id": "fir_trees",
+    "dossier": "assets/decor/fir_trees",
+    "fichier": "scene.glb",
+    "nom": "Sapins : 9 arbres en LOD2, version de masse et billboard (allégé)",
+    "type": "arbre",
+    "source": "https://sketchfab.com/3d-models/realistic-fir-trees-pack-lods-gameready-f58e8b6d733e4b0586e5b7db847b89e7",
+    "poids_mo": 1.89,
+    "triangles": 19131,
+    "maillages": 33,
+    "materiaux": 11,
+    "textures": 32,
+    "taille_m": {
+      "l": 5.234,
+      "h": 9.334,
+      "p": 5.036
+    },
+    "origine": "chaque groupe est recentré : pied de l'arbre à l'origine (x, z au centre de l'emprise, y = 0 à la base) ; le billboard est recentré de la même façon (le pack d'origine le posait 10 m derrière son arbre)",
+    "avant": "sans objet (arbre symétrique)",
+    "etat": "mesure",
+    "famille": "conifere",
+    "collision": {
+      "type": "cylindre",
+      "note": "à proposer avec Nils (Issue #199) : tronc seulement ; non mesuré, les dimensions du tronc ne sont pas isolées dans le fichier"
+    },
+    "poids_kg_estime": null,
+    "pieces_separables": false,
+    "fragilite": "fixe",
+    "instancier": true,
+    "objets": [
+      {
+        "nom": "fir_1_lod2",
+        "triangles": 3268,
+        "maillages": 2,
+        "taille_m": {
+          "l": 5.23,
+          "h": 9.32,
+          "p": 5.04
+        }
+      },
+      {
+        "nom": "fir_1_billboard",
+        "triangles": 20,
+        "maillages": 1,
+        "taille_m": {
+          "l": 5.23,
+          "h": 9.23,
+          "p": 5.04
+        }
+      },
+      {
+        "nom": "fir_2_lod2",
+        "triangles": 2506,
+        "maillages": 2,
+        "taille_m": {
+          "l": 4.95,
+          "h": 9.26,
+          "p": 4.88
+        }
+      },
+      {
+        "nom": "fir_2_billboard",
+        "triangles": 20,
+        "maillages": 1,
+        "taille_m": {
+          "l": 4.91,
+          "h": 9.17,
+          "p": 4.88
+        }
+      },
+      {
+        "nom": "fir_3_lod2",
+        "triangles": 3014,
+        "maillages": 2,
+        "taille_m": {
+          "l": 4.54,
+          "h": 8.17,
+          "p": 4.64
+        }
+      },
+      {
+        "nom": "fir_3_billboard",
+        "triangles": 20,
+        "maillages": 1,
+        "taille_m": {
+          "l": 4.54,
+          "h": 8.08,
+          "p": 4.64
+        }
+      },
+      {
+        "nom": "fir_4_lod2",
+        "triangles": 1961,
+        "maillages": 2,
+        "taille_m": {
+          "l": 3.15,
+          "h": 4.45,
+          "p": 3.09
+        }
+      },
+      {
+        "nom": "fir_4_billboard",
+        "triangles": 20,
+        "maillages": 1,
+        "taille_m": {
+          "l": 3.15,
+          "h": 4.4,
+          "p": 3.09
+        }
+      },
+      {
+        "nom": "fir_5_lod2",
+        "triangles": 2278,
+        "maillages": 2,
+        "taille_m": {
+          "l": 2.72,
+          "h": 4.16,
+          "p": 2.73
+        }
+      },
+      {
+        "nom": "fir_5_billboard",
+        "triangles": 20,
+        "maillages": 1,
+        "taille_m": {
+          "l": 2.72,
+          "h": 4.12,
+          "p": 2.73
+        }
+      },
+      {
+        "nom": "fir_6_lod2",
+        "triangles": 2476,
+        "maillages": 2,
+        "taille_m": {
+          "l": 4.52,
+          "h": 6.62,
+          "p": 4.39
+        }
+      },
+      {
+        "nom": "fir_6_billboard",
+        "triangles": 20,
+        "maillages": 1,
+        "taille_m": {
+          "l": 4.52,
+          "h": 6.55,
+          "p": 4.35
+        }
+      },
+      {
+        "nom": "fir_7_lod2",
+        "triangles": 318,
+        "maillages": 2,
+        "taille_m": {
+          "l": 1.45,
+          "h": 1.59,
+          "p": 1.62
+        }
+      },
+      {
+        "nom": "fir_7_billboard",
+        "triangles": 20,
+        "maillages": 1,
+        "taille_m": {
+          "l": 1.44,
+          "h": 1.57,
+          "p": 1.61
+        }
+      },
+      {
+        "nom": "fir_8_lod2",
+        "triangles": 296,
+        "maillages": 2,
+        "taille_m": {
+          "l": 1.27,
+          "h": 1.38,
+          "p": 1.3
+        }
+      },
+      {
+        "nom": "fir_8_billboard",
+        "triangles": 20,
+        "maillages": 1,
+        "taille_m": {
+          "l": 1.24,
+          "h": 1.38,
+          "p": 1.28
+        }
+      },
+      {
+        "nom": "fir_9_lod2",
+        "triangles": 296,
+        "maillages": 2,
+        "taille_m": {
+          "l": 1.62,
+          "h": 1.58,
+          "p": 1.53
+        }
+      },
+      {
+        "nom": "fir_9_billboard",
+        "triangles": 20,
+        "maillages": 1,
+        "taille_m": {
+          "l": 1.59,
+          "h": 1.56,
+          "p": 1.51
+        }
+      },
+      {
+        "nom": "fir_1_mass",
+        "triangles": 513,
+        "maillages": 1,
+        "taille_m": {
+          "l": 5.18,
+          "h": 8.56,
+          "p": 5.04
+        }
+      },
+      {
+        "nom": "fir_2_mass",
+        "triangles": 389,
+        "maillages": 1,
+        "taille_m": {
+          "l": 4.84,
+          "h": 7.58,
+          "p": 4.88
+        }
+      },
+      {
+        "nom": "fir_3_mass",
+        "triangles": 453,
+        "maillages": 1,
+        "taille_m": {
+          "l": 4.39,
+          "h": 7.98,
+          "p": 4.5
+        }
+      },
+      {
+        "nom": "fir_4_mass",
+        "triangles": 323,
+        "maillages": 1,
+        "taille_m": {
+          "l": 3.09,
+          "h": 4.42,
+          "p": 3.09
+        }
+      },
+      {
+        "nom": "fir_5_mass",
+        "triangles": 433,
+        "maillages": 1,
+        "taille_m": {
+          "l": 2.62,
+          "h": 4.16,
+          "p": 2.68
+        }
+      },
+      {
+        "nom": "fir_6_mass",
+        "triangles": 427,
+        "maillages": 1,
+        "taille_m": {
+          "l": 4.29,
+          "h": 5.98,
+          "p": 4.08
+        }
+      }
+    ],
+    "remarques": "`taille_m` = emprise du plus grand arbre (les arbres étant superposés à l'origine) ; la taille de chaque arbre est dans `objets`. Version allégée de src/import/files/decor/fir-trees-pack (branche zinédine, original conservé là-bas) par `assets/decor/arbres-lod.mjs` (mon script, hors prepare.mjs qui fusionne tout) : les 9 arbres RESTENT DES OBJETS DISTINCTS. Pour chaque arbre N : un groupe `fir_N_lod2` (niveau LOD2 d'origine, écorce + branches, 2 maillages et 2 matériaux, 16 413 triangles pour les 9) et un groupe `fir_N_billboard` (20 triangles : deux plans verticaux croisés à 90 degrés, chacun à double face, plus une dalle horizontale ; alpha BLEND ; pas besoin de les orienter vers la caméra) et, pour les arbres 1 à 6 (feuillage de plus de 1 000 triangles), un groupe `fir_N_mass` : version de masse, feuillage seul sans tronc, UN maillage et UN matériau (le même pour toutes les variantes), simplifié (ratio 0,2, erreur 0,05) à 1: 513, 2: 389, 3: 453, 4: 323, 5: 433, 6: 427 triangles ; hauteurs : 1: 8.56, 2: 7.58, 3: 7.98, 4: 4.42, 5: 4.16, 6: 5.98 m (la cime perd jusqu'à 0,65 m par la simplification, et le sommet du tronc n'y est plus) ; les LOD0 et LOD1 d'origine (jusqu'à 13 k triangles par arbre) sont écartés pour tenir le budget. À instancier en clonant le groupe par son nom ; le choix lod2 / billboard selon la distance est à faire côté rendu (Boris, Zinedine). Textures WebP réduites à 384 px max (partagées entre les arbres) : 32 textures, 11 matériaux ; les arbres 7, 8 et 9 sont de petits sujets (1,3 à 1,6 de haut). Matériaux en alpha BLEND pour la plupart (à tester en MASK par Ben). Positions des arbres vérifiées par comparaison des emprises ; non rendu en 3D. Licence : license.txt conservé. Hauteurs des `_lod2` en mètres : 1: 9.32, 2: 9.26, 3: 8.17, 4: 4.45, 5: 4.16, 6: 6.62, 7: 1.59, 8: 1.38, 9: 1.58. Les arbres 7, 8 et 9 sont de petits sujets (1,4 à 1,6 m) et non des versions simplifiées des grands : ils ne remplacent pas un lod2 de masse."
+  },
+  {
+    "id": "oak_trees",
+    "dossier": "assets/decor/oak_trees",
+    "fichier": "scene.glb",
+    "nom": "Chênes : 17 arbres en LOD2 et billboard (allégé)",
+    "type": "arbre",
+    "source": "https://sketchfab.com/3d-models/oak-trees-pack-17var-lods-seasons-gameready-a5e4e64f9f1d4089bdcc6170a9333393",
+    "poids_mo": 1.93,
+    "triangles": 20314,
+    "maillages": 51,
+    "materiaux": 19,
+    "textures": 40,
+    "taille_m": {
+      "l": 28.404,
+      "h": 27.857,
+      "p": 25.793
+    },
+    "origine": "chaque groupe est recentré : pied de l'arbre à l'origine (x, z au centre de l'emprise, y = 0 à la base) ; le billboard est recentré de la même façon",
+    "avant": "sans objet (arbre sans orientation)",
+    "etat": "mesure",
+    "famille": "arbre_feuillu",
+    "collision": {
+      "type": "cylindre",
+      "note": "à proposer avec Nils (Issue #199) : tronc seulement ; dimensions du tronc non isolées dans le fichier"
+    },
+    "poids_kg_estime": null,
+    "pieces_separables": false,
+    "fragilite": "fixe",
+    "instancier": true,
+    "objets": [
+      {
+        "nom": "oak_big_001_lod2",
+        "triangles": 1262,
+        "maillages": 2,
+        "taille_m": {
+          "l": 20.4,
+          "h": 19.45,
+          "p": 15.68
+        }
+      },
+      {
+        "nom": "oak_big_001_billboard",
+        "triangles": 26,
+        "maillages": 1,
+        "taille_m": {
+          "l": 20.35,
+          "h": 19.23,
+          "p": 15.68
+        }
+      },
+      {
+        "nom": "oak_big_002_lod2",
+        "triangles": 1240,
+        "maillages": 2,
+        "taille_m": {
+          "l": 13.65,
+          "h": 20.25,
+          "p": 17.29
+        }
+      },
+      {
+        "nom": "oak_big_002_billboard",
+        "triangles": 23,
+        "maillages": 1,
+        "taille_m": {
+          "l": 15.4,
+          "h": 20.17,
+          "p": 17.44
+        }
+      },
+      {
+        "nom": "oak_big_003_lod2",
+        "triangles": 1328,
+        "maillages": 2,
+        "taille_m": {
+          "l": 19.06,
+          "h": 17.43,
+          "p": 19.04
+        }
+      },
+      {
+        "nom": "oak_big_003_billboard",
+        "triangles": 24,
+        "maillages": 1,
+        "taille_m": {
+          "l": 18.88,
+          "h": 19.06,
+          "p": 19.12
+        }
+      },
+      {
+        "nom": "oak_big_004_lod2",
+        "triangles": 2357,
+        "maillages": 2,
+        "taille_m": {
+          "l": 24.2,
+          "h": 21.39,
+          "p": 19.34
+        }
+      },
+      {
+        "nom": "oak_big_004_billboard",
+        "triangles": 21,
+        "maillages": 1,
+        "taille_m": {
+          "l": 23.79,
+          "h": 21.26,
+          "p": 19.41
+        }
+      },
+      {
+        "nom": "oak_large_001_lod2",
+        "triangles": 2544,
+        "maillages": 2,
+        "taille_m": {
+          "l": 23.27,
+          "h": 26.42,
+          "p": 22.31
+        }
+      },
+      {
+        "nom": "oak_large_001_billboard",
+        "triangles": 28,
+        "maillages": 1,
+        "taille_m": {
+          "l": 23.56,
+          "h": 26.25,
+          "p": 22.6
+        }
+      },
+      {
+        "nom": "oak_large_002_lod2",
+        "triangles": 2532,
+        "maillages": 2,
+        "taille_m": {
+          "l": 24.5,
+          "h": 26.95,
+          "p": 22.64
+        }
+      },
+      {
+        "nom": "oak_large_002_billboard",
+        "triangles": 26,
+        "maillages": 1,
+        "taille_m": {
+          "l": 24.64,
+          "h": 26.72,
+          "p": 22.78
+        }
+      },
+      {
+        "nom": "oak_large_003_lod2",
+        "triangles": 3949,
+        "maillages": 2,
+        "taille_m": {
+          "l": 28.4,
+          "h": 27.85,
+          "p": 25.69
+        }
+      },
+      {
+        "nom": "oak_large_003_billboard",
+        "triangles": 24,
+        "maillages": 1,
+        "taille_m": {
+          "l": 28.05,
+          "h": 27.68,
+          "p": 25.79
+        }
+      },
+      {
+        "nom": "oak_large_004_lod2",
+        "triangles": 1963,
+        "maillages": 2,
+        "taille_m": {
+          "l": 17.42,
+          "h": 24.82,
+          "p": 24.34
+        }
+      },
+      {
+        "nom": "oak_large_004_billboard",
+        "triangles": 26,
+        "maillages": 1,
+        "taille_m": {
+          "l": 19.07,
+          "h": 24.64,
+          "p": 24.41
+        }
+      },
+      {
+        "nom": "oak_medium_001_lod2",
+        "triangles": 582,
+        "maillages": 2,
+        "taille_m": {
+          "l": 8.95,
+          "h": 10.51,
+          "p": 7.43
+        }
+      },
+      {
+        "nom": "oak_medium_001_billboard",
+        "triangles": 23,
+        "maillages": 1,
+        "taille_m": {
+          "l": 8.93,
+          "h": 10.34,
+          "p": 7.46
+        }
+      },
+      {
+        "nom": "oak_medium_002_lod2",
+        "triangles": 831,
+        "maillages": 2,
+        "taille_m": {
+          "l": 8.99,
+          "h": 10.24,
+          "p": 8.57
+        }
+      },
+      {
+        "nom": "oak_medium_002_billboard",
+        "triangles": 24,
+        "maillages": 1,
+        "taille_m": {
+          "l": 8.69,
+          "h": 10.16,
+          "p": 8.68
+        }
+      },
+      {
+        "nom": "oak_medium_003_lod2",
+        "triangles": 862,
+        "maillages": 2,
+        "taille_m": {
+          "l": 9.35,
+          "h": 12.7,
+          "p": 9.23
+        }
+      },
+      {
+        "nom": "oak_medium_003_billboard",
+        "triangles": 25,
+        "maillages": 1,
+        "taille_m": {
+          "l": 9.22,
+          "h": 12.57,
+          "p": 9.33
+        }
+      },
+      {
+        "nom": "oak_sapling_001_lod2",
+        "triangles": 31,
+        "maillages": 2,
+        "taille_m": {
+          "l": 0.69,
+          "h": 1.14,
+          "p": 0.62
+        }
+      },
+      {
+        "nom": "oak_sapling_001_billboard",
+        "triangles": 27,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.63,
+          "h": 1.11,
+          "p": 0.58
+        }
+      },
+      {
+        "nom": "oak_sapling_002_lod2",
+        "triangles": 34,
+        "maillages": 2,
+        "taille_m": {
+          "l": 0.64,
+          "h": 1.16,
+          "p": 0.67
+        }
+      },
+      {
+        "nom": "oak_sapling_002_billboard",
+        "triangles": 24,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.6,
+          "h": 1.13,
+          "p": 0.64
+        }
+      },
+      {
+        "nom": "oak_sapling_003_lod2",
+        "triangles": 33,
+        "maillages": 2,
+        "taille_m": {
+          "l": 0.72,
+          "h": 1.18,
+          "p": 0.72
+        }
+      },
+      {
+        "nom": "oak_sapling_003_billboard",
+        "triangles": 23,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.67,
+          "h": 1.14,
+          "p": 0.67
+        }
+      },
+      {
+        "nom": "oak_small_001_lod2",
+        "triangles": 96,
+        "maillages": 2,
+        "taille_m": {
+          "l": 3.86,
+          "h": 5.64,
+          "p": 3.92
+        }
+      },
+      {
+        "nom": "oak_small_001_billboard",
+        "triangles": 28,
+        "maillages": 1,
+        "taille_m": {
+          "l": 3.66,
+          "h": 5.57,
+          "p": 3.76
+        }
+      },
+      {
+        "nom": "oak_small_002_lod2",
+        "triangles": 116,
+        "maillages": 2,
+        "taille_m": {
+          "l": 3.32,
+          "h": 5.39,
+          "p": 3.77
+        }
+      },
+      {
+        "nom": "oak_small_002_billboard",
+        "triangles": 25,
+        "maillages": 1,
+        "taille_m": {
+          "l": 3.18,
+          "h": 5.36,
+          "p": 3.48
+        }
+      },
+      {
+        "nom": "oak_small_003_lod2",
+        "triangles": 129,
+        "maillages": 2,
+        "taille_m": {
+          "l": 3.59,
+          "h": 5.32,
+          "p": 3.46
+        }
+      },
+      {
+        "nom": "oak_small_003_billboard",
+        "triangles": 28,
+        "maillages": 1,
+        "taille_m": {
+          "l": 3.56,
+          "h": 5.25,
+          "p": 3.35
+        }
+      }
+    ],
+    "remarques": "`taille_m` = emprise du plus grand arbre (les arbres sont superposés à l'origine) ; la taille de chaque arbre est dans `objets`. Version allégée de src/import/files/decor/oak-trees-pack (146 Mo, branche zinédine, original conservé là-bas) par `assets/decor/arbres-lod.mjs` (arguments : LOD 2, textures 256 px, noms d'origine, ratio 0,4, erreur 0,03). Les 17 arbres RESTENT DES OBJETS DISTINCTS : 4 grands (`oak_big_001..004`, environ 19 à 21 de haut), 4 larges (`oak_large_001..004`, 25 à 28 de haut), 3 moyens (`oak_medium_*`, environ 10), 3 petits (`oak_small_*`) et 3 jeunes plants (`oak_sapling_*`). Pour chacun : un groupe `_lod2` (niveau LOD2 d'origine, géométrie encore allégée de 58 % : 48 330 triangles ramenés à 20 314) et un groupe `_billboard` (21 à 28 triangles après allègement, à utiliser de loin) ; les LOD0 et LOD1 d'origine (jusqu'à 44 k triangles pour le plus grand) sont écartés pour le budget. Nœuds du pack ignorés : `Ground` (sol à damier), `Man ref` (personnage de référence de 1,80 de haut : l'unité du pack est donc le mètre, les chênes mesurent bien 10 à 28 m) et `Seasons Example`. Le LOD2 d'origine des grands arbres est le plus lourd (jusqu'à 9 886 triangles pour `large_003`, 3 949 après allègement) : à réserver aux premiers plans. Silhouettes vérifiées par comparaison des nuages de sommets avant et après allègement sur `large_003` et `medium_002` (même couronne, même tronc) ; textures à 256 px, donc floues de près ; matériaux en alpha à tester par Ben ; non rendu en 3D. Licence : license.txt conservé."
+  },
+  {
+    "id": "old_industrial_boiler",
+    "dossier": "assets/decor/old_industrial_boiler",
+    "fichier": "scene.glb",
+    "nom": "Chaudière industrielle ancienne (allégée)",
+    "type": "prop",
+    "source": "https://sketchfab.com/3d-models/old-industrial-boiler-82d77b2f4fe346f3b662929d763f1cdc",
+    "poids_mo": 0.56,
+    "triangles": 1778,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 3,
+    "taille_m": {
+      "l": 1.562,
+      "h": 3.775,
+      "p": 1.562
+    },
+    "origine": "boîte de x -0.78 à 0.78, de y 0.00 à 3.78, de z -0.78 à 0.78 (unités du fichier)",
+    "avant": "non déterminé (non rendu)",
+    "etat": "mesure",
+    "famille": "prop",
+    "collision": {
+      "type": "boite",
+      "l": 1.562,
+      "h": 3.775,
+      "p": 1.562,
+      "note": "boîte englobante, proposition à affiner avec Nils (Issue #199)"
+    },
+    "poids_kg_estime": 1500,
+    "pieces_separables": false,
+    "fragilite": "fixe",
+    "instancier": true,
+    "remarques": "Version allégée de src/import/files/decor/old-industrial-boiler (branche zinédine, original conservé là-bas) par prepare.mjs de Zinedine (textures 1024 px max, maillages fusionnés par matériau, géométrie inchangée : 1778 triangles avant et après). Boîte englobante identique à l'original : True. Poids : estimation grossière (chaudière métallique de cette taille). Non rendu en 3D. Licence : license.txt conservé."
+  },
+  {
+    "id": "water_tower_tanker",
+    "dossier": "assets/decor/water_tower_tanker",
+    "fichier": "scene.glb",
+    "nom": "Château d'eau à réservoir (allégé)",
+    "type": "prop",
+    "source": "https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219",
+    "poids_mo": 1.09,
+    "triangles": 12482,
+    "maillages": 2,
+    "materiaux": 2,
+    "textures": 6,
+    "taille_m": {
+      "l": 17.186,
+      "h": 37.56,
+      "p": 18.019
+    },
+    "origine": "boîte de x -8.59 à 8.59, de y -0.78 à 36.78, de z -8.59 à 9.43 (unités du fichier)",
+    "avant": "non déterminé (non rendu)",
+    "etat": "mesure",
+    "famille": "prop",
+    "collision": {
+      "type": "boite",
+      "l": 17.186,
+      "h": 37.56,
+      "p": 18.019,
+      "note": "boîte englobante, proposition à affiner avec Nils (Issue #199)"
+    },
+    "poids_kg_estime": null,
+    "pieces_separables": false,
+    "fragilite": "fixe",
+    "instancier": true,
+    "remarques": "Version allégée de src/import/files/decor/water-tower-tanker (branche zinédine, original conservé là-bas) par prepare.mjs de Zinedine (textures 1024 px max, maillages fusionnés par matériau, géométrie inchangée : 12482 triangles avant et après). Boîte englobante identique à l'original : True. Structure plutôt que prop : limite avec la catégorie bâtiments d'Alain, à trancher. Poids non estimé (structure fixe de grande taille). Non rendu en 3D. Licence : license.txt conservé."
+  },
+  {
+    "id": "trash_metal",
+    "dossier": "assets/decor/trash_metal",
+    "fichier": "scene.glb",
+    "nom": "Poubelle métallique (allégée)",
+    "type": "prop",
+    "source": "https://sketchfab.com/3d-models/trash-metal-4mb-6c3491c2128d40ae9621cf382b9ab045",
+    "poids_mo": 0.38,
+    "triangles": 5134,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 3,
+    "taille_m": {
+      "l": 70.937,
+      "h": 107.203,
+      "p": 70.937
+    },
+    "origine": "boîte de x -35.47 à 35.47, de y -0.17 à 107.03, de z -35.47 à 35.47 (unités du fichier)",
+    "avant": "non déterminé (non rendu)",
+    "etat": "mesure",
+    "famille": "mobilier_rue",
+    "collision": {
+      "type": "boite",
+      "l": 70.937,
+      "h": 107.203,
+      "p": 70.937,
+      "note": "boîte englobante, proposition à affiner avec Nils (Issue #199)"
+    },
+    "poids_kg_estime": 20,
+    "pieces_separables": false,
+    "fragilite": "leger",
+    "instancier": true,
+    "remarques": "Version allégée de src/import/files/decor/trash-metal (branche zinédine, original conservé là-bas) par prepare.mjs de Zinedine (textures 1024 px max, maillages fusionnés par matériau, géométrie inchangée : 5134 triangles avant et après). Boîte englobante identique à l'original : True. ÉCHELLE À RECALER : le fichier mesure 70,9 x 107,2 x 70,9 ; si l'unité est le centimètre (hypothèse, à confirmer), l'objet mesure 0,71 x 1,07 x 0,71 m, ce qui correspond à une grande poubelle ; échelle proposée 0,01. Rien n'a été modifié dans le fichier. Poids : estimation grossière si l'hypothèse tient. Non rendu en 3D. Licence : license.txt conservé."
+  },
+  {
+    "id": "stack_of_bricks",
+    "dossier": "assets/decor/stack_of_bricks",
+    "fichier": "scene.glb",
+    "nom": "Pile de briques (allégée)",
+    "type": "prop",
+    "source": "https://sketchfab.com/3d-models/stack-of-bricks-game-ready-2k-pbr-1a9092ab6cb243d990fddad116f04825",
+    "poids_mo": 0.84,
+    "triangles": 3348,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 3,
+    "taille_m": {
+      "l": 3.411,
+      "h": 1.914,
+      "p": 2.013
+    },
+    "origine": "boîte de x -1.69 à 1.72, de y -0.01 à 1.91, de z -1.10 à 0.91 (unités du fichier)",
+    "avant": "non déterminé (non rendu)",
+    "etat": "mesure",
+    "famille": "prop",
+    "collision": {
+      "type": "boite",
+      "l": 3.411,
+      "h": 1.914,
+      "p": 2.013,
+      "note": "boîte englobante, proposition à affiner avec Nils (Issue #199)"
+    },
+    "poids_kg_estime": 2500,
+    "pieces_separables": false,
+    "fragilite": "moyen",
+    "instancier": true,
+    "remarques": "Version allégée de src/import/files/decor/stack-of-bricks (branche zinédine, original conservé là-bas) par prepare.mjs de Zinedine (textures 1024 px max, maillages fusionnés par matériau, géométrie inchangée : 3348 triangles avant et après). Boîte englobante identique à l'original : True. Un seul objet : la pile ne se disperse pas en briques séparées. Poids : estimation grossière (volume de la boîte, remplissage et densité de brique supposés). Non rendu en 3D. Licence : license.txt conservé."
+  },
+  {
+    "id": "beam_metal_column",
+    "dossier": "assets/decor/beam_metal_column",
+    "fichier": "scene.glb",
+    "nom": "Poutre ou colonne métallique (allégée)",
+    "type": "prop",
+    "source": "https://sketchfab.com/3d-models/building-building-beam-metal-column-bfdf517d850842f9a904e2a70d62de5b",
+    "poids_mo": 0.62,
+    "triangles": 1736,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 3,
+    "taille_m": {
+      "l": 2.382,
+      "h": 0.2,
+      "p": 3
+    },
+    "origine": "boîte de x -1.11 à 1.28, de y -0.10 à 0.10, de z -1.50 à 1.50 (unités du fichier)",
+    "avant": "non déterminé (non rendu)",
+    "etat": "mesure",
+    "famille": "prop",
+    "collision": {
+      "type": "boite",
+      "l": 2.382,
+      "h": 0.2,
+      "p": 3,
+      "note": "boîte englobante, proposition à affiner avec Nils (Issue #199)"
+    },
+    "poids_kg_estime": null,
+    "pieces_separables": false,
+    "fragilite": "moyen",
+    "instancier": true,
+    "remarques": "Version allégée de src/import/files/decor/beam-metal-column (branche zinédine, original conservé là-bas) par prepare.mjs de Zinedine (textures 1024 px max, maillages fusionnés par matériau, géométrie inchangée : 1736 triangles avant et après). Boîte englobante identique à l'original : True. Poids non estimé (section et épaisseur inconnues). Orientation : la boîte est plate en y (0,2), donc l'objet est probablement couché. Non rendu en 3D. Licence : license.txt conservé."
+  },
+  {
+    "id": "door_old_metal",
+    "dossier": "assets/decor/door_old_metal",
+    "fichier": "scene.glb",
+    "nom": "Vieille porte métallique (allégée)",
+    "type": "prop",
+    "source": "https://sketchfab.com/3d-models/door--old--metal-12mb-89cce5f241e24ce4b5308deb066d0143",
+    "poids_mo": 0.63,
+    "triangles": 7652,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 3,
+    "taille_m": {
+      "l": 5.018,
+      "h": 3.5,
+      "p": 0.442
+    },
+    "origine": "boîte de x -2.51 à 2.51, de y 0.00 à 3.50, de z -0.22 à 0.22 (unités du fichier)",
+    "avant": "non déterminé (non rendu)",
+    "etat": "mesure",
+    "famille": "prop",
+    "collision": {
+      "type": "boite",
+      "l": 5.018,
+      "h": 3.5,
+      "p": 0.442,
+      "note": "boîte englobante, proposition à affiner avec Nils (Issue #199)"
+    },
+    "poids_kg_estime": null,
+    "pieces_separables": false,
+    "fragilite": "fixe",
+    "instancier": true,
+    "remarques": "Version allégée de src/import/files/decor/door-old-metal (branche zinédine, original conservé là-bas) par prepare.mjs de Zinedine (textures 1024 px max, maillages fusionnés par matériau, géométrie inchangée : 7652 triangles avant et après). Boîte englobante identique à l'original : True. Porte de 5 x 3,5 m pour 0,44 d'épaisseur (porte de hangar ?) ; poids non estimé ; échelle plausible si l'unité est le mètre. Non rendu en 3D. Licence : license.txt conservé."
+  },
+  {
+    "id": "banc_public",
+    "dossier": "assets/decor/banc_public",
+    "fichier": "scene.glb",
+    "source_forma": "source.forma",
+    "apercu": "apercu.png",
+    "nom": "Banc public à lattes",
+    "type": "prop",
+    "source": "création originale (Forma, source.forma)",
+    "poids_mo": 0.06,
+    "triangles": 176,
+    "maillages": 3,
+    "materiaux": 2,
+    "textures": 0,
+    "taille_m": {
+      "l": 1.8,
+      "h": 0.86,
+      "p": 0.51
+    },
+    "origine": "pied au sol (y = 0), centré sur x et z",
+    "avant": "+z (convention du jeu ; dans Forma, l'avant est -y)",
+    "etat": "mesure",
+    "famille": "mobilier_rue",
+    "collision": {
+      "type": "boite",
+      "l": 1.8,
+      "h": 0.86,
+      "p": 0.51,
+      "note": "proposition à affiner avec Nils (Issue #199) ; axes du GLB : l selon x, h vers le haut, p selon z"
+    },
+    "poids_kg_estime": 60,
+    "pieces_separables": [
+      "assise",
+      "dossier",
+      "patte_g",
+      "patte_d"
+    ],
+    "fragilite": "moyen",
+    "instancier": true,
+    "objets": [
+      {
+        "nom": "assise",
+        "triangles": 36,
+        "maillages": 1,
+        "taille_m": {
+          "l": 1.8,
+          "h": 0.04,
+          "p": 0.39
+        }
+      },
+      {
+        "nom": "dossier",
+        "triangles": 36,
+        "maillages": 1,
+        "taille_m": {
+          "l": 1.8,
+          "h": 0.38,
+          "p": 0.03
+        }
+      },
+      {
+        "nom": "patte_d",
+        "triangles": 52,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.05,
+          "h": 0.85,
+          "p": 0.51
+        }
+      },
+      {
+        "nom": "patte_g",
+        "triangles": 52,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.05,
+          "h": 0.85,
+          "p": 0.51
+        }
+      }
+    ],
+    "remarques": "Banc de parc ou de trottoir, 1,80 m de long, assise et dossier à trois lattes de bois, pattes d'acier. Plus lourd que le banc de Fidel (48 triangles, 4 boîtes à couleurs de sommet) pour un rendu nettement plus lisible de près. Un seul fichier GLB, un nœud par pièce (noms de `pieces_separables`, utiles à la destruction, Issue #199), matériaux unis sans texture, maillages étanches (contrôle `--strict` de Forma). Poids : estimation grossière d'un objet réel de cette taille (le modèle est plein, son volume ne donne pas le poids). Aperçu vérifié visuellement (`apercu.png`, rendu de Forma, vue isométrique) ; pas de rendu dans le moteur du jeu. Pour l'instanciation : plusieurs matériaux par objet donnent plusieurs appels de rendu, sauf fusion en un maillage à couleurs de sommet (convention de Fidel), à faire par l'adaptateur de Zinedine (#245)."
+  },
+  {
+    "id": "borne_incendie",
+    "dossier": "assets/decor/borne_incendie",
+    "fichier": "scene.glb",
+    "source_forma": "source.forma",
+    "apercu": "apercu.png",
+    "nom": "Borne à incendie",
+    "type": "prop",
+    "source": "création originale (Forma, source.forma)",
+    "poids_mo": 0.04,
+    "triangles": 356,
+    "maillages": 5,
+    "materiaux": 2,
+    "textures": 0,
+    "taille_m": {
+      "l": 0.44,
+      "h": 0.9,
+      "p": 0.34
+    },
+    "origine": "pied au sol (y = 0), centré sur x et z",
+    "avant": "+z (convention du jeu ; dans Forma, l'avant est -y)",
+    "etat": "mesure",
+    "famille": "mobilier_rue",
+    "collision": {
+      "type": "cylindre",
+      "r": 0.13,
+      "h": 0.9,
+      "note": "proposition à affiner avec Nils (Issue #199) ; axes du GLB : l selon x, h vers le haut, p selon z"
+    },
+    "poids_kg_estime": 70,
+    "pieces_separables": [
+      "corps",
+      "socle",
+      "calotte",
+      "bouton",
+      "prise_g",
+      "prise_d",
+      "prise_av"
+    ],
+    "fragilite": "moyen",
+    "instancier": true,
+    "objets": [
+      {
+        "nom": "bouton",
+        "triangles": 28,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.07,
+          "h": 0.06,
+          "p": 0.07
+        }
+      },
+      {
+        "nom": "calotte",
+        "triangles": 124,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.22,
+          "h": 0.12,
+          "p": 0.22
+        }
+      },
+      {
+        "nom": "corps",
+        "triangles": 44,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.2,
+          "h": 0.66,
+          "p": 0.2
+        }
+      },
+      {
+        "nom": "prise_av",
+        "triangles": 44,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.12,
+          "h": 0.12,
+          "p": 0.12
+        }
+      },
+      {
+        "nom": "prise_d",
+        "triangles": 36,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.16,
+          "h": 0.09,
+          "p": 0.09
+        }
+      },
+      {
+        "nom": "prise_g",
+        "triangles": 36,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.16,
+          "h": 0.09,
+          "p": 0.09
+        }
+      },
+      {
+        "nom": "socle",
+        "triangles": 44,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.26,
+          "h": 0.08,
+          "p": 0.26
+        }
+      }
+    ],
+    "remarques": "Borne rouge de 0,90 m avec trois prises en laiton et un bouton de calotte. Un seul fichier GLB, un nœud par pièce (noms de `pieces_separables`, utiles à la destruction, Issue #199), matériaux unis sans texture, maillages étanches (contrôle `--strict` de Forma). Poids : estimation grossière d'un objet réel de cette taille (le modèle est plein, son volume ne donne pas le poids). Aperçu vérifié visuellement (`apercu.png`, rendu de Forma, vue isométrique) ; pas de rendu dans le moteur du jeu. Pour l'instanciation : plusieurs matériaux par objet donnent plusieurs appels de rendu, sauf fusion en un maillage à couleurs de sommet (convention de Fidel), à faire par l'adaptateur de Zinedine (#245)."
+  },
+  {
+    "id": "poubelle_rue",
+    "dossier": "assets/decor/poubelle_rue",
+    "fichier": "scene.glb",
+    "source_forma": "source.forma",
+    "apercu": "apercu.png",
+    "nom": "Poubelle de rue",
+    "type": "prop",
+    "source": "création originale (Forma, source.forma)",
+    "poids_mo": 0.03,
+    "triangles": 440,
+    "maillages": 3,
+    "materiaux": 2,
+    "textures": 0,
+    "taille_m": {
+      "l": 0.49,
+      "h": 0.9,
+      "p": 0.49
+    },
+    "origine": "pied au sol (y = 0), centré sur x et z",
+    "avant": "+z (convention du jeu ; dans Forma, l'avant est -y)",
+    "etat": "mesure",
+    "famille": "mobilier_rue",
+    "collision": {
+      "type": "cylindre",
+      "r": 0.245,
+      "h": 0.9,
+      "note": "proposition à affiner avec Nils (Issue #199) ; axes du GLB : l selon x, h vers le haut, p selon z"
+    },
+    "poids_kg_estime": 12,
+    "pieces_separables": [
+      "corps",
+      "cerclage",
+      "pied"
+    ],
+    "fragilite": "leger",
+    "instancier": true,
+    "objets": [
+      {
+        "nom": "cerclage",
+        "triangles": 256,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.49,
+          "h": 0.05,
+          "p": 0.49
+        }
+      },
+      {
+        "nom": "corps",
+        "triangles": 124,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.46,
+          "h": 0.78,
+          "p": 0.46
+        }
+      },
+      {
+        "nom": "pied",
+        "triangles": 60,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.4,
+          "h": 0.12,
+          "p": 0.4
+        }
+      }
+    ],
+    "remarques": "Seau creux ouvert (intérieur modélisé) avec cerclage et pied ; diamètre 0,50 m. Un seul fichier GLB, un nœud par pièce (noms de `pieces_separables`, utiles à la destruction, Issue #199), matériaux unis sans texture, maillages étanches (contrôle `--strict` de Forma). Poids : estimation grossière d'un objet réel de cette taille (le modèle est plein, son volume ne donne pas le poids). Aperçu vérifié visuellement (`apercu.png`, rendu de Forma, vue isométrique) ; pas de rendu dans le moteur du jeu. Pour l'instanciation : plusieurs matériaux par objet donnent plusieurs appels de rendu, sauf fusion en un maillage à couleurs de sommet (convention de Fidel), à faire par l'adaptateur de Zinedine (#245)."
+  },
+  {
+    "id": "cone_signalisation",
+    "dossier": "assets/decor/cone_signalisation",
+    "fichier": "scene.glb",
+    "source_forma": "source.forma",
+    "apercu": "apercu.png",
+    "nom": "Cône de signalisation",
+    "type": "prop",
+    "source": "création originale (Forma, source.forma)",
+    "poids_mo": 0.04,
+    "triangles": 260,
+    "maillages": 3,
+    "materiaux": 3,
+    "textures": 0,
+    "taille_m": {
+      "l": 0.36,
+      "h": 0.73,
+      "p": 0.36
+    },
+    "origine": "pied au sol (y = 0), centré sur x et z",
+    "avant": "+z (convention du jeu ; dans Forma, l'avant est -y)",
+    "etat": "mesure",
+    "famille": "mobilier_rue",
+    "collision": {
+      "type": "boite",
+      "l": 0.36,
+      "h": 0.73,
+      "p": 0.36,
+      "note": "proposition à affiner avec Nils (Issue #199) ; axes du GLB : l selon x, h vers le haut, p selon z"
+    },
+    "poids_kg_estime": 2,
+    "pieces_separables": [
+      "socle",
+      "corps",
+      "bande"
+    ],
+    "fragilite": "leger",
+    "instancier": true,
+    "objets": [
+      {
+        "nom": "bande",
+        "triangles": 124,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.16,
+          "h": 0.12,
+          "p": 0.16
+        }
+      },
+      {
+        "nom": "corps",
+        "triangles": 124,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.28,
+          "h": 0.7,
+          "p": 0.28
+        }
+      },
+      {
+        "nom": "socle",
+        "triangles": 12,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.36,
+          "h": 0.03,
+          "p": 0.36
+        }
+      }
+    ],
+    "remarques": "Cône orange de 0,73 m sur socle noir carré, bande blanche. Un seul fichier GLB, un nœud par pièce (noms de `pieces_separables`, utiles à la destruction, Issue #199), matériaux unis sans texture, maillages étanches (contrôle `--strict` de Forma). Poids : estimation grossière d'un objet réel de cette taille (le modèle est plein, son volume ne donne pas le poids). Aperçu vérifié visuellement (`apercu.png`, rendu de Forma, vue isométrique) ; pas de rendu dans le moteur du jeu. Pour l'instanciation : plusieurs matériaux par objet donnent plusieurs appels de rendu, sauf fusion en un maillage à couleurs de sommet (convention de Fidel), à faire par l'adaptateur de Zinedine (#245)."
+  },
+  {
+    "id": "caisse_bois",
+    "dossier": "assets/decor/caisse_bois",
+    "fichier": "scene.glb",
+    "source_forma": "source.forma",
+    "apercu": "apercu.png",
+    "nom": "Caisse en bois",
+    "type": "prop",
+    "source": "création originale (Forma, source.forma)",
+    "poids_mo": 0.04,
+    "triangles": 220,
+    "maillages": 2,
+    "materiaux": 2,
+    "textures": 0,
+    "taille_m": {
+      "l": 0.8,
+      "h": 0.7,
+      "p": 0.8
+    },
+    "origine": "pied au sol (y = 0), centré sur x et z",
+    "avant": "+z (convention du jeu ; dans Forma, l'avant est -y)",
+    "etat": "mesure",
+    "famille": "prop",
+    "collision": {
+      "type": "boite",
+      "l": 0.8,
+      "h": 0.7,
+      "p": 0.8,
+      "note": "proposition à affiner avec Nils (Issue #199) ; axes du GLB : l selon x, h vers le haut, p selon z"
+    },
+    "poids_kg_estime": 25,
+    "pieces_separables": [
+      "planches",
+      "cadre"
+    ],
+    "fragilite": "leger",
+    "instancier": true,
+    "objets": [
+      {
+        "nom": "cadre",
+        "triangles": 208,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.8,
+          "h": 0.7,
+          "p": 0.8
+        }
+      },
+      {
+        "nom": "planches",
+        "triangles": 12,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.76,
+          "h": 0.66,
+          "p": 0.76
+        }
+      }
+    ],
+    "remarques": "Caisse de 0,80 x 0,80 x 0,70 m : parois en retrait et cadre de liteaux d'arête. Un seul fichier GLB, un nœud par pièce (noms de `pieces_separables`, utiles à la destruction, Issue #199), matériaux unis sans texture, maillages étanches (contrôle `--strict` de Forma). Poids : estimation grossière d'un objet réel de cette taille (le modèle est plein, son volume ne donne pas le poids). Aperçu vérifié visuellement (`apercu.png`, rendu de Forma, vue isométrique) ; pas de rendu dans le moteur du jeu. Pour l'instanciation : plusieurs matériaux par objet donnent plusieurs appels de rendu, sauf fusion en un maillage à couleurs de sommet (convention de Fidel), à faire par l'adaptateur de Zinedine (#245)."
+  },
+  {
+    "id": "barriere_chantier",
+    "dossier": "assets/decor/barriere_chantier",
+    "fichier": "scene.glb",
+    "source_forma": "source.forma",
+    "apercu": "apercu.png",
+    "nom": "Barrière de chantier",
+    "type": "prop",
+    "source": "création originale (Forma, source.forma)",
+    "poids_mo": 0.03,
+    "triangles": 240,
+    "maillages": 3,
+    "materiaux": 3,
+    "textures": 0,
+    "taille_m": {
+      "l": 2,
+      "h": 1.05,
+      "p": 0.6
+    },
+    "origine": "pied au sol (y = 0), centré sur x et z",
+    "avant": "+z (convention du jeu ; dans Forma, l'avant est -y)",
+    "etat": "mesure",
+    "famille": "barriere",
+    "collision": {
+      "type": "boite",
+      "l": 2,
+      "h": 1.05,
+      "p": 0.6,
+      "note": "proposition à affiner avec Nils (Issue #199) ; axes du GLB : l selon x, h vers le haut, p selon z"
+    },
+    "poids_kg_estime": 18,
+    "pieces_separables": [
+      "planche_haute",
+      "bandes_hautes",
+      "planche_basse",
+      "bandes_basses",
+      "pied_g",
+      "pied_d"
+    ],
+    "fragilite": "leger",
+    "instancier": true,
+    "objets": [
+      {
+        "nom": "bandes_basses",
+        "triangles": 60,
+        "maillages": 1,
+        "taille_m": {
+          "l": 1.8,
+          "h": 0.2,
+          "p": 0.03
+        }
+      },
+      {
+        "nom": "bandes_hautes",
+        "triangles": 60,
+        "maillages": 1,
+        "taille_m": {
+          "l": 1.8,
+          "h": 0.2,
+          "p": 0.03
+        }
+      },
+      {
+        "nom": "pied_d",
+        "triangles": 48,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.05,
+          "h": 1.05,
+          "p": 0.6
+        }
+      },
+      {
+        "nom": "pied_g",
+        "triangles": 48,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.05,
+          "h": 1.05,
+          "p": 0.6
+        }
+      },
+      {
+        "nom": "planche_basse",
+        "triangles": 12,
+        "maillages": 1,
+        "taille_m": {
+          "l": 2,
+          "h": 0.2,
+          "p": 0.03
+        }
+      },
+      {
+        "nom": "planche_haute",
+        "triangles": 12,
+        "maillages": 1,
+        "taille_m": {
+          "l": 2,
+          "h": 0.2,
+          "p": 0.03
+        }
+      }
+    ],
+    "remarques": "Barrière de 2,00 m à deux lisses rouges et blanches sur deux pieds d'acier de 0,60 m. Un seul fichier GLB, un nœud par pièce (noms de `pieces_separables`, utiles à la destruction, Issue #199), matériaux unis sans texture, maillages étanches (contrôle `--strict` de Forma). Poids : estimation grossière d'un objet réel de cette taille (le modèle est plein, son volume ne donne pas le poids). Aperçu vérifié visuellement (`apercu.png`, rendu de Forma, vue isométrique) ; pas de rendu dans le moteur du jeu. Pour l'instanciation : plusieurs matériaux par objet donnent plusieurs appels de rendu, sauf fusion en un maillage à couleurs de sommet (convention de Fidel), à faire par l'adaptateur de Zinedine (#245)."
+  },
+  {
+    "id": "boite_aux_lettres",
+    "dossier": "assets/decor/boite_aux_lettres",
+    "fichier": "scene.glb",
+    "source_forma": "source.forma",
+    "apercu": "apercu.png",
+    "nom": "Boîte aux lettres de rue",
+    "type": "prop",
+    "source": "création originale (Forma, source.forma)",
+    "poids_mo": 0.04,
+    "triangles": 104,
+    "maillages": 3,
+    "materiaux": 2,
+    "textures": 0,
+    "taille_m": {
+      "l": 0.5,
+      "h": 1.01,
+      "p": 0.45
+    },
+    "origine": "pied au sol (y = 0), centré sur x et z",
+    "avant": "+z (convention du jeu ; dans Forma, l'avant est -y)",
+    "etat": "mesure",
+    "famille": "mobilier_rue",
+    "collision": {
+      "type": "boite",
+      "l": 0.5,
+      "h": 1.01,
+      "p": 0.45,
+      "note": "proposition à affiner avec Nils (Issue #199) ; axes du GLB : l selon x, h vers le haut, p selon z"
+    },
+    "poids_kg_estime": 70,
+    "pieces_separables": [
+      "socle",
+      "corps",
+      "dome",
+      "trappe"
+    ],
+    "fragilite": "moyen",
+    "instancier": true,
+    "objets": [
+      {
+        "nom": "corps",
+        "triangles": 28,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.46,
+          "h": 0.72,
+          "p": 0.4
+        }
+      },
+      {
+        "nom": "dome",
+        "triangles": 52,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.46,
+          "h": 0.42,
+          "p": 0.41
+        }
+      },
+      {
+        "nom": "socle",
+        "triangles": 12,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.5,
+          "h": 0.08,
+          "p": 0.45
+        }
+      },
+      {
+        "nom": "trappe",
+        "triangles": 12,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.34,
+          "h": 0.22,
+          "p": 0.02
+        }
+      }
+    ],
+    "remarques": "Boîte bleue à dôme avec fente creusée et trappe, socle sombre ; 1,01 m de haut. Un seul fichier GLB, un nœud par pièce (noms de `pieces_separables`, utiles à la destruction, Issue #199), matériaux unis sans texture, maillages étanches (contrôle `--strict` de Forma). Poids : estimation grossière d'un objet réel de cette taille (le modèle est plein, son volume ne donne pas le poids). Aperçu vérifié visuellement (`apercu.png`, rendu de Forma, vue isométrique) ; pas de rendu dans le moteur du jeu. Pour l'instanciation : plusieurs matériaux par objet donnent plusieurs appels de rendu, sauf fusion en un maillage à couleurs de sommet (convention de Fidel), à faire par l'adaptateur de Zinedine (#245)."
+  },
+  {
+    "id": "parcmetre",
+    "dossier": "assets/decor/parcmetre",
+    "fichier": "scene.glb",
+    "source_forma": "source.forma",
+    "apercu": "apercu.png",
+    "nom": "Parcmètre",
+    "type": "prop",
+    "source": "création originale (Forma, source.forma)",
+    "poids_mo": 0.02,
+    "triangles": 104,
+    "maillages": 4,
+    "materiaux": 3,
+    "textures": 0,
+    "taille_m": {
+      "l": 0.2,
+      "h": 1.35,
+      "p": 0.163
+    },
+    "origine": "pied au sol (y = 0), centré sur x et z",
+    "avant": "+z (convention du jeu ; dans Forma, l'avant est -y)",
+    "etat": "mesure",
+    "famille": "mobilier_rue",
+    "collision": {
+      "type": "cylindre",
+      "r": 0.12,
+      "h": 1.35,
+      "note": "proposition à affiner avec Nils (Issue #199) ; axes du GLB : l selon x, h vers le haut, p selon z"
+    },
+    "poids_kg_estime": 15,
+    "pieces_separables": [
+      "platine",
+      "poteau",
+      "tete",
+      "ecran"
+    ],
+    "fragilite": "moyen",
+    "instancier": true,
+    "objets": [
+      {
+        "nom": "ecran",
+        "triangles": 12,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.12,
+          "h": 0.08,
+          "p": 0.01
+        }
+      },
+      {
+        "nom": "platine",
+        "triangles": 44,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.16,
+          "h": 0.02,
+          "p": 0.16
+        }
+      },
+      {
+        "nom": "poteau",
+        "triangles": 36,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.07,
+          "h": 1,
+          "p": 0.07
+        }
+      },
+      {
+        "nom": "tete",
+        "triangles": 12,
+        "maillages": 1,
+        "taille_m": {
+          "l": 0.2,
+          "h": 0.32,
+          "p": 0.14
+        }
+      }
+    ],
+    "remarques": "Parcmètre de 1,35 m : platine, poteau, boîtier et écran vert. Un seul fichier GLB, un nœud par pièce (noms de `pieces_separables`, utiles à la destruction, Issue #199), matériaux unis sans texture, maillages étanches (contrôle `--strict` de Forma). Poids : estimation grossière d'un objet réel de cette taille (le modèle est plein, son volume ne donne pas le poids). Aperçu vérifié visuellement (`apercu.png`, rendu de Forma, vue isométrique) ; pas de rendu dans le moteur du jeu. Pour l'instanciation : plusieurs matériaux par objet donnent plusieurs appels de rendu, sauf fusion en un maillage à couleurs de sommet (convention de Fidel), à faire par l'adaptateur de Zinedine (#245)."
+  },
+  {
+    "id": "tree_gn",
+    "dossier": "assets/decor/tree_gn",
+    "fichier": "scene.glb",
+    "nom": "Grand arbre feuillu isolé (allégé)",
+    "type": "arbre",
+    "source": "https://sketchfab.com/3d-models/tree-gn-40da979cb23f492583ec89c4196cff4e",
+    "poids_mo": 1.58,
+    "triangles": 2957,
+    "maillages": 6,
+    "materiaux": 6,
+    "textures": 16,
+    "taille_m": {
+      "l": 20.937,
+      "h": 21.78,
+      "p": 23.648
+    },
+    "origine": "boîte de x -9.71 à 11.22, de y -1.00 à 20.78, de z -11.81 à 11.84 (unités du fichier) ; pied de l'arbre proche de l'origine",
+    "avant": "sans objet (arbre sans orientation)",
+    "etat": "mesure",
+    "famille": "arbre_feuillu",
+    "collision": {
+      "type": "cylindre",
+      "r": 1.0,
+      "h": 21.78,
+      "note": "rayon du tronc estimé à environ 1 d'après le nuage de sommets, à valider ; proposition à affiner avec Nils (Issue #199)"
+    },
+    "poids_kg_estime": null,
+    "pieces_separables": false,
+    "fragilite": "fixe",
+    "instancier": true,
+    "remarques": "Version allégée de src/import/files/decor/tree-gn (branche zinédine, original conservé là-bas) par prepare.mjs de Zinedine (variante textures 512 px, cible 1 500 triangles, tolérance 0,03) : 22577 triangles ramenés à 2957. Les 6 objets d'origine sont fusionnés par matériau : 6 matériaux donc 6 appels de rendu par arbre, trop pour une instanciation de masse ; à réserver à quelques arbres « héros » (comme `large_*` des chênes), ou à fusionner en un matériau par un adaptateur. Hauteur d'environ 21.78 dans l'unité du fichier (grand arbre de 22 m si l'unité est le mètre, non vérifié : pas de personnage de référence dans ce fichier). Silhouette comparée avant et après sur les nuages de sommets : même couronne et même hauteur de tronc, feuillage plus clairsemé et branches secondaires perdues ; non rendu en 3D. Licence : license.txt conservé."
+  }
+]

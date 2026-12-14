@@ -1,0 +1,178 @@
+[
+ {
+  "id": "pnj_23",
+  "dossier": "assets/personnages/pnj/nael/pnj_23",
+  "fichier": "pnj_23.glb",
+  "nom": "Livreur",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.73,
+  "triangles": 5078,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (réglage demandé ; taille réelle des images non relue)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.175,
+   "h": 1.845,
+   "p": 0.532
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (constaté sur l'aperçu, face visible côté caméra Blender ; non testé en jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Livreur",
+   "genre": "homme",
+   "age_apparent": "~26 ans",
+   "demarche": "pressée, sac à l'épaule (proposée, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  },
+  "remarques": "Veste + chemise + jean (male_casualsuit05) : pas d'uniforme ni de sac de livraison dans MakeHuman. Aspect : veste sombre, jean."
+ },
+ {
+  "id": "pnj_24",
+  "dossier": "assets/personnages/pnj/nael/pnj_24",
+  "fichier": "pnj_24.glb",
+  "nom": "Chauffeur de taxi",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.91,
+  "triangles": 4909,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "texture_max": "256x256 (réglage demandé ; taille réelle des images non relue)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.098,
+   "h": 1.739,
+   "p": 0.487
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (constaté sur l'aperçu, face visible côté caméra Blender ; non testé en jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Chauffeur de taxi",
+   "genre": "homme",
+   "age_apparent": "~50 ans",
+   "demarche": "tranquille, un peu voûtée (proposée, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  },
+  "remarques": "Pull bleu + jean (male_casualsuit02) : aucune casquette, aucun gilet de taxi. À distinguer d'un simple passant par la voiture, pas par la tenue."
+ },
+ {
+  "id": "pnj_25",
+  "dossier": "assets/personnages/pnj/nael/pnj_25",
+  "fichier": "pnj_25.glb",
+  "nom": "Serveur",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.8,
+  "triangles": 6505,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 5,
+  "texture_max": "256x256 (réglage demandé ; taille réelle des images non relue)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.169,
+   "h": 1.825,
+   "p": 0.516
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (constaté sur l'aperçu, face visible côté caméra Blender ; non testé en jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Serveur",
+   "genre": "homme",
+   "age_apparent": "~30 ans",
+   "demarche": "vive, droite (proposée, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  },
+  "remarques": "Costume noir et cravate (male_elegantsuit01) : le plus proche d'un serveur ; pas de tablier ni de plateau. Visage peu lisible à 256 px."
+ },
+ {
+  "id": "pnj_26",
+  "dossier": "assets/personnages/pnj/nael/pnj_26",
+  "fichier": "pnj_26.glb",
+  "nom": "Agent de sécurité privé",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.88,
+  "triangles": 5711,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "texture_max": "256x256 (réglage demandé ; taille réelle des images non relue)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.253,
+   "h": 1.974,
+   "p": 0.557
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (constaté sur l'aperçu, face visible côté caméra Blender ; non testé en jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Agent de sécurité privé",
+   "genre": "homme",
+   "age_apparent": "imposant",
+   "demarche": "lente, bras écartés du corps (proposée, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  },
+  "remarques": "MakeHuman n'a pas d'uniforme de sécurité : salopette + t-shirt blanc (male_worksuit01), plutôt ouvrier que vigile. Imposant par la taille (1,97 m) et les muscles seulement. Costume noir déjà pris par pnj_25."
+ },
+ {
+  "id": "pnj_27",
+  "dossier": "assets/personnages/pnj/nael/pnj_27",
+  "fichier": "pnj_27.glb",
+  "nom": "Agent d'entretien / balayeur",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.79,
+  "triangles": 5493,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (réglage demandé ; taille réelle des images non relue)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 0.957,
+   "h": 1.568,
+   "p": 0.407
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (constaté sur l'aperçu, face visible côté caméra Blender ; non testé en jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Agent d'entretien / balayeur",
+   "genre": "femme",
+   "age_apparent": "~48 ans",
+   "demarche": "régulière, mesurée (proposée, non animée)",
+   "zones": [
+    "downtown",
+    "beach"
+   ]
+  },
+  "remarques": "T-shirt + short (female_casualsuit02) : aucune tenue d'entretien, ni gilet ni gants. Taches de peau sur le t-shirt corrigées (rayon de suppression des faces couvertes)."
+ }
+]

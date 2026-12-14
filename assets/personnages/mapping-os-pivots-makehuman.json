@@ -1,0 +1,250 @@
+{
+ "_doc": "Proposition de Colin (non branchée au jeu, non testée) : correspondance entre les 13 pivots du rig de Paco (+ 2 mains) et les os du squelette MakeHuman réduit à 38 os des 15 GLB de assets/personnages/ (Issue #267). Les 15 modèles ont exactement les mêmes noms d'os ; les positions et rotations ci-dessous sont celles de pieton_00 (les proportions varient d'un personnage à l'autre). Rotations locales en convention glTF [x,y,z,w], positions en mètres dans le repère du fichier (pieds à y = 0, devant +z, gauche du personnage à x +, à vérifier). Les choix de torso (spine03) et d'épaule (upperarm01) sont les miens : à confirmer par Paco. Les axes de rotation de anim.js n'ont pas été analysés.",
+ "modele_de_reference": "pieton_00",
+ "pose_de_repos": {
+  "type": "A-pose",
+  "direction_bras_gauche_epaule_coude": [
+   0.6642,
+   -0.7475,
+   0.0051
+  ],
+  "pente_y": -0.75
+ },
+ "pivots": {
+  "body": {
+   "os": "root",
+   "rotation_locale_repos": [
+    -0.9986,
+    0,
+    0,
+    0.0535
+   ],
+   "position_repos": [
+    0.0002,
+    0.8988,
+    -0.1653
+   ]
+  },
+  "torso": {
+   "os": "spine03",
+   "rotation_locale_repos": [
+    -0.104,
+    0,
+    0,
+    0.9946
+   ],
+   "position_repos": [
+    0.0002,
+    1.047,
+    -0.1213
+   ]
+  },
+  "head": {
+   "os": "head",
+   "rotation_locale_repos": [
+    -0.2673,
+    0,
+    0,
+    0.9636
+   ],
+   "position_repos": [
+    0.0002,
+    1.543,
+    -0.0665
+   ]
+  },
+  "shoulderL": {
+   "os": "upperarm01.L",
+   "rotation_locale_repos": [
+    -0.1262,
+    0.2015,
+    -0.0611,
+    0.9694
+   ],
+   "position_repos": [
+    0.1716,
+    1.3474,
+    -0.0923
+   ]
+  },
+  "elbowL": {
+   "os": "lowerarm01.L",
+   "rotation_locale_repos": [
+    0.2221,
+    -0.0586,
+    -0.2832,
+    0.9312
+   ],
+   "position_repos": [
+    0.3368,
+    1.1614,
+    -0.091
+   ]
+  },
+  "hipL": {
+   "os": "upperleg01.L",
+   "rotation_locale_repos": [
+    -0.6891,
+    -0.7229,
+    -0.038,
+    0.034
+   ],
+   "position_repos": [
+    0.1027,
+    0.8921,
+    -0.1064
+   ]
+  },
+  "kneeL": {
+   "os": "lowerleg01.L",
+   "rotation_locale_repos": [
+    0.0407,
+    0.0211,
+    0.012,
+    0.9989
+   ],
+   "position_repos": [
+    0.1439,
+    0.4885,
+    -0.0732
+   ]
+  },
+  "ankleL": {
+   "os": "foot.L",
+   "rotation_locale_repos": [
+    -0.5362,
+    -0.0112,
+    0.0606,
+    0.8418
+   ],
+   "position_repos": [
+    0.184,
+    0.0719,
+    -0.0928
+   ]
+  },
+  "shoulderR": {
+   "os": "upperarm01.R",
+   "rotation_locale_repos": [
+    -0.1262,
+    -0.2015,
+    0.0611,
+    0.9694
+   ],
+   "position_repos": [
+    -0.1712,
+    1.3474,
+    -0.0923
+   ]
+  },
+  "elbowR": {
+   "os": "lowerarm01.R",
+   "rotation_locale_repos": [
+    0.2221,
+    0.0586,
+    0.2832,
+    0.9312
+   ],
+   "position_repos": [
+    -0.3365,
+    1.1614,
+    -0.091
+   ]
+  },
+  "hipR": {
+   "os": "upperleg01.R",
+   "rotation_locale_repos": [
+    -0.6891,
+    0.7229,
+    0.038,
+    0.034
+   ],
+   "position_repos": [
+    -0.1023,
+    0.8921,
+    -0.1064
+   ]
+  },
+  "kneeR": {
+   "os": "lowerleg01.R",
+   "rotation_locale_repos": [
+    0.0407,
+    -0.0211,
+    -0.012,
+    0.9989
+   ],
+   "position_repos": [
+    -0.1435,
+    0.4885,
+    -0.0732
+   ]
+  },
+  "ankleR": {
+   "os": "foot.R",
+   "rotation_locale_repos": [
+    -0.5362,
+    0.0112,
+    -0.0606,
+    0.8418
+   ],
+   "position_repos": [
+    -0.1837,
+    0.0719,
+    -0.0928
+   ]
+  },
+  "handL": {
+   "os": "wrist.L",
+   "rotation_locale_repos": [
+    0.0086,
+    0.0627,
+    -0.1069,
+    0.9923
+   ],
+   "position_repos": [
+    0.461,
+    1.0371,
+    0.0789
+   ]
+  },
+  "handR": {
+   "os": "wrist.R",
+   "rotation_locale_repos": [
+    0.0086,
+    -0.0627,
+    0.1069,
+    0.9923
+   ],
+   "position_repos": [
+    -0.4606,
+    1.0371,
+    0.0789
+   ]
+  }
+ },
+ "os_ignores_par_les_pivots": [
+  "spine05",
+  "spine04",
+  "spine02",
+  "breast.L",
+  "breast.R",
+  "spine01",
+  "clavicle.L",
+  "shoulder01.L",
+  "upperarm02.L",
+  "lowerarm02.L",
+  "clavicle.R",
+  "shoulder01.R",
+  "upperarm02.R",
+  "lowerarm02.R",
+  "neck01",
+  "neck02",
+  "neck03",
+  "pelvis.L",
+  "upperleg02.L",
+  "lowerleg02.L",
+  "pelvis.R",
+  "upperleg02.R",
+  "lowerleg02.R"
+ ]
+}

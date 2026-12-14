@@ -1,0 +1,26 @@
+[
+  {
+    "asset": "old_building_lowpoly",
+    "x": -322.9,
+    "z": 383.3,
+    "ry": 0,
+    "echelle": 1,
+    "note": "Basse-Ville (modest), parc 6 de Fidel (18,5 × 25,3 m) : remplace le parc. Proposition d'Alain du 2026-12-09 ; 4 faces identiques (mesuré 2026-12-11) : ry sans effet visuel."
+  },
+  {
+    "asset": "old_building_lowpoly",
+    "x": -244.4,
+    "z": 269.6,
+    "ry": 0,
+    "echelle": 1,
+    "note": "Basse-Ville (modest), parc 13 de Fidel (19 × 26 m) : remplace le parc. Proposition du 2026-12-09 ; ry sans effet visuel (4 faces identiques)."
+  },
+  {
+    "asset": "old_building_lowpoly",
+    "x": -357.1,
+    "z": -115.4,
+    "ry": 0,
+    "echelle": 1,
+    "note": "Faubourgs (suburb), parc 1 de Fidel (25,3 × 26 m) : remplace le parc. Proposition du 2026-12-09 ; ry sans effet visuel (4 faces identiques)."
+  }
+]

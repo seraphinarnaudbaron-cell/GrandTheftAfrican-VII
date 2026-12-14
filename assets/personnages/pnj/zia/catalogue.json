@@ -1,0 +1,226 @@
+[
+ {
+  "id": "pnj_11",
+  "dossier": "assets/personnages/pnj/zia/pnj_11",
+  "fichier": "pnj_11.glb",
+  "nom": "PNJ 11 : étudiant",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 3011, genre 1.0, âge ~21 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, textures ≤ 256 px, 38 os)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 0.74,
+  "triangles": 5482,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (demandé ; taille réelle non mesurée)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.086,
+   "h": 1.721,
+   "p": 0.475
+  },
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (même chaîne que Colin ; vérifié sur un rendu Blender de face le 2026-12-13, pas dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "étudiant",
+   "age_apparent": 21,
+   "genre": "homme",
+   "demarche": "décontractée, pas moyen, sac en bandoulière imaginé (non modélisé)",
+   "zones": [
+    "downtown"
+   ],
+   "note": "zones et démarche proposées par Zia, non validées par Hugo"
+  },
+  "apparence": {
+   "genre": 1.0,
+   "age": 0.4107,
+   "poids": 0.45,
+   "muscles": 0.4,
+   "taille": 0.55,
+   "vetements": [
+    "male_casualsuit04.mhclo",
+    "shoes02.mhclo"
+   ],
+   "cheveux": "short02.mhclo",
+   "peau": "young_caucasian_male2.mhmat",
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": -0.125,
+    "hip/hip-scale-horiz-decr|incr": 0.064,
+    "neck/neck-scale-vert-decr|incr": 0.011,
+    "head/head-scale-horiz-decr|incr": 0.194
+   }
+  },
+  "remarques": "T-shirt bleu à logo + jean (male_casualsuit04) ; ressemble à une tenue d'étudiant, rien de spécifique à l'université. Squelette A-pose, AUCUNE animation. Budget : OK (8 000 triangles, 1,5 Mo). Aspect : peau traversant les vêtements corrigée (décalage 0,6 cm) et taches supprimées (normales personnalisées du FBX effacées, maillages lissés) ; rendu Blender Workbench de face, non vérifié dans le jeu."
+ },
+ {
+  "id": "pnj_12",
+  "dossier": "assets/personnages/pnj/zia/pnj_12",
+  "fichier": "pnj_12.glb",
+  "nom": "PNJ 12 : skateur en streetwear",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 3012, genre 1.0, âge ~20 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, textures ≤ 256 px, 38 os)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 0.75,
+  "triangles": 5859,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (demandé ; taille réelle non mesurée)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.03,
+   "h": 1.621,
+   "p": 0.449
+  },
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (même chaîne que Colin ; vérifié sur un rendu Blender de face le 2026-12-13, pas dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "skateur en streetwear",
+   "age_apparent": 20,
+   "genre": "homme",
+   "demarche": "glissante et nonchalante, épaules relâchées (proposition ; aucune animation n'existe)",
+   "zones": [
+    "downtown",
+    "beach"
+   ],
+   "note": "zones et démarche proposées par Zia, non validées par Hugo"
+  },
+  "apparence": {
+   "genre": 1.0,
+   "age": 0.3884,
+   "poids": 0.33,
+   "muscles": 0.35,
+   "taille": 0.5,
+   "vetements": [
+    "male_casualsuit06.mhclo",
+    "shoes05.mhclo"
+   ],
+   "cheveux": "short03.mhclo",
+   "peau": "young_african_male.mhmat",
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": -0.117,
+    "hip/hip-scale-horiz-decr|incr": 0.147,
+    "neck/neck-scale-vert-decr|incr": -0.152,
+    "head/head-scale-horiz-decr|incr": 0.096
+   }
+  },
+  "remarques": "T-shirt gris clair + jean (male_casualsuit06) ; c'est la tenue la plus proche d'un streetwear : ni sweat à capuche ni casquette ni planche dans MakeHuman. Squelette A-pose, AUCUNE animation. Budget : OK (8 000 triangles, 1,5 Mo). Aspect : peau traversant les vêtements corrigée (décalage 0,6 cm) et taches supprimées (normales personnalisées du FBX effacées, maillages lissés) ; rendu Blender Workbench de face, non vérifié dans le jeu."
+ },
+ {
+  "id": "pnj_13",
+  "dossier": "assets/personnages/pnj/zia/pnj_13",
+  "fichier": "pnj_13.glb",
+  "nom": "PNJ 13 : joggeuse",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 3013, genre 0.0, âge ~28 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, textures ≤ 256 px, 38 os)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 0.79,
+  "triangles": 5812,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (demandé ; taille réelle non mesurée)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 0.971,
+   "h": 1.619,
+   "p": 0.413
+  },
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (même chaîne que Colin ; vérifié sur un rendu Blender de face le 2026-12-13, pas dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "joggeuse",
+   "age_apparent": 28,
+   "genre": "femme",
+   "demarche": "course régulière (proposition ; aucune animation n'existe)",
+   "zones": [
+    "downtown",
+    "beach",
+    "countryside"
+   ],
+   "note": "zones et démarche proposées par Zia, non validées par Hugo"
+  },
+  "apparence": {
+   "genre": 0.0,
+   "age": 0.5231,
+   "poids": 0.28,
+   "muscles": 0.5,
+   "taille": 0.5,
+   "vetements": [
+    "female_sportsuit01.mhclo",
+    "shoes06.mhclo"
+   ],
+   "cheveux": "ponytail01.mhclo",
+   "peau": "young_asian_female.mhmat",
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": 0.092,
+    "hip/hip-scale-horiz-decr|incr": 0.16,
+    "neck/neck-scale-vert-decr|incr": 0.104,
+    "head/head-scale-horiz-decr|incr": 0.224
+   }
+  },
+  "remarques": "Brassière-haut court bleu + legging noir (female_sportsuit01) ; tenue de sport, pas de brassard ni de bandeau. Squelette A-pose, AUCUNE animation. Budget : OK (8 000 triangles, 1,5 Mo). Aspect : peau traversant les vêtements corrigée (décalage 0,6 cm) et taches supprimées (normales personnalisées du FBX effacées, maillages lissés) ; rendu Blender Workbench de face, non vérifié dans le jeu."
+ },
+ {
+  "id": "pnj_14",
+  "dossier": "assets/personnages/pnj/zia/pnj_14",
+  "fichier": "pnj_14.glb",
+  "nom": "PNJ 14 : sportive / supportrice de foot",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 3014, genre 0.0, âge ~24 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, textures ≤ 256 px, 38 os)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 0.78,
+  "triangles": 6306,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (demandé ; taille réelle non mesurée)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 0.939,
+   "h": 1.572,
+   "p": 0.382
+  },
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (même chaîne que Colin ; vérifié sur un rendu Blender de face le 2026-12-13, pas dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "sportive / supportrice de foot",
+   "age_apparent": 24,
+   "genre": "femme",
+   "demarche": "énergique, pas rapide (proposition ; aucune animation n'existe)",
+   "zones": [
+    "downtown",
+    "beach"
+   ],
+   "note": "zones et démarche proposées par Zia, non validées par Hugo"
+  },
+  "apparence": {
+   "genre": 0.0,
+   "age": 0.4777,
+   "poids": 0.5,
+   "muscles": 0.45,
+   "taille": 0.45,
+   "vetements": [
+    "female_casualsuit02.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "braid01.mhclo",
+   "peau": "young_african_female.mhmat",
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": -0.195,
+    "hip/hip-scale-horiz-decr|incr": 0.03,
+    "neck/neck-scale-vert-decr|incr": 0.114,
+    "head/head-scale-horiz-decr|incr": -0.188
+   }
+  },
+  "remarques": "T-shirt bleu + short en jean (female_casualsuit02) ; AUCUN maillot ni écharpe de foot dans MakeHuman : à la rigueur « sportive décontractée ». Le côté supportrice n'est pas atteint. Squelette A-pose, AUCUNE animation. Budget : OK (8 000 triangles, 1,5 Mo). Aspect : peau traversant les vêtements corrigée (décalage 0,6 cm) et taches supprimées (normales personnalisées du FBX effacées, maillages lissés) ; rendu Blender Workbench de face, non vérifié dans le jeu."
+ }
+]

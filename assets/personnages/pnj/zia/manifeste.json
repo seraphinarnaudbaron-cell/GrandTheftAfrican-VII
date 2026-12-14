@@ -1,0 +1,107 @@
+{
+ "_doc": "Paramètres de génération des PNJ de Zia (graines 3011 à 3014). Régénérer avec assets/personnages/pnj/zia/genere.sh. Même graine = mêmes paramètres.",
+ "outils": {
+  "makehuman": "makehuman-mcp (mhcore)",
+  "blender": "bpy 5.0.1",
+  "script_generation": "assets/personnages/pnj/zia/genere_zia.py",
+  "script_allegement": "assets/personnages/pnj/zia/optimise_zia.py --ratio 0.15 --max-tex 256 --reduire-os --offset-vetements 0.6 --lisser (copie de l'outil de Colin + options de décalage des vêtements et de lissage des normales)"
+ },
+ "pnj": [
+  {
+   "id": "pnj_11",
+   "n": 11,
+   "role": "étudiant",
+   "age_ans": 21,
+   "genre": 1.0,
+   "poids": 0.45,
+   "muscles": 0.4,
+   "taille": 0.55,
+   "vet": [
+    "male_casualsuit04.mhclo",
+    "shoes02.mhclo"
+   ],
+   "cheveux": "short02.mhclo",
+   "peau": "young_caucasian_male2.mhmat",
+   "graine": 3011,
+   "curseur_age": 0.4107,
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": -0.125,
+    "hip/hip-scale-horiz-decr|incr": 0.064,
+    "neck/neck-scale-vert-decr|incr": 0.011,
+    "head/head-scale-horiz-decr|incr": 0.194
+   }
+  },
+  {
+   "id": "pnj_12",
+   "n": 12,
+   "role": "skateur en streetwear",
+   "age_ans": 20,
+   "genre": 1.0,
+   "poids": 0.33,
+   "muscles": 0.35,
+   "taille": 0.5,
+   "vet": [
+    "male_casualsuit06.mhclo",
+    "shoes05.mhclo"
+   ],
+   "cheveux": "short03.mhclo",
+   "peau": "young_african_male.mhmat",
+   "graine": 3012,
+   "curseur_age": 0.3884,
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": -0.117,
+    "hip/hip-scale-horiz-decr|incr": 0.147,
+    "neck/neck-scale-vert-decr|incr": -0.152,
+    "head/head-scale-horiz-decr|incr": 0.096
+   }
+  },
+  {
+   "id": "pnj_13",
+   "n": 13,
+   "role": "joggeuse",
+   "age_ans": 28,
+   "genre": 0.0,
+   "poids": 0.28,
+   "muscles": 0.5,
+   "taille": 0.5,
+   "vet": [
+    "female_sportsuit01.mhclo",
+    "shoes06.mhclo"
+   ],
+   "cheveux": "ponytail01.mhclo",
+   "peau": "young_asian_female.mhmat",
+   "graine": 3013,
+   "curseur_age": 0.5231,
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": 0.092,
+    "hip/hip-scale-horiz-decr|incr": 0.16,
+    "neck/neck-scale-vert-decr|incr": 0.104,
+    "head/head-scale-horiz-decr|incr": 0.224
+   }
+  },
+  {
+   "id": "pnj_14",
+   "n": 14,
+   "role": "sportive / supportrice de foot",
+   "age_ans": 24,
+   "genre": 0.0,
+   "poids": 0.5,
+   "muscles": 0.45,
+   "taille": 0.45,
+   "vet": [
+    "female_casualsuit02.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "braid01.mhclo",
+   "peau": "young_african_female.mhmat",
+   "graine": 3014,
+   "curseur_age": 0.4777,
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": -0.195,
+    "hip/hip-scale-horiz-decr|incr": 0.03,
+    "neck/neck-scale-vert-decr|incr": 0.114,
+    "head/head-scale-horiz-decr|incr": -0.188
+   }
+  }
+ ]
+}

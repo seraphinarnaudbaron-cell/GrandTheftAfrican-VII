@@ -1,0 +1,10 @@
+{
+ "pnj_19": {"nom": "Noctambule en tenue de soirée", "profil": {"role": "noctambule en tenue de soirée", "age_apparent": "~27 ans", "genre": "femme", "demarche": "assurée, pas rapides", "zones": ["downtown"], "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"},
+  "remarques_tenue": "Pas de robe dans les 20 vêtements MakeHuman : le plus proche est female_elegantsuit01 (chemisier rayé bordeaux + jupe droite verte), avec chaussures noires shoes04. Pas de talons."},
+ "pnj_20": {"nom": "Noctambule en costume", "profil": {"role": "noctambule en costume", "age_apparent": "~32 ans", "genre": "homme", "demarche": "détendue, mains dans les poches (non animé)", "zones": ["downtown"], "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"},
+  "remarques_tenue": "male_elegantsuit01 (costume noir, cravate), chaussures noires shoes04, coiffure short01. Aucune veste de smoking ni noeud papillon disponible."},
+ "pnj_21": {"nom": "Musicien de rue", "profil": {"role": "musicien de rue", "age_apparent": "~35 ans", "genre": "homme", "demarche": "flâneur, lente", "zones": ["downtown"], "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"},
+  "remarques_tenue": "male_casualsuit05 (veste verte sur chemise, jean), chapeau fedora_cocked, bottines shoes03. Aucun instrument de musique n'existe dans MakeHuman : le musicien n'est reconnaissable que par le chapeau et le contexte ; l'instrument serait un accessoire à ajouter par un autre compte."},
+ "pnj_22": {"nom": "Artiste peintre", "profil": {"role": "artiste peintre", "age_apparent": "~40 ans", "genre": "femme", "demarche": "calme, regard en l'air", "zones": ["downtown", "beach"], "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"},
+  "remarques_tenue": "female_casualsuit02 (t-shirt bleu avec logo + short en jean), baskets bleues shoes06, queue-de-cheval ponytail01. Pas de tablier, béret ni matériel de peintre dans MakeHuman : « artiste » repose sur le style décontracté seulement."}
+}

@@ -1,0 +1,89 @@
+# Crédits des modèles 3D publiés (assets du dépôt)
+
+Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/import/files/` sont dans `src/import/files/CREDITS.md`.
+
+- Agent d'entretien / balayeur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
+- Agent de sécurité privé : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
+- Agricultrice : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7002, profil écrit à la main dans profils.json), allégé avec Blender
+- Army soldier Character : CC-BY-4.0 (crédit : joneborden123) : https://sketchfab.com/3d-models/army-soldier-character-cc995450452744ec8f852d8bf5f335d6
+- Artiste peintre : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
+- Baigneuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7003, profil écrit à la main dans profils.json), allégé avec Blender
+- Banc public à lattes : licence non renseignée : création originale (Forma, source.forma)
+- Barrière de chantier : licence non renseignée : création originale (Forma, source.forma)
+- Borne à incendie : licence non renseignée : création originale (Forma, source.forma)
+- Boutique de quartier (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/boutique.forma
+- Boîte aux lettres de rue : licence non renseignée : création originale (Forma, source.forma)
+- Caisse en bois : licence non renseignée : création originale (Forma, source.forma)
+- Chaudière industrielle ancienne (allégée) : licence non renseignée : https://sketchfab.com/3d-models/old-industrial-boiler-82d77b2f4fe346f3b662929d763f1cdc
+- Chauffeur de taxi : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
+- Chicago buildings : immeuble 1 (briques, 6 étages) : CC-BY-4.0 : https://sketchfab.com/3d-models/chicago-buildings-950b3d8a998c41ecb06e6ba85da3e1f6
+- Chicago buildings : immeuble 2 (briques, 6 étages) : CC-BY-4.0 : https://sketchfab.com/3d-models/chicago-buildings-950b3d8a998c41ecb06e6ba85da3e1f6
+- Château d'eau à réservoir (allégé) : licence non renseignée : https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219
+- Chênes : 17 arbres en LOD2 et billboard (allégé) : licence non renseignée : https://sketchfab.com/3d-models/oak-trees-pack-17var-lods-seasons-gameready-a5e4e64f9f1d4089bdcc6170a9333393
+- Cône de signalisation : licence non renseignée : création originale (Forma, source.forma)
+- Desert Mud Concrete House : maison en béton gris, forme 1 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en béton gris, forme 2 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en béton gris, forme 3 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en béton gris, forme 4 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en béton gris, forme 5 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en béton gris, forme 6 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en terre, forme 1 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en terre, forme 2 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en terre, forme 3 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en terre, forme 4 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en terre, forme 5 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- Desert Mud Concrete House : maison en terre, forme 6 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- G36 Semi Automatic germany : CC-BY-4.0 (crédit : RC-3106) : https://sketchfab.com/3d-models/g36-semi-automatic-germany-00a66524a99244b28207c8e41bbff3af
+- Grand arbre feuillu isolé (allégé) : licence non renseignée : https://sketchfab.com/3d-models/tree-gn-40da979cb23f492583ec89c4196cff4e
+- Herbe : disque de touffes et deux petits bouquets (allégé) : licence non renseignée : https://sketchfab.com/3d-models/grass-f2f2bddb2728483a9105c5f5114eb15e
+- Immeuble de brique (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/immeuble_brique.forma
+- Livreur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
+- Maison à pignon (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/maison_pignon.forma
+- Musicien de rue : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
+- Noctambule en costume : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
+- Noctambule en tenue de soirée : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
+- Old Building | Lowpoly (Fridqeir) : CC-BY-4.0 : https://sketchfab.com/3d-models/old-building-lowpoly-1f304c6e56324c19955a18aa79b15b9f
+- Old Concrete Building Pack : immeuble 1 : CC-BY-4.0 : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
+- Old Concrete Building Pack : immeuble 4 : CC-BY-4.0 : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
+- Old Concrete Building Pack : immeuble 5 : CC-BY-4.0 : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
+- PNJ 11 : étudiant : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 3011, genre 1.0, âge ~21 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, textures ≤ 256 px, 38 os)
+- PNJ 12 : skateur en streetwear : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 3012, genre 1.0, âge ~20 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, textures ≤ 256 px, 38 os)
+- PNJ 13 : joggeuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 3013, genre 0.0, âge ~28 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, textures ≤ 256 px, 38 os)
+- PNJ 14 : sportive / supportrice de foot : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 3014, genre 0.0, âge ~24 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, textures ≤ 256 px, 38 os)
+- PNJ 15 : retraité : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 4015, genere.sh de Solal), corps masqué sous les vêtements puis allégé avec Blender ; teinte grise de la texture des cheveux (teinte_cheveux.py)
+- PNJ 16 : grand-mère : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 4016, genere.sh de Solal), corps masqué sous les vêtements puis allégé avec Blender
+- PNJ 17 : mère de famille : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 4017, genere.sh de Solal), corps masqué sous les vêtements puis allégé avec Blender
+- PNJ 18 : père de famille en tenue du dimanche : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 4018, genere.sh de Solal), corps masqué sous les vêtements puis allégé avec Blender
+- Parcmètre : licence non renseignée : création originale (Forma, source.forma)
+- Paysage de forêt de montagne (allégé) : licence non renseignée : https://sketchfab.com/3d-models/the-landscape-is-a-forest-in-the-mountains-27b7e06431f244ef84e28bada7560c98
+- Pile de briques (allégée) : licence non renseignée : https://sketchfab.com/3d-models/stack-of-bricks-game-ready-2k-pbr-1a9092ab6cb243d990fddad116f04825
+- Piéton MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_00), allégé avec Blender
+- Piéton MakeHuman 00, version « loin » : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_00), allégé avec Blender
+- Piéton MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_01), allégé avec Blender
+- Piéton MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_02), allégé avec Blender
+- Piéton MakeHuman 03 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_03), allégé avec Blender
+- Piéton MakeHuman 04 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_04), allégé avec Blender
+- Piéton MakeHuman 05 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_05), allégé avec Blender
+- Piéton MakeHuman 06 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_06), allégé avec Blender
+- Piéton MakeHuman 07 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_07), allégé avec Blender
+- Piéton MakeHuman 08 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_08), allégé avec Blender
+- Piéton MakeHuman 09 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_09), allégé avec Blender
+- Piéton MakeHuman 10 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_10), allégé avec Blender
+- Piéton MakeHuman 11 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_11), allégé avec Blender
+- Poubelle de rue : licence non renseignée : création originale (Forma, source.forma)
+- Poubelle métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/trash-metal-4mb-6c3491c2128d40ae9621cf382b9ab045
+- Poutre ou colonne métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/building-building-beam-metal-column-bfdf517d850842f9a904e2a70d62de5b
+- Protagoniste MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_00), allégé avec Blender
+- Protagoniste MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_01), allégé avec Blender
+- Protagoniste MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_02), allégé avec Blender
+- Pêcheur : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7001, profil écrit à la main dans profils.json), allégé avec Blender
+- Quarry - fictional long-range air-to-air missile : CC-BY-NC-4.0 (crédit : hannes.thurnherr ; usage non commercial) : https://sketchfab.com/3d-models/quarry-fictional-long-range-air-to-air-missile-8f67bdbb994f41859f0ba00e658ae257
+- RPG7 : CC-BY-4.0 (crédit : m7md_3bdh) : https://sketchfab.com/3d-models/rpg7-ba38024def3449eda57261d43ecab7db
+- Rocket Launcher | free 3d : CC-BY-4.0 (crédit : Denis.Cherkasov1) : https://sketchfab.com/3d-models/rocket-launcher-free-3d-61b9e78bcb884450b1fc1380e7f6743a
+- S.W.A.T Operator Cop - Game Ready [ANIMATED] : CC-BY-4.0 (crédit : Sihgames) : https://sketchfab.com/3d-models/swat-operator-cop-game-ready-animated-1b30188ed90449fea1777bb17637f54c
+- Sapins : 9 arbres en LOD2, version de masse et billboard (allégé) : licence non renseignée : https://sketchfab.com/3d-models/realistic-fir-trees-pack-lods-gameready-f58e8b6d733e4b0586e5b7db847b89e7
+- Serveur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
+- Tour de bureaux (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/immeuble_bureaux.forma
+- Vieille porte métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/door--old--metal-12mb-89cce5f241e24ce4b5308deb066d0143
+- Villa avec garage (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/villa.forma
+- Water Tower Water Tanker_14_MB (Mehdi Shahsavan) : non indiquée dans CREDITS.md : https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219

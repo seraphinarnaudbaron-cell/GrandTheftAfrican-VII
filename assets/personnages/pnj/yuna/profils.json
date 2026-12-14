@@ -1,0 +1,14 @@
+{
+ "_doc": "Yuna : conception à la main de pnj_28 à pnj_30. Âge MakeHuman : 0,5 = 25 ans, 1 = 90 ans (interpolation linéaire de 25 à 90 ans : 55 ans = 0,73 ; 45 ans = 0,65 ; 30 ans = 0,54). Les graines (7001 à 7003) ne pilotent que de petites variations du visage et du corps (voir genere.py).",
+ "pnj": [
+  {"id":"pnj_28","n":1,"graine":7001,"nom":"Pêcheur","genre":0.95,"age":0.73,"poids":0.62,"muscles":0.55,"taille":0.52,
+   "vetements":["male_casualsuit06.mhclo","shoes06.mhclo"],"cheveux":"short04.mhclo","peau":"middleage_african_male.mhmat",
+   "profil":{"role":"pêcheur","age_apparent":55,"demarche":"lente, légèrement voûtée (non animée : aucune animation)","zones":["beach","countryside"]}},
+  {"id":"pnj_29","n":2,"graine":7002,"nom":"Agricultrice","genre":0.05,"age":0.65,"poids":0.55,"muscles":0.58,"taille":0.56,
+   "vetements":["male_worksuit01.mhclo","shoes05.mhclo"],"cheveux":"ponytail01.mhclo","peau":"middleage_caucasian_female.mhmat",
+   "profil":{"role":"agricultrice","age_apparent":45,"demarche":"posée, pas régulier (non animée : aucune animation)","zones":["countryside"]}},
+  {"id":"pnj_30","n":3,"graine":7003,"nom":"Baigneuse","genre":0.05,"age":0.54,"poids":0.40,"muscles":0.30,"taille":0.50,
+   "vetements":["female_casualsuit02.mhclo"],"cheveux":"bob02.mhclo","peau":"young_asian_female.mhmat",
+   "profil":{"role":"baigneuse ou touriste en tenue d'été","age_apparent":30,"demarche":"détendue (non animée : aucune animation)","zones":["beach","downtown"]}}
+ ]
+}

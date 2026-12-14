@@ -1,0 +1,99 @@
+[
+ {
+  "id": "pnj_19",
+  "graine": 5019,
+  "role": "noctambule en tenue de soirée",
+  "genre": 0.0,
+  "age": 27,
+  "poids": 0.42,
+  "muscles": 0.4,
+  "taille": 0.55,
+  "habits": [
+   "female_elegantsuit01.mhclo",
+   "shoes04.mhclo"
+  ],
+  "cheveux": "long01.mhclo",
+  "peau": "young_african_female.mhmat",
+  "variation": {
+   "torso/torso-scale-vert-decr|incr": -0.183,
+   "torso/torso-vshape-decr|incr": -0.289,
+   "hip/hip-scale-horiz-decr|incr": -0.027,
+   "neck/neck-scale-vert-decr|incr": -0.071,
+   "head/head-scale-horiz-decr|incr": 0.099,
+   "head/head-scale-vert-decr|incr": 0.118
+  }
+ },
+ {
+  "id": "pnj_20",
+  "graine": 5020,
+  "role": "noctambule en costume",
+  "genre": 1.0,
+  "age": 32,
+  "poids": 0.55,
+  "muscles": 0.5,
+  "taille": 0.5,
+  "habits": [
+   "male_elegantsuit01.mhclo",
+   "shoes04.mhclo"
+  ],
+  "cheveux": "short01.mhclo",
+  "peau": "young_caucasian_male.mhmat",
+  "variation": {
+   "torso/torso-scale-vert-decr|incr": 0.215,
+   "torso/torso-vshape-decr|incr": 0.053,
+   "hip/hip-scale-horiz-decr|incr": 0.04,
+   "neck/neck-scale-vert-decr|incr": 0.106,
+   "head/head-scale-horiz-decr|incr": 0.257,
+   "head/head-scale-vert-decr|incr": 0.198
+  }
+ },
+ {
+  "id": "pnj_21",
+  "graine": 5021,
+  "role": "musicien de rue",
+  "genre": 1.0,
+  "age": 35,
+  "poids": 0.45,
+  "muscles": 0.4,
+  "taille": 0.52,
+  "habits": [
+   "male_casualsuit05.mhclo",
+   "shoes03.mhclo",
+   "fedora_cocked.mhclo"
+  ],
+  "cheveux": "short02.mhclo",
+  "peau": "middleage_asian_male.mhmat",
+  "variation": {
+   "torso/torso-scale-vert-decr|incr": 0.051,
+   "torso/torso-vshape-decr|incr": 0.279,
+   "hip/hip-scale-horiz-decr|incr": -0.101,
+   "neck/neck-scale-vert-decr|incr": 0.194,
+   "head/head-scale-horiz-decr|incr": 0.116,
+   "head/head-scale-vert-decr|incr": 0.298
+  }
+ },
+ {
+  "id": "pnj_22",
+  "graine": 5022,
+  "role": "artiste peintre",
+  "genre": 0.0,
+  "age": 40,
+  "poids": 0.55,
+  "muscles": 0.35,
+  "taille": 0.45,
+  "habits": [
+   "female_casualsuit02.mhclo",
+   "shoes06.mhclo"
+  ],
+  "cheveux": "ponytail01.mhclo",
+  "peau": "middleage_caucasian_female.mhmat",
+  "variation": {
+   "torso/torso-scale-vert-decr|incr": 0.035,
+   "torso/torso-vshape-decr|incr": 0.286,
+   "hip/hip-scale-horiz-decr|incr": -0.092,
+   "neck/neck-scale-vert-decr|incr": 0.102,
+   "head/head-scale-horiz-decr|incr": -0.287,
+   "head/head-scale-vert-decr|incr": 0.029
+  }
+ }
+]

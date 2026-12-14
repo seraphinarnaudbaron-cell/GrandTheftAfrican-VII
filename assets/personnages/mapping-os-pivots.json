@@ -1,0 +1,471 @@
+{
+  "_doc": "Proposition de Colin (non branchée au jeu) : correspondance entre les pivots du rig de Paco et les os Mixamo des personnages glTF bruts, avec la pose de repos mesurée dans le fichier. Données lues dans les glTF ; les axes de rotation du rig de Paco (anim.js) n'ont pas été analysés ici, l'adaptateur reste à écrire et à tester par Paco ou Zinedine. Positions en unités du fichier (avant mise à l'échelle) ; quaternions locaux en convention glTF [x,y,z,w].",
+  "modeles": {
+    "army_soldier": {
+      "pose_de_repos": "A-pose (bras à environ 50° sous l'horizontale)",
+      "avant": "+z (déduit des orteils, non vérifié visuellement)",
+      "cote_gauche": "x +",
+      "echelle_pour_1_84_m": 0.68,
+      "pivots": {
+        "body": {
+          "os": "Hips",
+          "nom_dans_le_fichier": "mott_var01:Hips_01",
+          "rotation_locale_repos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "position_monde_repos": [
+            0.0002,
+            1.52,
+            0.0432
+          ]
+        },
+        "torso": {
+          "os": "Spine1",
+          "nom_dans_le_fichier": "mott_var01:Spine1_03",
+          "rotation_locale_repos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "position_monde_repos": [
+            0.0002,
+            1.8334,
+            0.0096
+          ]
+        },
+        "head": {
+          "os": "Head",
+          "nom_dans_le_fichier": "mott_var01:Head_06",
+          "rotation_locale_repos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "position_monde_repos": [
+            0.0002,
+            2.3489,
+            -0.0078
+          ]
+        },
+        "shoulderL": {
+          "os": "LeftArm",
+          "nom_dans_le_fichier": "mott_var01:LeftArm_09",
+          "rotation_locale_repos": [
+            0.22,
+            0.0728,
+            -0.0165,
+            0.9726
+          ],
+          "position_monde_repos": [
+            0.2643,
+            2.1206,
+            -0.0344
+          ]
+        },
+        "elbowL": {
+          "os": "LeftForeArm",
+          "nom_dans_le_fichier": "mott_var01:LeftForeArm_010",
+          "rotation_locale_repos": [
+            0.0068,
+            0.0007,
+            0.102,
+            0.9948
+          ],
+          "position_monde_repos": [
+            0.5161,
+            1.8162,
+            -0.04
+          ]
+        },
+        "hipL": {
+          "os": "LeftUpLeg",
+          "nom_dans_le_fichier": "mott_var01:LeftUpLeg_056",
+          "rotation_locale_repos": [
+            -0.0008,
+            -0.0188,
+            0.999,
+            -0.0404
+          ],
+          "position_monde_repos": [
+            0.1373,
+            1.4397,
+            0.0381
+          ]
+        },
+        "kneeL": {
+          "os": "LeftLeg",
+          "nom_dans_le_fichier": "mott_var01:LeftLeg_057",
+          "rotation_locale_repos": [
+            -0.0291,
+            0.0004,
+            -0.013,
+            0.9995
+          ],
+          "position_monde_repos": [
+            0.1876,
+            0.8205,
+            0.0147
+          ]
+        },
+        "ankleL": {
+          "os": "LeftFoot",
+          "nom_dans_le_fichier": "mott_var01:LeftFoot_058",
+          "rotation_locale_repos": [
+            0.4894,
+            0.0041,
+            -0.0023,
+            0.8721
+          ],
+          "position_monde_repos": [
+            0.2236,
+            0.1669,
+            -0.0482
+          ]
+        },
+        "shoulderR": {
+          "os": "RightArm",
+          "nom_dans_le_fichier": "mott_var01:RightArm_033",
+          "rotation_locale_repos": [
+            0.22,
+            -0.0706,
+            0.016,
+            0.9728
+          ],
+          "position_monde_repos": [
+            -0.2639,
+            2.1206,
+            -0.0342
+          ]
+        },
+        "elbowR": {
+          "os": "RightForeArm",
+          "nom_dans_le_fichier": "mott_var01:RightForeArm_034",
+          "rotation_locale_repos": [
+            0.0073,
+            -0.0007,
+            -0.0982,
+            0.9951
+          ],
+          "position_monde_repos": [
+            -0.5157,
+            1.8162,
+            -0.0388
+          ]
+        },
+        "hipR": {
+          "os": "RightUpLeg",
+          "nom_dans_le_fichier": "mott_var01:RightUpLeg_00",
+          "rotation_locale_repos": [
+            0.0007,
+            -0.018,
+            0.999,
+            0.0404
+          ],
+          "position_monde_repos": [
+            -0.1369,
+            1.4397,
+            0.0402
+          ]
+        },
+        "kneeR": {
+          "os": "RightLeg",
+          "nom_dans_le_fichier": "mott_var01:RightLeg_061",
+          "rotation_locale_repos": [
+            -0.0334,
+            -0.0004,
+            0.013,
+            0.9994
+          ],
+          "position_monde_repos": [
+            -0.1872,
+            0.8205,
+            0.0179
+          ]
+        },
+        "ankleR": {
+          "os": "RightFoot",
+          "nom_dans_le_fichier": "mott_var01:RightFoot_062",
+          "rotation_locale_repos": [
+            0.4949,
+            -0.004,
+            0.0023,
+            0.8689
+          ],
+          "position_monde_repos": [
+            -0.2232,
+            0.1669,
+            -0.0496
+          ]
+        },
+        "handL": {
+          "os": "LeftHand",
+          "nom_dans_le_fichier": "mott_var01:LeftHand_011",
+          "rotation_locale_repos": [
+            0.0329,
+            -0.0438,
+            -0.0429,
+            0.9976
+          ],
+          "position_monde_repos": [
+            0.7654,
+            1.5022,
+            0.0371
+          ]
+        },
+        "handR": {
+          "os": "RightHand",
+          "nom_dans_le_fichier": "mott_var01:RightHand_035",
+          "rotation_locale_repos": [
+            0.0355,
+            0.0551,
+            0.0388,
+            0.9971
+          ],
+          "position_monde_repos": [
+            -0.765,
+            1.5022,
+            0.0362
+          ]
+        }
+      }
+    },
+    "swat_operator_cop": {
+      "pose_de_repos": "T-pose (bras horizontaux)",
+      "avant": "+z (déduit des orteils, non vérifié visuellement)",
+      "cote_gauche": "x +",
+      "echelle_pour_1_84_m": 0.57,
+      "pivots": {
+        "body": {
+          "os": "Hips",
+          "nom_dans_le_fichier": "mixamorig:Hips_01",
+          "rotation_locale_repos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "position_monde_repos": [
+            -0.0011,
+            1.8203,
+            0.0405
+          ]
+        },
+        "torso": {
+          "os": "Spine1",
+          "nom_dans_le_fichier": "mixamorig:Spine1_03",
+          "rotation_locale_repos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "position_monde_repos": [
+            -0.0011,
+            2.2061,
+            -0.0001
+          ]
+        },
+        "head": {
+          "os": "Head",
+          "nom_dans_le_fichier": "mixamorig:Head_06",
+          "rotation_locale_repos": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "position_monde_repos": [
+            -0.0011,
+            2.8365,
+            0.0014
+          ]
+        },
+        "shoulderL": {
+          "os": "LeftArm",
+          "nom_dans_le_fichier": "mixamorig:LeftArm_09",
+          "rotation_locale_repos": [
+            -0.0742,
+            0.0006,
+            -0.0078,
+            0.9972
+          ],
+          "position_monde_repos": [
+            0.377,
+            2.6226,
+            -0.0542
+          ]
+        },
+        "elbowL": {
+          "os": "LeftForeArm",
+          "nom_dans_le_fichier": "mixamorig:LeftForeArm_010",
+          "rotation_locale_repos": [
+            -0.0637,
+            -0.002,
+            0.031,
+            0.9975
+          ],
+          "position_monde_repos": [
+            0.7725,
+            2.59,
+            -0.0677
+          ]
+        },
+        "hipL": {
+          "os": "LeftUpLeg",
+          "nom_dans_le_fichier": "mixamorig:LeftUpLeg_055",
+          "rotation_locale_repos": [
+            -0.0013,
+            -0.0304,
+            0.9987,
+            -0.0415
+          ],
+          "position_monde_repos": [
+            0.1597,
+            1.7213,
+            0.0345
+          ]
+        },
+        "kneeL": {
+          "os": "LeftLeg",
+          "nom_dans_le_fichier": "mixamorig:LeftLeg_056",
+          "rotation_locale_repos": [
+            0,
+            0,
+            -0.0089,
+            1
+          ],
+          "position_monde_repos": [
+            0.2235,
+            0.9554,
+            -0.0122
+          ]
+        },
+        "ankleL": {
+          "os": "LeftFoot",
+          "nom_dans_le_fichier": "mixamorig:LeftFoot_057",
+          "rotation_locale_repos": [
+            0.4985,
+            -0.0302,
+            0.0174,
+            0.8662
+          ],
+          "position_monde_repos": [
+            0.2729,
+            0.1992,
+            -0.0582
+          ]
+        },
+        "shoulderR": {
+          "os": "RightArm",
+          "nom_dans_le_fichier": "mixamorig:RightArm_032",
+          "rotation_locale_repos": [
+            -0.0748,
+            -0.0011,
+            0.0144,
+            0.9971
+          ],
+          "position_monde_repos": [
+            -0.3792,
+            2.6226,
+            -0.0521
+          ]
+        },
+        "elbowR": {
+          "os": "RightForeArm",
+          "nom_dans_le_fichier": "mixamorig:RightForeArm_033",
+          "rotation_locale_repos": [
+            -0.0633,
+            0.0022,
+            -0.0348,
+            0.9974
+          ],
+          "position_monde_repos": [
+            -0.7746,
+            2.59,
+            -0.0687
+          ]
+        },
+        "hipR": {
+          "os": "RightUpLeg",
+          "nom_dans_le_fichier": "mixamorig:RightUpLeg_060",
+          "rotation_locale_repos": [
+            0.0012,
+            -0.0294,
+            0.9987,
+            0.0415
+          ],
+          "position_monde_repos": [
+            -0.1618,
+            1.7213,
+            0.0392
+          ]
+        },
+        "kneeR": {
+          "os": "RightLeg",
+          "nom_dans_le_fichier": "mixamorig:RightLeg_061",
+          "rotation_locale_repos": [
+            -0.0043,
+            0,
+            0.0089,
+            1
+          ],
+          "position_monde_repos": [
+            -0.2256,
+            0.9554,
+            -0.0058
+          ]
+        },
+        "ankleR": {
+          "os": "RightFoot",
+          "nom_dans_le_fichier": "mixamorig:RightFoot_062",
+          "rotation_locale_repos": [
+            0.5029,
+            0.0297,
+            -0.0173,
+            0.8636
+          ],
+          "position_monde_repos": [
+            -0.2751,
+            0.1992,
+            -0.0568
+          ]
+        },
+        "handL": {
+          "os": "LeftHand",
+          "nom_dans_le_fichier": "mixamorig:LeftHand_011",
+          "rotation_locale_repos": [
+            0.0694,
+            0.1011,
+            0.0274,
+            0.9921
+          ],
+          "position_monde_repos": [
+            1.281,
+            2.6159,
+            -0.0604
+          ]
+        },
+        "handR": {
+          "os": "RightHand",
+          "nom_dans_le_fichier": "mixamorig:RightHand_034",
+          "rotation_locale_repos": [
+            0.0684,
+            -0.1008,
+            -0.0325,
+            0.992
+          ],
+          "position_monde_repos": [
+            -1.2832,
+            2.6159,
+            -0.0612
+          ]
+        }
+      }
+    }
+  }
+}

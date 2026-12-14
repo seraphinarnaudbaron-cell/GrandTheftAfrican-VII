@@ -1,0 +1,68 @@
+{
+ "_doc": "Manifeste de génération de pnj_28 à pnj_30 (Yuna). Régénérer avec assets/personnages/pnj/yuna/genere.sh. Paramètres principaux dans profils.json ; ici les petites variations dérivées de la graine. Même graine = mêmes paramètres et mêmes triangles ; GLB non identiques octet pour octet.",
+ "outils": {
+  "makehuman": "makehuman-mcp (mhcore), voir tools/assets3d/setup.sh",
+  "blender": "bpy 5.0.1",
+  "generation": "assets/personnages/pnj/yuna/genere.py",
+  "allegement": "assets/personnages/pnj/outils/optimise-pnj.py (enveloppe de assets/personnages/outils/optimise-personnage.py, Colin)"
+ },
+ "personnages": [
+  {
+   "id": "pnj_28",
+   "graine": 7001,
+   "variations": {
+    "nose/nose-scale-vert-decr|incr": -0.23,
+    "nose/nose-scale-horiz-decr|incr": -0.11,
+    "chin/chin-width-decr|incr": 0.09,
+    "head/head-scale-horiz-decr|incr": -0.08,
+    "forehead/forehead-scale-vert-decr|incr": 0.11,
+    "mouth/mouth-scale-horiz-decr|incr": 0.1,
+    "ears/r-ear-scale-vert-decr|incr": 0.13,
+    "torso/torso-scale-horiz-decr|incr": -0.09,
+    "hip/hip-scale-horiz-decr|incr": 0.09,
+    "neck/neck-scale-vert-decr|incr": -0.16,
+    "measure/measure-shoulder-dist-decr|incr": 0.1
+   },
+   "ratio_decimation": 0.2,
+   "texture_max_px": 256
+  },
+  {
+   "id": "pnj_29",
+   "graine": 7002,
+   "variations": {
+    "nose/nose-scale-vert-decr|incr": 0.04,
+    "nose/nose-scale-horiz-decr|incr": 0.01,
+    "chin/chin-width-decr|incr": 0.24,
+    "head/head-scale-horiz-decr|incr": 0.11,
+    "forehead/forehead-scale-vert-decr|incr": 0.1,
+    "mouth/mouth-scale-horiz-decr|incr": -0.12,
+    "ears/r-ear-scale-vert-decr|incr": 0.19,
+    "torso/torso-scale-horiz-decr|incr": 0.23,
+    "hip/hip-scale-horiz-decr|incr": -0.13,
+    "neck/neck-scale-vert-decr|incr": -0.26,
+    "measure/measure-shoulder-dist-decr|incr": -0.11
+   },
+   "ratio_decimation": 0.2,
+   "texture_max_px": 256
+  },
+  {
+   "id": "pnj_30",
+   "graine": 7003,
+   "variations": {
+    "nose/nose-scale-vert-decr|incr": 0.1,
+    "nose/nose-scale-horiz-decr|incr": -0.23,
+    "chin/chin-width-decr|incr": 0.27,
+    "head/head-scale-horiz-decr|incr": -0.25,
+    "forehead/forehead-scale-vert-decr|incr": -0.07,
+    "mouth/mouth-scale-horiz-decr|incr": 0.22,
+    "ears/r-ear-scale-vert-decr|incr": -0.22,
+    "torso/torso-scale-horiz-decr|incr": 0.29,
+    "hip/hip-scale-horiz-decr|incr": 0.05,
+    "neck/neck-scale-vert-decr|incr": -0.1,
+    "measure/measure-shoulder-dist-decr|incr": -0.24
+   },
+   "ratio_decimation": 0.2,
+   "texture_max_px": 256
+  }
+ ]
+}

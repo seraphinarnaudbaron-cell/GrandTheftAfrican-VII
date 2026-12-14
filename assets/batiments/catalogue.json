@@ -1,1 +1,1694 @@
-{"assets":[]}
+[
+  {
+    "id": "abandoned_building",
+    "dossier": "src/import/files/decor/abandoned-building",
+    "fichier": "scene.gltf",
+    "nom": "Abandoned building (Metazeon)",
+    "type": "bâtiment",
+    "source": "https://sketchfab.com/3d-models/abandoned-building-9a12591f5ac44fa3a346a8e4d4511028",
+    "licence": "CC-BY-4.0",
+    "poids_mo": 71.2,
+    "triangles": 979696,
+    "maillages": 11,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 284.32,
+      "h": 76.35,
+      "p": 207.68
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = 0.39 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 71.2 Mo > 2 Mo (décision 0014)",
+      "979696 triangles > 8000 (plafond proche de Boris)"
+    ],
+    "remarques": "Un seul matériau et une seule texture : probablement un scan. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "barn_braly",
+    "dossier": "src/import/files/decor/barn-braly",
+    "fichier": "scene.gltf",
+    "nom": "Braly Property - Barn (BCPOS_ORG)",
+    "type": "grange",
+    "source": "https://sketchfab.com/3d-models/braly-property-barn-6c6067ab4aff4f50bf993bdbfa32457e",
+    "licence": "CC-BY-4.0",
+    "poids_mo": 49.8,
+    "triangles": 528250,
+    "maillages": 8,
+    "materiaux": 4,
+    "textures": 4,
+    "taille_m": {
+      "l": 35.22,
+      "h": 9.97,
+      "p": 28.41
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = -3.01 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 49.8 Mo > 2 Mo (décision 0014)",
+      "528250 triangles > 8000 (plafond proche de Boris)"
+    ],
+    "remarques": "Plausible pour une grange (35 × 10 × 28 m) ; le sol est à y = -3 m. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "building_06",
+    "dossier": "src/import/files/decor/building-06",
+    "fichier": "scene.gltf",
+    "nom": "Building 06 (Shalmon)",
+    "type": "immeuble",
+    "source": "https://sketchfab.com/3d-models/building-06-162a09fdfe7a4accb69bedb04b633e7f",
+    "licence": "CC-BY-4.0",
+    "poids_mo": 11.8,
+    "triangles": 197650,
+    "maillages": 6,
+    "materiaux": 2,
+    "textures": 1,
+    "taille_m": {
+      "l": 1.1,
+      "h": 3,
+      "p": 1.1
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = -0.5 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 11.8 Mo > 2 Mo (décision 0014)",
+      "197650 triangles > 8000 (plafond proche de Boris)"
+    ],
+    "remarques": "Échelle fausse : 1,1 × 3 × 1,1 m pour près de 200 000 triangles. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "chicago_buildings",
+    "dossier": "src/import/files/decor/chicago-buildings",
+    "fichier": "scene.gltf",
+    "nom": "Chicago buildings (99.Miles)",
+    "type": "groupe d'immeubles",
+    "source": "https://sketchfab.com/3d-models/chicago-buildings-950b3d8a998c41ecb06e6ba85da3e1f6",
+    "licence": "CC-BY-4.0",
+    "poids_mo": 4.1,
+    "triangles": 2270,
+    "maillages": 2,
+    "materiaux": 2,
+    "textures": 4,
+    "taille_m": {
+      "l": 176.09,
+      "h": 95.73,
+      "p": 113.28
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = -6.81 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 4.1 Mo > 2 Mo (décision 0014)"
+    ],
+    "remarques": "Seulement 2 270 triangles : léger. Ensemble de 176 × 96 × 113 m, à vérifier (un ou plusieurs immeubles ?). Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu). Découpé en : chicago_immeuble_1, chicago_immeuble_2 (versions allégées rangées dans assets/batiments/).",
+    "allege_en": [
+      "chicago_immeuble_1",
+      "chicago_immeuble_2"
+    ],
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "city_buildings_hongkong",
+    "dossier": "src/import/files/decor/city-buildings-hongkong",
+    "fichier": "scene.gltf",
+    "nom": "Full Gameready City Buildings IV [HongKong] (abhayexe)",
+    "type": "pack de bâtiments",
+    "source": "https://sketchfab.com/3d-models/full-gameready-city-buildings-iv-hongkong-31c1ede1fcbd49c7af85825905446ec5",
+    "licence": "non indiquée dans CREDITS.md",
+    "poids_mo": 83.6,
+    "triangles": 368217,
+    "maillages": 488,
+    "materiaux": 52,
+    "textures": 49,
+    "taille_m": {
+      "l": 32.06,
+      "h": 4,
+      "p": 13.68
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = -0.03 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 83.6 Mo > 2 Mo (décision 0014)",
+      "368217 triangles > 8000 (plafond proche de Boris)",
+      "52 matériaux > 6",
+      "49 textures > 4"
+    ],
+    "remarques": "Pack de 488 maillages et 52 matériaux : à découper en bâtiments individuels. La boîte mesurée (32 × 4 × 14 m) ne représente probablement pas le pack entier : nœuds à vérifier. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "de_chateau_cs_1_6",
+    "dossier": "src/import/files/decor/de-chateau-cs-1-6",
+    "fichier": "scene.gltf",
+    "nom": "De_chateau Cs 1.6 Port (voeni20ka)",
+    "type": "décor de port et château",
+    "source": "https://sketchfab.com/3d-models/de-chateau-cs-16-port-97d11db506f94b9e9e8f40700f7fea2d",
+    "licence": "CC-BY-NC-4.0",
+    "poids_mo": 6.1,
+    "triangles": 28760,
+    "maillages": 96,
+    "materiaux": 96,
+    "textures": 106,
+    "taille_m": {
+      "l": 79.25,
+      "h": 14.78,
+      "p": 85.8
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = -3.35 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 6.1 Mo > 2 Mo (décision 0014)",
+      "28760 triangles > 8000 (plafond proche de Boris)",
+      "96 matériaux > 6",
+      "106 textures > 4"
+    ],
+    "remarques": "Titre indiquant une carte de jeu (Counter-Strike 1.6) : le propriétaire dit que les licences ne comptent pas, mais la règle « aucun asset du vrai GTA V » est respectée. 109 fichiers, 96 maillages. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "desert_mud_concrete_house",
+    "dossier": "src/import/files/decor/desert-mud-concrete-house",
+    "fichier": "scene.gltf",
+    "nom": "Desert Mud Concrete House Lowpoly (00amza)",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "poids_mo": 9.2,
+    "triangles": 7508,
+    "maillages": 12,
+    "materiaux": 2,
+    "textures": 2,
+    "taille_m": {
+      "l": 42.58,
+      "h": 18.38,
+      "p": 19.73
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = 0 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 9.2 Mo > 2 Mo (décision 0014)"
+    ],
+    "remarques": "Léger (7 500 triangles), base à y = 0. Emprise de 43 × 20 m : grande pour une maison, peut-être un enclos. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu). Découpé en : concrete_house_001, desert_house_001, concrete_house_002, desert_house_002, concrete_house_003, desert_house_003, concrete_house_004, desert_house_004, concrete_house_005, desert_house_005, concrete_house_006, desert_house_006 (versions allégées rangées dans assets/batiments/).",
+    "allege_en": [
+      "concrete_house_001",
+      "desert_house_001",
+      "concrete_house_002",
+      "desert_house_002",
+      "concrete_house_003",
+      "desert_house_003",
+      "concrete_house_004",
+      "desert_house_004",
+      "concrete_house_005",
+      "desert_house_005",
+      "concrete_house_006",
+      "desert_house_006"
+    ],
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "factory_industrial_installation",
+    "dossier": "src/import/files/decor/factory-industrial-installation",
+    "fichier": "scene.gltf",
+    "nom": "Factory, industrial installation (Metazeon)",
+    "type": "usine",
+    "source": "https://sketchfab.com/3d-models/factory-industrial-installation-75d740943eee423c859e043a047ecfae",
+    "licence": "CC-BY-4.0",
+    "poids_mo": 81.7,
+    "triangles": 977523,
+    "maillages": 14,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 388.63,
+      "h": 125.87,
+      "p": 380.44
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = 0.87 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 81.7 Mo > 2 Mo (décision 0014)",
+      "977523 triangles > 8000 (plafond proche de Boris)"
+    ],
+    "remarques": "Échelle fausse : 389 × 126 × 380 m. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "futuristic_building",
+    "dossier": "src/import/files/decor/futuristic-building",
+    "fichier": "scene.gltf",
+    "nom": "Futuristic Building (3DHaupt)",
+    "type": "immeuble",
+    "source": "https://sketchfab.com/3d-models/futuristic-building-e73f9bb9981d469c8a8ccdc1f168faad",
+    "licence": "CC-BY-NC-4.0",
+    "poids_mo": 18.3,
+    "triangles": 28048,
+    "maillages": 65,
+    "materiaux": 15,
+    "textures": 12,
+    "taille_m": {
+      "l": 33,
+      "h": 35.96,
+      "p": 22.62
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = -1.33 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 18.3 Mo > 2 Mo (décision 0014)",
+      "28048 triangles > 8000 (plafond proche de Boris)",
+      "15 matériaux > 6",
+      "12 textures > 4"
+    ],
+    "remarques": "Dimensions plausibles (33 × 36 × 23 m, environ 12 étages) ; style futuriste, à valider avec D5 (Urus, Walter). Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "headquarters_office_building",
+    "dossier": "src/import/files/decor/headquarters-office-building",
+    "fichier": "scene.gltf",
+    "nom": "Headquarters building, office building (Metazeon)",
+    "type": "immeuble de bureaux",
+    "source": "https://sketchfab.com/3d-models/headquarters-building-office-building-0f1e967a360347f2a9e4849c3e592211",
+    "licence": "CC-BY-4.0",
+    "poids_mo": 76.1,
+    "triangles": 991799,
+    "maillages": 16,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 380.04,
+      "h": 87.12,
+      "p": 603.65
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = 0.09 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 76.1 Mo > 2 Mo (décision 0014)",
+      "991799 triangles > 8000 (plafond proche de Boris)"
+    ],
+    "remarques": "Échelle fausse : 380 × 87 × 604 m. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "old_building_lowpoly",
+    "dossier": "assets/batiments/old_building_lowpoly",
+    "fichier": "scene.glb",
+    "nom": "Old Building | Lowpoly (Fridqeir)",
+    "type": "immeuble ancien",
+    "source": "https://sketchfab.com/3d-models/old-building-lowpoly-1f304c6e56324c19955a18aa79b15b9f",
+    "licence": "CC-BY-4.0",
+    "poids_mo": 0.16,
+    "triangles": 2872,
+    "maillages": 2,
+    "materiaux": 2,
+    "textures": 1,
+    "taille_m": {
+      "l": 9.04,
+      "h": 9.01,
+      "p": 9.04
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "4 faces identiques",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Le seul qui tienne dans le budget de 2 Mo : 2 872 triangles, 9 × 9 × 9 m (environ 3 étages), base à y = 0. Géométrie inchangée (2 872 triangles), seulement recompressé. Recentré au pied avec outils/recentre.mjs le 2026-12-11 (la boîte du fichier d'origine n'était pas centrée). Façade lue sur 4 vues axiales : même façade (vitrine à barreaux, porte, rideau métallique, graffitis) sur les 4 côtés : `ry` sans effet visuel ; recoupe la mesure d'Aristide (claude/reports/aristide/mesure-avant-old-building-lowpoly.md). Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "brut": {
+      "dossier": "src/import/files/decor/old-building-lowpoly",
+      "fichier": "scene.gltf",
+      "poids_mo": 1,
+      "triangles": 2872,
+      "materiaux": 2,
+      "textures": 1,
+      "taille_m": {
+        "l": 9.04,
+        "h": 9.01,
+        "p": 9.04
+      },
+      "en_depot": false,
+      "branche": "origin/zinédine"
+    },
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 2872
+      },
+      "moyen": {
+        "fichier": "scene_moyen.glb",
+        "triangles": 798,
+        "poids_mo": 0.039,
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 9.04,
+          "h": 9.01,
+          "p": 9.04
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "old_concrete_building_pack",
+    "dossier": "src/import/files/decor/old-concrete-building-pack",
+    "fichier": "scene.gltf",
+    "nom": "Old Concrete Building Pack | Lowpoly (Frid.blend)",
+    "type": "pack d'immeubles",
+    "source": "https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a",
+    "licence": "CC-BY-4.0",
+    "poids_mo": 6,
+    "triangles": 37234,
+    "maillages": 9,
+    "materiaux": 7,
+    "textures": 7,
+    "taille_m": {
+      "l": 25.6,
+      "h": 6.74,
+      "p": 8.75
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = 0 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 6 Mo > 2 Mo (décision 0014)",
+      "37234 triangles > 8000 (plafond proche de Boris)",
+      "7 matériaux > 6",
+      "7 textures > 4"
+    ],
+    "remarques": "7 maillages, base à y = 0. À découper en bâtiments individuels. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu). Découpé en : old_concrete_building_1, old_concrete_building_4, old_concrete_building_5 (versions allégées rangées dans assets/batiments/).",
+    "allege_en": [
+      "old_concrete_building_1",
+      "old_concrete_building_4",
+      "old_concrete_building_5"
+    ],
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "old_factory_free",
+    "dossier": "src/import/files/decor/old-factory-free",
+    "fichier": "scene.gltf",
+    "nom": "old factory FREE (dasy444)",
+    "type": "usine",
+    "source": "https://sketchfab.com/3d-models/old-factory-free-9d0acdbe78944c098689c0d34853e57b",
+    "licence": "non indiquée dans CREDITS.md",
+    "poids_mo": 10.9,
+    "triangles": 113697,
+    "maillages": 48,
+    "materiaux": 11,
+    "textures": 11,
+    "taille_m": {
+      "l": 20.7,
+      "h": 8.97,
+      "p": 32.62
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = -2.21 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 10.9 Mo > 2 Mo (décision 0014)",
+      "113697 triangles > 8000 (plafond proche de Boris)",
+      "11 matériaux > 6",
+      "11 textures > 4"
+    ],
+    "remarques": "Dimensions plausibles (21 × 9 × 33 m) mais 113 000 triangles. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "procedural_city_3",
+    "dossier": "src/import/files/decor/procedural-city-3",
+    "fichier": "scene.gltf",
+    "nom": "Procedural City 3 (abhayexe)",
+    "type": "pack de ville",
+    "source": "https://sketchfab.com/3d-models/procedural-city-3-56002f4a388745388911a45cf677a7a2",
+    "licence": "non indiquée dans CREDITS.md",
+    "poids_mo": 89.4,
+    "triangles": 278231,
+    "maillages": 41,
+    "materiaux": 37,
+    "textures": 49,
+    "taille_m": {
+      "l": 154.44,
+      "h": 36.92,
+      "p": 164.78
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = -0.1 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 89.4 Mo > 2 Mo (décision 0014)",
+      "278231 triangles > 8000 (plafond proche de Boris)",
+      "37 matériaux > 6",
+      "49 textures > 4"
+    ],
+    "remarques": "Ville procédurale d'environ 154 × 165 m, 278 000 triangles : bloc entier, pas un bâtiment. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "sellers_mansion",
+    "dossier": "src/import/files/decor/sellers-mansion",
+    "fichier": "scene.gltf",
+    "nom": "Sellers Mansion (Katie Wolfe)",
+    "type": "manoir",
+    "source": "https://sketchfab.com/3d-models/sellers-mansion-4aad9d86ec5e484c949e931b67a4243f",
+    "licence": "CC-BY-4.0",
+    "poids_mo": 125.2,
+    "triangles": 1000643,
+    "maillages": 27,
+    "materiaux": 2,
+    "textures": 2,
+    "taille_m": {
+      "l": 45.1,
+      "h": 17.42,
+      "p": 34.29
+    },
+    "origine": "non vérifiée ; base de la boîte englobante à y = 1.65 (unités du glTF)",
+    "avant": "non mesuré",
+    "etat": "recu",
+    "alertes": [
+      "poids 125.2 Mo > 2 Mo (décision 0014)",
+      "1000643 triangles > 8000 (plafond proche de Boris)"
+    ],
+    "remarques": "Dimensions plausibles (45 × 17 × 34 m) mais 1 million de triangles et 125 Mo. Dimensions = boîte englobante brute en unités du glTF, supposées en mètres, non corrigées ; mesure sur le JSON seul (le .bin n'est pas lu).",
+    "en_depot": false,
+    "branche": "origin/zinédine"
+  },
+  {
+    "id": "water_tower_tanker",
+    "dossier": "assets/batiments/water_tower_tanker",
+    "fichier": "scene.glb",
+    "nom": "Water Tower Water Tanker_14_MB (Mehdi Shahsavan)",
+    "type": "château d'eau",
+    "source": "https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219",
+    "licence": "non indiquée dans CREDITS.md",
+    "poids_mo": 0.93,
+    "triangles": 6897,
+    "maillages": 2,
+    "materiaux": 2,
+    "textures": 6,
+    "taille_m": {
+      "l": 17.19,
+      "h": 37.55,
+      "p": 18.02
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "4 faces identiques",
+    "etat": "mesure",
+    "alertes": [
+      "6 textures > 4",
+      "mémoire de textures 31.9 Mo > 12 Mo (budget de l'adaptateur, src/import/adapters.js)"
+    ],
+    "remarques": "12 500 triangles ; 17 × 38 × 18 m, hauteur à vérifier. Allégé à une cible de 7 000 triangles. Recentré au pied avec outils/recentre.mjs le 2026-12-11 (la boîte du fichier d'origine n'était pas centrée). Façade lue sur 4 vues axiales : quatre vues axiales identiques (symétrie de révolution probable) : `ry` sans effet visuel. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "brut": {
+      "dossier": "src/import/files/decor/water-tower-tanker",
+      "fichier": "scene.gltf",
+      "poids_mo": 11.5,
+      "triangles": 12482,
+      "materiaux": 2,
+      "textures": 6,
+      "taille_m": {
+        "l": 17.19,
+        "h": 37.56,
+        "p": 18.02
+      },
+      "en_depot": false,
+      "branche": "origin/zinédine"
+    },
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 6897
+      },
+      "moyen": null,
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 17.19,
+          "h": 37.55,
+          "p": 18.02
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 31.9
+  },
+  {
+    "id": "old_concrete_building_1",
+    "dossier": "assets/batiments/old_concrete_building_1",
+    "fichier": "scene.glb",
+    "nom": "Old Concrete Building Pack : immeuble 1",
+    "type": "immeuble",
+    "source": "https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a",
+    "licence": "CC-BY-4.0",
+    "derive_de": "old_concrete_building_pack",
+    "poids_mo": 0.49,
+    "triangles": 7875,
+    "maillages": 3,
+    "materiaux": 3,
+    "textures": 3,
+    "taille_m": {
+      "l": 8.44,
+      "h": 6.74,
+      "p": 8.43
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Découpé du pack (outils/decoupe-pack.mjs), recentré au pied, allégé à une cible de 7 000 triangles. Façade lue sur 4 vues axiales : porte du rez-de-chaussée côté +z ; les trois autres côtés sont identiques entre eux et sans porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 7875
+      },
+      "moyen": null,
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 8.44,
+          "h": 6.74,
+          "p": 8.43
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 8
+  },
+  {
+    "id": "old_concrete_building_4",
+    "dossier": "assets/batiments/old_concrete_building_4",
+    "fichier": "scene.glb",
+    "nom": "Old Concrete Building Pack : immeuble 4",
+    "type": "immeuble",
+    "source": "https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a",
+    "licence": "CC-BY-4.0",
+    "derive_de": "old_concrete_building_pack",
+    "poids_mo": 0.43,
+    "triangles": 7374,
+    "maillages": 3,
+    "materiaux": 3,
+    "textures": 3,
+    "taille_m": {
+      "l": 8.39,
+      "h": 6.09,
+      "p": 8.48
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Découpé du pack (outils/decoupe-pack.mjs), recentré au pied, allégé à une cible de 7 000 triangles. Façade lue sur 4 vues axiales : porte du rez-de-chaussée côté +z ; les trois autres côtés sont identiques entre eux et sans porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 7374
+      },
+      "moyen": null,
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 8.39,
+          "h": 6.09,
+          "p": 8.48
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 8
+  },
+  {
+    "id": "old_concrete_building_5",
+    "dossier": "assets/batiments/old_concrete_building_5",
+    "fichier": "scene.glb",
+    "nom": "Old Concrete Building Pack : immeuble 5",
+    "type": "immeuble",
+    "source": "https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a",
+    "licence": "CC-BY-4.0",
+    "derive_de": "old_concrete_building_pack",
+    "poids_mo": 0.49,
+    "triangles": 7622,
+    "maillages": 3,
+    "materiaux": 3,
+    "textures": 3,
+    "taille_m": {
+      "l": 7.91,
+      "h": 6.5,
+      "p": 7.91
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Découpé du pack (outils/decoupe-pack.mjs), recentré au pied, allégé à une cible de 7 000 triangles. Façade lue sur 4 vues axiales : porte du rez-de-chaussée côté +z ; les trois autres côtés sont identiques entre eux et sans porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 7622
+      },
+      "moyen": null,
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 7.91,
+          "h": 6.5,
+          "p": 7.91
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 8
+  },
+  {
+    "id": "chicago_immeuble_1",
+    "dossier": "assets/batiments/chicago_immeuble_1",
+    "fichier": "scene.glb",
+    "nom": "Chicago buildings : immeuble 1 (briques, 6 étages)",
+    "type": "immeuble",
+    "source": "https://sketchfab.com/3d-models/chicago-buildings-950b3d8a998c41ecb06e6ba85da3e1f6",
+    "licence": "CC-BY-4.0",
+    "derive_de": "chicago_buildings",
+    "poids_mo": 0.25,
+    "triangles": 1156,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 3,
+    "taille_m": {
+      "l": 15.44,
+      "h": 19.15,
+      "p": 18.94
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "ÉCHELLE CORRIGÉE : le modèle d'origine fait 95 m de haut pour 6 étages ; facteur 0,2 appliqué dans le fichier (6 étages d'environ 3,2 m, soit environ 19 m : estimation d'Alain comptée sur le rendu, non mesurée ; à confirmer par D5). Matériaux convertis de spéculaire-glossy en métal-rugosité (outils/metalrough.mjs) : sans cela le chargeur r160 les affiche en gris. Façade lue sur 4 vues axiales : vitrines, auvents et porte côté +z ; les trois autres côtés sont des murs de briques aveugles (pignons probables : à coller à un voisin). Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 1156
+      },
+      "moyen": {
+        "fichier": "scene_moyen.glb",
+        "triangles": 800,
+        "poids_mo": 0.064,
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 15.44,
+          "h": 19.15,
+          "p": 18.94
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 8
+  },
+  {
+    "id": "chicago_immeuble_2",
+    "dossier": "assets/batiments/chicago_immeuble_2",
+    "fichier": "scene.glb",
+    "nom": "Chicago buildings : immeuble 2 (briques, 6 étages)",
+    "type": "immeuble",
+    "source": "https://sketchfab.com/3d-models/chicago-buildings-950b3d8a998c41ecb06e6ba85da3e1f6",
+    "licence": "CC-BY-4.0",
+    "derive_de": "chicago_buildings",
+    "poids_mo": 0.23,
+    "triangles": 1114,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 3,
+    "taille_m": {
+      "l": 15.34,
+      "h": 19.09,
+      "p": 22.66
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "ÉCHELLE CORRIGÉE : facteur 0,2 appliqué dans le fichier (voir chicago_immeuble_1). Matériaux convertis en métal-rugosité (outils/metalrough.mjs). Façade lue sur 4 vues axiales : vitrines, auvents et porte côté +z ; les trois autres côtés sont des murs de briques aveugles (pignons probables : à coller à un voisin). Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 1114
+      },
+      "moyen": {
+        "fichier": "scene_moyen.glb",
+        "triangles": 799,
+        "poids_mo": 0.061,
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 15.34,
+          "h": 19.09,
+          "p": 22.66
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 8
+  },
+  {
+    "id": "concrete_house_001",
+    "dossier": "assets/batiments/concrete_house_001",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en béton gris, forme 1",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.12,
+    "triangles": 1159,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 8.08,
+      "h": 6.76,
+      "p": 8.51
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte ; deux arcades côté +z, une arcade d'angle visible aussi sur les côtés ±x. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 1159
+      },
+      "moyen": {
+        "fichier": "scene_moyen.glb",
+        "triangles": 799,
+        "poids_mo": 0.033,
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 8.08,
+          "h": 6.76,
+          "p": 8.51
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "desert_house_001",
+    "dossier": "assets/batiments/desert_house_001",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en terre, forme 1",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.11,
+    "triangles": 723,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 8.08,
+      "h": 6.58,
+      "p": 8.51
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 723
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 723,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 8.08,
+          "h": 6.58,
+          "p": 8.51
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "concrete_house_002",
+    "dossier": "assets/batiments/concrete_house_002",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en béton gris, forme 2",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.11,
+    "triangles": 793,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 4.25,
+      "h": 6.55,
+      "p": 9.58
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 793
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 793,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 4.25,
+          "h": 6.55,
+          "p": 9.58
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "desert_house_002",
+    "dossier": "assets/batiments/desert_house_002",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en terre, forme 2",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.11,
+    "triangles": 793,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 4.25,
+      "h": 6.55,
+      "p": 9.58
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 793
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 793,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 4.25,
+          "h": 6.55,
+          "p": 9.58
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "concrete_house_003",
+    "dossier": "assets/batiments/concrete_house_003",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en béton gris, forme 3",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.11,
+    "triangles": 723,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 8.08,
+      "h": 6.58,
+      "p": 8.51
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 723
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 723,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 8.08,
+          "h": 6.58,
+          "p": 8.51
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "desert_house_003",
+    "dossier": "assets/batiments/desert_house_003",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en terre, forme 3",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.09,
+    "triangles": 292,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 8.08,
+      "h": 3.37,
+      "p": 8.51
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 292
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 292,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 8.08,
+          "h": 3.37,
+          "p": 8.51
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "concrete_house_004",
+    "dossier": "assets/batiments/concrete_house_004",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en béton gris, forme 4",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.1,
+    "triangles": 292,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 8.08,
+      "h": 3.37,
+      "p": 8.51
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 292
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 292,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 8.08,
+          "h": 3.37,
+          "p": 8.51
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "desert_house_004",
+    "dossier": "assets/batiments/desert_house_004",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en terre, forme 4",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.09,
+    "triangles": 208,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 5.64,
+      "h": 3.37,
+      "p": 7.78
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 208
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 208,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 5.64,
+          "h": 3.37,
+          "p": 7.78
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "concrete_house_005",
+    "dossier": "assets/batiments/concrete_house_005",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en béton gris, forme 5",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.1,
+    "triangles": 208,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 5.64,
+      "h": 3.37,
+      "p": 7.78
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 208
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 208,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 5.64,
+          "h": 3.37,
+          "p": 7.78
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "desert_house_005",
+    "dossier": "assets/batiments/desert_house_005",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en terre, forme 5",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.1,
+    "triangles": 579,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 4.26,
+      "h": 3.58,
+      "p": 8.51
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 579
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 579,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 4.26,
+          "h": 3.58,
+          "p": 8.51
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "concrete_house_006",
+    "dossier": "assets/batiments/concrete_house_006",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en béton gris, forme 6",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.1,
+    "triangles": 579,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 4.26,
+      "h": 3.58,
+      "p": 8.51
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 579
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 579,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 4.26,
+          "h": 3.58,
+          "p": 8.51
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "desert_house_006",
+    "dossier": "assets/batiments/desert_house_006",
+    "fichier": "scene.glb",
+    "nom": "Desert Mud Concrete House : maison en terre, forme 6",
+    "type": "maison",
+    "source": "https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e",
+    "licence": "CC-BY-4.0",
+    "derive_de": "desert_mud_concrete_house",
+    "poids_mo": 0.11,
+    "triangles": 1159,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 1,
+    "taille_m": {
+      "l": 8.08,
+      "h": 6.76,
+      "p": 8.51
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol)",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Une des 12 maisons du hameau d'origine (6 formes en 2 matériaux), découpée (outils/decoupe-pack.mjs) et recentrée au pied. Façade lue sur 4 vues axiales : porte ou arcade côté +z ; la face -z n'a pas de porte ; deux arcades côté +z, une arcade d'angle visible aussi sur les côtés ±x. Allégé avec src/import/tools/prepare.mjs (ERR 0,08, fusion par matériau, textures WebP de 1024 px au plus, positions quantifiées) : les boîtes lues à la main sur ce .glb doivent diviser les positions normalisées par 32767 (outils/mesure-gltf.mjs le fait). Rendu vérifié le 2026-12-11 dans Chromium avec le Three.js r160 du dépôt (debout, texturé, sans erreur console) ; comparaison avec le brut : aucune différence visible sur 4 modèles comparés côte à côte.",
+    "en_depot": true,
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 1159
+      },
+      "moyen": {
+        "fichier": "scene_moyen.glb",
+        "triangles": 799,
+        "poids_mo": 0.033,
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 8.08,
+          "h": 6.76,
+          "p": 8.51
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    },
+    "memoire_textures_mo": 5.3
+  },
+  {
+    "id": "forma_maison_pignon",
+    "dossier": "assets/batiments/forma_maison_pignon",
+    "en_depot": true,
+    "fichier": "scene.glb",
+    "nom": "Maison à pignon (Forma)",
+    "type": "maison",
+    "source": "assets/batiments/forma/maison_pignon.forma",
+    "licence": "création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V",
+    "poids_mo": 0.03,
+    "triangles": 548,
+    "maillages": 7,
+    "materiaux": 6,
+    "textures": 0,
+    "memoire_textures_mo": 0,
+    "taille_m": {
+      "l": 11.2,
+      "h": 9.3,
+      "p": 9.8
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol) ; la boîte inclut les avancées de façade (porche, store, balcons, auvent), le corps du bâtiment est donc un peu décalé vers l'arrière",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "generateur": "forma",
+    "entrees": [
+      {
+        "nom": "porte",
+        "x": 0,
+        "z": 4,
+        "largeur": 1.1,
+        "hauteur": 2.1
+      }
+    ],
+    "remarques": "Création Alain (essai Forma, décision 0015, Issue #269) : maison de 2 niveaux, toit à deux pans, cheminée, porte et seuil, vitres semi-transparentes (10 × 8 m au sol, faîte à 8,8 m). Source versionnée dans assets/batiments/forma/maison_pignon.forma, régénérable par outils/forma-build.sh. Aucune texture : couleurs unies, tous les solides étanches (forma --strict). Façade avec porte et ouvertures côté +z ; les trois autres côtés ont des fenêtres sans porte, sauf mention contraire. Rendu vérifié dans Chromium avec le Three.js r160 du dépôt (se charge, debout, façade côté +z, sans erreur console).",
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 548
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 548,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 11.2,
+          "h": 9.3,
+          "p": 9.8
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    }
+  },
+  {
+    "id": "forma_immeuble_brique",
+    "dossier": "assets/batiments/forma_immeuble_brique",
+    "en_depot": true,
+    "fichier": "scene.glb",
+    "nom": "Immeuble de brique (Forma)",
+    "type": "immeuble",
+    "source": "assets/batiments/forma/immeuble_brique.forma",
+    "licence": "création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V",
+    "poids_mo": 0.06,
+    "triangles": 1208,
+    "maillages": 7,
+    "materiaux": 5,
+    "textures": 0,
+    "memoire_textures_mo": 0,
+    "taille_m": {
+      "l": 12.6,
+      "h": 14.65,
+      "p": 11.33
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol) ; la boîte inclut les avancées de façade (porche, store, balcons, auvent), le corps du bâtiment est donc un peu décalé vers l'arrière",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "generateur": "forma",
+    "entrees": [
+      {
+        "nom": "porte",
+        "x": 3.4,
+        "z": 4.638,
+        "largeur": 1.3,
+        "hauteur": 2.3
+      },
+      {
+        "nom": "vitrine",
+        "x": -2.6,
+        "z": 4.638,
+        "largeur": 4,
+        "hauteur": 2
+      }
+    ],
+    "remarques": "Création Alain (essai Forma, décision 0015, Issue #269) : immeuble de 4 niveaux, vitrine et porte au rez-de-chaussée, deux balcons de fer, corniche et acrotère (12 × 10 m, 13,6 m + corniche), pour la Basse-Ville. Source versionnée dans assets/batiments/forma/immeuble_brique.forma, régénérable par outils/forma-build.sh. Aucune texture : couleurs unies, tous les solides étanches (forma --strict). Façade avec porte et ouvertures côté +z ; les trois autres côtés ont des fenêtres sans porte, sauf mention contraire. Rendu vérifié dans Chromium avec le Three.js r160 du dépôt (se charge, debout, façade côté +z, sans erreur console).",
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 1208
+      },
+      "moyen": {
+        "fichier": "scene_moyen.glb",
+        "triangles": 548,
+        "poids_mo": 0.032,
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 12.6,
+          "h": 14.65,
+          "p": 11.33
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    }
+  },
+  {
+    "id": "forma_villa",
+    "dossier": "assets/batiments/forma_villa",
+    "en_depot": true,
+    "fichier": "scene.glb",
+    "nom": "Villa avec garage (Forma)",
+    "type": "maison",
+    "source": "assets/batiments/forma/villa.forma",
+    "licence": "création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V",
+    "poids_mo": 0.04,
+    "triangles": 1028,
+    "maillages": 7,
+    "materiaux": 6,
+    "textures": 0,
+    "memoire_textures_mo": 0,
+    "taille_m": {
+      "l": 18.8,
+      "h": 10.6,
+      "p": 13.3
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol) ; la boîte inclut les avancées de façade (porche, store, balcons, auvent), le corps du bâtiment est donc un peu décalé vers l'arrière",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "generateur": "forma",
+    "entrees": [
+      {
+        "nom": "porte",
+        "x": -2.9,
+        "z": 4.85,
+        "largeur": 1.3,
+        "hauteur": 2.2
+      },
+      {
+        "nom": "garage",
+        "x": 6.1,
+        "z": 4.85,
+        "largeur": 4,
+        "hauteur": 2.3
+      }
+    ],
+    "remarques": "Création Alain (essai Forma, décision 0015, Issue #269) : villa de 2 niveaux à toit à quatre pans, garage latéral à toit plat, porche à deux colonnes, cheminée (18 × 11 m, faîte à 9,4 m), pour les quartiers résidentiels. Source versionnée dans assets/batiments/forma/villa.forma, régénérable par outils/forma-build.sh. Aucune texture : couleurs unies, tous les solides étanches (forma --strict). Façade avec porte et ouvertures côté +z ; les trois autres côtés ont des fenêtres sans porte, sauf mention contraire. Rendu vérifié dans Chromium avec le Three.js r160 du dépôt (se charge, debout, façade côté +z, sans erreur console).",
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 1028
+      },
+      "moyen": {
+        "fichier": "scene_moyen.glb",
+        "triangles": 396,
+        "poids_mo": 0.023,
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 18.8,
+          "h": 10.6,
+          "p": 13.3
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    }
+  },
+  {
+    "id": "forma_boutique",
+    "dossier": "assets/batiments/forma_boutique",
+    "en_depot": true,
+    "fichier": "scene.glb",
+    "nom": "Boutique de quartier (Forma)",
+    "type": "commerce",
+    "source": "assets/batiments/forma/boutique.forma",
+    "licence": "création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V",
+    "poids_mo": 0.02,
+    "triangles": 264,
+    "maillages": 5,
+    "materiaux": 5,
+    "textures": 0,
+    "memoire_textures_mo": 0,
+    "taille_m": {
+      "l": 9.2,
+      "h": 4.4,
+      "p": 9.58
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol) ; la boîte inclut les avancées de façade (porche, store, balcons, auvent), le corps du bâtiment est donc un peu décalé vers l'arrière",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "generateur": "forma",
+    "entrees": [
+      {
+        "nom": "porte",
+        "x": 2.9,
+        "z": 3.308,
+        "largeur": 1.3,
+        "hauteur": 2.2
+      },
+      {
+        "nom": "vitrine",
+        "x": -1.2,
+        "z": 3.308,
+        "largeur": 4.8,
+        "hauteur": 1.8
+      }
+    ],
+    "remarques": "Création Alain (essai Forma, décision 0015, Issue #269) : commerce d'un seul niveau, grande vitrine, porte, enseigne, store rouge incliné, acrotère (9 × 8 m, 3,8 m). Source versionnée dans assets/batiments/forma/boutique.forma, régénérable par outils/forma-build.sh. Aucune texture : couleurs unies, tous les solides étanches (forma --strict). Façade avec porte et ouvertures côté +z ; les trois autres côtés ont des fenêtres sans porte, sauf mention contraire. Rendu vérifié dans Chromium avec le Three.js r160 du dépôt (se charge, debout, façade côté +z, sans erreur console).",
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 264
+      },
+      "moyen": {
+        "fichier": "scene.glb",
+        "triangles": 264,
+        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 9.2,
+          "h": 4.4,
+          "p": 9.58
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    }
+  },
+  {
+    "id": "forma_immeuble_bureaux",
+    "dossier": "assets/batiments/forma_immeuble_bureaux",
+    "en_depot": true,
+    "fichier": "scene.glb",
+    "nom": "Tour de bureaux (Forma)",
+    "type": "immeuble de bureaux",
+    "source": "assets/batiments/forma/immeuble_bureaux.forma",
+    "licence": "création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V",
+    "poids_mo": 0.1,
+    "triangles": 2148,
+    "maillages": 3,
+    "materiaux": 3,
+    "textures": 0,
+    "memoire_textures_mo": 0,
+    "taille_m": {
+      "l": 20.8,
+      "h": 43,
+      "p": 19
+    },
+    "origine": "centre du pied (x, z = centre de la boîte englobante, y = 0 = sol) ; la boîte inclut les avancées de façade (porche, store, balcons, auvent), le corps du bâtiment est donc un peu décalé vers l'arrière",
+    "avant": "+z",
+    "etat": "mesure",
+    "alertes": [],
+    "generateur": "forma",
+    "entrees": [
+      {
+        "nom": "hall vitré",
+        "x": 0,
+        "z": 6.9,
+        "largeur": 10,
+        "hauteur": 3
+      }
+    ],
+    "remarques": "Création Alain (essai Forma, décision 0015, Issue #269) : tour de 10 niveaux à façade vitrée, auvent d'entrée sur deux colonnes, local technique et antenne sur le toit (20 × 16 m, 36 m + antenne). Source versionnée dans assets/batiments/forma/immeuble_bureaux.forma, régénérable par outils/forma-build.sh. Aucune texture : couleurs unies, tous les solides étanches (forma --strict). Façade avec porte et ouvertures côté +z ; les trois autres côtés ont des fenêtres sans porte, sauf mention contraire. Rendu vérifié dans Chromium avec le Three.js r160 du dépôt (se charge, debout, façade côté +z, sans erreur console).",
+    "lod": {
+      "proche": {
+        "fichier": "scene.glb",
+        "triangles": 2148
+      },
+      "moyen": {
+        "fichier": "scene_moyen.glb",
+        "triangles": 668,
+        "poids_mo": 0.036,
+        "conforme": true
+      },
+      "loin": {
+        "type": "boîte",
+        "triangles": 12,
+        "taille_m": {
+          "l": 20.8,
+          "h": 43,
+          "p": 19
+        },
+        "remarque": "construite par l'adaptateur, aucun fichier"
+      }
+    }
+  }
+]
