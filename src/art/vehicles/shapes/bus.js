@@ -3,9 +3,9 @@
 export const BUS = {
   wheelR: 0.145, wheelW: 0.1, wheelbase: 0.522, bottom: 0.8,
   bodyN: 4, bodyTaper: 0.03, bodyEnd: 0.92,
-  // Verre « sombre mais lisible » (capture du chef : le verre des bus était noir et opaque). Le jeton d'Urus (0x1c2733, métal 0,55) donne une luminance
-  // effective d'environ 0,01 ; on l'éclaircit de 20 % vers un bleu clair et on baisse le métal (sans carte d'environnement il ne fait qu'assombrir).
-  glass: { lighten: 0.2, metalness: 0.2, roughness: 0.3 },
+  // Verre « sombre mais lisible » (capture du chef : le verre des bus était noir et opaque ; #288 de d5). Base la plus claire que la règle d'Urus autorise
+  // (contraste >= 2,5 contre les 12 peintures : 0x283748 donne exactement 2,50 ; le jeton est 0x1c2733 à 3,12), avec le métal 0 et l'émissif communs à tous les véhicules.
+  glass: { color: 0x283748 },
   livery: { paint: 'white', roofDark: false, accent: true, tint: (y01, t, a) => a,
     brand: { categories: ['transport', 'service', 'commerce'], wl: 0.2, hh: 0.2, t: 0.5 } },
   body: {

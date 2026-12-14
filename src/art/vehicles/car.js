@@ -59,8 +59,11 @@ export function buildCar(shape, { type, size, color = null, seed = 0, wear = nul
   // Métal quasi nul : sans carte d'environnement, `metalness` ne fait qu'assombrir la couleur diffuse (de 17 à 32 % avec l'ancienne valeur,
   // d'après Urus) ; les peintures de `src/style/` sont censées s'afficher telles quelles.
   const paint = new THREE.MeshStandardMaterial({ color: paintHex, roughness: 0.38 + 0.3 * wearV, metalness: 0.08 - 0.05 * wearV, vertexColors: true });
-  // Verre : jeton d'Urus, ou version éclaircie si la forme le demande (`shape.glass`, voir shapes/bus.js).
-  const GS = shape.glass, glassSpec = GS ? { ...GLASS, color: new THREE.Color(GLASS.color).lerp(new THREE.Color(0x8fb0c8), GS.lighten).getHex(), metalness: GS.metalness ?? GLASS.metalness, roughness: GS.roughness ?? GLASS.roughness } : GLASS;
+  // Verre : jeton d'Urus (base `VEHICLE_PARTS.glass`) avec la variante « F » mesurée par d5 dans le jeu (#288, rendu logiciel, luminance 31/255 au lieu de 11 :
+  // « bleu nuit structuré, montants visibles ») : métal 0 (sans carte d'environnement il ne fait qu'assombrir) et un léger émissif 0x16222e. La couleur de base reste
+  // celle de la règle d'Urus (verre lisible contre toutes les peintures : contraste >= 2,5) ; une forme peut l'éclaircir jusqu'à cette limite (`shape.glass.color`,
+  // voir shapes/bus.js). L'émissif est constant : la nuit n'est pas testée ; le matériau est exposé en `userData.glass` pour qu'on puisse réduire `emissiveIntensity` la nuit.
+  const glassSpec = { ...GLASS, metalness: 0, emissive: 0x16222e, ...(shape.glass || {}) };
   const glass = new THREE.MeshStandardMaterial(glassSpec);
   const roofDark = shape.livery && shape.livery.roofDark !== undefined ? shape.livery.roofDark : rRoof < 0.35;   // toit sombre (couleur par sommet)
   const wheelMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, metalness: 0.3 });
@@ -159,6 +162,7 @@ export function buildCar(shape, { type, size, color = null, seed = 0, wear = nul
   for (const m of [...lamps.head, ...lamps.tail, ...lamps.rev, ...(g.userData.siren || [])]) { m.castShadow = false; m.receiveShadow = false; }
   g.userData.lamps = lamps;
   g.userData.paint = paint;
+  g.userData.glass = glass;   // pour atténuer l'émissif la nuit (aucun consommateur aujourd'hui)
   g.userData.art = { type, seed, wear: wearV, paint: paintHex, accent: accentHex, brand: brandId, roofH: H, rim: rim.name, spokes, roofDark };
   return g;
 }

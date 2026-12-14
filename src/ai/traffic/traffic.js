@@ -285,8 +285,9 @@ export function createTraffic(game, opts = {}) {
       const v = game.vehicles.get(d.vehicleId);
       if (!v) { removeDriver(d, { keepVehicle: true }); continue; }
       const dist2 = (v.state.x - focus.x) ** 2 + (v.state.z - focus.z) ** 2;
-      if (dist2 > far2 || (d.stuck > 45 && dist2 > 60 * 60) || (d.stuck > 15 && dist2 > cfg.farStuckRadius * cfg.farStuckRadius)) {
-        if (d.stuck > 15) stats.stuckRemoved++;
+      // (un feu rouge, un passage piéton ou un arrêt de bus n'est pas un blocage : `blocked` ne les compte pas)
+      if (dist2 > far2 || (d.stuck > 45 && dist2 > 60 * 60) || ((d.blocked || 0) > 15 && dist2 > cfg.farStuckRadius * cfg.farStuckRadius)) {
+        if (d.stuck > 15 || (d.blocked || 0) > 15) stats.stuckRemoved++;
         removeDriver(d);
       }
     }

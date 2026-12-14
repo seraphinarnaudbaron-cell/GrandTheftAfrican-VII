@@ -476,6 +476,8 @@ export function drive(ctx, d, self) {
     d.hornUntil = time + 0.45; d.nextHonk = time + 9 + ctx.rng() * 9;
     if (ctx.onHonk) ctx.onHonk(d);
   }
+  // Temps passé bloqué pour une raison anormale (pas un feu, un passage piéton, un arrêt de bus, ni le simple démarrage) : sert au retrait rapide au loin.
+  d.blocked = v < 1 && d.why !== "feu" && d.why !== "arrêt de bus" && d.why !== "passage" && d.why !== "libre" ? (d.blocked || 0) + ctx.dt : 0;
   d.stuck = v < 1 ? d.stuck + dt : v > 2.5 ? 0 : d.stuck;
   const cmd = d.cmd || (d.cmd = { throttle: 0, brake: 0, steer: 0, handbrake: false, horn: false }); // un seul objet de commandes par conducteur (Dante en copie les champs)
   cmd.throttle = throttle; cmd.brake = brake; cmd.steer = steer; cmd.handbrake = handbrake; cmd.horn = time < d.hornUntil;
