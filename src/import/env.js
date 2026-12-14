@@ -17,6 +17,15 @@ export function applyEnv(root, intensity = 0.8) {
   });
 }
 
+/** Défaut d'export fréquent (Blender, MakeHuman) : métal = 1 SANS carte de métal. Lu tel quel, le matériau est un miroir parfait : NOIR sans carte
+ *  de reflets (constaté sur les piétons de Colin en jeu). On le traite comme un diélectrique, une fois, sur les matériaux partagés. `entry.metal: true` le garde. */
+export function dielectrique(root) {
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    for (const m of [].concat(o.material)) if (m && m.isMeshStandardMaterial && !m.userData.dielectriqueFait) { m.userData.dielectriqueFait = true; if (!m.metalnessMap && m.metalness >= 0.99) m.metalness = 0; }
+  });
+}
+
 export function loadEnvironment(game, url, { scene = false, intensity = 0.6 } = {}) {
   const r = game.render;
   if (!r || !r.renderer || !r.scene) return Promise.resolve(false);

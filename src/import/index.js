@@ -10,6 +10,7 @@ import { loadEnvironment } from "./env.js";
 import { createAssets } from "./adapters.js";   // contrat des adaptateurs bâtiment / décor / personnage (#245) : lire l'en-tête de adapters.js
 import { adaptDecor, decorFallback } from "./decor.js";
 import { adaptBatiment, batimentFallback } from "./batiment.js";
+import { adaptPersonnage, personnageFallback } from "./personnage.js";
 
 const BASE = new URL("./files/", import.meta.url).href;
 
@@ -61,7 +62,7 @@ export function init(game) {
     return d5Build(spec);                  // repli : modèles procéduraux de D5
   };
 
-  // Registre des adaptateurs (#245). Décor et bâtiment ont un adaptateur ; `build("batiment"|"personnage", ...)` rend null tant qu'aucun
+  // Registre des adaptateurs (#245). Décor, bâtiment et personnage ont un adaptateur ; `build("batiment"|"personnage", ...)` rend null tant qu'aucun
   // n'est enregistré (l'appelant garde sa maquette).
   const REPO_ROOT = new URL("../../", import.meta.url).href, ASSETS_BASE = new URL("../../assets/", import.meta.url).href, DIRS = { batiment: "batiments", decor: "decor", personnage: "personnages" };
   const assets = createAssets({ load: (kind, e) => new Promise((res) => {
@@ -70,16 +71,23 @@ export function init(game) {
   }) });
   assets.registerAdapter("decor", { adapt: adaptDecor, fallback: decorFallback });
   assets.registerAdapter("batiment", { adapt: adaptBatiment, fallback: batimentFallback });
+  assets.registerAdapter("personnage", { adapt: adaptPersonnage, fallback: personnageFallback });
   for (const k of Object.keys(ASSET_CATALOG)) assets.addCatalogue(k, ASSET_CATALOG[k]);
 
   // Catalogues des autres comptes (assets/<catégorie>/catalogue.json, format de assets/README.md) : ajoutés puis préchargés ; absents ou vides : sans effet.
-  const repoCatalogues = Promise.all([["decor", "decor"], ["batiment", "batiments"]].map(async ([kind, dir]) => {
+  const repoCatalogues = Promise.all([["decor", "decor"], ["batiment", "batiments"], ["personnage", "personnages"]].map(async ([kind, dir]) => {
     try {
-      const r = await fetch(`${ASSETS_BASE}${dir}/catalogue.json`); if (!r.ok) return;
-      const j = await r.json(), list = Array.isArray(j) ? j : (j.assets || j.entrees || []);
-      assets.addCatalogue(kind, list.filter((e) => e && e.id && e.fichier && e.en_depot !== false && !/^origin\//.test(e.dossier || "")));   // sans les modèles encore sur une autre branche (assets/README.md)
+      const lire = async (u) => { const r = await fetch(u); if (!r.ok) return []; const j = await r.json(); return Array.isArray(j) ? j : (j.assets || j.entrees || []); };
+      let list = await lire(`${ASSETS_BASE}${dir}/catalogue.json`);
+      // Sous-catalogues : une ligne `{ "catalogue": "pnj/yuna/catalogue.json" }` (chemin relatif à assets/<catégorie>/) dans le catalogue principal.
+      for (const ptr of list.filter((e) => e && typeof e.catalogue === "string")) list = list.concat(await lire(`${ASSETS_BASE}${dir}/${ptr.catalogue}`).catch(() => []));
+      // Sans les modèles encore sur une autre branche (assets/README.md) ; pour les personnages, le catalogue mêle aussi armes et fichiers « hors main »
+      // (dossier src/…) : on ne charge que les personnages présents dans le dépôt (sinon une requête 404 par entrée).
+      const garde = (e) => e && e.id && e.fichier && e.en_depot !== false && !/^origin\//.test(e.dossier || "")
+        && (kind !== "personnage" || (["personnage", "pieton", "pieton_loin", "protagoniste"].includes(e.type) && !/^src\//.test(e.dossier || "")));
+      assets.addCatalogue(kind, list.filter(garde));
     } catch (e) { /* pas de catalogue : rien à ajouter */ }
-  })).then(() => Promise.all([assets.preload("decor"), assets.preload("batiment")]));
+  })).then(() => Promise.all([assets.preload("decor"), assets.preload("batiment"), assets.preload("personnage")]));
   const ready = Promise.all([repoCatalogues, ...Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => load(t, e, i))), (ENVIRONMENT_FILE ? loadEnvironment(game, BASE + ENVIRONMENT_FILE) : Promise.resolve(false)).then((ok) => { state.env = ok; })]);
   // Brancher dès maintenant : les véhicules créés avant la fin du chargement utilisent D5, les suivants le GLB.
   if (game.render && typeof game.render.useArt === "function") game.render.useArt({ buildVehicleModel: build });
@@ -102,16 +110,17 @@ export function init(game) {
           clearInterval(timer);
           const h = game.player.heading || 0, fx = Math.sin(h), fz = Math.cos(h), rx = Math.cos(h), rz = -Math.sin(h);
           const mode = ((location.search || "").match(/[?&]showroom=([\w-]+)/) || [])[1] || "";
-          if (mode.startsWith("decor")) {                    // ?showroom=decor (importé) ou ?showroom=decor-avant (repli, pour la capture « avant »)
-            if (mode === "decor-avant") assets.force = "fallback";
-            const entries = assets.catalogue("decor");
-            entries.forEach((e, k) => { for (let i = 0; i < 3; i++) {
-              const o = assets.build("decor", e.id); if (!o) continue;
-              const side = (i - 1) * 4.2 + (k - (entries.length - 1) / 2) * 1.5;
-              o.position.set(P.x + fx * 9 + rx * side, P.y || 0, P.z + fz * 9 + rz * side); o.rotation.y = h + Math.PI;
+          const KIND = mode.startsWith("personnage") ? "personnage" : mode.startsWith("decor") ? "decor" : null;
+          if (KIND) {                                        // ?showroom=decor | personnage (importé) ; ...-avant (repli, pour la capture « avant »)
+            if (mode.endsWith("-avant")) assets.force = "fallback";
+            const entries = assets.catalogue(KIND).filter((e) => KIND !== "personnage" || e.type === "pieton").slice(0, KIND === "personnage" ? 5 : 99);
+            entries.forEach((e, k) => { for (let i = 0; i < (KIND === "personnage" ? 1 : 3); i++) {
+              const o = assets.build(KIND, e.id); if (!o) continue;
+              const side = KIND === "personnage" ? (k - (entries.length - 1) / 2) * 1.6 : (i - 1) * 4.2 + (k - (entries.length - 1) / 2) * 1.5;
+              o.position.set(P.x + fx * 7 + rx * side, P.y || 0, P.z + fz * 7 + rz * side); o.rotation.y = h + Math.PI;
               game.render.addToScene(o, { castShadow: !!o.userData.ombres });   // addToScene écrase castShadow : on lui passe la politique de l'adaptateur
             } });
-            if (typeof console !== "undefined") console.info(`[zinedine] showroom décor (${mode}) : ${entries.length} modèle(s) x3`, assets.stats());
+            if (typeof console !== "undefined") console.info(`[zinedine] showroom ${KIND} (${mode}) : ${entries.length} modèle(s)`, assets.stats());
             return;
           }
           const list = Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => ({ t, i })));

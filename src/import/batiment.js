@@ -6,7 +6,7 @@
 // De près : le modèle (ombres projetées, budget Boris : 8 000 triangles / 24 appels / 4 textures / 12 Mo). Au-delà de `lod` mètres : un simple
 // cube de la même emprise, sans texture ni ombre (un `THREE.LOD`, budget sur le niveau 0).
 import * as THREE from "../render/three.js";
-import { applyEnv } from "./env.js";
+import { applyEnv, dielectrique } from "./env.js";
 import { exactBox, YAW } from "./box.js";
 
 export function adaptBatiment(src, spec = {}, entry = {}) {
@@ -24,6 +24,7 @@ export function adaptBatiment(src, spec = {}, entry = {}) {
   const c = b.getCenter(new THREE.Vector3()).multiplyScalar(k), s = s0.clone().multiplyScalar(k);
   pivot.position.set(-c.x, -b.min.y * k, -c.z);     // posé au sol, centré sur l'emprise
   pivot.traverse((o) => { if (o.isMesh) { o.castShadow = entry.ombre !== false; o.receiveShadow = true; } });   // l'appelant coupe castShadow au loin
+  if (entry.metal !== true) dielectrique(root);   // métal = 1 sans carte : noir (défaut d'export)
   applyEnv(pivot, entry.envIntensity === undefined ? 0.25 : entry.envIntensity);
   root.remove(pivot);
   const lod = new THREE.LOD();

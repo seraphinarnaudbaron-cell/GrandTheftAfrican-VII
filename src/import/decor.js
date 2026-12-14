@@ -2,7 +2,7 @@
 // Entrée de catalogue utilisée : taille_m.h (échelle), avant (+z|-z|+x|-x), origine, collision, instancier, famille, fragilite,
 // poids_kg_estime ; facultatifs : yaw, ombre (false = ne projette pas d'ombre), envIntensity (reflets du ciel, 0,5 par défaut).
 import * as THREE from "../render/three.js";
-import { applyEnv } from "./env.js";
+import { applyEnv, dielectrique } from "./env.js";
 
 import { exactBox, YAW } from "./box.js";
 
@@ -22,6 +22,7 @@ export function adaptDecor(src, spec = {}, entry = {}) {
   pivot.position.set(-c.x, -b.min.y * k, -c.z);                // posé au sol, centré sur l'emprise
   // Ombres : jamais pour le décor instancié (Boris, #245) ; l'exemplaire unique en projette.
   root.traverse((o) => { if (o.isMesh) { o.castShadow = !entry.instancier && entry.ombre !== false; o.receiveShadow = true; } });
+  if (entry.metal !== true) dielectrique(root);   // métal = 1 sans carte : noir (défaut d'export)
   applyEnv(root, entry.envIntensity === undefined ? 0.5 : entry.envIntensity);
   root.userData = {
     kind: "decor", id: entry.id, external: true,

@@ -2,7 +2,8 @@
 //
 //   game.zinedine.assets.registerAdapter(kind, { adapt, budget, fallback })
 //     kind      "batiment" | "decor" | "personnage"
-//     adapt     (src, spec, entry) => Object3D | null        SYNCHRONE
+//     adapt     (src, spec, entry, ctx) => Object3D | null    SYNCHRONE ; `ctx = { source(id), entry(id) }` donne accès à une autre entrée DE LA MÊME CATÉGORIE
+//                 (ex. la version « loin » d'un personnage) : `source` = scène glTF chargée ou null, `entry` = entrée du catalogue ou undefined
 //                 src    : scène glTF chargée (Object3D), PARTAGÉE : ne jamais la modifier, la cloner (`src.clone(true)`)
 //                 spec   : ce que l'appelant sait de CET exemplaire : { echelle?, seed?, ... } (placements.json : echelle, ry)
 //                 entry  : l'entrée du catalogue (assets/<catégorie>/catalogue.json) : id, taille_m, origine, avant, collision, instancier, ...
@@ -12,7 +13,7 @@
 //                          `null` (ou une exception) = « je ne peux pas » : le repli est utilisé, jamais d'exception vers l'appelant.
 //     budget    { triangles, drawCalls, textures, textureMo } PAR EXEMPLAIRE (objet, ou fonction (entry) => objet) ; dépassé => repli,
 //               comptabilisé dans `assets.stats()`. Défauts = plafonds de Boris (rendu), relecture #245 du 2026-12-12 :
-//                 batiment 8 000 triangles / 24 appels / 4 textures ; personnage 8 000 / 8 / 4 ;
+//                 batiment 8 000 triangles / 24 appels / 4 textures ; personnage 8 000 / 8 / 8 (textures petites : `textureMo` plafonne) ;
 //                 decor `instancier` 300 triangles / 2 appels, decor unique 5 000 / 12 ; mémoire des textures : 12 Mo max par exemplaire.
 //     fallback  (spec, entry) => Object3D                    OBLIGATOIRE : rend toujours un objet affichable (maquette de D5, ou à défaut
 //                                                            une boîte à la bonne taille). Le jeu démarre et s'affiche sans aucun fichier.
@@ -43,7 +44,7 @@ export const KINDS = ["batiment", "decor", "personnage"];
 export const DEFAULT_BUDGET = {
   batiment:   { triangles: 8000, drawCalls: 24, textures: 4, textureMo: 12 },
   decor:      (e) => (e && e.instancier ? { triangles: 300, drawCalls: 2, textures: 2, textureMo: 12 } : { triangles: 5000, drawCalls: 12, textures: 4, textureMo: 12 }),
-  personnage: { triangles: 8000, drawCalls: 8, textures: 4, textureMo: 12 },
+  personnage: { triangles: 8000, drawCalls: 8, textures: 8, textureMo: 12 },   // 8 textures : les piétons MakeHuman en ont 6 à 7 mais de 256 px (≈ 2 Mo GPU) ; c'est `textureMo` qui plafonne
 };
 const budgetOf = (kind, ad, entry) => {
   const def = DEFAULT_BUDGET[kind], base = typeof def === "function" ? def(entry) : def, own = typeof ad.budget === "function" ? ad.budget(entry) : ad.budget;
@@ -79,7 +80,7 @@ export function createAssets({ load }) {
       const src = sources.get(`${kind}:${id}`);
       if (src && api.force !== "fallback") {
         try {
-          const obj = ad.adapt(src, spec, entry);
+          const obj = ad.adapt(src, spec, entry, { source: (i) => sources.get(`${kind}:${i}`) || null, entry: (i) => catalogues[kind].get(i) });
           if (obj) {
             const m = measure(obj);
             const bu = budgetOf(kind, ad, entry);
