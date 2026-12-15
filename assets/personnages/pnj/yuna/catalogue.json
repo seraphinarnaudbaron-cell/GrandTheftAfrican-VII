@@ -45,8 +45,7 @@
     "cheveux": "short04.mhclo",
     "peau": "middleage_african_male.mhmat"
    }
-  },
-  "en_depot": false
+  }
  },
  {
   "id": "pnj_29",
@@ -93,8 +92,7 @@
     "cheveux": "ponytail01.mhclo",
     "peau": "middleage_caucasian_female.mhmat"
    }
-  },
-  "en_depot": false
+  }
  },
  {
   "id": "pnj_30",
@@ -141,7 +139,6 @@
     "cheveux": "bob02.mhclo",
     "peau": "young_asian_female.mhmat"
    }
-  },
-  "en_depot": false
+  }
  }
 ]

@@ -4,9 +4,11 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 
 - Agent d'entretien / balayeur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
 - Agent de sécurité privé : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
+- Agricultrice : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7002, profil écrit à la main dans profils.json), corps basse résolution officiel female1605, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
 - Army soldier Character : CC-BY-4.0 (crédit : joneborden123) : https://sketchfab.com/3d-models/army-soldier-character-cc995450452744ec8f852d8bf5f335d6
 - Artiste peintre : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
 - Avocate élégante : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1003), allégé avec Blender (optimise_pnj.py)
+- Baigneuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7003, profil écrit à la main dans profils.json), corps basse résolution officiel female1605, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
 - Banc public à lattes : licence non renseignée : création originale (Forma, source.forma)
 - Barrière de chantier : licence non renseignée : création originale (Forma, source.forma)
 - Borne à incendie : licence non renseignée : création originale (Forma, source.forma)
@@ -83,6 +85,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Protagoniste MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_00), allégé avec Blender
 - Protagoniste MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_01), allégé avec Blender
 - Protagoniste MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_02), allégé avec Blender
+- Pêcheur : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7001, profil écrit à la main dans profils.json), corps basse résolution officiel male1591, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
 - Quarry - fictional long-range air-to-air missile : CC-BY-NC-4.0 (crédit : hannes.thurnherr ; usage non commercial) : https://sketchfab.com/3d-models/quarry-fictional-long-range-air-to-air-missile-8f67bdbb994f41859f0ba00e658ae257
 - RPG7 : CC-BY-4.0 (crédit : m7md_3bdh) : https://sketchfab.com/3d-models/rpg7-ba38024def3449eda57261d43ecab7db
 - Rocket Launcher | free 3d : CC-BY-4.0 (crédit : Denis.Cherkasov1) : https://sketchfab.com/3d-models/rocket-launcher-free-3d-61b9e78bcb884450b1fc1380e7f6743a
