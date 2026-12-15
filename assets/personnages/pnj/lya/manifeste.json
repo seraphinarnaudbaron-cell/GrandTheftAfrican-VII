@@ -1,0 +1,282 @@
+{
+ "_doc": "Manifeste de génération des PNJ de Lya (bureau et commerce). Régénérer avec assets/personnages/pnj/lya/genere.sh. Même graine = mêmes paramètres et mêmes triangles ; GLB non identiques octet pour octet.",
+ "outils": {
+  "makehuman": "makehuman-mcp (mhcore), voir tools/assets3d/setup.sh",
+  "blender": "bpy 5.0",
+  "script_generation": "assets/personnages/pnj/lya/genere_pnj.py",
+  "script_allegement": "assets/personnages/pnj/lya/optimise_pnj.py (dérivé de l'outil de Colin ; normales recalculées, matériaux opaques, ratios par maillage)"
+ },
+ "lot": {
+  "nom": "bureau et commerce",
+  "n": 5,
+  "graines": [
+   1001,
+   1002,
+   1003,
+   1004,
+   1005
+  ],
+  "ratios": {
+   "corps": 0.25,
+   "vetements": 0.15,
+   "cheveux": 0.2,
+   "chaussures": 0.25,
+   "yeux": 1.0
+  },
+  "texture_max_px": {
+   "peau": 512,
+   "autres": 256
+  }
+ },
+ "personnages": [
+  {
+   "id": "pnj_01",
+   "graine": 1001,
+   "role": "cadre en costume",
+   "genre": "homme",
+   "age_ans": 45.0,
+   "taille_demandee_cm": 180,
+   "taille_makehuman_cm": 180.4,
+   "poids_kg_makehuman": 84.5,
+   "poids_curseur": 0.97,
+   "muscles_curseur": 0.4,
+   "ethnie": {
+    "caucasian": 1.0
+   },
+   "peau": "middleage_caucasian_male.mhmat",
+   "cheveux": "short02.mhclo",
+   "vetements": [
+    "male_elegantsuit01.mhclo",
+    "shoes01.mhclo"
+   ],
+   "reglages_extra": {
+    "stomach/stomach-pregnant-decr|incr": 0.6,
+    "neck/neck-double-decr|incr": 0.4
+   },
+   "visage_aleatoire": {
+    "nose/nose-width1-decr|incr": 0.208,
+    "nose/nose-base-down|up": -0.309,
+    "chin/chin-width-decr|incr": 0.182,
+    "chin/chin-prominent-decr|incr": 0.254,
+    "cheek/l-cheek-bones-decr|incr": -0.286,
+    "cheek/r-cheek-bones-decr|incr": 0.282,
+    "mouth/mouth-lowerlip-height-decr|incr": -0.088,
+    "forehead/forehead-scale-vert-decr|incr": 0.104,
+    "ears/l-ear-scale-decr|incr": -0.069,
+    "ears/r-ear-scale-decr|incr": 0.05
+   },
+   "ecart_tenue": "aucun : costume = male_elegantsuit01 (pas de cravate ni de mallette séparées)",
+   "variante_teinte": null,
+   "allegement": {
+    "triangles_avant": 48548,
+    "triangles_apres": 7716,
+    "par_maillage_apres": {
+     "low-polyMesh": 172,
+     "short02Mesh": 667,
+     "male_elegantsuit01Mesh": 2243,
+     "pnj_01Mesh": 3805,
+     "shoes01Mesh": 829
+    },
+    "faces_corps_supprimees": 5768
+   }
+  },
+  {
+   "id": "pnj_02",
+   "graine": 1002,
+   "role": "employée de bureau en tailleur",
+   "genre": "femme",
+   "age_ans": 30.0,
+   "taille_demandee_cm": 166,
+   "taille_makehuman_cm": 165.3,
+   "poids_kg_makehuman": 51.6,
+   "poids_curseur": 0.42,
+   "muscles_curseur": 0.3,
+   "ethnie": {
+    "asian": 1.0
+   },
+   "peau": "young_asian_female.mhmat",
+   "cheveux": "bob01.mhclo",
+   "vetements": [
+    "female_elegantsuit01.mhclo",
+    "shoes02.mhclo"
+   ],
+   "reglages_extra": {},
+   "visage_aleatoire": {
+    "nose/nose-width1-decr|incr": 0.015,
+    "nose/nose-base-down|up": -0.055,
+    "chin/chin-width-decr|incr": -0.195,
+    "chin/chin-prominent-decr|incr": -0.259,
+    "cheek/l-cheek-bones-decr|incr": -0.011,
+    "cheek/r-cheek-bones-decr|incr": 0.088,
+    "mouth/mouth-lowerlip-height-decr|incr": -0.045,
+    "forehead/forehead-scale-vert-decr|incr": -0.316,
+    "ears/l-ear-scale-decr|incr": -0.192,
+    "ears/r-ear-scale-decr|incr": 0.202
+   },
+   "ecart_tenue": "aucun : tailleur = female_elegantsuit01",
+   "variante_teinte": null,
+   "allegement": {
+    "triangles_avant": 42658,
+    "triangles_apres": 7491,
+    "par_maillage_apres": {
+     "bob01Mesh": 1694,
+     "female_elegantsuit01Mesh": 627,
+     "low-polyMesh": 172,
+     "pnj_02Mesh": 4232,
+     "shoes02Mesh": 766
+    },
+    "faces_corps_supprimees": 4912
+   }
+  },
+  {
+   "id": "pnj_03",
+   "graine": 1003,
+   "role": "avocate ou banquière élégante",
+   "genre": "femme",
+   "age_ans": 50.0,
+   "taille_demandee_cm": 172,
+   "taille_makehuman_cm": 173.4,
+   "poids_kg_makehuman": 57.6,
+   "poids_curseur": 0.36,
+   "muscles_curseur": 0.3,
+   "ethnie": {
+    "african": 1.0
+   },
+   "peau": "middleage_african_female.mhmat",
+   "cheveux": "bob02.mhclo",
+   "vetements": [
+    "female_elegantsuit01.mhclo",
+    "shoes03.mhclo"
+   ],
+   "reglages_extra": {
+    "torso/torso-scale-vert-decr|incr": 0.2
+   },
+   "visage_aleatoire": {
+    "nose/nose-width1-decr|incr": -0.002,
+    "nose/nose-base-down|up": -0.098,
+    "chin/chin-width-decr|incr": 0.155,
+    "chin/chin-prominent-decr|incr": -0.037,
+    "cheek/l-cheek-bones-decr|incr": -0.033,
+    "cheek/r-cheek-bones-decr|incr": -0.332,
+    "mouth/mouth-lowerlip-height-decr|incr": -0.034,
+    "forehead/forehead-scale-vert-decr|incr": -0.288,
+    "ears/l-ear-scale-decr|incr": -0.143,
+    "ears/r-ear-scale-decr|incr": -0.113
+   },
+   "ecart_tenue": "MÊME tenue que pnj_02 (female_elegantsuit01 est la seule tenue élégante féminine) : à distinguer par une teinte de texture",
+   "variante_teinte": "rouge/bleu échangés sur les vêtements",
+   "allegement": {
+    "triangles_avant": 37496,
+    "triangles_apres": 6527,
+    "par_maillage_apres": {
+     "bob02Mesh": 449,
+     "female_elegantsuit01Mesh": 627,
+     "low-polyMesh": 172,
+     "pnj_03Mesh": 4248,
+     "shoes03Mesh": 1031
+    },
+    "faces_corps_supprimees": 4882
+   }
+  },
+  {
+   "id": "pnj_04",
+   "graine": 1004,
+   "role": "commerçant de marché en tablier",
+   "genre": "homme",
+   "age_ans": 55.0,
+   "taille_demandee_cm": 172,
+   "taille_makehuman_cm": 172.4,
+   "poids_kg_makehuman": 69.3,
+   "poids_curseur": 0.72,
+   "muscles_curseur": 0.55,
+   "ethnie": {
+    "african": 1.0
+   },
+   "peau": "middleage_african_male.mhmat",
+   "cheveux": "short01.mhclo",
+   "vetements": [
+    "male_worksuit01.mhclo",
+    "shoes04.mhclo",
+    "fedora01.mhclo"
+   ],
+   "reglages_extra": {
+    "stomach/stomach-pregnant-decr|incr": 0.25
+   },
+   "visage_aleatoire": {
+    "nose/nose-width1-decr|incr": -0.055,
+    "nose/nose-base-down|up": 0.333,
+    "chin/chin-width-decr|incr": 0.079,
+    "chin/chin-prominent-decr|incr": 0.135,
+    "cheek/l-cheek-bones-decr|incr": 0.006,
+    "cheek/r-cheek-bones-decr|incr": -0.219,
+    "mouth/mouth-lowerlip-height-decr|incr": -0.203,
+    "forehead/forehead-scale-vert-decr|incr": 0.105,
+    "ears/l-ear-scale-decr|incr": 0.14,
+    "ears/r-ear-scale-decr|incr": 0.151
+   },
+   "ecart_tenue": "PAS de tablier dans MakeHuman : male_worksuit01 (tenue de travail) + chapeau fedora01 en approximation",
+   "variante_teinte": null,
+   "allegement": {
+    "triangles_avant": 42156,
+    "triangles_apres": 7075,
+    "par_maillage_apres": {
+     "short01Mesh": 735,
+     "male_worksuit01Mesh": 1047,
+     "pnj_04Mesh": 4105,
+     "low-polyMesh": 172,
+     "fedoraMesh": 186,
+     "shoes04Mesh": 830
+    },
+    "faces_corps_supprimees": 5165
+   }
+  },
+  {
+   "id": "pnj_05",
+   "graine": 1005,
+   "role": "vendeuse de boutique",
+   "genre": "femme",
+   "age_ans": 25.0,
+   "taille_demandee_cm": 168,
+   "taille_makehuman_cm": 168.2,
+   "poids_kg_makehuman": 54.6,
+   "poids_curseur": 0.4,
+   "muscles_curseur": 0.25,
+   "ethnie": {
+    "caucasian": 1.0
+   },
+   "peau": "young_caucasian_female2.mhmat",
+   "cheveux": "ponytail01.mhclo",
+   "vetements": [
+    "female_casualsuit01.mhclo",
+    "shoes05.mhclo"
+   ],
+   "reglages_extra": {},
+   "visage_aleatoire": {
+    "nose/nose-width1-decr|incr": -0.012,
+    "nose/nose-base-down|up": 0.282,
+    "chin/chin-width-decr|incr": 0.026,
+    "chin/chin-prominent-decr|incr": 0.263,
+    "cheek/l-cheek-bones-decr|incr": 0.051,
+    "cheek/r-cheek-bones-decr|incr": 0.346,
+    "mouth/mouth-lowerlip-height-decr|incr": -0.008,
+    "forehead/forehead-scale-vert-decr|incr": 0.051,
+    "ears/l-ear-scale-decr|incr": -0.123,
+    "ears/r-ear-scale-decr|incr": 0.215
+   },
+   "ecart_tenue": "pas d'uniforme de vendeuse : female_casualsuit01 (tenue décontractée) en approximation",
+   "variante_teinte": null,
+   "allegement": {
+    "triangles_avant": 39580,
+    "triangles_apres": 6911,
+    "par_maillage_apres": {
+     "female_casualsuit01Mesh": 634,
+     "low-polyMesh": 172,
+     "pnj_05Mesh": 4269,
+     "ponytail01Mesh": 1070,
+     "shoes05Mesh": 766
+    },
+    "faces_corps_supprimees": 4838
+   }
+  }
+ ]
+}

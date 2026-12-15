@@ -4,7 +4,7 @@
   "makehuman": "makehuman-mcp (mhcore)",
   "blender": "bpy 5.0.1",
   "script_generation": "assets/personnages/pnj/zia/genere_zia.py",
-  "script_allegement": "assets/personnages/pnj/zia/optimise_zia.py --ratio 0.15 --max-tex 256 --reduire-os --offset-vetements 0.6 --lisser (copie de l'outil de Colin + options de décalage des vêtements et de lissage des normales)",
+  "script_allegement": "assets/personnages/pnj/zia/optimise_zia.py --ratio 0.15 --max-tex 256 --reduire-os --offset-vetements 0.6 --offset-special female_sportsuit01=1.3 --lisser (copie de l'outil de Colin + options de décalage des vêtements et de lissage des normales)",
   "post_traitement_materiaux": "assets/personnages/pnj/zia/corrige_materiaux.py"
  },
  "pnj": [

@@ -1,0 +1,174 @@
+[
+ {
+  "id": "pnj_01",
+  "dossier": "assets/personnages/pnj/lya/pnj_01",
+  "fichier": "pnj_01.glb",
+  "nom": "Cadre en costume",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 1001), allégé avec Blender (optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.09,
+  "triangles": 7716,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "512x512 (peau), 256x256 (autres)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.146,
+   "h": 1.822,
+   "p": 0.508
+  },
+  "origine": "pieds à y = 0, centré en x et z (mesuré par mesure-gltf.mjs)",
+  "avant": "+z (visage tourné vers +z sur les rendus Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "cadre d'entreprise",
+   "age_apparent": "45 ans",
+   "demarche": "pas pressé et assuré (intention ; non animé)",
+   "zones": [
+    "downtown"
+   ]
+  },
+  "remarques": "Budget Boris (8 000 triangles, 1,5 Mo, 38 os, pieds à y = 0) : respecté (mesuré). Squelette réduit à 38 os, A-pose, AUCUNE animation. Tenue : aucun : costume = male_elegantsuit01 (pas de cravate ni de mallette séparées). Taille mesurée 1.82 m avec chaussures et cheveux (MakeHuman : 180.4 cm sans vêtements). Normales recalculées, matériaux opaques (cheveux en MASK)."
+ },
+ {
+  "id": "pnj_02",
+  "dossier": "assets/personnages/pnj/lya/pnj_02",
+  "fichier": "pnj_02.glb",
+  "nom": "Employée de bureau",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 1002), allégé avec Blender (optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.16,
+  "triangles": 7491,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "512x512 (peau), 256x256 (autres)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.012,
+   "h": 1.687,
+   "p": 0.413
+  },
+  "origine": "pieds à y = 0, centré en x et z (mesuré par mesure-gltf.mjs)",
+  "avant": "+z (visage tourné vers +z sur les rendus Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "employée de bureau",
+   "age_apparent": "30 ans",
+   "demarche": "pas rapide, un peu nerveux (intention ; non animé)",
+   "zones": [
+    "downtown"
+   ]
+  },
+  "remarques": "Budget Boris (8 000 triangles, 1,5 Mo, 38 os, pieds à y = 0) : respecté (mesuré). Squelette réduit à 38 os, A-pose, AUCUNE animation. Tenue : aucun : tailleur = female_elegantsuit01. Taille mesurée 1.69 m avec chaussures et cheveux (MakeHuman : 165.3 cm sans vêtements). Normales recalculées, matériaux opaques (cheveux en MASK)."
+ },
+ {
+  "id": "pnj_03",
+  "dossier": "assets/personnages/pnj/lya/pnj_03",
+  "fichier": "pnj_03.glb",
+  "nom": "Avocate élégante",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 1003), allégé avec Blender (optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.01,
+  "triangles": 6527,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "512x512 (peau), 256x256 (autres)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.059,
+   "h": 1.764,
+   "p": 0.453
+  },
+  "origine": "pieds à y = 0, centré en x et z (mesuré par mesure-gltf.mjs)",
+  "avant": "+z (visage tourné vers +z sur les rendus Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "avocate ou banquière",
+   "age_apparent": "50 ans",
+   "demarche": "pas lent et posé (intention ; non animé)",
+   "zones": [
+    "downtown"
+   ]
+  },
+  "remarques": "Budget Boris (8 000 triangles, 1,5 Mo, 38 os, pieds à y = 0) : respecté (mesuré). Squelette réduit à 38 os, A-pose, AUCUNE animation. Tenue : MÊME tenue que pnj_02 (female_elegantsuit01 est la seule tenue élégante féminine) : à distinguer par une teinte de texture. Taille mesurée 1.76 m avec chaussures et cheveux (MakeHuman : 173.4 cm sans vêtements). Normales recalculées, matériaux opaques (cheveux en MASK)."
+ },
+ {
+  "id": "pnj_04",
+  "dossier": "assets/personnages/pnj/lya/pnj_04",
+  "fichier": "pnj_04.glb",
+  "nom": "Commerçant de marché",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 1004), allégé avec Blender (optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.3,
+  "triangles": 7075,
+  "maillages": 6,
+  "materiaux": 6,
+  "textures": 9,
+  "texture_max": "512x512 (peau), 256x256 (autres)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.116,
+   "h": 1.749,
+   "p": 0.488
+  },
+  "origine": "pieds à y = 0, centré en x et z (mesuré par mesure-gltf.mjs)",
+  "avant": "+z (visage tourné vers +z sur les rendus Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "commerçant de marché",
+   "age_apparent": "55 ans",
+   "demarche": "pas lourd, flâne entre les étals (intention ; non animé)",
+   "zones": [
+    "downtown",
+    "beach"
+   ]
+  },
+  "remarques": "Budget Boris (8 000 triangles, 1,5 Mo, 38 os, pieds à y = 0) : respecté (mesuré). Squelette réduit à 38 os, A-pose, AUCUNE animation. Tenue : PAS de tablier dans MakeHuman : male_worksuit01 (tenue de travail) + chapeau fedora01 en approximation. Taille mesurée 1.75 m avec chaussures et cheveux (MakeHuman : 172.4 cm sans vêtements). Normales recalculées, matériaux opaques (cheveux en MASK)."
+ },
+ {
+  "id": "pnj_05",
+  "dossier": "assets/personnages/pnj/lya/pnj_05",
+  "fichier": "pnj_05.glb",
+  "nom": "Vendeuse de boutique",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 1005), allégé avec Blender (optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.12,
+  "triangles": 6911,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "512x512 (peau), 256x256 (autres)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.025,
+   "h": 1.701,
+   "p": 0.433
+  },
+  "origine": "pieds à y = 0, centré en x et z (mesuré par mesure-gltf.mjs)",
+  "avant": "+z (visage tourné vers +z sur les rendus Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "vendeuse de boutique",
+   "age_apparent": "25 ans",
+   "demarche": "pas vif et léger (intention ; non animé)",
+   "zones": [
+    "downtown",
+    "beach"
+   ]
+  },
+  "remarques": "Budget Boris (8 000 triangles, 1,5 Mo, 38 os, pieds à y = 0) : respecté (mesuré). Squelette réduit à 38 os, A-pose, AUCUNE animation. Tenue : pas d'uniforme de vendeuse : female_casualsuit01 (tenue décontractée) en approximation. Taille mesurée 1.70 m avec chaussures et cheveux (MakeHuman : 168.2 cm sans vêtements). Normales recalculées, matériaux opaques (cheveux en MASK)."
+ }
+]

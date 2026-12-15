@@ -165,7 +165,7 @@
     "head/head-scale-horiz-decr|incr": 0.224
    }
   },
-  "remarques": "Brassière-haut court bleu + legging noir (female_sportsuit01) ; tenue de sport, pas de brassard ni de bandeau. Squelette A-pose, AUCUNE animation. Budget : OK (8 000 triangles, 1,5 Mo). Aspect : peau traversant les vêtements corrigée (décalage 0,6 cm) et taches supprimées (normales personnalisées du FBX effacées, maillages lissés) ; rendu Blender Workbench de face, non vérifié dans le jeu. Matériaux : 0/5 en BLEND, 1/5 double face (les cheveux, en MASK) selon le script de d2 ; corrigés par corrige_materiaux.py car l'export Blender les met tous en BLEND et double face."
+  "remarques": "Brassière-haut court bleu + legging noir (female_sportsuit01) ; tenue de sport, pas de brassard ni de bandeau. Squelette A-pose, AUCUNE animation. Budget : OK (8 000 triangles, 1,5 Mo). Aspect : peau traversant les vêtements corrigée (décalage 0,6 cm) et taches supprimées (normales personnalisées du FBX effacées, maillages lissés) ; rendu Blender Workbench de face, non vérifié dans le jeu. Matériaux : 0/5 en BLEND, 1/5 double face (les cheveux, en MASK) selon le script de d2 ; corrigés par corrige_materiaux.py car l'export Blender les met tous en BLEND et double face. Legging (female_sportsuit01) décalé de 1,3 cm au lieu de 0,6 : à 0,6 un petit trou laissait voir la peau au mollet ; à 1,3 il a disparu sur les rendus de profil et de dos (Blender Workbench)."
  },
  {
   "id": "pnj_14",

@@ -6,11 +6,13 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Agent de sécurité privé : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
 - Army soldier Character : CC-BY-4.0 (crédit : joneborden123) : https://sketchfab.com/3d-models/army-soldier-character-cc995450452744ec8f852d8bf5f335d6
 - Artiste peintre : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
+- Avocate élégante : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1003), allégé avec Blender (optimise_pnj.py)
 - Banc public à lattes : licence non renseignée : création originale (Forma, source.forma)
 - Barrière de chantier : licence non renseignée : création originale (Forma, source.forma)
 - Borne à incendie : licence non renseignée : création originale (Forma, source.forma)
 - Boutique de quartier (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/boutique.forma
 - Boîte aux lettres de rue : licence non renseignée : création originale (Forma, source.forma)
+- Cadre en costume : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1001), allégé avec Blender (optimise_pnj.py)
 - Caisse en bois : licence non renseignée : création originale (Forma, source.forma)
 - Chaudière industrielle ancienne (allégée) : licence non renseignée : https://sketchfab.com/3d-models/old-industrial-boiler-82d77b2f4fe346f3b662929d763f1cdc
 - Chauffeur de taxi : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
@@ -18,6 +20,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Chicago buildings : immeuble 2 (briques, 6 étages) : CC-BY-4.0 : https://sketchfab.com/3d-models/chicago-buildings-950b3d8a998c41ecb06e6ba85da3e1f6
 - Château d'eau à réservoir (allégé) : licence non renseignée : https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219
 - Chênes : 17 arbres en LOD2 et billboard (allégé) : licence non renseignée : https://sketchfab.com/3d-models/oak-trees-pack-17var-lods-seasons-gameready-a5e4e64f9f1d4089bdcc6170a9333393
+- Commerçant de marché : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1004), allégé avec Blender (optimise_pnj.py)
 - Couturière : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2010), allégé avec Blender (optimise_pnj.py)
 - Cuisinier : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2009), allégé avec Blender (optimise_pnj.py)
 - Cône de signalisation : licence non renseignée : création originale (Forma, source.forma)
@@ -34,6 +37,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Desert Mud Concrete House : maison en terre, forme 5 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
 - Desert Mud Concrete House : maison en terre, forme 6 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
 - Docker : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2008), allégé avec Blender (optimise_pnj.py)
+- Employée de bureau : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1002), allégé avec Blender (optimise_pnj.py)
 - G36 Semi Automatic germany : CC-BY-4.0 (crédit : RC-3106) : https://sketchfab.com/3d-models/g36-semi-automatic-germany-00a66524a99244b28207c8e41bbff3af
 - Grand arbre feuillu isolé (allégé) : licence non renseignée : https://sketchfab.com/3d-models/tree-gn-40da979cb23f492583ec89c4196cff4e
 - Herbe : disque de touffes et deux petits bouquets (allégé) : licence non renseignée : https://sketchfab.com/3d-models/grass-f2f2bddb2728483a9105c5f5114eb15e
@@ -86,6 +90,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Sapins : 9 arbres en LOD2, version de masse et billboard (allégé) : licence non renseignée : https://sketchfab.com/3d-models/realistic-fir-trees-pack-lods-gameready-f58e8b6d733e4b0586e5b7db847b89e7
 - Serveur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
 - Tour de bureaux (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/immeuble_bureaux.forma
+- Vendeuse de boutique : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1005), allégé avec Blender (optimise_pnj.py)
 - Vieille porte métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/door--old--metal-12mb-89cce5f241e24ce4b5308deb066d0143
 - Villa avec garage (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/villa.forma
 - Water Tower Water Tanker_14_MB (Mehdi Shahsavan) : non indiquée dans CREDITS.md : https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219

@@ -23,9 +23,11 @@ export const GROUND = {
 export const DISTRICTS = ["downtown", "residential", "industrial", "seaside"];
 
 export const DISTRICT_PALETTES = {
-  // Centre-ville : neutres froids, vitrage sombre, un accent chaud.
+  // Centre-ville : neutres froids, vitrage sombre, un accent chaud. Les deux derniers murs sont chauds (terre cuite rosée,
+  // grès) : demande de Walter (#215), le centre n'avait aucun mur chaud. Ils sont clairs à dessein (luminance ≥ 0,33) :
+  // plus sombres, ils se confondraient avec les accents chauds (luminance ≈ 0,185) et casseraient le contraste testé.
   downtown: {
-    walls: [0xb8bfc7, 0x9aa4af, 0xc9c3b6, 0x8d98a3, 0xd2cdc2, 0xa9b3b0],
+    walls: [0xb8bfc7, 0x9aa4af, 0xc9c3b6, 0x8d98a3, 0xd2cdc2, 0xa9b3b0, 0xc4907c, 0xd0aa84],
     secondary: [0x5f7183, 0x6c7a86, 0x7a8590],
     accent: [0xa16c2c, 0x398197, 0xc6543c],
     roofs: [0x6b6f75, 0x7a7d82, 0x5d6168],
