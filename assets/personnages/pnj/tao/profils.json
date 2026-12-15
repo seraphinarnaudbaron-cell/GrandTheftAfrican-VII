@@ -1,0 +1,188 @@
+{
+ "_doc": "Profils des 5 PNJ de Tao (ouvriers et artisans). Valeurs MakeHuman 0..1 (age: 0.5 = 25 ans, 1 = 90 ans). 'mods' : modifieurs MakeHuman (-1..1 ou 0..1) ; {s} = l et r. Graine = 2000 + numéro du PNJ (variation légère des traits du visage).",
+ "pnj": [
+  {
+   "id": "pnj_06",
+   "graine": 2006,
+   "nom": "Ouvrier du bâtiment",
+   "role": "ouvrier du bâtiment",
+   "genre": 1.0,
+   "age": 0.538,
+   "poids": 0.55,
+   "muscles": 0.85,
+   "taille": 0.5,
+   "vetements": [
+    "male_worksuit01.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "short04.mhclo",
+   "peau": "young_african_male.mhmat",
+   "origine": {
+    "African": 0.9,
+    "Asian": 0.05,
+    "Caucasian": 0.05
+   },
+   "mods": {
+    "torso/torso-vshape-decr|incr": 0.5,
+    "measure/measure-shoulder-dist-decr|incr": 0.3,
+    "armslegs/{s}-upperarm-muscle-decr|incr": 0.5,
+    "armslegs/{s}-lowerarm-muscle-decr|incr": 0.4,
+    "measure/measure-neck-circ-decr|incr": 0.3
+   },
+   "profil": {
+    "age_apparent": "~30 ans",
+    "demarche": "posée, lourde",
+    "zones": [
+     "modest",
+     "suburb"
+    ],
+    "tenue": "salopette bleue, T-shirt blanc, bottes"
+   }
+  },
+  {
+   "id": "pnj_07",
+   "graine": 2007,
+   "nom": "Mécanicien",
+   "role": "mécanicien",
+   "genre": 1.0,
+   "age": 0.615,
+   "poids": 0.5,
+   "muscles": 0.55,
+   "taille": 0.5,
+   "vetements": [
+    "male_casualsuit05.mhclo",
+    "shoes02.mhclo"
+   ],
+   "cheveux": "short03.mhclo",
+   "peau": "middleage_caucasian_male.mhmat",
+   "origine": {
+    "African": 0.05,
+    "Asian": 0.05,
+    "Caucasian": 0.9
+   },
+   "mods": {
+    "armslegs/{s}-lowerarm-muscle-decr|incr": 0.3
+   },
+   "profil": {
+    "age_apparent": "~40 ans",
+    "demarche": "tranquille, mains dans les poches",
+    "zones": [
+     "modest",
+     "suburb"
+    ],
+    "tenue": "veste sombre, jean, chaussures noires (pas de bleu de travail : seule la salopette existe, prise par pnj_06)"
+   }
+  },
+  {
+   "id": "pnj_08",
+   "graine": 2008,
+   "nom": "Docker",
+   "role": "docker ou déménageur",
+   "genre": 1.0,
+   "age": 0.58,
+   "poids": 0.95,
+   "muscles": 0.9,
+   "taille": 0.68,
+   "vetements": [
+    "male_casualsuit04.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "short01.mhclo",
+   "peau": "middleage_asian_male.mhmat",
+   "origine": {
+    "African": 0.05,
+    "Asian": 0.9,
+    "Caucasian": 0.05
+   },
+   "mods": {
+    "torso/torso-scale-horiz-decr|incr": 0.4,
+    "torso/torso-scale-depth-decr|incr": 0.3,
+    "measure/measure-neck-circ-decr|incr": 0.5,
+    "armslegs/{s}-upperarm-muscle-decr|incr": 0.6,
+    "armslegs/{s}-upperarm-scale-horiz-decr|incr": 0.3,
+    "measure/measure-waist-circ-decr|incr": 0.3
+   },
+   "profil": {
+    "age_apparent": "~38 ans",
+    "demarche": "lourde, large",
+    "zones": [
+     "modest",
+     "downtown"
+    ],
+    "tenue": "T-shirt bleu, jean, bottes noires"
+   }
+  },
+  {
+   "id": "pnj_09",
+   "graine": 2009,
+   "nom": "Cuisinier",
+   "role": "cuisinier ou boulanger",
+   "genre": 1.0,
+   "age": 0.577,
+   "poids": 0.6,
+   "muscles": 0.4,
+   "taille": 0.45,
+   "vetements": [
+    "male_casualsuit06.mhclo",
+    "shoes01.mhclo"
+   ],
+   "cheveux": "short02.mhclo",
+   "peau": "middleage_african_male.mhmat",
+   "origine": {
+    "African": 0.9,
+    "Asian": 0.05,
+    "Caucasian": 0.05
+   },
+   "mods": {
+    "stomach/stomach-pregnant-decr|incr": 0.25
+   },
+   "profil": {
+    "age_apparent": "~35 ans",
+    "demarche": "pressée",
+    "zones": [
+     "downtown",
+     "modest"
+    ],
+    "tenue": "T-shirt gris clair, jean (ni veste blanche, ni tablier, ni toque : n'existent pas ; le gris clair est le plus proche du blanc)"
+   }
+  },
+  {
+   "id": "pnj_10",
+   "graine": 2010,
+   "nom": "Couturière",
+   "role": "couturière ou artisane",
+   "genre": 0.0,
+   "age": 0.654,
+   "poids": 0.55,
+   "muscles": 0.35,
+   "taille": 0.52,
+   "vetements": [
+    "female_elegantsuit01.mhclo",
+    "shoes05.mhclo"
+   ],
+   "cheveux": "bob02.mhclo",
+   "peau": "middleage_asian_female.mhmat",
+   "origine": {
+    "African": 0.05,
+    "Asian": 0.9,
+    "Caucasian": 0.05
+   },
+   "mods": {
+    "breast/BreastSize": 0.2
+   },
+   "profil": {
+    "age_apparent": "~45 ans",
+    "demarche": "mesurée",
+    "zones": [
+     "downtown",
+     "modest"
+    ],
+    "tenue": "blouse rayée et jupe sombre (pas de blouse d'atelier ni de mètre ruban : n'existent pas)"
+   },
+   "optimise": [
+    "--ratio-habits",
+    "0.3"
+   ]
+  }
+ ]
+}

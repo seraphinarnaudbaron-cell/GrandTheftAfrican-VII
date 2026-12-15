@@ -4,7 +4,7 @@
   "dossier": "assets/personnages/pnj/yuna/pnj_28",
   "fichier": "pnj_28.glb",
   "nom": "Pêcheur",
-  "type": "pnj",
+  "type": "pieton",
   "source": "MakeHuman généré par script (graine 7001, profil écrit à la main dans profils.json), allégé avec Blender",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
   "poids_mo": 0.79,
@@ -21,9 +21,9 @@
    "p": 0.476
   },
   "origine": "pieds à y = 0, centré en x et z (mesuré)",
-  "avant": "+z (visage de face sur l'aperçu Blender après import glTF ; test heuristique de valide-pnj.mjs : pieds en avant des tibias) ; non vérifié dans le jeu",
+  "avant": "+z",
   "etat": "mesure",
-  "remarques": "Tenue demandée « pêcheur » : AUCUN vêtement de pêcheur dans MakeHuman (20 vêtements : costumes, tenue de sport, salopette, 2 chapeaux). Approximation : T-shirt gris et jean (male_casualsuit06) avec chaussures sombres ; l'homme est simplement un habitant du bord de mer, rien ne dit « pêcheur » sans accessoire (ciré, bottes, filet, chapeau absents). Le chapeau fedora existe mais n'a pas été retenu (aspect citadin). Squelette MakeHuman réduit à 38 os, A-pose, AUCUNE animation. Corps masqué sous les vêtements et normales recalculées après décimation (optimise-pnj.py), décimation ratio 0.2, textures ≤ 256 px. Défauts connus : couleur des cheveux non transmise par l'export FBX (pnj_30 : cheveux gris clair) ; aspect jugé sur un aperçu Blender Workbench, pas dans le jeu.",
+  "remarques": "Tenue demandée « pêcheur » : AUCUN vêtement de pêcheur dans MakeHuman (20 vêtements : costumes, tenue de sport, salopette, 2 chapeaux). Approximation : T-shirt gris et jean (male_casualsuit06) avec chaussures sombres ; l'homme est simplement un habitant du bord de mer, rien ne dit « pêcheur » sans accessoire (ciré, bottes, filet, chapeau absents). Le chapeau fedora existe mais n'a pas été retenu (aspect citadin). Squelette MakeHuman réduit à 38 os, A-pose, AUCUNE animation. Corps masqué sous les vêtements et normales recalculées après décimation (optimise-pnj.py), décimation ratio 0.2, textures ≤ 256 px. Défauts connus : couleur des cheveux non transmise par l'export FBX (pnj_30 : cheveux gris clair) ; aspect jugé sur un aperçu Blender Workbench, pas dans le jeu. Orientation : visage de face sur l'aperçu Blender après import glTF, devant +z ; test heuristique de valide-pnj.mjs ; non vérifié dans le jeu.",
   "profil": {
    "role": "pêcheur",
    "age_apparent": 55,
@@ -45,14 +45,15 @@
     "cheveux": "short04.mhclo",
     "peau": "middleage_african_male.mhmat"
    }
-  }
+  },
+  "en_depot": false
  },
  {
   "id": "pnj_29",
   "dossier": "assets/personnages/pnj/yuna/pnj_29",
   "fichier": "pnj_29.glb",
   "nom": "Agricultrice",
-  "type": "pnj",
+  "type": "pieton",
   "source": "MakeHuman généré par script (graine 7002, profil écrit à la main dans profils.json), allégé avec Blender",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
   "poids_mo": 0.93,
@@ -69,9 +70,9 @@
    "p": 0.449
   },
   "origine": "pieds à y = 0, centré en x et z (mesuré)",
-  "avant": "+z (visage de face sur l'aperçu Blender après import glTF ; test heuristique de valide-pnj.mjs : pieds en avant des tibias) ; non vérifié dans le jeu",
+  "avant": "+z",
   "etat": "mesure",
-  "remarques": "Salopette de travail bleue sur T-shirt blanc (male_worksuit01) : bonne correspondance avec « agriculteur ou agricultrice » ; choix d'une agricultrice. Le vêtement est un modèle masculin porté par un corps féminin (il épouse le corps, aspect correct sur l'aperçu). Squelette MakeHuman réduit à 38 os, A-pose, AUCUNE animation. Corps masqué sous les vêtements et normales recalculées après décimation (optimise-pnj.py), décimation ratio 0.2, textures ≤ 256 px. Défauts connus : couleur des cheveux non transmise par l'export FBX (pnj_30 : cheveux gris clair) ; aspect jugé sur un aperçu Blender Workbench, pas dans le jeu.",
+  "remarques": "Salopette de travail bleue sur T-shirt blanc (male_worksuit01) : bonne correspondance avec « agriculteur ou agricultrice » ; choix d'une agricultrice. Le vêtement est un modèle masculin porté par un corps féminin (il épouse le corps, aspect correct sur l'aperçu). Squelette MakeHuman réduit à 38 os, A-pose, AUCUNE animation. Corps masqué sous les vêtements et normales recalculées après décimation (optimise-pnj.py), décimation ratio 0.2, textures ≤ 256 px. Défauts connus : couleur des cheveux non transmise par l'export FBX (pnj_30 : cheveux gris clair) ; aspect jugé sur un aperçu Blender Workbench, pas dans le jeu. Orientation : visage de face sur l'aperçu Blender après import glTF, devant +z ; test heuristique de valide-pnj.mjs ; non vérifié dans le jeu.",
   "profil": {
    "role": "agricultrice",
    "age_apparent": 45,
@@ -92,14 +93,15 @@
     "cheveux": "ponytail01.mhclo",
     "peau": "middleage_caucasian_female.mhmat"
    }
-  }
+  },
+  "en_depot": false
  },
  {
   "id": "pnj_30",
   "dossier": "assets/personnages/pnj/yuna/pnj_30",
   "fichier": "pnj_30.glb",
   "nom": "Baigneuse",
-  "type": "pnj",
+  "type": "pieton",
   "source": "MakeHuman généré par script (graine 7003, profil écrit à la main dans profils.json), allégé avec Blender",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
   "poids_mo": 0.73,
@@ -116,9 +118,9 @@
    "p": 0.398
   },
   "origine": "pieds à y = 0, centré en x et z (mesuré)",
-  "avant": "+z (visage de face sur l'aperçu Blender après import glTF ; test heuristique de valide-pnj.mjs : pieds en avant des tibias) ; non vérifié dans le jeu",
+  "avant": "+z",
   "etat": "mesure",
-  "remarques": "Tenue d'été : T-shirt bleu et short en jean (female_casualsuit02), pieds nus (aucune sandale dans MakeHuman). Pas de maillot de bain : « baigneuse » n'existe pas ; ce PNJ est une touriste en tenue d'été. Squelette MakeHuman réduit à 38 os, A-pose, AUCUNE animation. Corps masqué sous les vêtements et normales recalculées après décimation (optimise-pnj.py), décimation ratio 0.2, textures ≤ 256 px. Défauts connus : couleur des cheveux non transmise par l'export FBX (pnj_30 : cheveux gris clair) ; aspect jugé sur un aperçu Blender Workbench, pas dans le jeu.",
+  "remarques": "Tenue d'été : T-shirt bleu et short en jean (female_casualsuit02), pieds nus (aucune sandale dans MakeHuman). Pas de maillot de bain : « baigneuse » n'existe pas ; ce PNJ est une touriste en tenue d'été. Squelette MakeHuman réduit à 38 os, A-pose, AUCUNE animation. Corps masqué sous les vêtements et normales recalculées après décimation (optimise-pnj.py), décimation ratio 0.2, textures ≤ 256 px. Défauts connus : couleur des cheveux non transmise par l'export FBX (pnj_30 : cheveux gris clair) ; aspect jugé sur un aperçu Blender Workbench, pas dans le jeu. Orientation : visage de face sur l'aperçu Blender après import glTF, devant +z ; test heuristique de valide-pnj.mjs ; non vérifié dans le jeu.",
   "profil": {
    "role": "baigneuse ou touriste en tenue d'été",
    "age_apparent": 30,
@@ -139,6 +141,7 @@
     "cheveux": "bob02.mhclo",
     "peau": "young_asian_female.mhmat"
    }
-  }
+  },
+  "en_depot": false
  }
 ]

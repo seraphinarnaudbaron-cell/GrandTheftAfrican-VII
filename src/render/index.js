@@ -275,7 +275,9 @@ export function update(dt) {
   for (const g of lodGroups) g.update(render.camera.position);
   render.police?.update(dt);
   const p = render.rig.target && render.rig.target.position ? render.rig.target.position : render.camera.position;
-  render.sky.follow(p, render.camera.position);
+  render.sky.follow(p, render.camera.position, render.rig.target && typeof render.rig.target.heading === 'number' ? render.rig.target.heading : 0);
+  updateShade(dt, p);
+  render.sky.setLegActive(render.rig.mode !== 'car' && render.rig.mode !== 'cockpit');   // appoint des jambes : à pied seulement
   render.sky.setPostActive(!!(render.post && render.post.enabled));   // ambiance relevée quand le post-traitement est coupé (#213, mesure d'Urus)
   if (render.post) render.post.uniforms.uFloor.value.setRGB(0.0035, 0.0040, 0.0060).multiplyScalar(1 + 1.5 * render.sky.state.night);   // plancher plus haut la nuit (#213)
   // Brouillard lié à la hauteur de la caméra au-dessus de sa cible : 1× au sol, jusqu'à 4× à 85 m et plus.
@@ -299,6 +301,23 @@ export function update(dt) {
     fpsAcc = 0; fpsFrames = 0; msAcc = 0; msMax = 0;
     adaptQuality(0.5);
   }
+}
+
+// Ombre sous le joueur (#213, mesure d'Urus) : un rayon vers le soleil (physique de Nils) toutes les 0,25 s : s'il rencontre un obstacle, le joueur est à l'ombre
+// et l'appoint bas des jambes s'allume ; lissé pour éviter le clignotement. Sans physique : on considère le sol éclairé (appoint éteint de jour).
+let shadeT = 0, shadeTarget = 0;
+function updateShade(dt, p) {
+  shadeT -= dt;
+  if (shadeT <= 0) {
+    shadeT = 0.25;
+    const phys = game && game.physics, d = render.sky.sun._dir;
+    if (phys && typeof phys.raycast === 'function' && d && render.sky.state.night < 0.5 && !(render.rig.target && render.rig.target.inVehicle)) {
+      const hit = phys.raycast({ x: p.x, y: p.y + 1.0, z: p.z }, { x: d.x, y: d.y, z: d.z }, 150);
+      shadeTarget = typeof hit === 'number' ? 1 : 0;
+    } else shadeTarget = 0;
+  }
+  const k = render.sky.state.shade + (shadeTarget - render.sky.state.shade) * Math.min(1, dt * 6);
+  if (Math.abs(k - render.sky.state.shade) > 1e-3) render.sky.setShade(k);
 }
 
 // Abri : un rayon vertical (physique de Nils) toutes les 0,25 s ; sous un toit, un auvent, dans un tunnel, la pluie s'efface.

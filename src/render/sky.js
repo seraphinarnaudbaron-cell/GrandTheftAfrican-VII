@@ -101,6 +101,8 @@ export function createSky(scene, { shadowSize = 2048, shadowRange = 120 } = {}) 
   scene.add(hemi);
   // Lumière d'appoint du joueur (#213) : toujours présente (le nombre de lumières ne change jamais : pas de recompilation des shaders), intensité nulle de jour.
   const fill = new THREE.PointLight(0xa4b8ee, 0, 18, 2); fill.name = 'player-fill'; scene.add(fill);
+  // Appoint BAS et PROCHE (jambes, #213 suite, mesure d'Urus) : 1 m devant le joueur, 0,7 m de haut (à mi-jambe : plus bas, la lumière dessine une tache blanche sur l'asphalte), portée 5 ; actif seulement à l'ombre ou la nuit (jamais sur un sol éclairé directement par le soleil : il détruirait la lisibilité qui existe).
+  const legFill = new THREE.PointLight(0xffffff, 0, 5, 2); legFill.name = 'player-leg-fill'; scene.add(legFill);
 
   const sun = new THREE.DirectionalLight(0xffffff, 2.5);
   sun.castShadow = true;
@@ -114,9 +116,9 @@ export function createSky(scene, { shadowSize = 2048, shadowRange = 120 } = {}) 
 
   scene.fog = new THREE.Fog(0xc6d9ea, FOG_NEAR, FOG_FAR);
 
-  const state = { hour: 12, exposure: 1, overcast: 0, fogScale: 1, viewScale: 1, underwater: false, postActive: true, night: 0, smog: 0, hemiBase: 0.8, flashT: -1, flashAmp: 0, flash: 0 };
+  const state = { hour: 12, exposure: 1, overcast: 0, fogScale: 1, viewScale: 1, underwater: false, postActive: true, night: 0, shade: 0, legOn: true, smog: 0, hemiBase: 0.8, flashT: -1, flashAmp: 0, flash: 0 };
   const HAZE = new THREE.Color(0x9c8a5a);
-  const MOON = new THREE.Color(0x5b72a8), MOON_GROUND = new THREE.Color(0x232c44), FILL_MAX = 9;   // ambiance lunaire (nuit, aube, crépuscule) et lumière d'appoint du joueur
+  const MOON = new THREE.Color(0x5b72a8), MOON_GROUND = new THREE.Color(0x232c44), FILL_MAX = 9, LEG_MAX = 3.2;   // ambiance lunaire (nuit, aube, crépuscule) et lumière d'appoint du joueur
   const WATER = new THREE.Color(0x1f6a8a);
   const focus = new THREE.Vector3();
 
@@ -150,7 +152,8 @@ export function createSky(scene, { shadowSize = 2048, shadowRange = 120 } = {}) 
     // Plancher d'ambiance (#213) : sans soleil, l'ambiance prend une teinte lunaire lisible au lieu d'un quasi-noir.
     state.night = Math.min(1, Math.max(0, 1 - sunBase / 1.2));
     hemi.color.lerp(MOON, state.night * 0.9); hemi.groundColor.lerp(MOON_GROUND, state.night);
-    fill.intensity = FILL_MAX * state.night;   // rebond du sol : reprend la teinte de l'horizon
+    fill.intensity = FILL_MAX * state.night;
+    updateLegFill();   // rebond du sol : reprend la teinte de l'horizon
     sun.color.copy(s.sun);
     if (state.smog > 0) { hemi.color.lerp(HAZE, 0.45 * state.smog); hemi.groundColor.lerp(HAZE, 0.3 * state.smog); sun.color.lerp(HAZE, 0.3 * state.smog); }   // la lumière aussi jaunit
     sun.intensity = s.sunI;
@@ -194,7 +197,7 @@ export function createSky(scene, { shadowSize = 2048, shadowRange = 120 } = {}) 
   }
 
   // Le soleil et son ombre suivent le point d'intérêt (le joueur).
-  function follow(position, cameraPosition) {
+  function follow(position, cameraPosition, heading = 0) {
     // Arrondi pour limiter le scintillement des ombres quand on se déplace.
     focus.set(Math.round(position.x / 4) * 4, Math.round(position.y / 4) * 4, Math.round(position.z / 4) * 4);
     placeSun();
@@ -203,6 +206,8 @@ export function createSky(scene, { shadowSize = 2048, shadowRange = 120 } = {}) 
     // L'appoint reste au-dessus du joueur, un peu du côté de la caméra : il éclaire le torse et le sol proche.
     const dx = cameraPosition.x - position.x, dz = cameraPosition.z - position.z, dl = Math.hypot(dx, dz) || 1;
     fill.position.set(position.x + (dx / dl) * 1.6, position.y + 3.0, position.z + (dz / dl) * 1.6);
+    const hx = Math.sin(heading), hz = Math.cos(heading);                                  // devant le joueur (cap : devant = (sin h, 0, cos h))
+    legFill.position.set(position.x + hx * 1.0, position.y + 0.7, position.z + hz * 1.0);
   }
 
   function applyFog() {
@@ -222,6 +227,11 @@ export function createSky(scene, { shadowSize = 2048, shadowRange = 120 } = {}) 
     if (t > 0.6) { state.flashT = -1; state.flash = 0; skyMat.uniforms.uFlash.value = 0; hemi.intensity = state.hemiBase; }
   }
   /** Le post-traitement est-il actif ? (sinon l'ambiance compense le relèvement des ombres qu'il apporte) */
+  /** Part de ciel « à l'ombre » sous le joueur (0 = sol éclairé directement, 1 = à l'ombre), mesurée par un rayon vers le soleil. */
+  function setShade(k) { state.shade = Math.min(1, Math.max(0, k)); updateLegFill(); }
+  function updateLegFill() { legFill.intensity = state.legOn ? LEG_MAX * Math.max(state.night, state.shade) : 0; }
+  /** Actif seulement à pied : en voiture (caméra voiture / habitacle) l'appoint des jambes n'a pas de sens. */
+  function setLegActive(on) { on = !!on; if (state.legOn === on) return; state.legOn = on; updateLegFill(); }
   function setPostActive(on) { on = !!on; if (state.postActive === on) return; state.postActive = on; setTimeOfDay(state.hour); }
   /** Nuages (qualité) : coupés automatiquement si le jeu est trop lent ; le disque du soleil / de la lune reste. */
   function setClouds(on) { skyMat.uniforms.uCloudQ.value = on ? 1 : 0; }
@@ -237,5 +247,5 @@ export function createSky(scene, { shadowSize = 2048, shadowRange = 120 } = {}) 
   }
 
   setTimeOfDay(state.hour);
-  return { setTimeOfDay, setWeather, setViewScale, setUnderwater, setClouds, setPostActive, flash, update, fill, follow, hemi, sun, dome, stars, state };
+  return { setTimeOfDay, setWeather, setViewScale, setUnderwater, setClouds, setPostActive, setShade, setLegActive, flash, update, fill, legFill, follow, hemi, sun, dome, stars, state };
 }

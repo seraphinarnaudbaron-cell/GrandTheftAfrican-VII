@@ -1,0 +1,212 @@
+{
+ "_doc": "Manifeste de génération des PNJ de Tao. Régénérer : bash assets/personnages/pnj/tao/genere.sh. Même graine = mêmes paramètres ; les GLB ne sont pas identiques octet pour octet.",
+ "outils": {
+  "generation": "assets/personnages/pnj/tao/genere_pnj.py (mhcore)",
+  "allegement": "assets/personnages/pnj/tao/optimise_pnj.py (bpy 5.0.x)",
+  "mesure": "assets/personnages/outils/mesure-gltf.mjs"
+ },
+ "personnages": [
+  {
+   "id": "pnj_06",
+   "graine": 2006,
+   "genre": 1.0,
+   "age": 0.538,
+   "poids": 0.55,
+   "muscles": 0.85,
+   "taille": 0.5,
+   "vetements": [
+    "male_worksuit01.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "short04.mhclo",
+   "peau": "young_african_male.mhmat",
+   "origine": {
+    "African": 0.9,
+    "Asian": 0.05,
+    "Caucasian": 0.05
+   },
+   "mods": {
+    "torso/torso-vshape-decr|incr": 0.5,
+    "measure/measure-shoulder-dist-decr|incr": 0.3,
+    "armslegs/{s}-upperarm-muscle-decr|incr": 0.5,
+    "armslegs/{s}-lowerarm-muscle-decr|incr": 0.4,
+    "measure/measure-neck-circ-decr|incr": 0.3
+   },
+   "optimise": [],
+   "variation_visage": {
+    "mouth/mouth-lowerlip-width-decr|incr": 0.31,
+    "chin/chin-jaw-drop-decr|incr": -0.04,
+    "chin/chin-bones-decr|incr": 0.22,
+    "head/head-back-scale-depth-decr|incr": -0.3,
+    "chin/chin-height-decr|incr": -0.08,
+    "eyes/r-eye-bag-decr|incr": 0.02,
+    "eyes/l-eye-height1-decr|incr": 0.31,
+    "mouth/mouth-upperlip-volume-decr|incr": -0.33,
+    "ears/l-ear-wing-decr|incr": -0.14,
+    "chin/chin-width-decr|incr": -0.26,
+    "nose/nose-nostrils-width-decr|incr": 0.13,
+    "eyes/r-eye-height3-decr|incr": -0.06
+   }
+  },
+  {
+   "id": "pnj_07",
+   "graine": 2007,
+   "genre": 1.0,
+   "age": 0.615,
+   "poids": 0.5,
+   "muscles": 0.55,
+   "taille": 0.5,
+   "vetements": [
+    "male_casualsuit05.mhclo",
+    "shoes02.mhclo"
+   ],
+   "cheveux": "short03.mhclo",
+   "peau": "middleage_caucasian_male.mhmat",
+   "origine": {
+    "African": 0.05,
+    "Asian": 0.05,
+    "Caucasian": 0.9
+   },
+   "mods": {
+    "armslegs/{s}-lowerarm-muscle-decr|incr": 0.3
+   },
+   "optimise": [],
+   "variation_visage": {
+    "eyes/l-eye-bag-decr|incr": 0.06,
+    "chin/chin-height-decr|incr": -0.34,
+    "mouth/mouth-scale-horiz-decr|incr": -0.3,
+    "head/head-scale-horiz-decr|incr": 0.21,
+    "ears/r-ear-scale-decr|incr": -0.16,
+    "ears/r-ear-scale-vert-decr|incr": 0.34,
+    "nose/nose-width2-decr|incr": 0.12,
+    "chin/chin-cleft-decr|incr": 0.11,
+    "eyes/l-eye-scale-decr|incr": -0.12,
+    "eyes/l-eye-height1-decr|incr": 0.26,
+    "mouth/mouth-scale-vert-decr|incr": -0.08,
+    "ears/l-ear-wing-decr|incr": -0.2
+   }
+  },
+  {
+   "id": "pnj_08",
+   "graine": 2008,
+   "genre": 1.0,
+   "age": 0.58,
+   "poids": 0.95,
+   "muscles": 0.9,
+   "taille": 0.68,
+   "vetements": [
+    "male_casualsuit04.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "short01.mhclo",
+   "peau": "middleage_asian_male.mhmat",
+   "origine": {
+    "African": 0.05,
+    "Asian": 0.9,
+    "Caucasian": 0.05
+   },
+   "mods": {
+    "torso/torso-scale-horiz-decr|incr": 0.4,
+    "torso/torso-scale-depth-decr|incr": 0.3,
+    "measure/measure-neck-circ-decr|incr": 0.5,
+    "armslegs/{s}-upperarm-muscle-decr|incr": 0.6,
+    "armslegs/{s}-upperarm-scale-horiz-decr|incr": 0.3,
+    "measure/measure-waist-circ-decr|incr": 0.3
+   },
+   "optimise": [],
+   "variation_visage": {
+    "ears/l-ear-wing-decr|incr": 0.33,
+    "nose/nose-width2-decr|incr": 0.28,
+    "mouth/mouth-lowerlip-volume-decr|incr": -0.03,
+    "ears/l-ear-lobe-decr|incr": -0.19,
+    "chin/chin-bones-decr|incr": 0.17,
+    "mouth/mouth-lowerlip-width-decr|incr": 0.03,
+    "nose/nose-width1-decr|incr": 0.05,
+    "mouth/mouth-cupidsbow-width-decr|incr": 0.2,
+    "nose/nose-flaring-decr|incr": -0.16,
+    "nose/nose-scale-vert-decr|incr": -0.05,
+    "mouth/mouth-philtrum-volume-decr|incr": 0.05,
+    "chin/chin-jaw-drop-decr|incr": 0.04
+   }
+  },
+  {
+   "id": "pnj_09",
+   "graine": 2009,
+   "genre": 1.0,
+   "age": 0.577,
+   "poids": 0.6,
+   "muscles": 0.4,
+   "taille": 0.45,
+   "vetements": [
+    "male_casualsuit06.mhclo",
+    "shoes01.mhclo"
+   ],
+   "cheveux": "short02.mhclo",
+   "peau": "middleage_african_male.mhmat",
+   "origine": {
+    "African": 0.9,
+    "Asian": 0.05,
+    "Caucasian": 0.05
+   },
+   "mods": {
+    "stomach/stomach-pregnant-decr|incr": 0.25
+   },
+   "optimise": [],
+   "variation_visage": {
+    "eyes/r-eye-height2-decr|incr": -0.23,
+    "ears/r-ear-lobe-decr|incr": 0.13,
+    "mouth/mouth-scale-depth-decr|incr": -0.31,
+    "chin/chin-cleft-decr|incr": 0.02,
+    "head/head-scale-depth-decr|incr": 0.24,
+    "ears/r-ear-scale-depth-decr|incr": -0.01,
+    "eyes/r-eye-height3-decr|incr": 0.31,
+    "ears/l-ear-lobe-decr|incr": 0.34,
+    "chin/chin-jaw-drop-decr|incr": -0.0,
+    "nose/nose-scale-depth-decr|incr": 0.3,
+    "ears/l-ear-flap-decr|incr": -0.3,
+    "nose/nose-septumangle-decr|incr": 0.0
+   }
+  },
+  {
+   "id": "pnj_10",
+   "graine": 2010,
+   "genre": 0.0,
+   "age": 0.654,
+   "poids": 0.55,
+   "muscles": 0.35,
+   "taille": 0.52,
+   "vetements": [
+    "female_elegantsuit01.mhclo",
+    "shoes05.mhclo"
+   ],
+   "cheveux": "bob02.mhclo",
+   "peau": "middleage_asian_female.mhmat",
+   "origine": {
+    "African": 0.05,
+    "Asian": 0.9,
+    "Caucasian": 0.05
+   },
+   "mods": {
+    "breast/BreastSize": 0.2
+   },
+   "optimise": [
+    "--ratio-habits",
+    "0.3"
+   ],
+   "variation_visage": {
+    "ears/l-ear-scale-vert-decr|incr": -0.16,
+    "nose/nose-point-width-decr|incr": 0.07,
+    "nose/nose-flaring-decr|incr": -0.07,
+    "eyes/l-eye-height3-decr|incr": -0.0,
+    "mouth/mouth-upperlip-volume-decr|incr": 0.08,
+    "mouth/mouth-upperlip-width-decr|incr": -0.0,
+    "eyes/r-eye-bag-height-decr|incr": 0.2,
+    "eyes/l-eye-height1-decr|incr": -0.19,
+    "chin/chin-width-decr|incr": -0.33,
+    "nose/nose-scale-horiz-decr|incr": 0.1,
+    "mouth/mouth-lowerlip-height-decr|incr": -0.21,
+    "ears/l-ear-scale-decr|incr": 0.11
+   }
+  }
+ ]
+}

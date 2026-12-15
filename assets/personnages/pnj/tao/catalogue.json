@@ -1,0 +1,414 @@
+[
+ {
+  "id": "pnj_06",
+  "dossier": "assets/personnages/pnj/tao/pnj_06",
+  "fichier": "pnj_06.glb",
+  "nom": "Ouvrier du bâtiment",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 2006), allégé avec Blender (optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.77,
+  "triangles": 6594,
+  "maillages": 5,
+  "materiaux": [
+   {
+    "nom": "low-poly",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   },
+   {
+    "nom": "male_worksuit01",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "pnj_06",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "shoes03",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "short04",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   }
+  ],
+  "textures": 6,
+  "texture_max": "256x256",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.22,
+   "h": 1.835,
+   "p": 0.518
+  },
+  "taille_makehuman_cm": 180.0,
+  "age_makehuman_ans": 29.9,
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (visage de face à +z sur le rendu Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "budget": {
+   "triangles_max_8000": true,
+   "poids_max_1_5_mo": true,
+   "os_38": true
+  },
+  "remarques": "AUCUNE animation. Tenue : salopette bleue, T-shirt blanc, bottes. Textures de teinte non faites (variantes de teinte : à faire).",
+  "profil": {
+   "role": "ouvrier du bâtiment",
+   "age_apparent": "~30 ans",
+   "demarche": "posée, lourde",
+   "zones": [
+    "modest",
+    "suburb"
+   ],
+   "tenue": "salopette bleue, T-shirt blanc, bottes"
+  }
+ },
+ {
+  "id": "pnj_07",
+  "dossier": "assets/personnages/pnj/tao/pnj_07",
+  "fichier": "pnj_07.glb",
+  "nom": "Mécanicien",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 2007), allégé avec Blender (optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.8,
+  "triangles": 6461,
+  "maillages": 5,
+  "materiaux": [
+   {
+    "nom": "low-poly",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   },
+   {
+    "nom": "male_casualsuit05",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": [
+     255,
+     255
+    ]
+   },
+   {
+    "nom": "pnj_07",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "shoes02",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": [
+     255,
+     255
+    ]
+   },
+   {
+    "nom": "short03",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   }
+  ],
+  "textures": 6,
+  "texture_max": "256x256",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.119,
+   "h": 1.765,
+   "p": 0.506
+  },
+  "taille_makehuman_cm": 174.1,
+  "age_makehuman_ans": 40.0,
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (visage de face à +z sur le rendu Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "budget": {
+   "triangles_max_8000": true,
+   "poids_max_1_5_mo": true,
+   "os_38": true
+  },
+  "remarques": "AUCUNE animation. Tenue : veste sombre, jean, chaussures noires (pas de bleu de travail : seule la salopette existe, prise par pnj_06). Textures de teinte non faites (variantes de teinte : à faire).",
+  "profil": {
+   "role": "mécanicien",
+   "age_apparent": "~40 ans",
+   "demarche": "tranquille, mains dans les poches",
+   "zones": [
+    "modest",
+    "suburb"
+   ],
+   "tenue": "veste sombre, jean, chaussures noires (pas de bleu de travail : seule la salopette existe, prise par pnj_06)"
+  }
+ },
+ {
+  "id": "pnj_08",
+  "dossier": "assets/personnages/pnj/tao/pnj_08",
+  "fichier": "pnj_08.glb",
+  "nom": "Docker",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 2008), allégé avec Blender (optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.77,
+  "triangles": 6558,
+  "maillages": 5,
+  "materiaux": [
+   {
+    "nom": "low-poly",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   },
+   {
+    "nom": "male_casualsuit04",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "pnj_08",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "shoes03",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "short01",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   }
+  ],
+  "textures": 6,
+  "texture_max": "256x256",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.268,
+   "h": 1.937,
+   "p": 0.546
+  },
+  "taille_makehuman_cm": 189.2,
+  "age_makehuman_ans": 35.4,
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (visage de face à +z sur le rendu Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "budget": {
+   "triangles_max_8000": true,
+   "poids_max_1_5_mo": true,
+   "os_38": true
+  },
+  "remarques": "AUCUNE animation. Tenue : T-shirt bleu, jean, bottes noires. Textures de teinte non faites (variantes de teinte : à faire).",
+  "profil": {
+   "role": "docker ou déménageur",
+   "age_apparent": "~38 ans",
+   "demarche": "lourde, large",
+   "zones": [
+    "modest",
+    "downtown"
+   ],
+   "tenue": "T-shirt bleu, jean, bottes noires"
+  }
+ },
+ {
+  "id": "pnj_09",
+  "dossier": "assets/personnages/pnj/tao/pnj_09",
+  "fichier": "pnj_09.glb",
+  "nom": "Cuisinier",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 2009), allégé avec Blender (optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.86,
+  "triangles": 6960,
+  "maillages": 5,
+  "materiaux": [
+   {
+    "nom": "low-poly",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   },
+   {
+    "nom": "male_casualsuit06",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "pnj_09",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "shoes01",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "short02",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   }
+  ],
+  "textures": 7,
+  "texture_max": "256x256",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.156,
+   "h": 1.78,
+   "p": 0.514
+  },
+  "taille_makehuman_cm": 176.1,
+  "age_makehuman_ans": 35.0,
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (visage de face à +z sur le rendu Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "budget": {
+   "triangles_max_8000": true,
+   "poids_max_1_5_mo": true,
+   "os_38": true
+  },
+  "remarques": "AUCUNE animation. Tenue : T-shirt gris clair, jean (ni veste blanche, ni tablier, ni toque : n'existent pas ; le gris clair est le plus proche du blanc). Textures de teinte non faites (variantes de teinte : à faire).",
+  "profil": {
+   "role": "cuisinier ou boulanger",
+   "age_apparent": "~35 ans",
+   "demarche": "pressée",
+   "zones": [
+    "downtown",
+    "modest"
+   ],
+   "tenue": "T-shirt gris clair, jean (ni veste blanche, ni tablier, ni toque : n'existent pas ; le gris clair est le plus proche du blanc)"
+  }
+ },
+ {
+  "id": "pnj_10",
+  "dossier": "assets/personnages/pnj/tao/pnj_10",
+  "fichier": "pnj_10.glb",
+  "nom": "Couturière",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 2010), allégé avec Blender (optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.87,
+  "triangles": 7343,
+  "maillages": 5,
+  "materiaux": [
+   {
+    "nom": "bob02",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   },
+   {
+    "nom": "female_elegantsuit01",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": [
+     255,
+     255
+    ]
+   },
+   {
+    "nom": "low-poly",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   },
+   {
+    "nom": "pnj_10",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "shoes05",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": [
+     255,
+     255
+    ]
+   }
+  ],
+  "textures": 6,
+  "texture_max": "256x256",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 0.931,
+   "h": 1.547,
+   "p": 0.402
+  },
+  "taille_makehuman_cm": 152.8,
+  "age_makehuman_ans": 45.0,
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (visage de face à +z sur le rendu Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "budget": {
+   "triangles_max_8000": true,
+   "poids_max_1_5_mo": true,
+   "os_38": true
+  },
+  "remarques": "AUCUNE animation. Tenue : blouse rayée et jupe sombre (pas de blouse d'atelier ni de mètre ruban : n'existent pas). Textures de teinte non faites (variantes de teinte : à faire).",
+  "profil": {
+   "role": "couturière ou artisane",
+   "age_apparent": "~45 ans",
+   "demarche": "mesurée",
+   "zones": [
+    "downtown",
+    "modest"
+   ],
+   "tenue": "blouse rayée et jupe sombre (pas de blouse d'atelier ni de mètre ruban : n'existent pas)"
+  }
+ }
+]

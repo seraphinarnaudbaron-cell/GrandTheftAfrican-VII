@@ -22,15 +22,13 @@ import { BICYCLE } from './shapes/bicycle.js';
 export { countTriangles } from './geom.js';
 
 /** Formes disponibles (clé = clé de type de Dante). À étendre : une forme par type de voiture. */
-export const SHAPES = { city_hatch: CITY_HATCH, sport_coupe: SPORT_COUPE, suv: SUV, taxi: TAXI, police_cruiser: POLICE_CRUISER, van: VAN, bus: BUS, armored_truck: ARMORED_TRUCK };
+export const SHAPES = { city_hatch: CITY_HATCH, sport_coupe: SPORT_COUPE, suv: SUV, taxi: TAXI, police_cruiser: POLICE_CRUISER, van: VAN, truck: TRUCK, bus: BUS, armored_truck: ARMORED_TRUCK };
 
 /**
- * Formes terminées et testées mais **volontairement non enregistrées** : `truck`. Le test de conformité de Boris
- * (`src/render/test/render.test.js`, l. 380) prend `truck` comme exemple de type non géré et exige `null` ; l'enregistrer
- * casserait `check.mjs` (et bloquerait la fusion). Dès que Boris change son exemple (par exemple `street_bike`), déplacer
- * `truck: TRUCK` dans `SHAPES` : une seule ligne.
+ * Formes terminées et testées mais volontairement non enregistrées. **Vide depuis le 2026-12-14** : `truck` y a été tant que les tests de Boris prenaient
+ * `truck` comme type que D5 ne gère pas (`render.test.js` l. 248 et 390) ; ils utilisent maintenant `tank` et `truck` est enregistré dans `SHAPES`.
  */
-export const HELD_BACK = { truck: TRUCK };
+export const HELD_BACK = {};
 /** Deux-roues (`kind = 'moto'`, roues `wheel-f` / `wheel-r`) : forme + constructeur propres. */
 export const BIKES = { street_bike: { shape: STREET_BIKE, build: buildMoto }, bicycle: { shape: BICYCLE, build: buildBicycle } };
 /**

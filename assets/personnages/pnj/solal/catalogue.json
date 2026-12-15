@@ -46,7 +46,8 @@
    "cheveux": "short02.mhclo",
    "peau": "old_caucasian_male.mhmat"
   },
-  "remarques": "Homme, veste de costume décontractée (male_casualsuit05) et jean, cheveux short02 teints en gris par Blender (MakeHuman n'a pas de cheveux gris). Le chapeau fedora01 a été retiré : sa coiffure dépassait du chapeau (aperçu de face). A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente."
+  "remarques": "Homme, veste de costume décontractée (male_casualsuit05) et jean, cheveux short02 teints en gris par Blender (MakeHuman n'a pas de cheveux gris). Le chapeau fedora01 a été retiré : sa coiffure dépassait du chapeau (aperçu de face). A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente.",
+  "materiaux_alpha": "OPAQUE sauf cheveux en MASK (alphaCutoff 0.5) ; simple face partout (bug #287 corrigé par materiaux_opaques.py ; cheveux non testés dans Three.js)"
  },
  {
   "id": "pnj_16",
@@ -94,7 +95,8 @@
    "cheveux": "bob02.mhclo",
    "peau": "old_african_female.mhmat"
   },
-  "remarques": "Femme, chemisier rayé et jupe grise (female_elegantsuit01), cheveux bob02 gris clair. Le short/T-shirt (female_casualsuit02) a été écarté car inadapté. Il n'existe ni robe ni cardigan dans MakeHuman : le tailleur-jupe est le plus proche. A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente."
+  "remarques": "Femme, chemisier rayé et jupe grise (female_elegantsuit01), cheveux bob02 gris clair. Le short/T-shirt (female_casualsuit02) a été écarté car inadapté. Il n'existe ni robe ni cardigan dans MakeHuman : le tailleur-jupe est le plus proche. A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente.",
+  "materiaux_alpha": "OPAQUE sauf cheveux en MASK (alphaCutoff 0.5) ; simple face partout (bug #287 corrigé par materiaux_opaques.py ; cheveux non testés dans Three.js)"
  },
  {
   "id": "pnj_17",
@@ -143,7 +145,8 @@
    "cheveux": "ponytail01.mhclo",
    "peau": "middleage_asian_female.mhmat"
   },
-  "remarques": "Femme, T-shirt et jean (female_casualsuit01), queue de cheval. Pas de poussette ni d'enfant possible : personnages adultes uniquement, un PNJ enfant n'existe pas dans ce lot. A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente."
+  "remarques": "Femme, T-shirt et jean (female_casualsuit01), queue de cheval. Pas de poussette ni d'enfant possible : personnages adultes uniquement, un PNJ enfant n'existe pas dans ce lot. A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente.",
+  "materiaux_alpha": "OPAQUE sauf cheveux en MASK (alphaCutoff 0.5) ; simple face partout (bug #287 corrigé par materiaux_opaques.py ; cheveux non testés dans Three.js)"
  },
  {
   "id": "pnj_18",
@@ -191,6 +194,7 @@
    "cheveux": "short01.mhclo",
    "peau": "middleage_african_male.mhmat"
   },
-  "remarques": "Homme, costume élégant avec cravate (male_elegantsuit01), le plus habillé du choix MakeHuman ; la texture noire est très brillante en rendu Workbench. Taille 1,84 m (reste dans la plage 1,45 à 2,00 m). A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente."
+  "remarques": "Homme, costume élégant avec cravate (male_elegantsuit01), le plus habillé du choix MakeHuman ; la texture noire est très brillante en rendu Workbench. Taille 1,84 m (reste dans la plage 1,45 à 2,00 m). A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente.",
+  "materiaux_alpha": "OPAQUE sauf cheveux en MASK (alphaCutoff 0.5) ; simple face partout (bug #287 corrigé par materiaux_opaques.py ; cheveux non testés dans Three.js)"
  }
 ]
