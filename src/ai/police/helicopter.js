@@ -18,7 +18,8 @@ export const HELI = {
   fireStars: 3,          // il tire à partir de ce niveau (GTA V, recherche D3 : « hélicoptère avec tireurs d'élite » à 3★)
   fireRange: 75,         // m (distance réelle) : sous la portée du fusil d'assaut d'Iris, avec un tir déjà imprécis
   leaveMax: 30,          // s avant retrait forcé d'un hélicoptère qui repart
-  leaveDist: 500,        // m : retiré au-delà
+  leaveDist: 500,        // m : retiré au-delà (sauf s'il est encore à l'écran, jusqu'à `leaveHardCap`)
+  leaveHardCap: 90,      // s : retrait forcé même à l'écran
 };
 
 let counter = 0;
@@ -31,6 +32,7 @@ export function createHelicopters(game, police, opts = {}) {
 
   const playerPos = () => { const p = game.player?.position; return p ? { x: p.x, y: p.y ?? 0, z: p.z } : null; };
   const ground = (x, z) => { const h = game.terrain?.getHeightAt?.(x, z); return typeof h === "number" ? h : 0; };
+  const visible = (x, y, z, r) => { try { return game.render?.isVisible?.(x, y, z, r) === true; } catch { return false; } };   // Boris : champ de la caméra
   const alive = () => [...list.values()].filter(h => h.mode !== "leave");
 
   function lineClear(h, p) {
@@ -41,8 +43,12 @@ export function createHelicopters(game, police, opts = {}) {
   }
 
   function spawn(p) {
-    const a = rng() * Math.PI * 2, r = cfg.spawnMin + rng() * (cfg.spawnMax - cfg.spawnMin);
-    const x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r;
+    let a, r, x, z;                                                         // on essaie jusqu'à 8 directions pour apparaître hors du champ de la caméra
+    for (let k = 0; k < 8; k++) {
+      a = rng() * Math.PI * 2; r = cfg.spawnMin + rng() * (cfg.spawnMax - cfg.spawnMin);
+      x = p.x + Math.cos(a) * r; z = p.z + Math.sin(a) * r;
+      if (!visible(x, ground(x, z) + cfg.altitude, z, 25)) break;
+    }
     const h = { id: `heli-${++counter}`, x, z, y: ground(x, z) + cfg.altitude, heading: Math.atan2(p.x - x, p.z - z), mode: "approach", angle: a, age: 0, spot: null, sees: false, shooter: createShooter() };
     list.set(h.id, h);
     game.emit("police:helicopter-spawn", { id: h.id, x, y: h.y, z });
@@ -60,7 +66,7 @@ export function createHelicopters(game, police, opts = {}) {
       h.leaveAge = (h.leaveAge || 0) + dt;
       const dx = h.x - p.x, dz = h.z - p.z, d = Math.hypot(dx, dz) || 1;
       tx = h.x + (dx / d) * 200; tz = h.z + (dz / d) * 200;
-      if (d > cfg.leaveDist || h.leaveAge > cfg.leaveMax) { remove(h, "left"); return; }
+      if ((d > cfg.leaveDist || h.leaveAge > cfg.leaveMax) && (!visible(h.x, h.y, h.z, 15) || h.leaveAge > cfg.leaveHardCap)) { remove(h, "left"); return; }
     } else {
       const R = phase === "chasing" ? cfg.orbitRadius : cfg.searchRadius;
       const dFocus = Math.hypot(focus.x - h.x, focus.z - h.z);

@@ -22,6 +22,7 @@
 
 import { obbVsObb } from "./sat.js";
 import { TUNING, zoneOf } from "./vehicles.js";
+import { bodyOf } from "./body.js";
 
 const DEFAULT_MASS = 1000;   // seulement si params.mass est absent
 
@@ -34,7 +35,7 @@ function resolvePair(vm, A, B, dt, tuning, full) {
   const a = A.state, b = B.state;
   // les deux à l'arrêt et endormis : rien ne peut se passer
   if (A.asleep && B.asleep) return false;
-  const sa = A.params.size, sb = B.params.size;
+  const sa = bodyOf(A), sb = bodyOf(B);   // enregistrements de forme unique (jamais `params` : voir body.js)
   // Rejet bon marché d'abord (la grande majorité des paires est loin) : distance en X puis en Z contre la portée maximale.
   const speedSum = Math.abs(a.vx) + Math.abs(a.vz) + Math.abs(b.vx) + Math.abs(b.vz);   // majorant de |va| + |vb|
   const reach = 0.5 * (Math.abs(sa.w) + Math.abs(sa.l) + Math.abs(sb.w) + Math.abs(sb.l)) + speedSum * dt + 0.5;   // majorant des demi-diagonales
@@ -47,7 +48,7 @@ function resolvePair(vm, A, B, dt, tuning, full) {
   // recouvrement vertical (roues posées sur le sol : presque toujours vrai ; rampes/ponts à venir)
   if (!(a.y + tuning.stepHeight < b.y + sb.h && a.y + sa.h > b.y + tuning.stepHeight)) return false;
 
-  const mA = A.params.mass ?? DEFAULT_MASS, mB = B.params.mass ?? DEFAULT_MASS;
+  const mA = sa.mass, mB = sb.mass;
   const iA = a.destroyed ? 0 : 1 / mA, iB = b.destroyed ? 0 : 1 / mB;
   if (iA + iB === 0) return false;
 

@@ -205,6 +205,7 @@ export function createCharacter(THREE, opts = {}) {
       syncHeld();
       rig.setPose(cur, hipY);
       leftHandOnGrip(dt);
+      if (rig.finalize) rig.finalize(); // crochet optionnel du contrat de rig : un rig à peau y recopie les pivots sur ses os
     },
     // Donne la pose cible immédiatement (sans lissage) : apparition, tests, captures.
     snap() {
@@ -217,6 +218,7 @@ export function createCharacter(THREE, opts = {}) {
       syncHeld();
       rig.setPose(cur, hipY);
       leftHandOnGrip(null);
+      if (rig.finalize) rig.finalize();
     },
     get pose() { return cur; },
     rig,

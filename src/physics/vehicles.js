@@ -15,7 +15,8 @@
 // au choc (la vitesse de lacet est seulement amortie).
 
 import { obbVsAabb } from "./sat.js";
-import { getColliderIndex, queryInto } from "./colliders.js";
+import { getColliderIndex, queryInto, newObjectBuffer } from "./colliders.js";
+import { bodyOf } from "./body.js";
 
 export const TUNING = {
   stepHeight: 0.3,      // m : un volume dont le haut est à moins de 0,3 m des roues (bordure) est ignoré
@@ -38,7 +39,7 @@ export function zoneOf(heading, nx, nz) {
 }
 
 // Tableaux de travail réutilisés (le pas n'est pas réentrant) : aucune allocation hors contact.
-const nearBuf = [], candBuf = [];
+const nearBuf = newObjectBuffer(), candBuf = newObjectBuffer();
 const hitTmp = { nx: 0, nz: 0, depth: 0 };        // résultat de chaque test SAT
 const contactBuf = { nx: 0, nz: 0, depth: 0 };    // pire contact de la pose actuelle
 const predBuf = { nx: 0, nz: 0, depth: 0 };       // meilleur contact de la pose prédite
@@ -55,7 +56,7 @@ export function stepVehicleCollisions(game, dt, tuning = TUNING, list) {
     if (s.destroyed || v.asleep) continue;
     const sp = Math.hypot(s.vx, s.vz);
     if (sp < 0.02 && Math.abs(s.yawRate) < 1e-3) continue;
-    const { w, h, l } = v.params.size, hw = w / 2, hl = l / 2;
+    const body = bodyOf(v), w = body.w, h = body.h, l = body.l, hw = w / 2, hl = l / 2;
     const reach = Math.hypot(hw, hl) + sp * dt + 1;
     const near = idx ? queryInto(idx, s.x, s.z, reach, nearBuf) : city.getCollidersNear(s.x, s.z, reach);
     const cands = candBuf;

@@ -32,7 +32,20 @@
     "downtown"
    ]
   },
-  "remarques": "Veste + chemise + jean (male_casualsuit05) : pas d'uniforme ni de sac de livraison dans MakeHuman. Aspect : veste sombre, jean."
+  "remarques": "Veste + chemise + jean (male_casualsuit05) : pas d'uniforme ni de sac de livraison dans MakeHuman. Aspect : veste sombre, jean.",
+  "variantes": [
+   {
+    "fichier": "pnj_23_v1.glb",
+    "teinte": {
+     "materiau": "male_casualsuit05",
+     "decalage_degres": 150
+    },
+    "poids_mo": 0.73,
+    "triangles": 5078,
+    "os": 38,
+    "etat": "mesure"
+   }
+  ]
  },
  {
   "id": "pnj_24",
@@ -67,7 +80,20 @@
     "downtown"
    ]
   },
-  "remarques": "Pull bleu + jean (male_casualsuit02) : aucune casquette, aucun gilet de taxi. À distinguer d'un simple passant par la voiture, pas par la tenue."
+  "remarques": "Pull bleu + jean (male_casualsuit02) : aucune casquette, aucun gilet de taxi. À distinguer d'un simple passant par la voiture, pas par la tenue.",
+  "variantes": [
+   {
+    "fichier": "pnj_24_v1.glb",
+    "teinte": {
+     "materiau": "male_casualsuit02",
+     "decalage_degres": 140
+    },
+    "poids_mo": 0.9,
+    "triangles": 4909,
+    "os": 38,
+    "etat": "mesure"
+   }
+  ]
  },
  {
   "id": "pnj_25",
@@ -102,7 +128,8 @@
     "downtown"
    ]
   },
-  "remarques": "Costume noir et cravate (male_elegantsuit01) : le plus proche d'un serveur ; pas de tablier ni de plateau. Visage peu lisible à 256 px."
+  "remarques": "Costume noir et cravate (male_elegantsuit01) : le plus proche d'un serveur ; pas de tablier ni de plateau. Visage peu lisible à 256 px. Pas de variante de teinte (costume noir : la teinte n'agit pas).",
+  "variantes": []
  },
  {
   "id": "pnj_26",
@@ -137,7 +164,20 @@
     "downtown"
    ]
   },
-  "remarques": "MakeHuman n'a pas d'uniforme de sécurité : salopette + t-shirt blanc (male_worksuit01), plutôt ouvrier que vigile. Imposant par la taille (1,97 m) et les muscles seulement. Costume noir déjà pris par pnj_25."
+  "remarques": "MakeHuman n'a pas d'uniforme de sécurité : salopette + t-shirt blanc (male_worksuit01), plutôt ouvrier que vigile. Imposant par la taille (1,97 m) et les muscles seulement. Costume noir déjà pris par pnj_25.",
+  "variantes": [
+   {
+    "fichier": "pnj_26_v1.glb",
+    "teinte": {
+     "materiau": "male_worksuit01",
+     "decalage_degres": 160
+    },
+    "poids_mo": 0.88,
+    "triangles": 5711,
+    "os": 38,
+    "etat": "mesure"
+   }
+  ]
  },
  {
   "id": "pnj_27",
@@ -173,6 +213,19 @@
     "beach"
    ]
   },
-  "remarques": "T-shirt + short (female_casualsuit02) : aucune tenue d'entretien, ni gilet ni gants. Taches de peau sur le t-shirt corrigées (rayon de suppression des faces couvertes)."
+  "remarques": "T-shirt + short (female_casualsuit02) : aucune tenue d'entretien, ni gilet ni gants. Taches de peau sur le t-shirt corrigées (rayon de suppression des faces couvertes).",
+  "variantes": [
+   {
+    "fichier": "pnj_27_v1.glb",
+    "teinte": {
+     "materiau": "female_casualsuit02",
+     "decalage_degres": 130
+    },
+    "poids_mo": 0.79,
+    "triangles": 5493,
+    "os": 38,
+    "etat": "mesure"
+   }
+  ]
  }
 ]

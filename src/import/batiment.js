@@ -32,7 +32,10 @@ export function adaptBatiment(src, spec = {}, entry = {}) {
   if (entry.lod !== 0) {
     const far = new THREE.Mesh(new THREE.BoxGeometry(s.x, s.y, s.z), new THREE.MeshLambertMaterial({ color: entry.couleur_lointaine || 0x9b9a95 }));
     far.position.y = s.y / 2; far.castShadow = false; far.receiveShadow = false;
-    lod.addLevel(far, entry.lod || 150);
+    // `lod` : distance en mètres (contrat de Zinedine) OU objet de niveaux { proche, moyen, loin } (format du catalogue d'Alain, 24 entrées sur 38).
+    // Avec l'objet, l'ancien `entry.lod || 150` donnait NaN et le niveau lointain ne basculait JAMAIS (bug d'Aristide, 2026-12-14) : on retombe sur 150 m.
+    // Le niveau « moyen » du catalogue (scene_moyen.glb) n'est pas encore utilisé : travail de Zinedine.
+    lod.addLevel(far, typeof entry.lod === "number" && entry.lod > 0 ? entry.lod : 150);
   }
   root.add(lod);
   root.userData = {

@@ -3,8 +3,9 @@
  "outils": {
   "makehuman": "makehuman-mcp (mhcore), voir tools/assets3d/setup.sh",
   "blender": "bpy 5.0.1",
-  "generation": "assets/personnages/pnj/yuna/genere.py",
-  "allegement": "assets/personnages/pnj/outils/optimise-pnj.py (enveloppe de assets/personnages/outils/optimise-personnage.py, Colin)"
+  "generation": "assets/personnages/pnj/yuna/genere.py (avec mh_corps_bas.py du chef)",
+  "allegement": "assets/personnages/outils/optimise-pnj.py (chef, sur accueil-pnj ; non modifié)",
+  "metal": "assets/personnages/pnj/yuna/fixe-metal.py"
  },
  "personnages": [
   {
@@ -23,8 +24,7 @@
     "neck/neck-scale-vert-decr|incr": -0.16,
     "measure/measure-shoulder-dist-decr|incr": 0.1
    },
-   "ratio_decimation": 0.2,
-   "texture_max_px": 256
+   "corps": "male1591"
   },
   {
    "id": "pnj_29",
@@ -42,8 +42,7 @@
     "neck/neck-scale-vert-decr|incr": -0.26,
     "measure/measure-shoulder-dist-decr|incr": -0.11
    },
-   "ratio_decimation": 0.2,
-   "texture_max_px": 256
+   "corps": "female1605"
   },
   {
    "id": "pnj_30",
@@ -61,8 +60,7 @@
     "neck/neck-scale-vert-decr|incr": -0.1,
     "measure/measure-shoulder-dist-decr|incr": -0.24
    },
-   "ratio_decimation": 0.2,
-   "texture_max_px": 256
+   "corps": "female1605"
   }
  ]
 }

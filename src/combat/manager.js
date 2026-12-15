@@ -2,6 +2,7 @@
 // Dépendances facultatives (absentes = ignorées) : game.physics (raycastHit, Nils), game.pedestrians (Hugo),
 // game.vehicles (Dante), game.player (Cleo), game.terrain (Elsa). Le module tourne sous Node (tests).
 import { WEAPONS, SLOTS, HEADSHOT } from "./data/weapons.js";
+import { createCover, COVER } from "./cover.js";
 import { mulberry32, normalize, spreadDirection, rayCapsule, falloff, blastDamage } from "./ballistics.js";
 
 const EYE = 1.6;                 // hauteur des yeux du joueur (m)
@@ -25,6 +26,7 @@ export function createCombat(game, opts = {}) {
   // `byPlayer` dit si c'est le personnage du joueur, quel que soit son nom (Cleo, Jules). `skill:gain` suit la convention de Cleo.
   const emit = (n, d) => game.emit(n, d && d.characterId != null && n !== "skill:gain" ? { ...d, byPlayer: isPlayerShooter(d.characterId) } : d);
   const activeId = () => game.state?.get?.("activeCharacter") || "player";
+  const cover = createCover({ game, emit, activeId, isPlayerShooter });
   /** "player" est un alias du personnage actif (`vehicles` et `economy` disent "player", `game.state` dit « michael »…). */
   const isActive = (id) => !id || id === "player" || id === activeId();
   const resolve = (id) => (isActive(id) ? activeId() : id);
@@ -302,7 +304,7 @@ export function createCombat(game, opts = {}) {
     c.cooldown = 60 / w.rpm;
     if (w.kind === "melee") { melee(id, w); return true; }
     s.mag -= 1;
-    if (w.kind === "hitscan") shootRay(id, w.id, aim.origin, aim.direction, { aiming: c.aiming, spreadMul: carId ? 2 : 1, ignoreVehicleId: carId || undefined });
+    if (w.kind === "hitscan") shootRay(id, w.id, aim.origin, aim.direction, { aiming: c.aiming, spreadMul: (carId ? 2 : 1) * (cover.active(id) && !c.aiming ? COVER.blindSpreadMul : 1), ignoreVehicleId: carId || undefined });
     else launch(id, w, aim.origin, aim.direction);
     emitAmmo(id, w.id);
     if (s.mag === 0 && s.reserve > 0 && w.reload > 0) reload(id);
@@ -397,16 +399,22 @@ export function createCombat(game, opts = {}) {
       if (c.reloadT > 0) { c.reloadT -= dt; if (c.reloadT <= 0) { c.reloadT = 0; finishReload(id, c); } }
       if (c.firing && id === activeId() && c.current && def(c.current).auto) fire(id);
     }
+    cover.update(dt);
     if (projectiles.length) stepProjectiles(dt);
   }
 
   // ---------- événements d'entrée ----------
   function bindEvents() {
-    offs.push(game.on("character:switched", () => {          // Cleo : l'arsenal est rangé par personnage ; on remet à zéro l'état du tir
+    offs.push(game.on("character:switched", () => {
+      cover.clear();          // Cleo : l'arsenal est rangé par personnage ; on remet à zéro l'état du tir
       for (const c of characters.values()) { c.firing = false; c.reloadT = 0; c.cooldown = 0.25; }
       const cur = getCurrent();
       emit("weapon:switch", { characterId: activeId(), weaponId: cur ? cur.weaponId : null });
       if (cur) emitAmmo(activeId(), cur.weaponId);
+    }));
+    offs.push(game.on("combat:cover-request", (d) => {     // demande d'abri (touche de Cleo) : { characterId?, action: "toggle" | "enter" | "leave" }
+      const a = d?.action || "toggle";
+      if (a === "enter") cover.enter(d?.characterId); else if (a === "leave") cover.leave(d?.characterId); else cover.toggle(d?.characterId);
     }));
     offs.push(game.on("player:aim", (d) => { ch().aiming = !!d?.aiming; }));
     offs.push(game.on("player:fire", (d) => {
@@ -457,10 +465,11 @@ export function createCombat(game, opts = {}) {
     }
   }
 
-  function dispose() { while (offs.length) offs.pop()(); characters.clear(); projectiles.length = 0; }
+  function dispose() { while (offs.length) offs.pop()(); characters.clear(); projectiles.length = 0; cover.clear(); }
 
   return {
     WEAPONS, give, addAmmo, remove, setCurrent, next: (id) => cycle(1, id), previous: (id) => cycle(-1, id), getCurrent, list,
+    cover: { find: (pos) => cover.find(pos || game.player?.position), enter: cover.enter, leave: cover.leave, toggle: cover.toggle, get: cover.get, active: cover.active },
     fire, reload, shootRay, registerTargets(kind, src) { targetProviders.set(kind, src); return () => targetProviders.delete(kind); }, castRay, explode, confiscate, getAim, setAimProvider(fn) { aimProvider = fn || null; },
     projectiles: () => projectiles.map((p) => ({ id: p.id, weaponId: p.weaponId, x: p.x, y: p.y, z: p.z })),
     bindEvents, fixedUpdate, serialize, deserialize, dispose,

@@ -13,7 +13,8 @@ import { resolveCapsule as resolveCapsuleIn } from "./capsule.js";
 import { stepVehicleCollisions } from "./vehicles.js";
 import { stepVehiclePairs } from "./pairs.js";
 import { createInterpolation } from "./interp.js";
-import { getColliderIndex, queryInto, invalidateColliderIndex } from "./colliders.js";
+import { getColliderIndex, queryInto, invalidateColliderIndex, newObjectBuffer } from "./colliders.js";
+import { bodyOf, refreshBodies, clearBodies } from "./body.js";
 
 const CHUNK = 24;      // m : longueur des tranches de rayon interrogées dans l'index des bâtiments
 const DEFAULT_MAX = 100;
@@ -21,9 +22,9 @@ const DEFAULT_MAX = 100;
 // n'est pas réentrante. Aucune d'elles n'appelle de code extérieur avant d'avoir fini (pas de rappel, pas d'événement émis
 // au milieu d'un raycast ou d'une capsule), donc un raycastHit ne peut pas être rappelé depuis un raycastHit ; si on en
 // ajoutait un, le résultat du premier serait écrasé. Le résultat d'un raycastHit est un objet neuf, pas un tampon.
-const RAY_BUF = [];       // colliders d'une tranche de raycast
+const RAY_BUF = newObjectBuffer();       // colliders d'une tranche de raycast
 const EMPTY = [];
-const CAP_BUF = [];       // colliders d'un appel de resolveCapsule
+const CAP_BUF = newObjectBuffer();       // colliders d'un appel de resolveCapsule
 
 let state = null;
 
@@ -87,7 +88,7 @@ function createPhysics(game) {
     if (opts.vehicles !== false && typeof list === "function") {
       for (const v of list.call(game.vehicles)) {
         if (v.id === opts.ignoreVehicleId) continue;
-        const t = rayVehicle(ox, oy, oz, dx, dy, dz, v.state, v.params.size, bestT);
+        const t = rayVehicle(ox, oy, oz, dx, dy, dz, v.state, bodyOf(v), bestT);
         if (t !== null && t < bestT) { bestT = t; kind = "vehicle"; id = v.id; }
       }
     }
@@ -110,7 +111,7 @@ function createPhysics(game) {
    * Monde vu par le résolveur de capsule : lu à l'appel (city de Fidel, vehicles de Dante). Les tableaux renvoyés
    * sont des tampons réutilisés, valables jusqu'au prochain appel (resolveCapsule les consomme tout de suite).
    */
-  const vpool = [], vout = [];
+  const vpool = newObjectBuffer(), vout = newObjectBuffer();
   const world = {
     boxes: (x, z, r) => {
       const idx = getColliderIndex(game);
@@ -123,7 +124,7 @@ function createPhysics(game) {
       const list = game.vehicles?.list ? game.vehicles.list() : null;
       if (!list) return vout;
       for (let i = 0; i < list.length; i++) {
-        const v = list[i], s = v.state, z = v.params.size;
+        const v = list[i], s = v.state, z = bodyOf(v);
         const reach = r + 0.5 * Math.hypot(z.w, z.l);
         if (Math.abs(s.x - cx) > reach || Math.abs(s.z - cz) > reach) continue;
         const o = vpool[vout.length] ?? (vpool[vout.length] = { x: 0, y: 0, z: 0, heading: 0, w: 0, h: 0, l: 0 });
@@ -151,10 +152,10 @@ function createPhysics(game) {
   function interpolateVehicle(v, alpha = game.alpha, out) { return interp.interpolate(v, alpha, out); }
 
   /**
-   * Oublie l'index de colliders : à appeler après avoir DÉPLACÉ ou AGRANDI un collider de game.city.getColliders() EN PLACE
-   * (même tableau, même longueur), car sa cellule dans la grille est figée à la construction (un collider rétréci ou éloigné
-   * est vu tout de suite, ses coordonnées étant relues en direct). Le prochain appel reconstruit (~0,6 ms, ~500 Ko pour
-   * 586 colliders). Inutile si le tableau change d'instance ou de longueur : c'est détecté seul.
+   * Oublie l'index de colliders : à appeler après avoir déplacé, agrandi, rétréci, abaissé ou retiré un collider de
+   * game.city.getColliders() EN PLACE (même tableau, même longueur), car l'index sert des copies prises à la construction.
+   * Le prochain appel reconstruit (~0,6 ms, ~500 Ko pour 586 colliders). Inutile si le tableau change d'instance ou de
+   * longueur : c'est détecté seul.
    */
   function invalidateColliders() { invalidateColliderIndex(game); }
 
@@ -189,12 +190,13 @@ export function fixedUpdate(dt) {
   if (!state) return;
   const vm = state.game.vehicles;
   const list = vm && typeof vm.list === "function" ? vm.list() : null;   // une seule liste par pas, partagée
-  if (list) state.api._interp.snapshot(list);                            // avant toute correction
+  if (list) { state.api._interp.snapshot(list); refreshBodies(list); }   // copie de pose avant toute correction ; enregistrements de taille et de masse
   stepVehicleCollisions(state.game, dt, undefined, list ?? undefined);   // décor
   stepVehiclePairs(state.game, dt, undefined, list ?? undefined);        // véhicule contre véhicule
 }
 
 export function dispose() {
+  clearBodies();
   if (state) {
     for (const off of state.unsub) off();
     if (state.player?.setCollisionResolver) state.player.setCollisionResolver(null);

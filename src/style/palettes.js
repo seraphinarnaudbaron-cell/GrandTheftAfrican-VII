@@ -140,7 +140,10 @@ export const VEHICLE_PARTS = {
   dirt: 0x8c7861,
 };
 // Contraste minimal entre la vitre et n'importe quelle peinture civile, et entre branche et disque d'une jante.
-export const MIN_GLASS_CONTRAST = 2.5;
+// 2,5 jusqu'au 2026-12-15 ; abaissé à 2,0 (= MIN_VEHICLE_CONTRAST, test) pour la demande #288 de d5 (verre « noir opaque » des bus) : la base la plus claire
+// de la même teinte passe de 0x283748 à 0x32465c. Mesuré dans le jeu (`src/style/tools/glass-bus.py`, rendu logiciel) : verre de bus +7 / 255 de jour, +5 au
+// crépuscule, +3 la nuit par rapport à 0x283748 ; gain modeste, le verre reste très sombre (voir claude/urus.md et le rapport §16).
+export const MIN_GLASS_CONTRAST = 2.0;
 export const MIN_RIM_CONTRAST = 2.0;
 
 // ── Personnages ────────────────────────────────────────────────────────────────────────────────

@@ -21,6 +21,8 @@ export const FLEET = {
   directDist: 45,                   // m : en dessous, et en vue, la voiture fonce droit sur le joueur
   repath: 1.5,                      // s entre deux recalculs d'itinéraire
   leaveDist: 140,                   // m : une voiture qui part est retirée au-delà
+  leaveHardCap: 90,                 // s : retrait forcé d'une unité qui repart même si elle est encore à l'écran
+  blockVisibleWait: 5,              // s : sans emplacement de barrage hors champ, on le pose quand même au bout de ce délai
   leaveMax: 40,                     // s : retrait forcé d'une voiture qui part (si elle est hors de vue : voir leaveDist)
   arriveDist: 50,                   // m : « arrivé » à la dernière position connue
   searchRadius: 120,                // m autour de la dernière position connue
@@ -44,6 +46,7 @@ export function createFleet(game, police, opts = {}) {
   let spawnTimer = 0, blockTimer = 0, blockCounter = 0;
   const buf = [];                     // copie réutilisable des unités pour itérer pendant que tick() peut en retirer
   const strips = new Map();           // blockId → { a, b, age }
+  let blockSince = null;              // instant (game.clock.time) où un barrage est devenu nécessaire sans pouvoir être posé hors champ
   const officers = createOfficers(game, police, { rng });
   const helicopters = createHelicopters(game, police, { rng });
 
@@ -55,6 +58,8 @@ export function createFleet(game, police, opts = {}) {
     if (v) { const sp = v.state.vf ?? v.state.speed ?? 0; return { x: Math.sin(v.state.heading) * sp, z: Math.cos(v.state.heading) * sp }; }
     const vel = game.player?.velocity; return vel ? { x: vel.x ?? 0, z: vel.z ?? 0 } : null;
   }
+  // Apparitions et retraits hors du champ de la caméra : game.render.isVisible(x, y, z, rayon) (Boris). Sans rendu (tests, serveur) : jamais visible.
+  const visible = (x, y, z, r = 8) => { try { return game.render?.isVisible?.(x, y, z, r) === true; } catch { return false; } };
   const graph = () => game.terrain?.getRoadGraph?.() ?? null;
   const ready = () => !!(game.vehicles?.spawn && game.vehicles?.get && graph());
 
@@ -71,7 +76,7 @@ export function createFleet(game, police, opts = {}) {
     const g = graph();
     const taken = [...units.values()].map(u => game.vehicles.get(u.id)).filter(Boolean);
     const node = pickNodeAround(g, center, cfg.spawnMin, cfg.spawnMax, rng,
-      n => taken.every(v => Math.hypot(v.state.x - n.x, v.state.z - n.z) > 12));
+      n => taken.every(v => Math.hypot(v.state.x - n.x, v.state.z - n.z) > 12) && !visible(n.x, (n.y ?? 0) + 1, n.z, 10));
     if (!node) return null;
     const driverId = `police-${++counter}`;
     const v = game.vehicles.spawn(kind === "heavy" ? cfg.heavyType : cfg.type, { x: node.x, z: node.z, y: node.y ?? 0, heading: headingTo(node, center), driver: driverId });
@@ -98,10 +103,10 @@ export function createFleet(game, police, opts = {}) {
   }
 
   // Barrage : une ou deux voitures en travers de la route devant le joueur (GTA V : 3★ une voiture, ensuite plus lourd).
-  function spawnBlock(p, dir, stars) {
+  function spawnBlock(p, dir, stars, allowVisible = false) {
     const g = graph();
     const taken = [...units.values()].map(u => game.vehicles.get(u.id)).filter(Boolean);
-    const node = pickNodeAhead(g, p, dir, cfg.blockMin, cfg.blockMax, rng, n => taken.every(v => Math.hypot(v.state.x - n.x, v.state.z - n.z) > 25));
+    const node = pickNodeAhead(g, p, dir, cfg.blockMin, cfg.blockMax, rng, n => taken.every(v => Math.hypot(v.state.x - n.x, v.state.z - n.z) > 25) && (allowVisible || !visible(n.x, (n.y ?? 0) + 1, n.z, 12)));
     if (!node) return false;
     // axe de la route : le voisin le plus aligné avec la direction du joueur, devant ou derrière (au bout d'une route il n'y a que derrière)
     // ; les voitures se mettent en travers (cap + 90°)
@@ -171,7 +176,8 @@ export function createFleet(game, police, opts = {}) {
         u.repath = 6;
       }
       aim = u.follower.next(s.x, s.z) || u.goal; speed = 14;
-      if (distP > cfg.leaveDist || u.leaveAge > cfg.leaveMax && distP > 60) { removeUnit(u, "left"); return; }
+      const gone = distP > cfg.leaveDist || (u.leaveAge > cfg.leaveMax && distP > 60);
+      if (gone && (!visible(s.x, (v.state.y ?? 0) + 1, s.z, 4) || u.leaveAge > cfg.leaveHardCap)) { removeUnit(u, "left"); return; }   // pas de disparition à l'écran
     } else if (phase === "chasing") {
       u.mode = "chase"; u.arrived = false;
       if (distP <= cfg.directDist && clearLine(v, p)) {                  // en vue et proche : on fonce, ou on s'arrête pour faire sortir les agents
@@ -245,10 +251,19 @@ export function createFleet(game, police, opts = {}) {
       for (const u of units.values()) if (u.mode !== "leave") { if (u.kind === "heavy") nHeavy++; else nCruisers++; }
       const plan = police.plan({ cruisers: nCruisers, heavy: nHeavy, foot: officers.alive, helicopter: helicopters.count });
       helicopters.update(dt, plan);
+      // Place réservée aux barrages (3★ et plus) : un barrage qui attend un emplacement hors champ ne doit pas être affamé par les voitures
+      // de poursuite, qui rempliraient sinon tout le plafond du palier.
+      const stars = police.stars, phase = police.phase;
+      const hunting = stars >= 3 && (phase === "chasing" || phase === "searching");
+      const dir = hunting ? travelDir() : null;
+      let activeBlocks = 0; { let last = -1; const seen = new Set(); for (const u of units.values()) if (u.mode === "block" && !seen.has(u.blockId)) { seen.add(u.blockId); activeBlocks++; last = u.blockId; } }
+      const need = stars >= 4 ? 2 : 1;
+      const wantsBlock = !!dir && activeBlocks < (cfg.blocks[Math.min(stars, cfg.blocks.length - 1)] || 0);
+      const carRoom = plan.delta.cruisers - (wantsBlock ? need : 0);
       spawnTimer -= dt;
-      if ((plan.delta.cruisers > 0 || plan.delta.heavy > 0) && spawnTimer <= 0) {
+      if ((carRoom > 0 || plan.delta.heavy > 0) && spawnTimer <= 0) {
         const center = police.phase === "chasing" ? p : (police.lastKnown || p);
-        spawnOne(center, plan.delta.cruisers > 0 ? "cruiser" : "heavy");      // les voitures d'abord, puis les unités lourdes
+        spawnOne(center, carRoom > 0 ? "cruiser" : "heavy");      // les voitures d'abord, puis les unités lourdes
         spawnTimer = cfg.spawnEvery;
       }
       for (const kind of ["cruiser", "heavy"]) {
@@ -261,12 +276,13 @@ export function createFleet(game, police, opts = {}) {
       }
       // Barrages (3★ et plus) : poursuite ou recherche en cours, joueur en mouvement, voitures disponibles dans le plan
       blockTimer -= dt;
-      const stars = police.stars, phase = police.phase;
-      if (blockTimer <= 0 && stars >= 3 && (phase === "chasing" || phase === "searching")) {
-        const active = new Set([...units.values()].filter(u => u.mode === "block").map(u => u.blockId));
-        const need = stars >= 4 ? 2 : 1;
-        const dir = travelDir();
-        if (dir && active.size < (cfg.blocks[Math.min(stars, cfg.blocks.length - 1)] || 0) && plan.delta.cruisers >= need) { spawnBlock(p, dir, stars); blockTimer = cfg.blockEvery; }
+      if (blockTimer <= 0 && hunting) {
+        if (wantsBlock && plan.delta.cruisers >= need) {
+          const now = game.clock?.time ?? 0;
+          if (blockSince === null) blockSince = now;
+          if (spawnBlock(p, dir, stars, now - blockSince >= cfg.blockVisibleWait)) { blockSince = null; blockTimer = cfg.blockEvery; }
+          else blockTimer = 0.5;                                  // aucun emplacement hors champ pour l'instant : on réessaie vite
+        } else blockSince = null;
       }
       updateStrips(dt);
       buf.length = 0; for (const u of units.values()) buf.push(u);

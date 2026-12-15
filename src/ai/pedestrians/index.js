@@ -7,6 +7,7 @@ import { makeAgent, stepAgent, startFlee, kill, freeSeat } from "./agent.js";
 
 const DEFAULTS = {
   maxPeds: 40, spawnMin: 35, spawnMax: 110, despawnRadius: 140, seed: 4242,
+  models: true, modelRadius: 25, maxModels: 12, // models : personnages importés (MakeHuman, game.zinedine.assets) pour les ~12 piétons les plus proches (≤ 25 m) ; capsule si le modèle manque (#292)
   characters: false, characterRadius: 25, maxCharacters: 12, // characters : personnages de Paco (game.characters.createPed) pour les ~12 piétons les plus proches (≤ 25 m), capsules pour les autres
   groupChance: 0.35, // part des discussions qui accueillent un troisième piéton
   photoTypes: ["sport_coupe"], photoRadius: 14, photoChance: 0.12, // une voiture de ces types, en bon état, attire les photographes
@@ -41,7 +42,7 @@ export function createPedestrianSystem(game, options = {}) {
   let net = null, nextId = 1, focus = null, forcedFocus = null, clock = 0, manageT = 0, frame = 0;
   let desired = opts.maxPeds, maxPeds = opts.maxPeds, threatT = 0;
   const peds = new Map();
-  const stats = { spawned: 0, removed: 0, scared: 0, killed: 0, dormant: 0, seated: 0 };
+  const stats = { spawned: 0, removed: 0, scared: 0, killed: 0, dormant: 0, seated: 0, models: 0 };
   const offs = [];
   let mesh = null, THREE = null, tmp = null, tmpColor = null;
 
@@ -447,20 +448,90 @@ export function createPedestrianSystem(game, options = {}) {
   const PALETTE = [0xc0504d, 0x4f81bd, 0x9bbb59, 0xf2c14e, 0x8064a2, 0x4bacc6, 0xe3e3e3, 0x555555];
   // Personnages (Paco) : un par piéton proche, au plus maxCharacters ; les autres restent des capsules instanciées.
   function dropCharacter(p) {
-    if (p && p.h) { try { game.characters.remove(p.h); } catch { /* module retiré */ } p.h = null; }
+    if (!p || !p.h) return;
+    const h = p.h; p.h = null;
+    if (h.isModel) { releaseModel(h, p); return; }
+    try { game.characters.remove(h); } catch { /* module retiré */ }
+  }
+
+  // ---- Modèles importés (Zinedine, MakeHuman) pour les piétons proches (Issue #292) ----
+  // Types retenus : « pieton » et « pnj ». Écartés : « personnage » (soldat, policier : rôles d'autres modules, 36 000 triangles),
+  // « protagoniste », « arme », « vehicule_militaire », et les versions « _loin » (le LOD de l'adaptateur les gère).
+  const MODEL_TYPES = new Set(["pieton", "pnj"]);
+  const modelPool = new Map(), modelAsked = new Set();
+  let eligibleCache = null, eligibleKey = -1;
+  const modelAssets = () => { const a = game.zinedine && game.zinedine.assets; return a && a.build && a.catalogue ? a : null; };
+  const modelScene = () => (game.render && game.render.scene) || null;
+  const hashId = (id) => { let h = (opts.seed | 0) ^ Math.imul(id + 1, 0x9e3779b1); h = Math.imul(h ^ (h >>> 15), 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35); return (h ^ (h >>> 16)) >>> 0; };
+  function eligibleModels(A) {
+    const loaded = A.sources ? A.sources.size : 0;
+    if (eligibleCache && eligibleKey === loaded) return eligibleCache;
+    eligibleKey = loaded;
+    eligibleCache = A.catalogue("personnage").filter((e) => e && MODEL_TYPES.has(e.type) && !/_loin$/.test(e.id));
+    return eligibleCache;
+  }
+  function pickModel(A, p) { // choix déterministe par piéton (graine + identifiant), selon la zone si l'entrée en déclare
+    const all = eligibleModels(A); if (!all.length) return null;
+    let zone = null; try { const t = terrain(); const zi = t && t.getZoneInfo && t.getZoneInfo(p.x, p.z); zone = zi && zi.id; } catch { /* sans zone */ }
+    const ready = all.filter((e) => !A.sources || A.sources.get("personnage:" + e.id));
+    const pool = ready.length ? ready : all;
+    const byZone = zone ? pool.filter((e) => !e.profil || !Array.isArray(e.profil.zones) || e.profil.zones.includes(zone)) : pool;
+    const list = byZone.length ? byZone : pool;
+    return list[hashId(p.id) % list.length];
+  }
+  function acquireModel(p) {
+    const A = modelAssets(), scene = modelScene();
+    if (!A || !scene) return null;
+    const entry = pickModel(A, p); if (!entry) return null;
+    const loaded = !A.sources || A.sources.get("personnage:" + entry.id);
+    if (!loaded) { // chargement à la demande si l'interface existe (à fournir par Zinedine) ; en attendant, capsule
+      if (typeof A.ensure === "function" && !modelAsked.has(entry.id)) { modelAsked.add(entry.id); try { const r = A.ensure("personnage", entry.id); if (r && r.catch) r.catch(() => {}); } catch { /* sans chargement */ } }
+      return null;
+    }
+    const pool = modelPool.get(entry.id);
+    let obj = pool && pool.length ? pool.pop() : null;
+    if (!obj) {
+      try { obj = A.build("personnage", entry.id, { foule: true }); } catch { obj = null; }
+      if (!obj || !obj.userData || obj.userData.external !== true) return null; // repli de l'adaptateur (« bonhomme ») : on garde la capsule
+      scene.add(obj);
+    }
+    obj.visible = true;
+    emit("ped:model", { id: p.id, object: obj, entry: entry.id });
+    return { isModel: true, object: obj, entryId: entry.id,
+      syncPed(d) { const dead = d.state === "dead"; obj.position.set(d.x, d.y + (dead ? 0.2 : 0), d.z); obj.rotation.y = d.heading; obj.rotation.x = dead ? -Math.PI / 2 : 0; } };
+  }
+  function releaseModel(h, p) {
+    const obj = h.object; obj.visible = false; obj.rotation.x = 0;
+    let pool = modelPool.get(h.entryId); if (!pool) modelPool.set(h.entryId, pool = []);
+    if (pool.length < 4) pool.push(obj); else disposeModel(obj); // quelques exemplaires gardés pour éviter de reconstruire
+    emit("ped:model:drop", { id: p ? p.id : null, entry: h.entryId });
+  }
+  function disposeModel(obj) {
+    const scene = modelScene(); if (scene) scene.remove(obj);
+    if (obj.traverse) obj.traverse((o) => { if (o.isSkinnedMesh && o.skeleton && o.skeleton.dispose) o.skeleton.dispose(); }); // libère la texture d'os ; géométries et matériaux sont partagés
+  }
+  function disposeAllModels() {
+    for (const pool of modelPool.values()) for (const obj of pool) disposeModel(obj);
+    modelPool.clear();
   }
   const SYNC = { x: 0, y: 0, z: 0, heading: 0, state: "walk", speed: 0, idleKind: null }; // syncPed lit les champs sans garder l'objet
   function syncCharacters() {
-    const api = game.characters;
-    if (!opts.characters || !api || !api.createPed) return;
-    let used = 0;
-    for (const p of peds.values()) if (p.h) used++;
+    const useModels = opts.models && modelAssets() && modelScene();
+    const api = game.characters, useChars = opts.characters && api && api.createPed;
+    if (!useModels && !useChars) return;
+    let nModels = 0, nChars = 0;
+    for (const p of peds.values()) if (p.h) { if (p.h.isModel) nModels++; else nChars++; }
+    stats.models = nModels;
     for (const p of peds.values()) {
-      const near = focus && Math.hypot(p.x - focus.x, p.z - focus.z) <= opts.characterRadius;
-      if (p.h && !near) { dropCharacter(p); used--; }
-      else if (!p.h && near && used < opts.maxCharacters) { p.h = api.createPed({ colorIndex: p.color }); used++; }
-      if (p.h) { const d = SYNC; d.x = p.x; d.y = p.y; d.z = p.z; d.heading = p.heading; d.state = p.state; d.speed = p.speed; d.idleKind = p.idleKind; p.h.syncPed(d); }
+      const d = focus ? Math.hypot(p.x - focus.x, p.z - focus.z) : Infinity;
+      if (p.h && d > (p.h.isModel ? opts.modelRadius : opts.characterRadius)) { if (p.h.isModel) nModels--; else nChars--; dropCharacter(p); }
+      if (!p.h) { // modèle importé d'abord ; à défaut, personnage procédural de Paco (si activé) ; à défaut, capsule
+        if (useModels && d <= opts.modelRadius && nModels < opts.maxModels) { const h = acquireModel(p); if (h) { p.h = h; nModels++; } }
+        if (!p.h && useChars && d <= opts.characterRadius && nChars < opts.maxCharacters) { p.h = api.createPed({ colorIndex: p.color }); nChars++; }
+      }
+      if (p.h) { const q = SYNC; q.x = p.x; q.y = p.y; q.z = p.z; q.heading = p.heading; q.state = p.state; q.speed = p.speed; q.idleKind = p.idleKind; p.h.syncPed(q); }
     }
+    stats.models = nModels;
   }
 
   function syncMesh() {
@@ -508,6 +579,7 @@ export function createPedestrianSystem(game, options = {}) {
     for (const o of offs.splice(0)) if (typeof o === "function") o();
     if (mesh) { mesh.parent && mesh.parent.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); mesh = null; }
     for (const p of peds.values()) dropCharacter(p);
+    disposeAllModels();
     peds.clear();
   }
 

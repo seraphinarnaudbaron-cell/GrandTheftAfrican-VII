@@ -137,5 +137,14 @@
     "nose/nose-point-width-decr|incr": -0.03
    }
   }
- ]
+ ],
+ "variantes_teinte": {
+  "methode": "rotation de la chrominance (espace YIQ) de la texture diffuse du vêtement, après réduction à 256 px ; option --teinte de optimise-pnj.py",
+  "decalages": {
+   "pnj_23": "male_casualsuit05:150",
+   "pnj_24": "male_casualsuit02:140",
+   "pnj_26": "male_worksuit01:160",
+   "pnj_27": "female_casualsuit02:130"
+  }
+ }
 }

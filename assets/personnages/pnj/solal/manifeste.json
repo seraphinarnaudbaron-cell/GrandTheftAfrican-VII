@@ -2,6 +2,7 @@
  {
   "id": "pnj_15",
   "graine": 4015,
+  "corps": "male1591",
   "genre": 1.0,
   "age": 0.86,
   "poids": 0.55,
@@ -61,6 +62,7 @@
  {
   "id": "pnj_16",
   "graine": 4016,
+  "corps": "female1605",
   "genre": 0.0,
   "age": 0.88,
   "poids": 0.45,
@@ -120,6 +122,7 @@
  {
   "id": "pnj_17",
   "graine": 4017,
+  "corps": "female1605",
   "genre": 0.0,
   "age": 0.6,
   "poids": 0.5,
@@ -181,6 +184,7 @@
  {
   "id": "pnj_18",
   "graine": 4018,
+  "corps": "male1591",
   "genre": 1.0,
   "age": 0.63,
   "poids": 0.58,

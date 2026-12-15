@@ -5,23 +5,23 @@
   "fichier": "pnj_15.glb",
   "nom": "PNJ 15 : retraité",
   "type": "pnj",
-  "source": "MakeHuman généré par script (graine 4015, genere.sh de Solal), corps masqué sous les vêtements puis allégé avec Blender ; teinte grise de la texture des cheveux (teinte_cheveux.py)",
+  "source": "MakeHuman généré par script (graine 4015, genere.sh de Solal) avec le corps basse résolution officiel (male1591), allégé par optimise-pnj.py du chef ; teinte grise de la texture des cheveux (teinte_cheveux.py)",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-  "poids_mo": 0.76,
-  "triangles": 5906,
+  "poids_mo": 1.25,
+  "triangles": 7711,
   "maillages": 5,
   "materiaux": 5,
   "textures": 6,
-  "texture_max": "256x256 (limite demandée à l'outil ; non relu dans le fichier)",
+  "texture_max": "peau 1024 px, reste 512 px ; relevé par verif-personnages de d2 : texMax 1024",
   "animations": [],
   "os": 38,
   "taille_m": {
    "l": 1.045,
    "h": 1.698,
-   "p": 0.481
+   "p": 0.498
   },
   "origine": "pieds à y = 0 (mesuré : piedsY = 0)",
-  "avant": "+z (visage côté +z sur les aperçus de face, dos et profil ; non vérifié dans le jeu)",
+  "avant": "+z (visage côté +z sur les aperçus Blender de face, dos et profil ; non vérifié dans le jeu)",
   "etat": "mesure",
   "profil": {
    "role": "retraité",
@@ -46,8 +46,8 @@
    "cheveux": "short02.mhclo",
    "peau": "old_caucasian_male.mhmat"
   },
-  "remarques": "Homme, veste de costume décontractée (male_casualsuit05) et jean, cheveux short02 teints en gris par Blender (MakeHuman n'a pas de cheveux gris). Le chapeau fedora01 a été retiré : sa coiffure dépassait du chapeau (aperçu de face). A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente.",
-  "materiaux_alpha": "OPAQUE sauf cheveux en MASK (alphaCutoff 0.5) ; simple face partout (bug #287 corrigé par materiaux_opaques.py ; cheveux non testés dans Three.js)"
+  "remarques": "Homme, veste de costume décontractée (male_casualsuit05), jean, chaussures shoes03, cheveux short02 teints en gris par Blender (MakeHuman n'a pas de cheveux gris). Visage propre mais lisse : l'âge de ~70 ans se lit peu. Petites zones de peau visibles sur le dessus des chaussures. A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Relecture de d2 sur ce lot : voir Issue #280.",
+  "materiaux_alpha": "OPAQUE simple face sauf cheveux en MASK double face (mesuré : blend 0/5, 1/5 double face = les cheveux)"
  },
  {
   "id": "pnj_16",
@@ -55,23 +55,23 @@
   "fichier": "pnj_16.glb",
   "nom": "PNJ 16 : grand-mère",
   "type": "pnj",
-  "source": "MakeHuman généré par script (graine 4016, genere.sh de Solal), corps masqué sous les vêtements puis allégé avec Blender",
+  "source": "MakeHuman généré par script (graine 4016, genere.sh de Solal) avec le corps basse résolution officiel (female1605), allégé par optimise-pnj.py du chef",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-  "poids_mo": 0.78,
-  "triangles": 5202,
+  "poids_mo": 1.33,
+  "triangles": 7739,
   "maillages": 5,
   "materiaux": 5,
   "textures": 6,
-  "texture_max": "256x256 (limite demandée à l'outil ; non relu dans le fichier)",
+  "texture_max": "peau 1024 px, reste 512 px ; relevé par verif-personnages de d2 : texMax 1024",
   "animations": [],
   "os": 38,
   "taille_m": {
-   "l": 0.971,
-   "h": 1.543,
-   "p": 0.442
+   "l": 0.969,
+   "h": 1.542,
+   "p": 0.451
   },
   "origine": "pieds à y = 0 (mesuré : piedsY = 0)",
-  "avant": "+z (visage côté +z sur les aperçus de face, dos et profil ; non vérifié dans le jeu)",
+  "avant": "+z (visage côté +z sur les aperçus Blender de face, dos et profil ; non vérifié dans le jeu)",
   "etat": "mesure",
   "profil": {
    "role": "grand-mère",
@@ -95,8 +95,8 @@
    "cheveux": "bob02.mhclo",
    "peau": "old_african_female.mhmat"
   },
-  "remarques": "Femme, chemisier rayé et jupe grise (female_elegantsuit01), cheveux bob02 gris clair. Le short/T-shirt (female_casualsuit02) a été écarté car inadapté. Il n'existe ni robe ni cardigan dans MakeHuman : le tailleur-jupe est le plus proche. A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente.",
-  "materiaux_alpha": "OPAQUE sauf cheveux en MASK (alphaCutoff 0.5) ; simple face partout (bug #287 corrigé par materiaux_opaques.py ; cheveux non testés dans Three.js)"
+  "remarques": "Femme, chemisier rayé et jupe grise (female_elegantsuit01), cheveux bob02 clairs, chaussures shoes02 avec chaussettes. DÉFAUT : la peau perce à travers les chaussettes aux chevilles (zigzag brun, visible de face, de dos et de profil). Pas de robe ni de cardigan dans MakeHuman. Âge de ~72 ans peu lisible. A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Relecture de d2 sur ce lot : voir Issue #280.",
+  "materiaux_alpha": "OPAQUE simple face sauf cheveux en MASK double face (mesuré : blend 0/5, 1/5 double face = les cheveux)"
  },
  {
   "id": "pnj_17",
@@ -104,23 +104,23 @@
   "fichier": "pnj_17.glb",
   "nom": "PNJ 17 : mère de famille",
   "type": "pnj",
-  "source": "MakeHuman généré par script (graine 4017, genere.sh de Solal), corps masqué sous les vêtements puis allégé avec Blender",
+  "source": "MakeHuman généré par script (graine 4017, genere.sh de Solal) avec le corps basse résolution officiel (female1605), allégé par optimise-pnj.py du chef",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-  "poids_mo": 0.9,
-  "triangles": 5913,
+  "poids_mo": 1.33,
+  "triangles": 7739,
   "maillages": 5,
   "materiaux": 5,
   "textures": 7,
-  "texture_max": "256x256 (limite demandée à l'outil ; non relu dans le fichier)",
+  "texture_max": "peau 1024 px, reste 512 px (384 px pour les autres textures de pnj_17) ; relevé par verif-personnages de d2 : texMax 1024",
   "animations": [],
   "os": 38,
   "taille_m": {
-   "l": 1.014,
+   "l": 1.013,
    "h": 1.672,
-   "p": 0.437
+   "p": 0.438
   },
   "origine": "pieds à y = 0 (mesuré : piedsY = 0)",
-  "avant": "+z (visage côté +z sur les aperçus de face, dos et profil ; non vérifié dans le jeu)",
+  "avant": "+z (visage côté +z sur les aperçus Blender de face, dos et profil ; non vérifié dans le jeu)",
   "etat": "mesure",
   "profil": {
    "role": "mère de famille",
@@ -145,8 +145,8 @@
    "cheveux": "ponytail01.mhclo",
    "peau": "middleage_asian_female.mhmat"
   },
-  "remarques": "Femme, T-shirt et jean (female_casualsuit01), queue de cheval. Pas de poussette ni d'enfant possible : personnages adultes uniquement, un PNJ enfant n'existe pas dans ce lot. A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente.",
-  "materiaux_alpha": "OPAQUE sauf cheveux en MASK (alphaCutoff 0.5) ; simple face partout (bug #287 corrigé par materiaux_opaques.py ; cheveux non testés dans Three.js)"
+  "remarques": "Femme, T-shirt et jean (female_casualsuit01), queue de cheval, chaussures shoes04. Textures hors peau à 384 px (à 512 px le GLB pesait 1,70 Mo, au-dessus du plafond de 1,5 Mo). Petite zone de peau visible à l'arrière de la semelle. A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Relecture de d2 sur ce lot : voir Issue #280.",
+  "materiaux_alpha": "OPAQUE simple face sauf cheveux en MASK double face (mesuré : blend 0/5, 1/5 double face = les cheveux)"
  },
  {
   "id": "pnj_18",
@@ -154,23 +154,23 @@
   "fichier": "pnj_18.glb",
   "nom": "PNJ 18 : père de famille en tenue du dimanche",
   "type": "pnj",
-  "source": "MakeHuman généré par script (graine 4018, genere.sh de Solal), corps masqué sous les vêtements puis allégé avec Blender",
+  "source": "MakeHuman généré par script (graine 4018, genere.sh de Solal) avec le corps basse résolution officiel (male1591), allégé par optimise-pnj.py du chef",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-  "poids_mo": 0.84,
-  "triangles": 7445,
+  "poids_mo": 1.1,
+  "triangles": 7711,
   "maillages": 5,
   "materiaux": 5,
   "textures": 5,
-  "texture_max": "256x256 (limite demandée à l'outil ; non relu dans le fichier)",
+  "texture_max": "peau 1024 px, reste 512 px ; relevé par verif-personnages de d2 : texMax 1024",
   "animations": [],
   "os": 38,
   "taille_m": {
-   "l": 1.172,
+   "l": 1.173,
    "h": 1.844,
-   "p": 0.521
+   "p": 0.538
   },
   "origine": "pieds à y = 0 (mesuré : piedsY = 0)",
-  "avant": "+z (visage côté +z sur les aperçus de face, dos et profil ; non vérifié dans le jeu)",
+  "avant": "+z (visage côté +z sur les aperçus Blender de face, dos et profil ; non vérifié dans le jeu)",
   "etat": "mesure",
   "profil": {
    "role": "père de famille en tenue du dimanche",
@@ -194,7 +194,7 @@
    "cheveux": "short01.mhclo",
    "peau": "middleage_african_male.mhmat"
   },
-  "remarques": "Homme, costume élégant avec cravate (male_elegantsuit01), le plus habillé du choix MakeHuman ; la texture noire est très brillante en rendu Workbench. Taille 1,84 m (reste dans la plage 1,45 à 2,00 m). A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Revue de d2 : en attente.",
-  "materiaux_alpha": "OPAQUE sauf cheveux en MASK (alphaCutoff 0.5) ; simple face partout (bug #287 corrigé par materiaux_opaques.py ; cheveux non testés dans Three.js)"
+  "remarques": "Homme, costume élégant avec cravate (male_elegantsuit01), le plus habillé du choix MakeHuman, chaussures shoes05. Aucun défaut de perçage vu sur les aperçus. Le costume noir reste très brillant en rendu Workbench. A-pose, AUCUNE animation, non testé dans le jeu ni sur GPU. Relecture de d2 sur ce lot : voir Issue #280.",
+  "materiaux_alpha": "OPAQUE simple face sauf cheveux en MASK double face (mesuré : blend 0/5, 1/5 double face = les cheveux)"
  }
 ]
