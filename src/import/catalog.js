@@ -76,3 +76,11 @@ export const ASSET_CATALOG = {
   personnage: [],
 };
 
+// Sous-catalogues de PNJ lus EN PLUS des pointeurs `{ "catalogue": "..." }` du catalogue principal (assets/personnages/catalogue.json, qui n'en
+// contenait aucun : 25 PNJ de six comptes n'étaient donc jamais chargés). Chemins relatifs à assets/personnages/. À compléter à chaque nouveau lot,
+// ou plus simplement ajouter la ligne pointeur au catalogue principal. Lus seulement si le catalogue principal n'est pas vide (version publiée :
+// catalogue vide, donc aucune requête et aucun 404, #286).
+export const SOUS_CATALOGUES = {
+  personnage: ["pnj/cleo2/catalogue.json", "pnj/nael/catalogue.json", "pnj/solal/catalogue.json", "pnj/tao/catalogue.json", "pnj/yuna/catalogue.json", "pnj/zia/catalogue.json"],
+};
+

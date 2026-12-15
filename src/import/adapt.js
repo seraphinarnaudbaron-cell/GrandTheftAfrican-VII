@@ -17,17 +17,25 @@ function exactBoxCached(source, yaw, pivot) {
 
 const re = (list, def) => new RegExp((list && list.length ? list : def).join("|"), "i");   // `paint` : liste d'expressions sur le NOM DU MATÉRIAU
 
-/** Cherche les 4 roues par leur nom, sinon par leur position (les 4 maillages ronds les plus bas). */
+/** Classe un nom de roue : "fl" | "fr" | "rl" | "rr" | null. Accepte wheelFL, wheel_fl.001, Wheel.Front.Left, FrontLeftWheel, roue_AVG, tire-rr...
+ *  (#284 : l'ancienne règle exigeait un « f » précédé d'une non-lettre, donc `wheelFL` (nom du SISU) était classé « arrière » comme les trois autres.) */
+export function classifyWheel(name) {
+  const n = String(name || "").toLowerCase();
+  if (!/wheel|roue|tire|tyre/.test(n)) return null;
+  const c = n.replace(/[^a-z]/g, "");                                        // lettres seules : « wheel_fl.001 » -> « wheelfl »
+  const fr = c.match(/(avg|avd|arg|ard)$/);                                  // français : avant/arrière gauche/droite
+  if (fr) return { avg: "fl", avd: "fr", arg: "rl", ard: "rr" }[fr[1]];
+  let a = /front|avant|fwd/.test(c) ? "f" : /rear|back|arriere/.test(c) ? "r" : null;
+  let b = /left|gauche/.test(c) ? "l" : /right|droite/.test(c) ? "r" : null;
+  const ab = c.match(/(f|r)(l|r)$/);                                         // abréviation collée en fin de nom : ...fl, ...fr, ...rl, ...rr
+  if (ab) { a = a || ab[1]; b = b || ab[2]; }
+  return a && b ? a + b : null;
+}
+
+/** Cherche les roues par leur nom (la première rencontrée par position). */
 function findWheels(root) {
   const out = {};
-  root.traverse((o) => {
-    const n = (o.name || "").toLowerCase();
-    if (!/wheel|roue|tire|tyre/.test(n)) return;
-    const f = /front|avant|(^|[^a-z])f[lr]?([^a-z]|$)|_f_/.test(n) || /fl|fr/.test(n);
-    const l = /left|gauche|(^|[^a-z])l([^a-z]|$)|fl|rl/.test(n);
-    const key = `wheel-${/(^|[^a-z])f|front|avant/.test(n) ? "f" : "r"}${l ? "l" : "r"}`;
-    if (!out[key]) out[key] = o;
-  });
+  root.traverse((o) => { const k = classifyWheel(o.name); if (k && !out[k]) out[k] = o; });
   return out;
 }
 
@@ -58,7 +66,7 @@ export function adaptVehicle(source, spec = {}, entry = {}) {
   const R = { fl: "wheel-fl", fr: "wheel-fr", rl: "wheel-rl", rr: "wheel-rr" };
   const wheels = [];
   for (const [short, name] of Object.entries(R)) {
-    const src = found[`wheel-${short[0]}${short[1]}`];
+    const src = found[short];
     if (!src) continue;
     const wb = new THREE.Box3().setFromObject(src, true), wc = wb.getCenter(new THREE.Vector3());
     const holder = new THREE.Group(); holder.name = name; holder.rotation.order = "YXZ";
@@ -74,11 +82,12 @@ export function adaptVehicle(source, spec = {}, entry = {}) {
   const fs = dim.clone().multiplyScalar(k);                     // = emprise finale (même géométrie, échelle k)
   // Roues de remplacement : beaucoup de modèles (Sketchfab) ont les roues fondues dans la carrosserie. On crée alors
   // 4 pivots vides nommés (contrat respecté, direction et rotation sans effet visible) à des positions estimées.
+  // JAMAIS de suppression de vraies roues (#284 : le repli retirait les pivots déjà trouvés ET les roues qu'ils portaient) : on ne crée que les manquantes.
   if (wheels.length < 4) {
-    for (const h of wheels) root.remove(h);
-    wheels.length = 0;
-    const r = entry.wheelRadius || Math.min(0.45, Math.max(0.26, fs.y * 0.24)), x = fs.x / 2 - 0.1, z = fs.z * (entry.wheelbase || 0.32);
+    const have = new Set(wheels.map((h) => h.name));
+    const r = wheels[0] ? wheels[0].userData.radius : (entry.wheelRadius || Math.min(0.45, Math.max(0.26, fs.y * 0.24))), x = fs.x / 2 - 0.1, z = fs.z * (entry.wheelbase || 0.32);
     for (const [name, sx, sz] of [["wheel-fl", -1, 1], ["wheel-fr", 1, 1], ["wheel-rl", -1, -1], ["wheel-rr", 1, -1]]) {
+      if (have.has(name)) continue;
       const holder = new THREE.Group(); holder.name = name; holder.rotation.order = "YXZ";
       holder.position.set(sx * x, r, sz * z); holder.userData.radius = r; root.add(holder); wheels.push(holder);
     }

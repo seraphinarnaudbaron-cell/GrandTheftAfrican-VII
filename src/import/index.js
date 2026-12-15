@@ -4,7 +4,7 @@
 import * as THREE from "../render/three.js";
 import { GLTFLoader } from "./vendor/GLTFLoader.js";
 import { buildVehicleModel as d5Build } from "../art/vehicles/index.js";
-import { VEHICLE_MODELS, ENVIRONMENT_FILE, ASSET_CATALOG } from "./catalog.js";
+import { VEHICLE_MODELS, ENVIRONMENT_FILE, ASSET_CATALOG, SOUS_CATALOGUES } from "./catalog.js";
 import { adaptVehicle, isAdapted, measure } from "./adapt.js";
 import { loadEnvironment } from "./env.js";
 import { createAssets } from "./adapters.js";   // contrat des adaptateurs bâtiment / décor / personnage (#245) : lire l'en-tête de adapters.js
@@ -80,11 +80,13 @@ export function init(game) {
       const lire = async (u) => { const r = await fetch(u); if (!r.ok) return []; const j = await r.json(); return Array.isArray(j) ? j : (j.assets || j.entrees || []); };
       let list = await lire(`${ASSETS_BASE}${dir}/catalogue.json`);
       // Sous-catalogues : une ligne `{ "catalogue": "pnj/yuna/catalogue.json" }` (chemin relatif à assets/<catégorie>/) dans le catalogue principal.
-      for (const ptr of list.filter((e) => e && typeof e.catalogue === "string")) list = list.concat(await lire(`${ASSETS_BASE}${dir}/${ptr.catalogue}`).catch(() => []));
+      const sous = list.filter((e) => e && typeof e.catalogue === "string").map((e) => e.catalogue);
+      if (list.length) for (const c of (SOUS_CATALOGUES[kind] || [])) if (!sous.includes(c)) sous.push(c);   // catalogue principal vide (version publiée) : aucune requête de plus
+      for (const c of sous) list = list.concat(await lire(`${ASSETS_BASE}${dir}/${c}`).catch(() => []));
       // Sans les modèles encore sur une autre branche (assets/README.md) ; pour les personnages, le catalogue mêle aussi armes et fichiers « hors main »
       // (dossier src/…) : on ne charge que les personnages présents dans le dépôt (sinon une requête 404 par entrée).
       const garde = (e) => e && e.id && e.fichier && e.en_depot !== false && !/^origin\//.test(e.dossier || "")
-        && (kind !== "personnage" || (["personnage", "pieton", "pieton_loin", "protagoniste"].includes(e.type) && !/^src\//.test(e.dossier || "")));
+        && (kind !== "personnage" || ((["personnage", "pieton", "pieton_loin", "protagoniste", "pnj"].includes(e.type) || (Number(e.os) > 0 && e.type !== "arme")) && !/^src\//.test(e.dossier || "")));
       assets.addCatalogue(kind, list.filter(garde));
     } catch (e) { /* pas de catalogue : rien à ajouter */ }
   })).then(() => Promise.all([assets.preload("decor"), assets.preload("batiment"), assets.preload("personnage")]));
@@ -113,7 +115,7 @@ export function init(game) {
           const KIND = mode.startsWith("personnage") ? "personnage" : mode.startsWith("decor") ? "decor" : null;
           if (KIND) {                                        // ?showroom=decor | personnage (importé) ; ...-avant (repli, pour la capture « avant »)
             if (mode.endsWith("-avant")) assets.force = "fallback";
-            const entries = assets.catalogue(KIND).filter((e) => KIND !== "personnage" || e.type === "pieton").slice(0, KIND === "personnage" ? 5 : 99);
+            const entries = assets.catalogue(KIND).filter((e) => KIND !== "personnage" || ["pieton", "pnj", "personnage"].includes(e.type)).filter((e, i) => KIND !== "personnage" || i % 4 === 0).slice(0, KIND === "personnage" ? 6 : 99);
             entries.forEach((e, k) => { for (let i = 0; i < (KIND === "personnage" ? 1 : 3); i++) {
               const o = assets.build(KIND, e.id); if (!o) continue;
               const side = KIND === "personnage" ? (k - (entries.length - 1) / 2) * 1.6 : (i - 1) * 4.2 + (k - (entries.length - 1) / 2) * 1.5;
