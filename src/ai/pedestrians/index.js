@@ -8,7 +8,7 @@ import { makeAgent, stepAgent, startFlee, kill, freeSeat } from "./agent.js";
 const DEFAULTS = {
   maxPeds: 40, spawnMin: 35, spawnMax: 110, despawnRadius: 140, seed: 4242,
   models: true, modelRadius: 25, maxModels: 12, // models : personnages importés (MakeHuman, game.zinedine.assets) pour les ~12 piétons les plus proches (≤ 25 m) ; capsule si le modèle manque (#292)
-  characters: false, characterRadius: 25, maxCharacters: 12, // characters : personnages de Paco (game.characters.createPed) pour les ~12 piétons les plus proches (≤ 25 m), capsules pour les autres
+  characters: true, characterRadius: 100, maxCharacters: 40, // characters : personnages de Paco (game.characters.createPed, détail bas, sans ombre) pour les piétons à moins de 100 m (×4 ; avant : 12 à 25 m) qui n'ont pas de modèle importé ; au-delà de la portée des personnages, plus aucune capsule dessinée
   groupChance: 0.35, // part des discussions qui accueillent un troisième piéton
   photoTypes: ["sport_coupe"], photoRadius: 14, photoChance: 0.12, // une voiture de ces types, en bon état, attire les photographes
   watchChance: 0.5, watchRadius: 45, // un accident (vehicle:crash) fait s'arrêter pour regarder une partie des piétons à distance sûre
@@ -537,8 +537,11 @@ export function createPedestrianSystem(game, options = {}) {
   function syncMesh() {
     if (!mesh) return;
     let i = 0;
+    // portée des vrais personnages (modèles importés ou Paco) : au-delà, on ne dessine rien plutôt qu'une capsule ; sans aucun des deux, capsules partout
+    const reach = Math.max(opts.models && modelAssets() && modelScene() ? opts.modelRadius : 0, opts.characters && game.characters && game.characters.createPed ? opts.characterRadius : 0);
     for (const p of peds.values()) {
       if (p.h) continue; // déjà représenté par un personnage
+      if (reach > 0 && focus && Math.hypot(p.x - focus.x, p.z - focus.z) > reach) continue;
       if (i >= 400) break;
       tmp.position.set(p.x, p.y + 0.8, p.z);
       tmp.rotation.set(p.state === "dead" ? Math.PI / 2 : 0, p.heading, 0);

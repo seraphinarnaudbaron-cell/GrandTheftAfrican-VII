@@ -2,6 +2,6 @@
 
 Jeu 3D en ligne (HTML, JavaScript et Three.js), créé avec des agents Claude. **Jouer : ouvre la page du site de ce dépôt (GitHub Pages).**
 
-Version `ad0b32e` du 2026-12-15. Prototype en développement : des défauts sont normaux.
+Version `8ec37e0` du 2026-12-15. Prototype en développement : des défauts sont normaux.
 
 Les modèles 3D importés sont des créations de leurs auteurs (voir `src/import/files/CREDITS.md`). Projet non commercial ; aucun asset du vrai GTA V.

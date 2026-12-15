@@ -18,7 +18,7 @@
   "taille_m": {
    "l": 1,
    "h": 1.677,
-   "p": 0.418
+   "p": 0.419
   },
   "origine": "pieds à y = 0 (mesuré)",
   "avant": "+z (même chaîne que Colin ; non vérifié visuellement ici : rendus de face = devant vers la caméra placée côté +z)",
@@ -45,7 +45,7 @@
    "zones": [
     "downtown"
    ],
-   "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"
+   "zones_statut": "noms valides confirmés par Hugo (identifiants de zones d'Elsa, `terrain.getZoneInfo(x, z).id`, `src/world/terrain/map.js`) ; son module ne lit pas encore ce catalogue"
   },
   "remarques": "Pas de robe dans les 20 vêtements MakeHuman : le plus proche est female_elegantsuit01 (chemisier rayé bordeaux + jupe droite verte), avec chaussures noires shoes04. Pas de talons. Bras en T-pose large (l ≈ largeur bras écartés). Aucune animation. Budget respecté : voir triangles et poids_mo (limites 8 000 / 1,5 Mo)."
  },
@@ -67,8 +67,8 @@
   "os": 38,
   "taille_m": {
    "l": 1.126,
-   "h": 1.789,
-   "p": 0.506
+   "h": 1.787,
+   "p": 0.507
   },
   "origine": "pieds à y = 0 (mesuré)",
   "avant": "+z (même chaîne que Colin ; non vérifié visuellement ici : rendus de face = devant vers la caméra placée côté +z)",
@@ -95,7 +95,7 @@
    "zones": [
     "downtown"
    ],
-   "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"
+   "zones_statut": "noms valides confirmés par Hugo (identifiants de zones d'Elsa, `terrain.getZoneInfo(x, z).id`, `src/world/terrain/map.js`) ; son module ne lit pas encore ce catalogue"
   },
   "remarques": "male_elegantsuit01 (costume noir, cravate), chaussures noires shoes04, coiffure short01. Aucune veste de smoking ni noeud papillon disponible. Bras en T-pose large (l ≈ largeur bras écartés). Aucune animation. Budget respecté : voir triangles et poids_mo (limites 8 000 / 1,5 Mo)."
  },
@@ -117,8 +117,8 @@
   "os": 38,
   "taille_m": {
    "l": 1.152,
-   "h": 1.847,
-   "p": 0.521
+   "h": 1.846,
+   "p": 0.522
   },
   "origine": "pieds à y = 0 (mesuré)",
   "avant": "+z (même chaîne que Colin ; non vérifié visuellement ici : rendus de face = devant vers la caméra placée côté +z)",
@@ -146,7 +146,7 @@
    "zones": [
     "downtown"
    ],
-   "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"
+   "zones_statut": "noms valides confirmés par Hugo (identifiants de zones d'Elsa, `terrain.getZoneInfo(x, z).id`, `src/world/terrain/map.js`) ; son module ne lit pas encore ce catalogue"
   },
   "remarques": "male_casualsuit05 (veste verte sur chemise, jean), chapeau fedora_cocked, bottines shoes03. Aucun instrument de musique n'existe dans MakeHuman : le musicien n'est reconnaissable que par le chapeau et le contexte ; l'instrument serait un accessoire à ajouter par un autre compte. Bras en T-pose large (l ≈ largeur bras écartés). Aucune animation. Budget respecté : voir triangles et poids_mo (limites 8 000 / 1,5 Mo)."
  },
@@ -197,7 +197,7 @@
     "downtown",
     "beach"
    ],
-   "zones_statut": "proposition (noms de zones à confirmer avec Hugo)"
+   "zones_statut": "noms valides confirmés par Hugo (identifiants de zones d'Elsa, `terrain.getZoneInfo(x, z).id`, `src/world/terrain/map.js`) ; son module ne lit pas encore ce catalogue"
   },
   "remarques": "female_casualsuit02 (t-shirt bleu avec logo + short en jean), baskets bleues shoes06, queue-de-cheval ponytail01. Pas de tablier, béret ni matériel de peintre dans MakeHuman : « artiste » repose sur le style décontracté seulement. Bras en T-pose large (l ≈ largeur bras écartés). Aucune animation. Budget respecté : voir triangles et poids_mo (limites 8 000 / 1,5 Mo)."
  }
