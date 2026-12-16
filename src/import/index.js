@@ -25,7 +25,7 @@ function addLod(root, spec, entry) {
   const lod = new THREE.LOD();
   root.remove(detail);
   lod.addLevel(detail, 0);
-  lod.addLevel(far, entry.lod || 25);
+  lod.addLevel(far, typeof entry.lod === "number" && entry.lod > 0 ? entry.lod : 25);
   root.add(lod);
   root.userData.lod = lod;
 }
@@ -65,8 +65,9 @@ export function init(game) {
   // Registre des adaptateurs (#245). Décor, bâtiment et personnage ont un adaptateur ; `build("batiment"|"personnage", ...)` rend null tant qu'aucun
   // n'est enregistré (l'appelant garde sa maquette).
   const REPO_ROOT = new URL("../../", import.meta.url).href, ASSETS_BASE = new URL("../../assets/", import.meta.url).href, DIRS = { batiment: "batiments", decor: "decor", personnage: "personnages" };
-  const assets = createAssets({ load: (kind, e) => new Promise((res) => {
-    const url = e.chemin ? BASE + e.chemin : /^assets\//.test(e.dossier || "") ? `${REPO_ROOT}${e.dossier}/${e.fichier}` : `${ASSETS_BASE}${DIRS[kind]}/${e.dossier || e.id}/${e.fichier}`;   // `dossier` d'un catalogue du dépôt = chemin depuis la racine (assets/README.md)
+  const assets = createAssets({ load: (kind, e, variante) => new Promise((res) => {
+    const fichier = variante === "moyen" ? e.lod.moyen.fichier : e.fichier;   // niveau intermédiaire d'un bâtiment (lod.moyen.fichier), même dossier
+    const url = e.chemin ? BASE + e.chemin : /^assets\//.test(e.dossier || "") ? `${REPO_ROOT}${e.dossier}/${fichier}` : `${ASSETS_BASE}${DIRS[kind]}/${e.dossier || e.id}/${fichier}`;   // `dossier` d'un catalogue du dépôt = chemin depuis la racine (assets/README.md)
     loader.load(url, (g) => res(g.scene), undefined, () => res(null));
   }) });
   assets.registerAdapter("decor", { adapt: adaptDecor, fallback: decorFallback });
@@ -89,7 +90,7 @@ export function init(game) {
         && (kind !== "personnage" || ((["personnage", "pieton", "pieton_loin", "protagoniste", "pnj"].includes(e.type) || (Number(e.os) > 0 && e.type !== "arme")) && !/^src\//.test(e.dossier || "")));
       assets.addCatalogue(kind, list.filter(garde));
     } catch (e) { /* pas de catalogue : rien à ajouter */ }
-  })).then(() => Promise.all([assets.preload("decor"), assets.preload("batiment"), assets.preload("personnage")]));
+  })).then(() => Promise.all([assets.preload("decor"), assets.preload("batiment")]));   // les personnages se chargent À LA DEMANDE (assets.ensure) : 37 modèles, 31 Mo
   const ready = Promise.all([repoCatalogues, ...Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => load(t, e, i))), (ENVIRONMENT_FILE ? loadEnvironment(game, BASE + ENVIRONMENT_FILE) : Promise.resolve(false)).then((ok) => { state.env = ok; })]);
   // Brancher dès maintenant : les véhicules créés avant la fin du chargement utilisent D5, les suivants le GLB.
   if (game.render && typeof game.render.useArt === "function") game.render.useArt({ buildVehicleModel: build });
@@ -112,17 +113,29 @@ export function init(game) {
           clearInterval(timer);
           const h = game.player.heading || 0, fx = Math.sin(h), fz = Math.cos(h), rx = Math.cos(h), rz = -Math.sin(h);
           const mode = ((location.search || "").match(/[?&]showroom=([\w-]+)/) || [])[1] || "";
+          if (mode.startsWith("batiment")) {                 // ?showroom=batiment : le MÊME bâtiment à 25 m (modèle), 90 m (niveau moyen) et 200 m (cube) ; ...-avant : repli
+            if (mode.endsWith("-avant")) assets.force = "fallback";
+            const cat = assets.catalogue("batiment"), e = cat.find((x) => x.lod && x.lod.moyen && x.lod.moyen.fichier) || cat[0];
+            if (e) assets.ensure("batiment", e.id).then(() => {
+              [25, 90, 200].forEach((d, i) => {
+                const o = assets.build("batiment", e.id); if (!o) return;
+                o.position.set(P.x + fx * d + rx * 14, P.y || 0, P.z + fz * d + rz * 14); o.rotation.y = h + Math.PI;
+                game.render.addToScene(o, { castShadow: i === 0 && !!o.userData.ombres });
+              });
+              if (typeof console !== "undefined") console.info(`[zinedine] showroom batiment (${mode}) : ${e.id}, 3 exemplaires à 25 / 90 / 200 m`, assets.stats());
+            });
+            return;
+          }
           const KIND = mode.startsWith("personnage") ? "personnage" : mode.startsWith("decor") ? "decor" : null;
           if (KIND) {                                        // ?showroom=decor | personnage (importé) ; ...-avant (repli, pour la capture « avant »)
             if (mode.endsWith("-avant")) assets.force = "fallback";
             const entries = assets.catalogue(KIND).filter((e) => KIND !== "personnage" || ["pieton", "pnj", "personnage"].includes(e.type)).filter((e, i) => KIND !== "personnage" || i % 4 === 0).slice(0, KIND === "personnage" ? 6 : 99);
-            entries.forEach((e, k) => { for (let i = 0; i < (KIND === "personnage" ? 1 : 3); i++) {
+            Promise.all(entries.map((e) => assets.ensure(KIND, e.id))).then(() => { entries.forEach((e, k) => { for (let i = 0; i < (KIND === "personnage" ? 1 : 3); i++) {
               const o = assets.build(KIND, e.id); if (!o) continue;
               const side = KIND === "personnage" ? (k - (entries.length - 1) / 2) * 1.6 : (i - 1) * 4.2 + (k - (entries.length - 1) / 2) * 1.5;
               o.position.set(P.x + fx * 7 + rx * side, P.y || 0, P.z + fz * 7 + rz * side); o.rotation.y = h + Math.PI;
               game.render.addToScene(o, { castShadow: !!o.userData.ombres });   // addToScene écrase castShadow : on lui passe la politique de l'adaptateur
-            } });
-            if (typeof console !== "undefined") console.info(`[zinedine] showroom ${KIND} (${mode}) : ${entries.length} modèle(s)`, assets.stats());
+            } }); if (typeof console !== "undefined") console.info(`[zinedine] showroom ${KIND} (${mode}) : ${entries.length} modèle(s)`, assets.stats()); });
             return;
           }
           const list = Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => ({ t, i })));

@@ -9,7 +9,7 @@ import * as THREE from "../render/three.js";
 import { applyEnv, dielectrique } from "./env.js";
 import { exactBox, YAW } from "./box.js";
 
-export function adaptBatiment(src, spec = {}, entry = {}) {
+export function adaptBatiment(src, spec = {}, entry = {}, ctx = null) {
   const model = src.clone(true);                    // géométries et matériaux partagés avec le fichier chargé
   const pivot = new THREE.Group(); pivot.add(model);
   pivot.rotation.y = (YAW[entry.avant] || 0) + (entry.yaw || 0);
@@ -29,6 +29,16 @@ export function adaptBatiment(src, spec = {}, entry = {}) {
   root.remove(pivot);
   const lod = new THREE.LOD();
   lod.addLevel(pivot, 0);
+  // Niveau INTERMÉDIAIRE : `lod.moyen.fichier` du catalogue (ex. scene_moyen.glb, ~800 triangles), chargé par `assets.ensure` sous `<id>#moyen`.
+  // MÊME transformation que le niveau proche (même repère de modèle) : il s'aligne donc exactement. Visible de `lod.moyen.distance_m` (60 m) au cube lointain.
+  const moyenSrc = ctx && entry.lod && entry.lod.moyen && ctx.source(`${entry.id}#moyen`);
+  if (moyenSrc && entry.lod !== 0) {
+    const mp = new THREE.Group(); mp.add(moyenSrc.clone(true));
+    mp.rotation.copy(pivot.rotation); mp.scale.copy(pivot.scale); mp.position.copy(pivot.position);
+    mp.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } });
+    if (entry.metal !== true) dielectrique(mp);
+    lod.addLevel(mp, typeof entry.lod.moyen.distance_m === "number" && entry.lod.moyen.distance_m > 0 ? entry.lod.moyen.distance_m : 60);
+  }
   if (entry.lod !== 0) {
     const far = new THREE.Mesh(new THREE.BoxGeometry(s.x, s.y, s.z), new THREE.MeshLambertMaterial({ color: entry.couleur_lointaine || 0x9b9a95 }));
     far.position.y = s.y / 2; far.castShadow = false; far.receiveShadow = false;

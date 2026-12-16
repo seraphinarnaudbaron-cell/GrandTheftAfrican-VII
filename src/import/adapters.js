@@ -19,7 +19,8 @@
 //                                                            une boîte à la bonne taille). Le jeu démarre et s'affiche sans aucun fichier.
 //
 //   game.zinedine.assets.addCatalogue(kind, entries)   entrées au format de assets/README.md ({ id, dossier, fichier, taille_m, ... })
-//   game.zinedine.assets.preload(kind)                 Promise : charge les fichiers du catalogue (à attendre avant de composer une zone)
+//   game.zinedine.assets.preload(kind)                 Promise : charge TOUS les fichiers du catalogue (à attendre avant de composer une zone)
+//   game.zinedine.assets.ensure(kind, id)              Promise<boolean> : charge à la demande LA source de cette entrée (dédoublonné) ; `build` rend le repli tant qu'elle manque
 //   game.zinedine.assets.build(kind, id, spec)         Object3D, synchrone : exemplaire importé si chargé et dans le budget, sinon repli
 //   game.zinedine.assets.stats()                       { construits, replis, horsBudget, erreurs, triangles } (pour que Ben et Aristide plafonnent)
 //   game.zinedine.assets.force = "fallback"            QA : force le repli (captures « avant »)
@@ -53,7 +54,7 @@ const budgetOf = (kind, ad, entry) => {
 
 /** Fabrique le registre. `load(kind, entry)` rend une Promise de scène glTF (ou null) : injecté, donc testable sous Node. */
 export function createAssets({ load }) {
-  const adapters = {}, catalogues = { batiment: new Map(), decor: new Map(), personnage: new Map() }, sources = new Map();
+  const inflight = new Map(), adapters = {}, catalogues = { batiment: new Map(), decor: new Map(), personnage: new Map() }, sources = new Map();
   const st = { construits: 0, replis: 0, horsBudget: 0, erreurs: 0, triangles: 0 };
   const api = {
     force: null,
@@ -68,12 +69,27 @@ export function createAssets({ load }) {
       for (const e of entries || []) if (e && e.id) catalogues[kind].set(e.id, e);
     },
     catalogue: (kind) => [...catalogues[kind].values()],
-    preload(kind) {
-      return Promise.all([...catalogues[kind].values()].map(async (e) => {
-        const key = `${kind}:${e.id}`;
-        try { sources.set(key, (await load(kind, e)) || null); } catch (err) { sources.set(key, null); }
-      }));
+    /** Charge LA source d'une entrée à la demande (dédoublonné : un seul chargement par entrée). Promise<boolean> : vrai si la source est disponible.
+     *  Un bâtiment dont le catalogue déclare `lod.moyen.fichier` charge aussi ce niveau intermédiaire (source `<id>#moyen`). */
+    ensure(kind, id) {
+      const key = `${kind}:${id}`;
+      if (sources.has(key)) return Promise.resolve(!!sources.get(key));
+      if (inflight.has(key)) return inflight.get(key);
+      const entry = catalogues[kind] && catalogues[kind].get(id);
+      if (!entry) return Promise.resolve(false);
+      const p = (async () => {
+        try { sources.set(key, (await load(kind, entry)) || null); } catch (err) { sources.set(key, null); }
+        if (sources.get(key) && entry.lod && entry.lod.moyen && entry.lod.moyen.fichier) {
+          try { sources.set(`${key}#moyen`, (await load(kind, entry, "moyen")) || null); } catch (err) { sources.set(`${key}#moyen`, null); }
+        }
+        inflight.delete(key);
+        return !!sources.get(key);
+      })();
+      inflight.set(key, p);
+      return p;
     },
+    /** Charge TOUTES les entrées d'une catégorie (au démarrage). Préférer `ensure` pour ce qui n'est utile qu'en cours de partie (piétons). */
+    preload(kind) { return Promise.all([...catalogues[kind].keys()].map((id) => api.ensure(kind, id))); },
     build(kind, id, spec = {}) {
       const ad = adapters[kind], entry = catalogues[kind].get(id) || { id };
       if (!ad) return null;                                         // aucun adaptateur : l'appelant garde sa propre maquette

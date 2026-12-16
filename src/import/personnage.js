@@ -41,7 +41,7 @@ export function adaptPersonnage(src, spec = {}, entry = {}, ctx = null) {
     const far = build(loinSrc, spec, { ...(ctx.entry(loinId) || {}), echelle: entry.echelle, taille_m: entry.taille_m || (ctx.entry(loinId) || {}).taille_m, avant: entry.avant, id: loinId });
     if (far && far.skinned) {
       far.pivot.traverse((o) => { if (o.isMesh) o.castShadow = false; });
-      const lod = new THREE.LOD(); root.remove(main.pivot); lod.addLevel(main.pivot, 0); lod.addLevel(far.pivot, entry.lod || 30); root.add(lod);
+      const lod = new THREE.LOD(); root.remove(main.pivot); lod.addLevel(main.pivot, 0); lod.addLevel(far.pivot, typeof entry.lod === "number" && entry.lod > 0 ? entry.lod : 30); root.add(lod);
       root.userData.lod = lod; bonesLoin = far.bones;
     }
   }
