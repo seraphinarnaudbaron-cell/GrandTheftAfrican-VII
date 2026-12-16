@@ -1,25 +1,25 @@
 {
- "_doc": "Manifeste de génération des personnages MakeHuman (Issue #267). Régénérer avec assets/personnages/outils/regenere-makehuman.sh. Même graine = mêmes paramètres, mêmes triangles et même poids ; les fichiers ne sont pas identiques octet pour octet. Les 15 modèles sont produits avec --reduire-os (38 os).",
+ "_doc": "Manifeste de génération des personnages MakeHuman (Issue #267, régénérés le 2026-12-16 avec la chaîne du chef). Régénérer avec assets/personnages/outils/regenere-makehuman.sh. Mêmes paramètres = mêmes triangles et mêmes poids ; les fichiers ne sont pas identiques octet pour octet. Les paramètres sont arrondis à 2 décimales. Exception : le fichier déposé pour pieton_00 est encore celui de la première génération (voir catalogue.json) ; les 14 autres personnages et pieton_00_loin viennent de la chaîne du chef.",
  "outils": {
   "makehuman": "makehuman-mcp (mhcore), voir tools/assets3d/setup.sh",
   "blender": "bpy 5.0.1",
-  "script_generation": "tools/assets3d/makehuman_batch.py",
-  "script_allegement": "assets/personnages/outils/optimise-personnage.py (option --reduire-os : 104 -> 38 os)"
+  "generation": "assets/personnages/outils/regenere-bas.py (corps basse résolution, mh_corps_bas.py du chef)",
+  "allegement": "assets/personnages/outils/optimise-pnj.py (chef) avec --reduire-os ; pieton_00, pieton_10 et pieton_11 avec --tex 256 pour tenir sous 1,5 Mo ; échantillon loin : --budget 1500 --tex 128 --tex-peau 256"
  },
  "lots": [
   {
    "nom": "pietons",
    "n": 12,
    "graine": 101,
-   "ratio_decimation": 0.15,
-   "texture_max_px": 256
+   "budget_triangles": 7800,
+   "textures_px": "peau 1024 JPEG, reste 512 (256 pour pieton_00, 10, 11)"
   },
   {
    "nom": "protagonistes",
    "n": 3,
    "graine": 202,
-   "ratio_decimation": 0.35,
-   "texture_max_px": 384
+   "budget_triangles": 14000,
+   "remarque": "le budget n'est pas atteint : 7 710 à 7 738 triangles chacun"
   }
  ],
  "personnages": [

@@ -19,6 +19,24 @@ export const GROUND = {
   water: 0x3f7f9c,
 };
 
+// ── Sol varié (#236, #296) : jetons des rampes de `ground-colors.js` ─────────────────────────────────
+// Le sol hors ville était d'une seule teinte : on lui donne des rampes (vert vif -> herbe -> paille, terre nue, sable mouillé ->
+// sec, désert à plaques) que `groundColorLinear` parcourt avec un bruit à plusieurs échelles. Chaque couleur de cette table doit rester
+// de valeur moyenne (luminance 0,05..0,62 : le sable et le désert sont les plus clairs), sans noir ni blanc purs, et ne dépasse pas 0,62 de saturation, hors fonds d'eau (test de `run.mjs`).
+// Les valeurs qui existaient en littéral dans `src/world/terrain/mesh.js` (désert, fond marin, lac, base militaire, ville) sont reprises
+// telles quelles : sans variation, le rendu serait identique à l'ancien. Propositions de goût, non vues sur un vrai GPU.
+export const GROUND_TONES = {
+  grass: { lush: 0x5a8a45, base: GROUND.grass, meadow: 0x86a25a, dry: 0xa39a5e, straw: 0xb7a86f },
+  earth: { dark: 0x76644a, base: 0x927b5e, light: 0xa89476 },
+  rock: { base: 0x7a736b, high: 0x9a948c },
+  sand: { base: GROUND.sand, pale: 0xdccca2, damp: 0xb9a97f, wet: 0x9d8f6e, wrack: 0x8a7b5c },
+  desert: { crest: 0xdcb87c, hollow: 0xb98f55, hardpan: 0xa58d68, pale: 0xdcc796 },
+  water: { lakebed: 0x3f5a48, seabedShallow: 0xcfc294, seabedDeep: 0x1d4a66 },
+  military: 0x7a7d6e,
+  // Sol sous la ville : le centre est du béton gris, le résidentiel une pelouse (vive, moyenne, sèche).
+  urban: { downtown: 0x85857f, lawnLush: 0x6c8d56, lawn: 0x7b8a66, lawnDry: 0x93966c },
+};
+
 // ── Quartiers : 60 % murs, 30 % secondaire, 10 % accent (règle indicative) ──────────────────────
 export const DISTRICTS = ["downtown", "residential", "industrial", "seaside"];
 

@@ -15,6 +15,7 @@ export * from "./palettes.js";
 export * from "./color.js";
 export { makeRng } from "./rng.js";
 export { HAZE_KEYS, hazeAt, WEAR, wearOf, weathered } from "./atmosphere.js";
+export { groundColorLinear, groundColorHex, valueNoise } from "./ground-colors.js";
 export { HUD_BACKDROPS, HUD_MIN, HUD_PAIRS, worstCaseContrast } from "./hud.js";
 export { generateFacade, generateGrime, registerStyleTextures, STYLE_TEXTURE_KINDS } from "./textures.js";
 

@@ -73,8 +73,7 @@
    "age_apparent": "~30 ans",
    "demarche": "posée, lourde",
    "zones": [
-    "modest",
-    "suburb"
+    "residential"
    ],
    "tenue": "salopette bleue, T-shirt blanc, bottes"
   }
@@ -159,8 +158,7 @@
    "age_apparent": "~40 ans",
    "demarche": "tranquille, mains dans les poches",
    "zones": [
-    "modest",
-    "suburb"
+    "residential"
    ],
    "tenue": "veste sombre, jean, chaussures noires (pas de bleu de travail : seule la salopette existe, prise par pnj_06)"
   }
@@ -239,7 +237,7 @@
    "age_apparent": "~38 ans",
    "demarche": "lourde, large",
    "zones": [
-    "modest",
+    "residential",
     "downtown"
    ],
    "tenue": "T-shirt bleu, jean, bottes noires"
@@ -320,7 +318,7 @@
    "demarche": "pressée",
    "zones": [
     "downtown",
-    "modest"
+    "residential"
    ],
    "tenue": "T-shirt gris clair, jean (ni veste blanche, ni tablier, ni toque : n'existent pas ; le gris clair est le plus proche du blanc)"
   }
@@ -406,7 +404,7 @@
    "demarche": "mesurée",
    "zones": [
     "downtown",
-    "modest"
+    "residential"
    ],
    "tenue": "blouse rayée et jupe sombre (pas de blouse d'atelier ni de mètre ruban : n'existent pas)"
   }
