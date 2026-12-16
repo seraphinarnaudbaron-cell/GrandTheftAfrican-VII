@@ -4,7 +4,7 @@
   "makehuman": "makehuman-mcp (mhcore)",
   "blender": "bpy 5.0.x",
   "script_generation": "assets/personnages/pnj/nael/genere_pnj.py",
-  "script_allegement": "assets/personnages/pnj/nael/optimise-pnj.py --ratio 0.20 --max-tex 256 --reduire-os (copie de celui de Colin + suppression des faces du corps recouvertes par un vêtement)"
+  "script_allegement": "assets/personnages/pnj/nael/optimise-pnj.py --ratio 0.20 --max-tex 256 --reduire-os (copie de celui de Colin + suppression des faces du corps recouvertes par un vêtement, après une subdivision SUBDIV=1 de ces faces)"
  },
  "personnages": [
   {

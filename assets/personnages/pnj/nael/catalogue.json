@@ -7,8 +7,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.73,
-  "triangles": 5078,
+  "poids_mo": 0.75,
+  "triangles": 5438,
   "maillages": 5,
   "materiaux": 5,
   "textures": 6,
@@ -16,7 +16,7 @@
   "animations": [],
   "os": 38,
   "taille_m": {
-   "l": 1.175,
+   "l": 1.174,
    "h": 1.845,
    "p": 0.532
   },
@@ -40,8 +40,8 @@
      "materiau": "male_casualsuit05",
      "decalage_degres": 150
     },
-    "poids_mo": 0.73,
-    "triangles": 5078,
+    "poids_mo": 0.75,
+    "triangles": 5438,
     "os": 38,
     "etat": "mesure"
    }
@@ -55,8 +55,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.91,
-  "triangles": 4909,
+  "poids_mo": 0.92,
+  "triangles": 5233,
   "maillages": 5,
   "materiaux": 5,
   "textures": 7,
@@ -64,9 +64,9 @@
   "animations": [],
   "os": 38,
   "taille_m": {
-   "l": 1.098,
+   "l": 1.099,
    "h": 1.739,
-   "p": 0.487
+   "p": 0.488
   },
   "origine": "pieds à y = 0 (mesuré)",
   "avant": "+z (constaté sur l'aperçu, face visible côté caméra Blender ; non testé en jeu)",
@@ -88,8 +88,8 @@
      "materiau": "male_casualsuit02",
      "decalage_degres": 140
     },
-    "poids_mo": 0.9,
-    "triangles": 4909,
+    "poids_mo": 0.91,
+    "triangles": 5233,
     "os": 38,
     "etat": "mesure"
    }
@@ -103,8 +103,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.8,
-  "triangles": 6505,
+  "poids_mo": 0.81,
+  "triangles": 6836,
   "maillages": 5,
   "materiaux": 5,
   "textures": 5,
@@ -114,7 +114,7 @@
   "taille_m": {
    "l": 1.169,
    "h": 1.825,
-   "p": 0.516
+   "p": 0.517
   },
   "origine": "pieds à y = 0 (mesuré)",
   "avant": "+z (constaté sur l'aperçu, face visible côté caméra Blender ; non testé en jeu)",
@@ -139,8 +139,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.88,
-  "triangles": 5711,
+  "poids_mo": 0.9,
+  "triangles": 6058,
   "maillages": 5,
   "materiaux": 5,
   "textures": 7,
@@ -172,8 +172,8 @@
      "materiau": "male_worksuit01",
      "decalage_degres": 160
     },
-    "poids_mo": 0.88,
-    "triangles": 5711,
+    "poids_mo": 0.9,
+    "triangles": 6058,
     "os": 38,
     "etat": "mesure"
    }
@@ -187,8 +187,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.79,
-  "triangles": 5493,
+  "poids_mo": 0.81,
+  "triangles": 5839,
   "maillages": 5,
   "materiaux": 5,
   "textures": 6,
@@ -196,7 +196,7 @@
   "animations": [],
   "os": 38,
   "taille_m": {
-   "l": 0.957,
+   "l": 0.956,
    "h": 1.568,
    "p": 0.407
   },
@@ -213,7 +213,7 @@
     "beach"
    ]
   },
-  "remarques": "T-shirt + short (female_casualsuit02) : aucune tenue d'entretien, ni gilet ni gants. Taches de peau sur le t-shirt corrigées (rayon de suppression des faces couvertes).",
+  "remarques": "T-shirt + short (female_casualsuit02) : aucune tenue d'entretien, ni gilet ni gants. Taches de peau sur le t-shirt corrigées ; bord dentelé sous l'ourlet du short réduit (subdivision), pas supprimé.",
   "variantes": [
    {
     "fichier": "pnj_27_v1.glb",
@@ -221,8 +221,8 @@
      "materiau": "female_casualsuit02",
      "decalage_degres": 130
     },
-    "poids_mo": 0.79,
-    "triangles": 5493,
+    "poids_mo": 0.81,
+    "triangles": 5839,
     "os": 38,
     "etat": "mesure"
    }

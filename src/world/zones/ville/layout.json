@@ -1,0 +1,101 @@
+{
+ "note": "Basse-Ville : bâtiments importés (Issue #294). Positions = emplacements de lot libres (packSlots, Fidel), façade vers la rue (frontAt). Généré par claude/reports/aristide/gen-layout-ville.mjs ; ne pas éditer à la main.",
+ "entrees": [
+  {
+   "asset": "chicago_immeuble_1",
+   "x": 137.47,
+   "z": 363.47,
+   "ry": 0,
+   "echelle": 1,
+   "note": "basse-ville, bloc 47, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "chicago_immeuble_1",
+   "x": -42.53,
+   "z": 335.47,
+   "ry": -180,
+   "echelle": 1,
+   "note": "basse-ville, bloc 31, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "chicago_immeuble_1",
+   "x": 233.47,
+   "z": 235.47,
+   "ry": -90,
+   "echelle": 1,
+   "note": "basse-ville, bloc 54, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "chicago_immeuble_1",
+   "x": -68.53,
+   "z": 363.47,
+   "ry": -90,
+   "echelle": 1,
+   "note": "basse-ville, bloc 31, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "old_concrete_building_1",
+   "x": 112.22,
+   "z": 234.22,
+   "ry": -90,
+   "echelle": 1,
+   "note": "basse-ville, bloc 46, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "old_concrete_building_4",
+   "x": 86.24,
+   "z": 230.24,
+   "ry": 90,
+   "echelle": 1,
+   "note": "basse-ville, bloc 38, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "old_concrete_building_5",
+   "x": 67.95,
+   "z": 311.95,
+   "ry": -180,
+   "echelle": 1,
+   "note": "basse-ville, bloc 39, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "old_building_lowpoly",
+   "x": 122.52,
+   "z": 234.52,
+   "ry": -90,
+   "echelle": 1,
+   "note": "basse-ville, bloc 46, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "old_building_lowpoly",
+   "x": 76.52,
+   "z": 230.52,
+   "ry": 90,
+   "echelle": 1,
+   "note": "basse-ville, bloc 38, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "old_building_lowpoly",
+   "x": 58.52,
+   "z": 312.52,
+   "ry": -180,
+   "echelle": 1,
+   "note": "basse-ville, bloc 39, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "old_building_lowpoly",
+   "x": 132.52,
+   "z": 330.52,
+   "ry": -180,
+   "echelle": 1,
+   "note": "basse-ville, bloc 47, façade vers la rue (frontAt)"
+  },
+  {
+   "asset": "old_building_lowpoly",
+   "x": -19.48,
+   "z": 262.52,
+   "ry": 90,
+   "echelle": 1,
+   "note": "basse-ville, bloc 30, façade vers la rue (frontAt)"
+  }
+ ]
+}
