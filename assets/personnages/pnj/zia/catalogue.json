@@ -175,7 +175,7 @@
   "type": "personnage",
   "source": "MakeHuman généré par script (graine 3014, genre 0.0, âge ~24 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, matériaux corrigés (OPAQUE, MASK pour les cheveux, simple face sauf cheveux), textures ≤ 256 px, 38 os)",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-  "poids_mo": 0.78,
+  "poids_mo": 0.79,
   "triangles": 6306,
   "maillages": 5,
   "materiaux": 5,
@@ -219,8 +219,9 @@
     "hip/hip-scale-horiz-decr|incr": 0.03,
     "neck/neck-scale-vert-decr|incr": 0.114,
     "head/head-scale-horiz-decr|incr": -0.188
-   }
+   },
+   "teinte_vetement": "female_casualsuit02: rotation de teinte -100 degres"
   },
-  "remarques": "T-shirt bleu + short en jean (female_casualsuit02) ; AUCUN maillot ni écharpe de foot dans MakeHuman : à la rigueur « sportive décontractée ». Le côté supportrice n'est pas atteint. Squelette A-pose, AUCUNE animation. Budget : OK (8 000 triangles, 1,5 Mo). Aspect : peau traversant les vêtements corrigée (décalage 0,6 cm) et taches supprimées (normales personnalisées du FBX effacées, maillages lissés) ; rendu Blender Workbench de face, non vérifié dans le jeu. Matériaux : 0/5 en BLEND, 1/5 double face (les cheveux, en MASK) selon le script de d2 ; corrigés par corrige_materiaux.py car l'export Blender les met tous en BLEND et double face. Métal à 0 (metallicFactor) à la source pour éviter les matériaux noirs en jeu. type = personnage et en_depot = false (règles de l'adaptateur, d2)."
+  "remarques": "T-shirt bleu + short en jean (female_casualsuit02) ; AUCUN maillot ni écharpe de foot dans MakeHuman : à la rigueur « sportive décontractée ». Le côté supportrice n'est pas atteint. Squelette A-pose, AUCUNE animation. Budget : OK (8 000 triangles, 1,5 Mo). Aspect : peau traversant les vêtements corrigée (décalage 0,6 cm) et taches supprimées (normales personnalisées du FBX effacées, maillages lissés) ; rendu Blender Workbench de face, non vérifié dans le jeu. Matériaux : 0/5 en BLEND, 1/5 double face (les cheveux, en MASK) selon le script de d2 ; corrigés par corrige_materiaux.py car l'export Blender les met tous en BLEND et double face. Métal à 0 (metallicFactor) à la source pour éviter les matériaux noirs en jeu. type = personnage et en_depot = false (règles de l'adaptateur, d2). Tenue violette : la texture de couleur de female_casualsuit02 (T-shirt et short) a sa teinte tournée de -100° (option --teinte) pour ne plus ressembler à pnj_11 ; la normal map n'est pas touchée."
  }
 ]
