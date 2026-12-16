@@ -7,8 +7,8 @@ import { makeAgent, stepAgent, startFlee, kill, freeSeat } from "./agent.js";
 
 const DEFAULTS = {
   maxPeds: 40, spawnMin: 35, spawnMax: 110, despawnRadius: 140, seed: 4242,
-  models: true, modelRadius: 25, maxModels: 12, // models : personnages importés (MakeHuman, game.zinedine.assets) pour les ~12 piétons les plus proches (≤ 25 m) ; capsule si le modèle manque (#292)
-  characters: true, characterRadius: 100, maxCharacters: 40, // characters : personnages de Paco (game.characters.createPed, détail bas, sans ombre) pour les piétons à moins de 100 m (×4 ; avant : 12 à 25 m) qui n'ont pas de modèle importé ; au-delà de la portée des personnages, plus aucune capsule dessinée
+  models: true, modelRadius: 100, maxModels: 40, // models : personnages importés (MakeHuman, game.zinedine.assets) pour les piétons à moins de 100 m, 40 au plus (avant : 12 à 25 m) ; coût de rendu NON mesuré (#246)
+  characters: false, characterRadius: 25, maxCharacters: 12, // characters : rig procédural de Paco (même corps que le joueur) ; désactivé : il remplaçait les modèles MakeHuman par des clones du joueur
   groupChance: 0.35, // part des discussions qui accueillent un troisième piéton
   photoTypes: ["sport_coupe"], photoRadius: 14, photoChance: 0.12, // une voiture de ces types, en bon état, attire les photographes
   watchChance: 0.5, watchRadius: 45, // un accident (vehicle:crash) fait s'arrêter pour regarder une partie des piétons à distance sûre
@@ -455,7 +455,7 @@ export function createPedestrianSystem(game, options = {}) {
   }
 
   // ---- Modèles importés (Zinedine, MakeHuman) pour les piétons proches (Issue #292) ----
-  // Types retenus : « pieton » et « pnj ». Écartés : « personnage » (soldat, policier : rôles d'autres modules, 36 000 triangles),
+  // Types retenus : « pieton » et « pnj » (+ « personnage » avec profil et ≤ 10 000 triangles). Écartés : « personnage » sans profil (soldat, policier : rôles d'autres modules, 36 000 triangles),
   // « protagoniste », « arme », « vehicule_militaire », et les versions « _loin » (le LOD de l'adaptateur les gère).
   const MODEL_TYPES = new Set(["pieton", "pnj"]);
   const modelPool = new Map(), modelAsked = new Set();
@@ -467,7 +467,7 @@ export function createPedestrianSystem(game, options = {}) {
     const loaded = A.sources ? A.sources.size : 0;
     if (eligibleCache && eligibleKey === loaded) return eligibleCache;
     eligibleKey = loaded;
-    eligibleCache = A.catalogue("personnage").filter((e) => e && MODEL_TYPES.has(e.type) && !/_loin$/.test(e.id));
+    eligibleCache = A.catalogue("personnage").filter((e) => e && (MODEL_TYPES.has(e.type) || (e.type === "personnage" && e.profil && Number(e.triangles) > 0 && Number(e.triangles) <= 10000)) && !/_loin$/.test(e.id)); // « personnage » avec profil et léger : PNJ de zia et nael ; soldat et policier (sans profil, 10 000 à 36 000 triangles) restent écartés
     return eligibleCache;
   }
   function pickModel(A, p) { // choix déterministe par piéton (graine + identifiant), selon la zone si l'entrée en déclare
@@ -525,6 +525,9 @@ export function createPedestrianSystem(game, options = {}) {
     for (const p of peds.values()) {
       const d = focus ? Math.hypot(p.x - focus.x, p.z - focus.z) : Infinity;
       if (p.h && d > (p.h.isModel ? opts.modelRadius : opts.characterRadius)) { if (p.h.isModel) nModels--; else nChars--; dropCharacter(p); }
+      if (p.h && !p.h.isModel && useModels && d <= opts.modelRadius && nModels < opts.maxModels) { // rig de repli : on passe au modèle importé dès qu'il est chargé
+        const h = acquireModel(p); if (h) { nChars--; dropCharacter(p); p.h = h; nModels++; }
+      }
       if (!p.h) { // modèle importé d'abord ; à défaut, personnage procédural de Paco (si activé) ; à défaut, capsule
         if (useModels && d <= opts.modelRadius && nModels < opts.maxModels) { const h = acquireModel(p); if (h) { p.h = h; nModels++; } }
         if (!p.h && useChars && d <= opts.characterRadius && nChars < opts.maxCharacters) { p.h = api.createPed({ colorIndex: p.color }); nChars++; }
