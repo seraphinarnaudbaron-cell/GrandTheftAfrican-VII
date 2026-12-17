@@ -3,6 +3,7 @@
 // game.vehicles (Dante), game.player (Cleo), game.terrain (Elsa). Le module tourne sous Node (tests).
 import { WEAPONS, SLOTS, HEADSHOT } from "./data/weapons.js";
 import { createCover, COVER } from "./cover.js";
+import { BOUNCE, vehicleAt, surfaceNormal, bounce } from "./projectiles.js";
 import { mulberry32, normalize, spreadDirection, rayCapsule, falloff, blastDamage } from "./ballistics.js";
 
 const EYE = 1.6;                 // hauteur des yeux du joueur (m)
@@ -373,18 +374,40 @@ export function createCombat(game, opts = {}) {
           p.vy -= (w.gravity || 0) * h;
           const sp = Math.hypot(p.vx, p.vy, p.vz), len = sp * h;
           const dir = sp > 1e-9 ? { x: p.vx / sp, y: p.vy / sp, z: p.vz / sp } : { x: 0, y: -1, z: 0 };
-          const hit = len > 0 ? castRay({ x: p.x, y: p.y, z: p.z }, dir, len, { shooterId: p.shooterId }) : null;
+          const from = { x: p.x, y: p.y, z: p.z };
+          const ownCar = isActive(p.shooterId) ? game.player?.inVehicle || undefined : undefined;
+          const hit = len > 0 ? castRay(from, dir, len, { shooterId: p.shooterId, ignoreVehicleId: ownCar }) : null;
           if (hit && !(hit.kind === "player" && isActive(p.shooterId))) {
             p.x = hit.point.x; p.y = hit.point.y; p.z = hit.point.z;
-            if (w.id === "grenade" && hit.kind !== "ped") { p.stopped = true; p.y += 0.05; }   // la grenade reste au sol, la mèche brûle
-            else { detonate(p, w); continue; }
+            const solid = hit.kind === "building" || hit.kind === "terrain" || hit.kind === "vehicle";
+            if (w.id !== "grenade" || !solid) { detonate(p, w); continue; }   // roquette, ou grenade sur une cible vivante
+            const car = hit.kind === "vehicle" ? game.vehicles?.list?.().find((v) => v.id === hit.id) : null;
+            // point d'impact légèrement enfoncé dans la caisse : donne la face touchée
+            const inside = car && vehicleAt([car], { x: p.x + dir.x * 0.01, y: p.y + dir.y * 0.01, z: p.z + dir.z * 0.01 });
+            contact(p, inside ? inside.normal : surfaceNormal(game, hit, from, dir, len), car);
           } else {
             p.x += dir.x * len; p.y += dir.y * len; p.z += dir.z * len; p.travelled += len;
           }
+          // un véhicule en mouvement peut venir sur le projectile sans que son rayon le voie
+          const run = vehicleAt(game.vehicles?.list?.(), p, ownCar);
+          if (run) {
+            p.x = run.point.x; p.y = run.point.y; p.z = run.point.z;
+            if (w.id !== "grenade") { detonate(p, w); continue; }
+            contact(p, run.normal, run.vehicle);
+          }
+        } else {
+          const run = vehicleAt(game.vehicles?.list?.(), p);   // grenade au sol heurtée par une voiture : elle repart
+          if (run) { p.stopped = false; p.x = run.point.x; p.y = run.point.y; p.z = run.point.z; contact(p, run.normal, run.vehicle); }
         }
         if (p.age >= w.fuse || (w.id !== "grenade" && p.travelled >= w.range)) detonate(p, w);
       }
     }
+  }
+  /** Rebond de la grenade ; elle ne s'immobilise jamais sur un véhicule (il peut partir). */
+  function contact(p, n, car) {
+    bounce(p, n, car?.state.vx || 0, car?.state.vz || 0);
+    p.x += n.x * BOUNCE.offset; p.y += n.y * BOUNCE.offset; p.z += n.z * BOUNCE.offset;
+    if (!car && n.y > BOUNCE.restNormalY && Math.hypot(p.vx, p.vy, p.vz) < BOUNCE.restSpeed) p.stopped = true;
   }
   function detonate(p, w) {
     const k = projectiles.indexOf(p);

@@ -1,7 +1,7 @@
 // Hélicoptère de police scripté (non pilotable, pas dans le catalogue de Dante : « un hélicoptère de police scripté, à construire
 // de ton côté » — Dante, #181). L'état est tenu ICI ; Boris / Paco l'affichent avec `list()` (position, cap, projecteur).
 // Il arrive de loin, tourne autour du joueur (poursuite) ou de la dernière position connue (recherche), le voit depuis
-// le ciel (c'est lui qui rend la recherche difficile à semer), et tire à partir de 4 étoiles. Il ne peut pas être abattu
+// le ciel (c'est lui qui rend la recherche difficile à semer), et tire à partir de 3 étoiles. Il ne peut pas être abattu
 // (les cibles d'Iris sont des capsules de piéton) : `aircraft_downed` n'a donc toujours pas de cible.
 
 import { createShooter, aimError, jitterDirection } from "./shooting.js";
@@ -17,6 +17,10 @@ export const HELI = {
   sightRange: 160,       // m (horizontal) à laquelle il voit le joueur
   fireStars: 3,          // il tire à partir de ce niveau (GTA V, recherche D3 : « hélicoptère avec tireurs d'élite » à 3★)
   fireRange: 75,         // m (distance réelle) : sous la portée du fusil d'assaut d'Iris, avec un tir déjà imprécis
+  sniperAim: 1.6,        // s : durée totale d'une visée du tireur d'élite (3★)
+  sniperLock: 0.7,       // s (fin de la visée) : le point visé est figé, le joueur esquive en bougeant
+  sniperPause: 3,        // s entre deux tirs de précision
+  aimHeight: 0.6,        // m au-dessus des pieds : le tir plongeant entre alors dans le torse (viser 1,1 m touchait la tête, dégâts ×2,5)
   leaveMax: 30,          // s avant retrait forcé d'un hélicoptère qui repart
   leaveDist: 500,        // m : retiré au-delà (sauf s'il est encore à l'écran, jusqu'à `leaveHardCap`)
   leaveHardCap: 90,      // s : retrait forcé même à l'écran
@@ -57,6 +61,25 @@ export function createHelicopters(game, police, opts = {}) {
 
   function remove(h, reason) { list.delete(h.id); game.emit("police:helicopter-remove", { id: h.id, reason }); }
 
+  // Tireur d'élite : il suit le joueur, fige son point de visée (montré par le projecteur), puis tire là, sans dispersion.
+  // Rester immobile = touché ; bouger pendant le verrouillage = esquivé. Perdre la vue annule la visée.
+  function snipe(h, dt, p, canAim, weaponId) {
+    if (!canAim) { h.aim = null; return; }
+    if (h.pause > 0) { h.pause -= dt; return; }
+    const a = h.aim || (h.aim = { t: 0, x: p.x, y: p.y, z: p.z, locked: false });
+    a.t += dt;
+    if (!a.locked) {
+      a.x = p.x; a.y = p.y; a.z = p.z;
+      if (a.t >= cfg.sniperAim - cfg.sniperLock) { a.locked = true; game.emit("police:helicopter-aim", { id: h.id, x: a.x, y: a.y, z: a.z, delay: cfg.sniperLock }); }
+      return;
+    }
+    if (a.t < cfg.sniperAim) return;
+    const from = { x: h.x, y: h.y - 1, z: h.z };
+    const d = Math.hypot(a.x - from.x, a.y + cfg.aimHeight - from.y, a.z - from.z) || 1;
+    game.combat.shootRay(h.id, weaponId, from, { x: (a.x - from.x) / d, y: (a.y + cfg.aimHeight - from.y) / d, z: (a.z - from.z) / d }, { spreadMul: 0 });
+    h.aim = null; h.pause = cfg.sniperPause;
+  }
+
   function tick(h, dt, p, stars, phase) {
     h.age += dt;
     const focus = phase === "chasing" ? p : (police.lastKnown || p);       // poursuite : le joueur ; recherche : dernière position connue
@@ -90,9 +113,16 @@ export function createHelicopters(game, police, opts = {}) {
     const dist3 = Math.hypot(p.x - h.x, p.y + 1 - h.y, p.z - h.z);
     const marksman = stars < 4;                                           // 3★ : tireurs d'élite ; 4★ et plus : rafales
     const weaponId = marksman ? POLICE_LOADOUT.marksman : POLICE_LOADOUT.helicopter;
+    if (marksman) {
+      h.shooter.reset();
+      snipe(h, dt, p, allowed && dist3 <= cfg.fireRange, weaponId);
+      if (h.aim) h.spot = { x: h.aim.x, y: h.aim.y, z: h.aim.z };            // le projecteur annonce où le tir tombera
+      return;
+    }
+    h.aim = null;
     if (h.shooter.update(dt, { weaponId, distance: Math.min(dist3, 40), los: allowed && dist3 <= cfg.fireRange, allowed })) {
       const dir = { x: p.x - h.x, y: (p.y + 1.1) - h.y, z: p.z - h.z };
-      game.combat.shootRay(h.id, weaponId, { x: h.x, y: h.y - 1, z: h.z }, jitterDirection(dir, aimError(weaponId, dist3, marksman ? 10 : cfg.speed), rng));   // le tireur d'élite vise posé : moins d'erreur due au vol
+      game.combat.shootRay(h.id, weaponId, { x: h.x, y: h.y - 1, z: h.z }, jitterDirection(dir, aimError(weaponId, dist3, cfg.speed), rng));
     }
   }
 
@@ -109,7 +139,7 @@ export function createHelicopters(game, police, opts = {}) {
     },
     // Un hélicoptère voit-il ce point ? (la police l'utilise comme source de vue)
     sees: () => [...list.values()].some(h => h.sees),
-    list: () => [...list.values()].map(h => ({ id: h.id, x: h.x, y: h.y, z: h.z, heading: h.heading, mode: h.mode, sees: h.sees, spot: h.spot ? { ...h.spot } : null })),
+    list: () => [...list.values()].map(h => ({ id: h.id, x: h.x, y: h.y, z: h.z, heading: h.heading, mode: h.mode, sees: h.sees, spot: h.spot ? { ...h.spot } : null, aim: h.aim ? { x: h.aim.x, y: h.aim.y, z: h.aim.z, locked: h.aim.locked } : null })),
     get count() { return alive().length; },
     get total() { return list.size; },
     clear(reason = "clear") { for (const h of [...list.values()]) remove(h, reason); },

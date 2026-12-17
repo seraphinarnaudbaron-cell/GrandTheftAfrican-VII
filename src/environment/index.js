@@ -108,7 +108,7 @@ export function update(dt) {
   sinceEmit += before <= clock.hours ? clock.hours - before : clock.hours + 24 - before;
   if (sinceEmit >= EMIT_INTERVAL_HOURS - 1e-9) publish(); // tolérance : évite qu'une dérive flottante retarde l'émission d'un pas
 
-  const { changed, previous, lightning } = weather.advance(dt);
+  const { changed, previous, lightning } = weather.advance(dt, clock.hours);
   weatherSince += dt;
   if (changed || weatherSince >= WEATHER_EMIT_SECONDS) publishWeather(changed, previous);
   if (lightning !== null) game.emit("weather:lightning", { strength: lightning });

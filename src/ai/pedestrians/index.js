@@ -15,6 +15,7 @@ const DEFAULTS = {
   spawnPerTick: 2, spawnBurst: 8, burstDeficit: 10, // apparitions par contrôle de 0,5 s ; en rafale quand il manque au moins burstDeficit piétons (après une téléportation, un respawn)
   sitChance: 0.04, benchReach: 8, lodNear: 70, lodDistance: 100, // < lodNear : simulation complète ; jusqu'à lodDistance : 1 pas sur 4 ; au-delà : dormant (figé)
   mesh: true, panicRadius: 40, fleeTime: [8, 14], deadLifetime: 20,
+  rainThreshold: 0.3, rainPace: 1.6, rainDensityDrop: 0.5, // pluie (state "rain" d'Opale) : à partir du seuil, pas pressé et fin des pauses ; population réduite en proportion (moitié à pluie 1)
   threatEvents: ["weapon:fire", "combat:explosion", "vehicle:explode", "vehicle:crash"], // noms confirmés par Iris et Dante
   aimRadius: 12, // un joueur qui vise (player:aim) fait fuir les piétons à moins de 12 m
   hurryCarDistance: 14, hurryCarSpeed: 3, detourMax: 2.2, holdMax: 4, parkedSpeed: 1.5, vehicleRadius: 2, playerRadius: 0.9, // évitement : voitures presque à l'arrêt et joueur repoussent les piétons
@@ -69,6 +70,7 @@ export function createPedestrianSystem(game, options = {}) {
   }
 
   const hour = () => (game.state && game.state.get("hour")) ?? (game.environment && game.environment.hour) ?? 12;
+  const rainNow = () => Math.min(1, Math.max(0, Number(game.state && game.state.get("rain")) || 0));
   const zoneDensity = (x, z) => { const t = terrain(); try { const i = t && t.getZoneInfo && t.getZoneInfo(x, z); return i ? i.pedestrians : 1; } catch { return 1; } };
 
   // getSignalHeads parcourt tous les feux et alloue à chaque appel : la réponse est gardée 0,15 s par (nœud, branche).
@@ -140,7 +142,8 @@ export function createPedestrianSystem(game, options = {}) {
 
   function manage() {
     if (!net) return;
-    const base = maxPeds * hourFactor(hour()) * (focus ? zoneDensity(focus.x, focus.z) : 1);
+    const rain = rainNow();
+    const base = maxPeds * hourFactor(hour()) * (focus ? zoneDensity(focus.x, focus.z) : 1) * (1 - opts.rainDensityDrop * rain);
     desired = Math.round(game.budget && game.budget.allow ? game.budget.allow(base, { min: Math.min(6, base) }) : base);
     for (const p of [...peds.values()]) {
       if (p.state === "dead" ? p.timer <= 0 : focus && Math.hypot(p.x - focus.x, p.z - focus.z) > opts.despawnRadius) remove(p.id);
@@ -149,7 +152,7 @@ export function createPedestrianSystem(game, options = {}) {
     let n = living();
     if (n > desired) { // surplus : retire d'abord les plus loin, hors de la vue proche
       const far = [...peds.values()].filter((p) => p.state !== "dead").sort((a, b) => Math.hypot(b.x - focus.x, b.z - focus.z) - Math.hypot(a.x - focus.x, a.z - focus.z));
-      for (const p of far) { if (n <= desired) break; if (Math.hypot(p.x - focus.x, p.z - focus.z) > opts.spawnMin) { remove(p.id); n--; } }
+      for (const p of far) { if (n <= desired) break; if (Math.hypot(p.x - focus.x, p.z - focus.z) > (rain > 0 ? opts.lodNear : opts.spawnMin)) { remove(p.id); n--; } } // sous la pluie, on ne retire que hors de la vue proche
     }
     const perTick = desired - n >= opts.burstDeficit ? opts.spawnBurst : opts.spawnPerTick;
     for (let i = 0; i < perTick && n < desired; i++) if (spawnOne()) n++;
@@ -401,8 +404,9 @@ export function createPedestrianSystem(game, options = {}) {
     focus = readFocus();
     if (net && !net.edges.size) return;
     if (!net) { const t = terrain(); if (t && t.getRoadGraph) setRoadGraph(t.getRoadGraph()); if (!net) return; }
+    ctx.wet = rainNow() >= opts.rainThreshold; ctx.pace = ctx.wet ? opts.rainPace : 1;
     manageT -= dt;
-    if (manageT <= 0) { manageT = 0.5; refreshObstacles(); refreshMovingCars(); refreshShowpieces(); manage(); admire(); socialize(); seat(); }
+    if (manageT <= 0) { manageT = 0.5; refreshObstacles(); refreshMovingCars(); refreshShowpieces(); manage(); if (!ctx.wet) { admire(); socialize(); seat(); } }
     threatT -= dt;
     if (threatT <= 0) { threatT = 0.2; vehicleThreats(); }
     let dormant = 0, seated = 0; toDrop.length = 0;

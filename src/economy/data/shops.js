@@ -1,5 +1,5 @@
 // Catalogue des boutiques en données (Quentin). Ajouter une boutique = ajouter un objet ici.
-// Prix : armes d'Ammu-Nation tirés de la recherche D3 (wikis et guides, non vérifiés dans le jeu) ; tout le reste
+// Prix : armes de l'armurerie tirés de la recherche D3 (wikis et guides, non vérifiés dans le jeu) ; tout le reste
 // (munitions, vêtements, coiffeur, modifications, immobilier) est une valeur de départ non recherchée.
 // Armes de GTA V sans équivalent dans `src/combat/data/weapons.js` (donc absentes ici) : fusil à canon scié 300,
 // carabine 2 100, fusil avancé 3 500, MG 3 000, Combat MG 3 700.
@@ -12,7 +12,7 @@
 export const SHOPS = [
   {
     id: "ammunation",
-    name: "Ammu-Nation",
+    name: "Armurerie du Port",
     items: [
       // Prix de la recherche D3 (claude/reports/d3/2026-12-07-recherche-gta5-d3.md : game8, non vérifiés dans le jeu).
       // Le pistolet de base n'a pas de prix trouvé (n/d) : 500 reste une valeur de départ à confirmer.

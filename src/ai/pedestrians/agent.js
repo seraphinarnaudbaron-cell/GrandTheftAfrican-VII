@@ -58,13 +58,14 @@ export function kill(a, lifetime = 20) {
   a.state = "dead"; a.timer = lifetime; a.speed = 0; a.crossing = false;
 }
 
-/** ctx : { net, rng, canCross(nodeId, edgeId) }. Renvoie rien ; met à jour a.x/y/z/heading. */
+/** ctx : { net, rng, canCross(nodeId, edgeId), wet?, pace? }. Renvoie rien ; met à jour a.x/y/z/heading. */
 export function stepAgent(a, dt, ctx) {
   if (a.state === "dead") { a.timer -= dt; return; }
   const { net, rng } = ctx;
   a.age += dt;
 
   if (a.state === "idle") {
+    if (ctx.wet && a.idleKind !== "watch") a.timer = Math.min(a.timer, (a.id % 5) * 0.5); // pluie : la pause en plein air s'achève en 2 s au plus, pas tous en même temps
     a.timer -= dt;
     if (a.timer <= 0) { a.state = "walk"; a.speed = a.walkSpeed; a.idleKind = null; }
   } else if (a.state === "wait") {
@@ -76,9 +77,10 @@ export function stepAgent(a, dt, ctx) {
     if (a.state === "flee") {
       a.fleeTimer -= dt;
       if (a.fleeTimer <= 0) { a.state = "walk"; a.speed = a.walkSpeed; a.threat = null; }
-    } else if (!a.crossing && rng() < 0.012 * dt * 4) { // pauses spontanées
+    } else if (!a.crossing && !ctx.wet && rng() < 0.012 * dt * 4) { // pauses spontanées (aucune sous la pluie)
       a.state = "idle"; a.timer = 4 + rng() * 11; a.idleKind = IDLE_KINDS[Math.floor(rng() * IDLE_KINDS.length)];
     }
+    if (a.state === "walk") a.speed = a.walkSpeed * (a.id % 5 ? ctx.pace || 1 : 1); // sous la pluie, 4 piétons sur 5 pressent le pas
     if (a.hold > 0) a.hold -= dt; // attente devant un obstacle (voiture arrêtée, joueur) quand aucun côté n'est libre
     if ((a.state === "walk" || a.state === "flee") && !a.via && !(a.hold > 0 && a.state === "walk")) advance(a, dt, ctx); // traversée guidée : seul le corps bouge
   }

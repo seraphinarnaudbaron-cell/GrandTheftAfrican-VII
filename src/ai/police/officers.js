@@ -1,7 +1,7 @@
 // Agents de police à pied (Issue #105). L'état (position, santé, état) est tenu ICI ; Iris les voit comme des
 // cibles via game.combat.registerTargets("police", …) ; Boris / Paco peuvent les afficher avec `list()`.
-// Limites : pas de collision avec les bâtiments ni de recherche de chemin (ligne droite vers le joueur) ;
-// un agent qui perd le joueur de vue trop longtemps est retiré.
+// Collisions : capsule de Nils (game.physics.resolveCapsule), murs et véhicules. Pas de recherche de chemin :
+// un agent bloqué longe l'obstacle un moment puis reprend sa course. Perdu de vue trop longtemps, il est retiré.
 
 import { createShooter, statsFor, aimError, jitterDirection } from "./shooting.js";
 import { POLICE_LOADOUT, UNIT_TABLE } from "./units.js";
@@ -19,6 +19,11 @@ export const OFFICER = {
   maxDist: 170,              // m : au-delà du joueur, retiré
   lostSight: 6,              // s sans ligne de vue avant d'être retiré
   chestY: 1.4,
+  radius: 0.35,              // m : capsule de l'agent
+  height: 1.8,
+  arrestDistVehicle: 3,      // m : joueur en véhicule (la carrosserie empêche d'approcher plus)
+  detour: 1.2,               // s : durée d'un contournement quand l'agent est bloqué
+  noDetourDist: 4,           // m : tout près du joueur, on ne contourne plus
 };
 
 // Décision pure d'un agent : "standdown" (plus de recherche), "advance" (se rapproche), "aim" (tire), "arrest" (au contact).
@@ -66,12 +71,33 @@ export function createOfficers(game, police, opts = {}) {
     return true;
   }
 
+  const capsule = { radius: cfg.radius, height: cfg.height };
+  // Déplacement vers (x, z), arrêté ou dévié par les murs et les véhicules (sans physique : déplacement direct).
+  function move(o, x, z) {
+    const r = game.physics?.resolveCapsule?.({ x: o.x, y: o.y, z: o.z }, { x, y: o.y, z }, capsule);
+    o.x = r ? r.x : x; o.z = r ? r.z : z; o.y = ground(o.x, o.z);
+  }
+
+  // Un pas de course vers le joueur, avec contournement : bloqué, l'agent part à angle droit (et change de côté s'il l'est encore).
+  function advance(o, dt, ux, uz, step, dist) {
+    if (o.detourT > 0) { o.detourT -= dt; [ux, uz] = [-uz * o.side, ux * o.side]; }
+    const x0 = o.x, z0 = o.z;
+    o.heading = Math.atan2(ux, uz);
+    move(o, o.x + ux * step, o.z + uz * step);
+    if (dist > cfg.noDetourDist && Math.hypot(o.x - x0, o.z - z0) < step * 0.35) {
+      if (o.detourT > 0) o.side = -o.side;
+      o.detourT = cfg.detour;
+    } else if (dist <= cfg.noDetourDist) o.detourT = 0;
+  }
+
   function spawn(car, stars) {
     const right = { x: -Math.cos(car.heading), z: Math.sin(car.heading) };      // côté droit (convention de Dante)
     const x = car.x + right.x * 1.9, z = car.z + right.z * 1.9;
     const o = { id: `cop-${++counter}`, carId: car.id, x, z, y: ground(x, z), heading: car.heading, hp: cfg.hp, state: "run", deadT: 0, lostT: 0, standT: 0, shooter: createShooter(), heavy: car.kind === "heavy", weaponId: car.kind === "heavy" ? POLICE_LOADOUT.heavy : (POLICE_LOADOUT.foot[Math.min(stars, 5)] || "pistol") };
+    o.detourT = 0; o.side = 1;
+    move(o, x, z);                                   // voiture collée à un mur : l'agent ne sort pas dans le bâtiment
     list.set(o.id, o);
-    game.emit("police:officer-spawn", { id: o.id, carId: car.id, x, z });
+    game.emit("police:officer-spawn", { id: o.id, carId: car.id, x: o.x, z: o.z });
     return o;
   }
 
@@ -90,14 +116,15 @@ export function createOfficers(game, police, opts = {}) {
     const from = { x: o.x, y: o.y + cfg.chestY, z: o.z };
     const los = lineClear(from, { x: p.x, y: p.y + 1.1, z: p.z });
     o.lostT = los ? 0 : o.lostT + dt;
-    const act = decideOfficer({ dist, stars, los, range, shootOnSight, arrestDist: cfg.arrestDist, holdMax: cfg.holdMax });
+    const arrestDist = game.player?.inVehicle ? cfg.arrestDistVehicle : cfg.arrestDist;
+    const act = decideOfficer({ dist, stars, los, range, shootOnSight, arrestDist, holdMax: cfg.holdMax });
     if (act === "standdown") { o.state = "idle"; o.standT += dt; if (o.standT > cfg.standDown) remove(o, "standdown"); return; }
     if (o.lostT > cfg.lostSight) { remove(o, "lost"); return; }
     if (dist > 0.01) o.heading = Math.atan2(dx, dz);
     if (act === "advance") {
       o.state = "run";
-      const step = Math.min(cfg.runSpeed * dt, Math.max(0, dist - cfg.arrestDist * 0.5));
-      o.x += (dx / dist) * step; o.z += (dz / dist) * step; o.y = ground(o.x, o.z);
+      const step = Math.min(cfg.runSpeed * dt, Math.max(0, dist - arrestDist * 0.5));
+      if (step > 0) advance(o, dt, dx / dist, dz / dist, step, dist);
       o.shooter.update(dt, { weaponId: o.weaponId, distance: dist, los: false, allowed: false });   // il court : pas de tir, réaction à zéro
       return;
     }
@@ -128,7 +155,7 @@ export function createOfficers(game, police, opts = {}) {
     carWantsToStop(carId) { return alive().filter(o => o.carId === carId).length < cfg.perCar; },
     nearPlayer(r) { const p = playerPos(); return !!p && alive().some(o => Math.hypot(o.x - p.x, o.z - p.z) <= r); },
     damage,
-    list: () => [...list.values()].map(o => ({ id: o.id, x: o.x, y: o.y, z: o.z, heading: o.heading, state: o.state, hp: o.hp, weaponId: o.weaponId, carId: o.carId })),
+    list: () => [...list.values()].map(o => ({ id: o.id, x: o.x, y: o.y, z: o.z, heading: o.heading, state: o.state, hp: o.hp, weaponId: o.weaponId, carId: o.carId, role: o.heavy ? "swat" : "patrol" })),
     get alive() { return alive().length; },
     get count() { return list.size; },
     clear(reason = "clear") { for (const o of [...list.values()]) remove(o, reason); },

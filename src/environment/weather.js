@@ -34,6 +34,19 @@ const NEXT = {
   clearing: { clear: 0.6, cloudy: 0.4 },
 };
 
+/**
+ * La météo suit l'heure (claude/MECANIQUES.md §9) : multiplicateur des probabilités de NEXT.
+ * Brume surtout à l'aube, rare l'après-midi ; smog surtout en journée, rare la nuit.
+ * Bornes et facteurs choisis par Opale (ce ne sont pas des valeurs relevées dans GTA V). Sans heure : 1.
+ */
+export function hourFactor(type, hour) {
+  if (!Number.isFinite(hour)) return 1;
+  const h = ((hour % 24) + 24) % 24;
+  if (type === "fog") return h >= 4 && h < 9 ? 3 : h >= 11 && h < 19 ? 0.2 : 1;
+  if (type === "smog") return h >= 10 && h < 18 ? 2 : h >= 22 || h < 6 ? 0.3 : 1;
+  return 1;
+}
+
 /** Durée d'un type [min, max] en secondes de jeu ; l'éclaircie est courte. */
 const DURATIONS = { default: [180, 480], clearing: [60, 150], storm: [120, 300] };
 
@@ -79,10 +92,10 @@ export class Weather {
     const [lo, hi] = DURATIONS[this.type] || DURATIONS.default;
     return lo + this._next() * (hi - lo);
   }
-  _pick(from) {
-    const table = NEXT[from];
-    let r = this._next() * Object.values(table).reduce((a, b) => a + b, 0);
-    for (const [k, w] of Object.entries(table)) { if ((r -= w) <= 0) return k; }
+  _pick(from, hour) {
+    const table = Object.entries(NEXT[from]).map(([k, w]) => [k, w * hourFactor(k, hour)]);
+    let r = this._next() * table.reduce((a, [, w]) => a + w, 0);
+    for (const [k, w] of table) { if ((r -= w) <= 0) return k; }
     return from;
   }
   _lightningInterval() {
@@ -100,16 +113,16 @@ export class Weather {
   }
 
   /**
-   * Avance de `dt` secondes de jeu.
+   * Avance de `dt` secondes de jeu ; `hour` (0..24, facultative) pondère le prochain type.
    * @returns {{changed: boolean, previous: string, lightning: (number|null)}}
    *   changed = le type a changé pendant ce pas ; lightning = force 0,5..1 d'un éclair à émettre, sinon null
    */
-  advance(dt) {
+  advance(dt, hour) {
     const previous = this.type;
     if (!(dt > 0) || !Number.isFinite(dt)) return { changed: false, previous, lightning: null };
     this.timer -= dt;
     while (this.timer <= 0) { // dt énorme : plusieurs tirages, la boucle reste bornée par la durée minimale
-      this.type = this._pick(this.type);
+      this.type = this._pick(this.type, hour);
       this.timer += this._duration();
     }
     const t = TARGETS[this.type], k = dt / (t.blend || BLEND_SECONDS);

@@ -26,13 +26,19 @@ const STYLE = `
 .gw-money-delta.gw-minus{color:#e0645a}
 .gw-clock{position:absolute;left:24px;top:20px;display:none;color:#fff;font:700 20px system-ui,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;text-shadow:0 0 3px #000,0 0 3px #000,0 2px 8px rgba(0,0,0,.8)}
 .gw-wanted{position:absolute;right:28px;top:92px;display:none;font-size:30px;letter-spacing:.12em;line-height:1;text-shadow:0 0 3px #000,0 0 3px #000,0 2px 8px rgba(0,0,0,.8)}
-.gw-star{color:#f0c828}
+.gw-star{display:inline-block;color:#f0c828}
 .gw-star.gw-off{color:#555}
 .gw-breath .gw-fill{background:#5cc8f0}
 .gw-breath.gw-low .gw-fill{background:#e0645a}
 .gw-subtitle{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);max-width:min(70vw,900px);padding:8px 16px;border-radius:4px;background:rgba(0,0,0,.75);color:#fff;font-size:22px;line-height:1.35;text-align:center;opacity:0;visibility:hidden}
 .gw-subtitle-speaker{display:block;font-size:16px;font-weight:800;letter-spacing:.04em;margin-bottom:2px}
 .gw-cutscene .gw-hud-bars,.gw-cutscene .gw-minimap,.gw-cutscene .gw-street,.gw-cutscene .gw-money,.gw-cutscene .gw-clock,.gw-cutscene .gw-weapon,.gw-cutscene .gw-objective,.gw-cutscene .gw-toast{display:none !important}
+.gw-special .gw-fill{background:#b07ae0;opacity:.55}
+.gw-special.gw-ready .gw-fill{opacity:1}
+.gw-special.gw-active{animation:gw-pulse .4s ease-in-out infinite alternate}
+.gw-fade{position:absolute;inset:0;background:#000;opacity:0}
+.gw-notice{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);width:max-content;max-width:70vw;text-align:center;color:#fff;font-size:20px;font-weight:700;text-shadow:0 0 3px #000,0 2px 8px #000;opacity:0}
+.gw-cutscene .gw-notice{display:none !important}
 .gw-weapon{position:absolute;right:28px;bottom:24px;text-align:right;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 2px 8px rgba(0,0,0,.8)}
 .gw-weapon-name{font-size:16px;font-weight:700;letter-spacing:.08em}
 .gw-weapon-ammo{font-size:26px;font-weight:700}
@@ -71,12 +77,16 @@ export function createHud(doc, parent, handlers = {}) {
   host.appendChild(styleEl);
 
   const root = el(doc, "gw-hud", host);
+  const fade = el(doc, "gw-fade", root); // premier enfant : le HUD reste lisible par-dessus
   const flash = el(doc, "gw-flash", root);
   const bars = el(doc, "gw-hud-bars", root);
   const armorBar = el(doc, "gw-bar gw-armor", bars);
   const armorFill = el(doc, "gw-fill", armorBar);
   const healthBar = el(doc, "gw-bar gw-health", bars);
   const healthFill = el(doc, "gw-fill", healthBar);
+  const specialBar = el(doc, "gw-bar gw-special", bars);
+  const specialFill = el(doc, "gw-fill", specialBar);
+  specialBar.style.display = "none";
   const staminaBar = el(doc, "gw-bar gw-stamina", bars);
   const staminaFill = el(doc, "gw-fill", staminaBar);
   const breathBar = el(doc, "gw-bar gw-breath", bars);
@@ -97,6 +107,7 @@ export function createHud(doc, parent, handlers = {}) {
   const objectiveText = el(doc, "gw-objective-text", objective);
   const objectiveTimer = el(doc, "gw-objective-timer", objective);
   const toast = el(doc, "gw-toast", root);
+  const notice = el(doc, "gw-notice", root);
   const result = el(doc, "gw-result", root);
   const resultTitle = el(doc, "gw-result-title", result);
   const resultLines = el(doc, "gw-result-lines", result);
@@ -161,6 +172,14 @@ export function createHud(doc, parent, handlers = {}) {
     set("bv", br ? q(br.value) : -1, (v) => { breathFill.style.transform = `scaleX(${Math.max(0, v)})`; breathBar.style.display = v < 0 ? "none" : "block"; });
     set("bl", !!(br && br.low), (v) => { breathBar.className = v ? "gw-bar gw-breath gw-low" : "gw-bar gw-breath"; });
     set("ba", br ? q(br.alpha, 20) : 0, (v) => { breathBar.style.opacity = String(v); });
+
+    const sp = view.special;
+    set("sv", sp ? q(sp.value) : -1, (v) => { specialFill.style.transform = `scaleX(${Math.max(0, v)})`; specialBar.style.display = v < 0 ? "none" : "block"; });
+    set("sc", sp && sp.active ? "gw-bar gw-special gw-ready gw-active" : sp && sp.ready ? "gw-bar gw-special gw-ready" : "gw-bar gw-special", (v) => { specialBar.className = v; });
+    set("fd", q(view.fade || 0, 50), (v) => { fade.style.opacity = String(v); });
+    const nt = view.notice;
+    set("nt", nt ? nt.text : "", (v) => { notice.textContent = v; });
+    set("na", nt ? q(nt.alpha, 20) : 0, (v) => { notice.style.opacity = String(v); });
 
     const dl = view.dialogue || {};
     set("cs", !!dl.cutscene, (v) => { root.className = v ? "gw-hud gw-cutscene" : "gw-hud"; });

@@ -9,7 +9,6 @@ export const WEAPON_STATS = {
   pump_shotgun:  { rate: 0.9, burst: 1, pause: 1.0, range: 25, spread: 0.04 },
   smg:           { rate: 7.0, burst: 6, pause: 1.2, range: 40, spread: 0.06 },
   assault_rifle: { rate: 5.0, burst: 5, pause: 1.1, range: 60, spread: 0.04 },
-  carbine_rifle: { rate: 1.2, burst: 1, pause: 0.5, range: 110, spread: 0.02 },   // tireur d'élite d'hélicoptère (3★) : lent, précis, longue portée
 };
 export const DEFAULT_WEAPON = "pistol";
 export const REACTION_TIME = 0.8;      // s entre le moment où l'agent a le joueur en ligne de vue et son premier tir

@@ -84,6 +84,9 @@ function armorGivesNothing(characterId, item) {
  * En cas de succès : débite, émet `economy:purchase` (le consommateur donne l'objet : Iris pour
  * armes et munitions, Dante pour véhicules et modifications) puis `economy:changed`.
  */
+// Achat en cours d'émission, pour savoir si le consommateur l'a refusé (vehicle:mod-failed).
+let pending = null;
+
 export function buy(shopId, itemId, { characterId, qty = 1 } = {}) {
   const c = who(characterId);
   const item = catalog.item(shopId, itemId);
@@ -102,7 +105,15 @@ export function buy(shopId, itemId, { characterId, qty = 1 } = {}) {
   const price = item.price * qty;
   if (!spendMoney(price, `buy:${key}`, c)) return { ok: false, reason: "insufficient-funds", price };
   owned[c][key] = (owned[c][key] || 0) + qty;
+  const current = (pending = { characterId: c, itemId, failed: null });
   emit("economy:purchase", { characterId: c, shopId, itemId, kind: item.kind, qty, price, data: item.data || null });
+  pending = null;
+  if (current.failed) {
+    // Modification refusée pendant l'émission (remboursée par onModFailed) : l'article n'est pas acquis.
+    owned[c][key] -= qty;
+    if (!owned[c][key]) delete owned[c][key];
+    return { ok: false, reason: current.failed };
+  }
   return { ok: true, price };
 }
 
@@ -183,6 +194,7 @@ function onStockShift(d) {
 
 /** Dante n'a pas pu appliquer la modification payée : on rembourse (vehicle:mod-failed porte `price` et `characterId`). */
 function onModFailed(d) {
+  if (pending && d && d.itemId === pending.itemId && who(d.characterId) === pending.characterId) pending.failed = d.reason ?? "mod-failed";
   if (d && Number.isFinite(d.price) && d.price > 0) {
     const paid = addMoney(d.price, `refund:vehicle-mod:${d.itemId ?? ""}`, d.characterId);
     if (paid) emit("economy:refund", { characterId: who(d.characterId), amount: paid, itemId: d.itemId ?? null, reason: d.reason ?? null });

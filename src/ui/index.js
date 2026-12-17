@@ -11,6 +11,7 @@ import { createMinimapModel } from "./minimap-model.js";
 import { createMinimap } from "./minimap.js";
 import { createWheelModel } from "./wheel-model.js";
 import { createWheel } from "./wheel.js";
+import { createCharacterModel, CHARACTER_CONFIG } from "./character-model.js";
 import { renderMapImage as renderTerrainMap } from "../world/terrain/minimap.js";
 
 export { CONFIG };
@@ -30,6 +31,9 @@ let poiTimer = 0;
 let wheelModel = null;
 let wheel = null;
 let docListeners = [];
+let charModel = null;
+let charWheelModel = null;
+let charWheel = null;
 let lastDt = 0;
 
 export function init(g, opts = {}) {
@@ -42,6 +46,9 @@ export function init(g, opts = {}) {
     weekday: () => (game && game.environment ? game.environment.weekday : null),
     police: () => (game && game.police ? game.police : null),
     currentWeapon: (id) => (game && game.combat && game.combat.getCurrent ? game.combat.getCurrent(id) : null),
+  });
+  charModel = createCharacterModel(CHARACTER_CONFIG, {
+    paused: () => !!(game && game.state && game.state.get && game.state.get("paused")),
   });
   moneyKnown = false;
   visible = true; // l'état « caché » d'une session précédente ne doit pas survivre à un nouvel init
@@ -64,7 +71,12 @@ export function init(g, opts = {}) {
   on("cutscene:start", (d) => model.dialogue.onCutsceneStart(d));
   on("cutscene:end", (d) => model.dialogue.onCutsceneEnd(d));
   on("player:wheel", (d) => { if (d && d.down) openWheel(); else closeWheel(); });   // Cleo : maintenir Tab / LB
-  on("camera:look", (d) => { if (wheelModel && wheelModel.isOpen && d) wheelModel.move(d.dx || 0, d.dy || 0); }); // stick droit
+  on("camera:look", (d) => { const w = openModel(); if (w && d) w.move(d.dx || 0, d.dy || 0); }); // stick droit
+  on("character:wheel", (d) => { if (d && d.down) openCharWheel(); else closeCharWheel(); }); // Cleo : maintenir Alt gauche / Back
+  on("character:switching", (d) => charModel.onSwitching(d));
+  on("character:switched", () => charModel.onSwitched());
+  on("character:switch-denied", (d) => charModel.onSwitchDenied(d));
+  on("special:denied", (d) => charModel.onSpecialDenied(d));
   on("time:update", (d) => model.onTime(d));                      // Opale
   on("wanted:change", (d) => model.onWantedChange(d));            // Jules
   on("wanted:phase", (d) => model.onWantedPhase(d));
@@ -86,22 +98,54 @@ export function init(g, opts = {}) {
     });
   }
   wheelModel = createWheelModel();
+  charWheelModel = createWheelModel();
   if (hud) {
     wheel = createWheel(doc, hud.root, {
       onHover: (i) => wheelModel.choose(i),
       onPick: (i) => { wheelModel.choose(i); closeWheel(); },
     });
+    charWheel = createWheel(doc, hud.root, {
+      onHover: (i) => charWheelModel.choose(i),
+      onPick: (i) => { charWheelModel.choose(i); closeCharWheel(); },
+    });
+    charWheel.root.className = "gw-wheel gw-char-wheel";
     // Roue : souris (verrouillée ou non), molette et chiffres 1-9 pendant qu'elle est ouverte.
     if (typeof doc.addEventListener === "function") {
       const add = (type, fn, opts) => { doc.addEventListener(type, fn, opts); docListeners.push(() => doc.removeEventListener(type, fn, opts)); };
-      add("mousemove", (e) => { if (wheelModel && wheelModel.isOpen) wheelModel.move(e.movementX || 0, e.movementY || 0); });
-      add("wheel", (e) => { if (wheelModel && wheelModel.isOpen) { wheelModel.scroll(e.deltaY); if (e.preventDefault) e.preventDefault(); } }, { passive: false });
-      add("keydown", (e) => { if (wheelModel && wheelModel.isOpen && /^[1-9]$/.test(e.key)) wheelModel.choose(Number(e.key) - 1); });
+      add("mousemove", (e) => { const w = openModel(); if (w) w.move(e.movementX || 0, e.movementY || 0); });
+      add("wheel", (e) => { const w = openModel(); if (w) { w.scroll(e.deltaY); if (e.preventDefault) e.preventDefault(); } }, { passive: false });
+      add("keydown", (e) => { const w = openModel(); if (w && /^[1-9]$/.test(e.key)) w.choose(Number(e.key) - 1); });
     }
   }
   minimapOpts = { doc, enabled: opts.minimap !== false && !!hud, render: opts.renderMapImage, config: opts.minimapConfig };
   game.ui = api;
   syncInitial();
+}
+
+/** La roue actuellement ouverte (armes ou personnages), sinon null. */
+function openModel() {
+  if (charWheelModel && charWheelModel.isOpen) return charWheelModel;
+  return wheelModel && wheelModel.isOpen ? wheelModel : null;
+}
+
+/** Roue des personnages : ouverte tant que la touche est tenue, si le joueur peut agir. */
+function openCharWheel() {
+  if (!game || !charWheelModel || !hud) return;
+  const p = game.player;
+  if (!p || p.status !== "alive") return;
+  if (model && model.dialogue.inCutscene) return;
+  if (game.state && game.state.get && game.state.get("paused")) return;
+  if (wheelModel) wheelModel.cancel(); // une seule roue à la fois
+  const current = (game.state && game.state.get && game.state.get("activeCharacter")) || (p.special && p.special.characterId) || null;
+  const items = CHARACTER_CONFIG.characters.map((c) => ({ weaponId: c.id, name: c.name, ammo: c.id === current ? "Actuel" : "" }));
+  charWheelModel.open(items, current);
+}
+
+/** Relâchement (ou clic) : on demande le personnage choisi à Cleo ; un refus revient par character:switch-denied. */
+function closeCharWheel() {
+  if (!charWheelModel) return;
+  const to = charWheelModel.close();
+  if (to && game) game.emit("character:switch-request", { to });
 }
 
 /** Roue d'armes : liste les armes possédées (Iris : game.combat.list) et ouvre la roue si le joueur peut s'en servir. */
@@ -111,6 +155,7 @@ function openWheel() {
   if (!combat || typeof combat.list !== "function") return;
   if (game.player && game.player.status !== "alive") return;
   if (model && model.dialogue.inCutscene) return; // état courant (la vue n'est mise à jour qu'à l'image suivante)
+  if (charWheelModel) charWheelModel.cancel();
   const cur = typeof combat.getCurrent === "function" ? combat.getCurrent() : null;
   const items = combat.list().map((w) => {
     const def = combat.WEAPONS && combat.WEAPONS[w.weaponId];
@@ -150,9 +195,11 @@ export function update(dt) {
   // game.player peut être enregistré après nous : on le relit.
   if (game.player && game.player !== boundPlayer) { boundPlayer = game.player; model.setPlayer(boundPlayer); }
   if (!moneyKnown) syncInitial();
-  const view = model.tick(dt);
-  if (wheelModel && wheelModel.isOpen && (view.dialogue.cutscene || (boundPlayer && boundPlayer.status !== "alive") || (game.state && game.state.get && game.state.get("paused")))) wheelModel.cancel();
+  const view = Object.assign(model.tick(dt), charModel.tick(dt, boundPlayer));
+  const open = openModel();
+  if (open && (view.dialogue.cutscene || (boundPlayer && boundPlayer.status !== "alive") || (game.state && game.state.get && game.state.get("paused")))) open.cancel();
   if (wheel) wheel.render(wheelModel.view);
+  if (charWheel) charWheel.render(charWheelModel.view);
   if (hud && visible) hud.render(view);
   if (visible) updateMinimap();
 }
@@ -201,6 +248,8 @@ export function dispose() {
   docListeners = [];
   if (wheel) wheel.dispose();
   wheel = null; wheelModel = null;
+  if (charWheel) charWheel.dispose();
+  charWheel = null; charWheelModel = null; charModel = null;
   if (minimap) minimap.dispose();
   minimap = null; minimapModel = null; minimapOpts = null;
   if (hud) hud.dispose();
@@ -225,6 +274,8 @@ const api = {
   get subtitles() { return model ? model.dialogue.enabled : true; },
   /** Roue d'armes : { open, selected } (tests, debug). */
   get wheel() { return wheelModel ? { open: wheelModel.isOpen, selected: wheelModel.view.selected, items: wheelModel.view.items.length } : null; },
+  /** Roue des personnages : { open, selected } (tests, debug). */
+  get characterWheel() { return charWheelModel ? { open: charWheelModel.isOpen, selected: charWheelModel.view.selected } : null; },
   /** État de la minimap : { ready, building } (tests, debug). */
   get minimap() { return minimapModel ? { ready: minimapModel.ready, building: minimapModel.building } : null; },
 };

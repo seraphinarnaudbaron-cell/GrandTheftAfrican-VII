@@ -18,7 +18,7 @@ export const POLICE_LOADOUT = {
   foot:       { 1: "pistol", 2: "combat_pistol", 3: "pump_shotgun", 4: "smg", 5: "assault_rifle" },
   heavy:      "assault_rifle",
   helicopter: "assault_rifle",      // 4★ et plus : rafales
-  marksman: "carbine_rifle",        // 3★ : tireurs d'élite en hélicoptère. Pas le vrai `sniper` d'Iris : 100 dégâts = mort immédiate avec 100 PV
+  marksman: "advanced_rifle",     // 3★ : tir de précision annoncé (34 dégâts, 3 touches pour tuer). Pas le `sniper` d'Iris (100 = mort en un coup)
 };
 
 // Plafond global d'unités simultanées (performances navigateur) ; réduit par le budget de simulation.

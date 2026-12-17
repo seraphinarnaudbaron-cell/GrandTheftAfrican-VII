@@ -36,7 +36,7 @@ const newState = () => ({
   voices: new Map(), shots: [],
   amb: { name: null, layer: null }, zoneTimer: 0,
   stepAcc: 0, foot: 0, swimming: false, swimTimer: 0, gestureHandler: null,
-  shouts: [], rate: 1, underwater: false, pending: [], hours: 12, crickets: null, cricketIdle: 0, lastCricket: -1, birdTimer: 2, lastTrim: 1,
+  shouts: [], special: {}, rate: 1, underwater: false, pending: [], hours: 12, crickets: null, cricketIdle: 0, lastCricket: -1, birdTimer: 2, lastTrim: 1,
   radio: null, radioId: STATIONS[0].id, radioOn: true,
 });
 
@@ -361,7 +361,14 @@ export function init(game) {
 
   // Sous l'eau (Cleo) : tout s'étouffe. Éclair (Opale) : le tonnerre arrive après la distance / 343 m/s.
   // Capacité spéciale (Cleo) : son à l'activation et à la fin. (Événement pas encore dans `main` au moment de l'écriture.)
-  on("special:changed", (e) => at(e.active ? "specialOn" : "specialOff"));
+  // `special:changed` est émis à chaque variation de jauge (pas de 2 %), pas seulement aux changements d'état : on ne joue le son
+  // que sur une TRANSITION de `active`, par personnage (`characterId`, repli sur `kind`).
+  on("special:changed", (e) => {
+    const key = e.characterId || e.kind || "_";
+    const now = !!e.active, before = !!S.special[key];
+    S.special[key] = now;
+    if (now !== before) at(now ? "specialOn" : "specialOff");
+  });
   on("time:update", (e) => { if (typeof e.hours === "number") { S.hours = e.hours; S.hoursFromEvent = true; } });
   on("player:underwater", (e) => { S.underwater = !!e.underwater; if (S.ctx) applyWater(); });
   on("weather:lightning", (e) => {
