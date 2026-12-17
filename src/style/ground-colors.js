@@ -71,22 +71,33 @@ const scale = (o, k) => { o[0] *= k; o[1] *= k; o[2] *= k; return o; };
 
 const GRASS_RAMP = [L.grass.lush, L.grass.base, L.grass.meadow, L.grass.dry, L.grass.straw];
 const LAWN_RAMP = [L.urban.lawnLush, L.urban.lawn, L.urban.lawnDry];
+// rampes construites une seule fois (un tableau littéral dans une fonction appelée par sommet = une allocation par appel)
+const EARTH_RAMP = [L.earth.dark, L.earth.base, L.earth.light];
+const SAND_RAMP = [L.sand.base, L.sand.pale];
+const DESERT_RAMP = [L.desert.hollow, L.desert.crest];
 const tmp = [0, 0, 0], tmp2 = [0, 0, 0];
 
-/** Les quatre champs de bruit du sol en (x, z) : dérive, plaques (deux jeux indépendants), touffes. */
+/**
+ * Les six champs de bruit du sol en (x, z) : dérive, plaques (deux jeux indépendants), milieu, touffes, grain.
+ * Aucune allocation par appel (contrat de d5, #296) : le résultat est écrit dans l'objet de travail `F`, réutilisé à chaque appel.
+ * Sans danger : tout est synchrone et `groundColorLinear` ne garde aucune référence vers `F` après son retour.
+ */
+const F = { macro: 0, wide: 0, patch: 0, patch2: 0, mid: 0, tuft: 0, fine: 0 };
 function fields(x, z) {
-  return { macro: sn(x / 140, z / 140, 11), patch: sn(x / 26, z / 26, 23), patch2: sn(x / 19 + 7.3, z / 19 - 3.1, 51), mid: sn(x / 13 + 2.9, z / 13 + 5.3, 83), tuft: valueNoise(x / 11, z / 11, 37), fine: valueNoise(x / 6, z / 6, 71) };
+  F.macro = sn(x / 140, z / 140, 11); F.wide = sn(x / 52 - 4.1, z / 52 + 9.7, 97); F.patch = sn(x / 26, z / 26, 23); F.patch2 = sn(x / 19 + 7.3, z / 19 - 3.1, 51);
+  F.mid = sn(x / 13 + 2.9, z / 13 + 5.3, 83); F.tuft = valueNoise(x / 11, z / 11, 37); F.fine = valueNoise(x / 6, z / 6, 71);
+  return F;
 }
 /** Facteur de valeur des touffes : ±9 % à 11 m, ±2,5 % à 6 m. */
 const tuftK = (f) => 1 + (f.tuft - 0.5) * 0.18 + (f.fine - 0.5) * 0.05;
 
 /** Sol de campagne : herbe vive -> paille selon la dérive, l'altitude et les plaques ; terre nue ; roche en pente ou en altitude. */
 function grassland(o, x, z, h, slope, f) {
-  const dryness = clamp(0.36 + h / 60 + (f.macro - 0.5) * 0.65 + (f.patch - 0.5) * 0.38 + (f.mid - 0.5) * 0.14, 0, 1);
+  const dryness = clamp(0.36 + h / 60 + (f.macro - 0.5) * 0.65 + (f.wide - 0.5) * 0.34 + (f.patch - 0.5) * 0.46 + (f.mid - 0.5) * 0.18, 0, 1);
   ramp(o, GRASS_RAMP, dryness);
   // terre nue : plaques où le bruit dépasse un seuil, plus fréquentes sur les pentes douces
   const bare = smooth(0.7, 0.98, f.patch2) * 0.45 + smooth(0.06, 0.2, slope) * 0.15;
-  if (bare > 0) lerpTo(o, ramp(tmp, [L.earth.dark, L.earth.base, L.earth.light], f.tuft), clamp(bare, 0, 0.55));
+  if (bare > 0) lerpTo(o, ramp(tmp, EARTH_RAMP, f.tuft), clamp(bare, 0, 0.55));
   const rock = clamp(smooth(0.12, 0.4, slope) + smooth(90, 170, h), 0, 1);
   lerpTo(o, L.rock.base, rock);
   lerpTo(o, L.rock.high, smooth(170, 230, h) * 0.6);
@@ -95,7 +106,7 @@ function grassland(o, x, z, h, slope, f) {
 
 /** Sable de plage : humide au ras de l'eau (h < 0,45 m : quelques mètres), ligne de laisse (algues) vers 0,5..1 m, sec et pâle plus haut. */
 function beachSand(o, h, f) {
-  ramp(o, [L.sand.base, L.sand.pale], smooth(0.35, 0.85, f.patch));
+  ramp(o, SAND_RAMP, smooth(0.35, 0.85, f.patch));
   lerpTo(o, L.sand.damp, (1 - smooth(0.12, 0.45, h)) * 0.7);
   lerpTo(o, L.sand.wet, (1 - smooth(0.0, 0.15, h)) * 0.7);
   const wrack = smooth(0.35, 0.6, h) * (1 - smooth(0.9, 1.3, h)) * smooth(0.45, 0.7, f.tuft);
@@ -106,7 +117,7 @@ function beachSand(o, h, f) {
 /** Désert : crêtes claires / creux ocre (la pente assombrit, comme avant), plaques de croûte dure et de sable pâle. */
 function desert(o, slope, desertW, f) {
   const crest = clamp(0.5 + (f.tuft - 0.5) * 0.6 + (0.5 - slope) * 0.6 + (f.macro - 0.5) * 0.5, 0, 1);
-  ramp(o, [L.desert.hollow, L.desert.crest], crest);
+  ramp(o, DESERT_RAMP, crest);
   lerpTo(o, L.desert.hardpan, smooth(0.74, 0.95, f.patch2) * 0.5);
   lerpTo(o, L.desert.pale, smooth(0.7, 0.95, f.patch) * 0.4);
   scale(o, 1 + (f.fine - 0.5) * 0.06);
@@ -157,7 +168,7 @@ export function groundColorLinear(s, out = [0, 0, 0]) {
   if (urbanW > 0) {
     const res = s.residential ?? 1;
     scale(set(tmp, L.urban.downtown), 1 + (f.patch - 0.5) * 0.12 + (f.tuft - 0.5) * 0.04);
-    ramp(tmp2, LAWN_RAMP, clamp(0.5 + (f.patch - 0.5) * 1.3 + (f.macro - 0.5) * 0.6, 0, 1));
+    ramp(tmp2, LAWN_RAMP, clamp(0.5 + (f.patch - 0.5) * 1.3 + (f.wide - 0.5) * 0.7 + (f.macro - 0.5) * 0.6, 0, 1));
     scale(tmp2, 1 + (f.tuft - 0.5) * 0.12 + (f.fine - 0.5) * 0.04);
     lerpTo(tmp, tmp2, res);
     lerpTo(out, tmp, urbanW);

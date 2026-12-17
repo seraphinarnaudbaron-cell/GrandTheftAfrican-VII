@@ -8,6 +8,7 @@ import { CONFIG } from "./config.js";
 import { createInput } from "./input.js";
 import { readGamepad, pickGamepad, rumble as rumbleGamepad } from "./gamepad.js";
 import { createPlayer, stepPlayer } from "./controller.js";
+import { supportTop } from "./climb.js";
 import { createVitals, applyDamage, heal as healVitals, addArmor, tickVitals, resetVitals } from "./vitals.js";
 import {
   createRoster, readRecord, writeRecord, exportRoster, importRoster, isCharacter, nextCharacter,
@@ -61,7 +62,8 @@ let emittingSkill = false;     // garde : nos propres skill:gain ne doivent pas 
 let wasCharWheel = false;
 const intent = { dx: 0, dz: 0, sprint: false, crouch: false, aim: false, faceHeading: 0 };
 const IDLE = { dx: 0, dz: 0, sprint: false, crouch: false, aim: false };
-const stepEnv = { groundAt: null, resolve: null, waterAt: null, events: [] }; // réutilisé à chaque pas fixe
+const stepEnv = { groundAt: null, resolve: null, waterAt: null, boxesNear: null, supportAt: null, events: [] }; // réutilisé à chaque pas fixe
+const boxBuf = []; // tampon de game.city.getCollidersNear (escalade, appuis) : pas d'allocation à chaque pas
 const basisF = makeVec();
 const basisR = makeVec();
 const respawnPoints = {
@@ -89,11 +91,34 @@ function place(x, z, heading, y) {
   p.x = x; p.z = z;
   p.y = typeof y === "number" ? y : groundAt(x, z);
   p.vx = p.vy = p.vz = 0;
+  p.climb = null;
   if (typeof heading === "number") p.heading = heading;
   p.onGround = true;
   p.swimming = false;
   p.underwater = false; p.breath = null; p.drownTimer = 0;
   prev.x = p.x; prev.y = p.y; prev.z = p.z;
+}
+
+/** Blocs de la ville (game.city.getCollidersNear, Fidel) autour de (x, z) : tampon réutilisé, valable jusqu'au prochain appel. */
+function boxesNear(x, z, r) {
+  const city = game && game.city;
+  if (!city || typeof city.getCollidersNear !== "function") { boxBuf.length = 0; return boxBuf; }
+  const list = city.getCollidersNear(x, z, r, boxBuf);
+  if (list !== boxBuf) { boxBuf.length = 0; for (let i = 0; i < list.length; i++) boxBuf.push(list[i]); } // ancienne version sans tampon
+  return boxBuf;
+}
+
+/**
+ * Appui sous (x, z) quand le joueur est loin du terrain (toit, muret où il vient de se hisser) : dessus du bloc le plus haut
+ * qu'il peut atteindre d'un pas ; -Infinity sinon. Au ras du sol on ne cherche rien : marcher en ville ne change pas.
+ */
+function supportAt(x, z, y) {
+  const K = CONFIG.climb;
+  if (!K.enabled) return -Infinity;
+  const g = groundAt(x, z);
+  if (y - g < K.supportMinHeight) return -Infinity;
+  const top = supportTop(boxesNear(x, z, 0.4), x, z, y, CONFIG.stepHeight);
+  return top > g + K.supportMinAbove ? top : -Infinity;
 }
 
 /**
@@ -230,6 +255,7 @@ function respawn(kind = "hospital") {
   p.stamina = CONFIG.stamina.max;
   p.exhausted = false;
   p.jumpBuffer = 0;
+  p.climb = null;
   pending = null;
   emit("player:respawn", {
     kind,
@@ -275,6 +301,7 @@ function onVehicleExit(d) {
 }
 
 function interact() {
+  if (p.climb) return; // les mains sont prises
   if (inVehicle) {
     emit("vehicle:exit-request", { characterId: PLAYER_ID });
   } else {
@@ -482,7 +509,7 @@ function applyRecord(r) {
   vitals.armor = r.armor;
   p.endurance = r.endurance; p.lungs = r.lungs; p.runDistance = r.runDistance; p.sneakDistance = r.sneakDistance;
   p.skills = { ...r.skills };
-  p.stamina = CONFIG.stamina.max; p.exhausted = false; p.staminaDelay = 0; p.jumpBuffer = 0; p.crouching = false; p.diveTime = 0;
+  p.stamina = CONFIG.stamina.max; p.exhausted = false; p.staminaDelay = 0; p.jumpBuffer = 0; p.crouching = false; p.diveTime = 0; p.climb = null;
   special = spc.createSpecial();
   special.gauge = r.gauge;
 }
@@ -628,7 +655,13 @@ function handleStepEvent(e) {
     case "swim": emit("player:swim", { swimming: e.swimming }); break;
     case "damage": damagePlayer(e.amount, e.cause); break;
     case "underwater": emit("player:underwater", { underwater: e.underwater }); break; // Leo (son étouffé), Boris (filtre)
-    case "skill": gainOwnSkill(e.skill, e.amount); break; // endurance, capacité pulmonaire, discrétion
+    case "skill": gainOwnSkill(e.skill, e.amount); break; // endurance, capacité pulmonaire, discrétion, force (escalade)
+    case "climb": // Paco (pose d'escalade), Léo (effort), Boris (caméra) : le joueur s'agrippe à un rebord
+      emit("player:climb", { phase: "start", height: e.height, position: { x: e.x, y: e.y, z: e.z }, to: { x: e.toX, y: e.toY, z: e.toZ }, heading: e.heading, buildingId: e.buildingId });
+      break;
+    case "climbEnd":
+      emit("player:climb", { phase: e.completed ? "end" : "cancel", height: e.height, position: { x: e.x, y: e.y, z: e.z }, heading: e.heading });
+      break;
     default: break;
   }
 }
@@ -642,6 +675,7 @@ export function fixedUpdate(dt) {
   }
   prev.x = p.x; prev.y = p.y; prev.z = p.z;
   stepEnv.groundAt = groundAt; stepEnv.resolve = resolveFn; stepEnv.waterAt = waterAt;
+  stepEnv.boxesNear = boxesNear; stepEnv.supportAt = supportAt;
   const events = stepPlayer(p, alive ? intent : IDLE, dt, stepEnv);
   for (const e of events) handleStepEvent(e);
   if (p.state !== lastState) {
@@ -844,6 +878,8 @@ const api = {
   get maxBreath() { return CONFIG.water.breath.base + CONFIG.water.breath.perLung * Math.min(100, p.lungs); },
   get underwater() { return p.underwater; },
   get inVehicle() { return inVehicle; },
+  /** Escalade en cours : `null`, ou { progress (0..1), height (m), heading } (Paco : pose d'escalade ; voir aussi player:climb). */
+  get climb() { return p.climb ? { progress: p.climb.u, height: p.climb.height, heading: p.climb.heading } : null; },
   get health() { return vitals.health; },
   /** Valeurs maximales, pour que le HUD (Kira) ne recopie pas les chiffres. */
   get maxHealth() { return CONFIG.vitals.maxHealth; },

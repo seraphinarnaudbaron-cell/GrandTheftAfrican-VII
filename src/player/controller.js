@@ -5,14 +5,16 @@
 // Conventions : heading = rotation autour de Y, devant = (sin h, cos h). y = pieds du personnage.
 
 import { CONFIG } from "./config.js";
+import { findLedge, startClimb, stepClimb } from "./climb.js";
 
 export function createPlayer(opts = {}) {
   return {
     x: 0, y: 0, z: 0,
     vx: 0, vy: 0, vz: 0,
     heading: 0,
-    state: "idle", // idle | walk | run | sprint | crouch | crouchwalk | jump | fall
+    state: "idle", // idle | walk | run | sprint | crouch | crouchwalk | jump | fall | climb (+ swim, swimidle, dive, diveidle)
     onGround: true,
+    climb: null,        // escalade en cours (voir climb.js : { t, T, u, height, … }), sinon null
     crouching: false,
     aiming: false,
     coyote: 0,
@@ -143,6 +145,58 @@ function capsuleOf(p) {
   return crouchCapsule;
 }
 
+// --- Escalade (Issue #304) ---
+const LEDGE = {};            // résultat de findLedge, réutilisé
+const CLIMB_POS = { x: 0, y: 0, z: 0 };
+
+/** Fin d'escalade (réussie ou lâchée) : événement `climbEnd` avec le rebord visé. */
+function endClimb(p, events, completed) {
+  const c = p.climb;
+  p.climb = null;
+  events.push({ type: "climbEnd", completed, height: c.height, x: p.x, y: p.y, z: p.z, heading: c.heading });
+}
+
+/**
+ * Pas d'escalade : le personnage suit la trajectoire de climb.js (approche du mur, montée, passage par-dessus le bord),
+ * sans gravité ni collision. Accroupi (touche de descente) avant le passage du bord : on lâche prise et on tombe.
+ */
+function climbStep(p, intent, dt, env, events) {
+  const C = CONFIG, K = C.climb, c = p.climb;
+  p.crouching = false; p.aiming = false; p.jumpBuffer = 0; p.coyote = 0;
+  p.vx = 0; p.vz = 0; p.vy = 0;
+  p.heading = turnToward(p.heading, c.heading, C.turnRate * 2 * dt);
+  // L'endurance récupère comme à l'arrêt
+  const S = C.stamina;
+  p.staminaDelay = Math.max(0, p.staminaDelay - dt);
+  if (p.staminaDelay === 0) p.stamina = Math.min(S.max, p.stamina + S.regen * dt);
+  if (p.exhausted && p.stamina >= S.recover) p.exhausted = false;
+
+  if (intent.crouch && c.u < K.cancelBefore) {
+    p.onGround = false;
+    p.state = "fall";
+    endClimb(p, events, false);
+    return;
+  }
+  stepClimb(c, dt, CLIMB_POS);
+  p.x = CLIMB_POS.x; p.y = CLIMB_POS.y; p.z = CLIMB_POS.z;
+  if (c.u >= 1) {
+    p.onGround = true;
+    p.state = "idle";
+    endClimb(p, events, true);
+    if (K.strengthGain > 0) events.push({ type: "skill", skill: "strength", amount: K.strengthGain });
+  } else {
+    p.onGround = false;
+    p.state = "climb";
+  }
+}
+
+/** Hauteur du sol sous (x, z) : terrain, ou dessus d'un bloc (toit, muret) sur lequel on se tient si `env.supportAt` en donne un. */
+function floorAt(env, groundAt, x, z, y) {
+  let g = groundAt(x, z);
+  if (env.supportAt) { const s = env.supportAt(x, z, y); if (s > g) g = s; }
+  return g;
+}
+
 const TWO_PI = Math.PI * 2;
 function wrapAngle(a) { a %= TWO_PI; if (a > Math.PI) a -= TWO_PI; else if (a < -Math.PI) a += TWO_PI; return a; }
 export function turnToward(current, target, maxStep) {
@@ -156,10 +210,13 @@ export function turnToward(current, target, maxStep) {
  * @param p      état (createPlayer)
  * @param intent { dx, dz (direction MONDE, norme <= 1), sprint, crouch, aim, faceHeading? }
  * @param env    { groundAt(x,z)=>y, resolve(from,to,capsule)=>{x,y,z} (collision, optionnel),
- *                 waterAt(x,z)=>niveau de l'eau ou null (optionnel) }
+ *                 waterAt(x,z)=>niveau de l'eau ou null (optionnel),
+ *                 boxesNear(x,z,r)=>boîtes AABB proches (escalade, optionnel),
+ *                 supportAt(x,z,y)=>dessus d'un bloc sur lequel se tenir, ou -Infinity (optionnel) }
  * @returns tableau d'événements : {type:"jump"} | {type:"land", speed} | {type:"damage", amount, cause}
  *          | {type:"skill", skill:"endurance"|"lungs", amount} | {type:"splash", speed} | {type:"swim", swimming}
- *          | {type:"underwater", underwater}
+ *          | {type:"underwater", underwater} | {type:"climb", height, x, y, z, heading, toX, toY, toZ, buildingId}
+ *          | {type:"climbEnd", completed, height, x, y, z, heading}
  */
 export function stepPlayer(p, intent, dt, env = {}) {
   const C = CONFIG;
@@ -179,8 +236,13 @@ export function stepPlayer(p, intent, dt, env = {}) {
     p.swimming = swimming;
     events.push({ type: "swim", swimming });
   }
-  if (swimming) { swimStep(p, intent, dt, env, level, events); return events; }
+  if (swimming) {
+    if (p.climb) endClimb(p, events, false); // tombé à l'eau en s'agrippant
+    swimStep(p, intent, dt, env, level, events);
+    return events;
+  }
   breathStep(p, dt, false, events);
+  if (p.climb) { climbStep(p, intent, dt, env, events); return events; }
 
   const mag = Math.min(1, Math.hypot(intent.dx, intent.dz));
   const has = mag > 0.01;
@@ -222,6 +284,23 @@ export function stepPlayer(p, intent, dt, env = {}) {
   // --- Saut (avec tampon et temps de grâce) ---
   p.coyote = p.onGround ? C.coyoteTime : Math.max(0, p.coyote - dt);
   p.jumpBuffer = Math.max(0, p.jumpBuffer - dt);
+
+  // --- Escalade : saut face à un rebord à portée de main = on s'agrippe et on se hisse (à la place du saut) ---
+  if (p.jumpBuffer > 0 && p.coyote > 0 && !p.crouching && env.boxesNear && C.climb.enabled) {
+    const fx = has ? ndx : Math.sin(p.heading), fz = has ? ndz : Math.cos(p.heading);
+    const K = C.climb;
+    const boxes = env.boxesNear(p.x + fx * K.reach, p.z + fz * K.reach, K.queryRadius);
+    const ledge = findLedge(boxes, p, fx, fz, C.capsule.radius, K, LEDGE);
+    if (ledge) {
+      p.climb = startClimb(p, ledge, K);
+      p.vx = 0; p.vz = 0; p.vy = 0;
+      p.onGround = false; p.coyote = 0; p.jumpBuffer = 0;
+      p.state = "climb";
+      events.push({ type: "climb", height: ledge.height, x: p.x, y: p.y, z: p.z, heading: ledge.heading,
+        toX: ledge.x1, toY: ledge.y1, toZ: ledge.z1, buildingId: ledge.id });
+      return events;
+    }
+  }
   if (p.jumpBuffer > 0 && p.coyote > 0 && !p.crouching) {
     p.vy = C.jumpSpeed;
     p.onGround = false;
@@ -244,10 +323,10 @@ export function stepPlayer(p, intent, dt, env = {}) {
   }
 
   // Marche trop haute : on bloque le déplacement horizontal
-  let gy = groundAt(nx, nz);
+  let gy = floorAt(env, groundAt, nx, nz, p.y);
   if (p.onGround && gy - p.y > C.stepHeight) {
     nx = p.x; nz = p.z; p.vx = 0; p.vz = 0;
-    gy = groundAt(nx, nz);
+    gy = floorAt(env, groundAt, nx, nz, p.y);
   }
 
   // --- Sol ---

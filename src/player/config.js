@@ -61,6 +61,26 @@ export const CONFIG = {
     trevor:   { kind: "rage", duration: 30, damageDealt: 2, damageTaken: 0.5, fill: { kill: 0.12, headshot: 0.05 } },
   },
 
+  // Escalade (Issue #304, J2) : saut face à un rebord à portée de main (haut d'un mur, d'un muret, d'un toit bas) =
+  // on s'agrippe et on se hisse dessus. Réglages de départ.
+  climb: {
+    enabled: true,
+    reach: 0.75,         // m : distance maximale entre la capsule et le mur pour s'y agripper
+    minHeight: 0.7,      // m : en dessous, c'est un trottoir ou une marche (on enjambe ou on saute)
+    maxHeight: 3.2,      // m : hauteur maximale du rebord au-dessus des pieds (bras tendus, avec un élan)
+    chestHeight: 1.6,    // m : le bas du bloc ne doit pas être plus haut que ça (surplomb : rien à saisir)
+    topDepth: 0.6,       // m : profondeur minimale du dessus pour s'y tenir debout
+    headroom: 1.8,       // m : place libre exigée au-dessus du rebord à l'arrivée
+    standOff: 0.36,      // m : distance entre le centre du joueur et la face du mur pendant la montée (≥ rayon de la capsule)
+    inset: 0.45,         // m : on arrive à cette distance de l'arête sur le dessus
+    duration: { base: 0.55, perMeter: 0.28 }, // s : durée de la montée = base + perMeter × hauteur
+    cancelBefore: 0.7,   // part de la montée avant laquelle la touche accroupi (descendre) lâche prise
+    strengthGain: 0.5,   // points de compétence « force » par escalade réussie
+    supportMinHeight: 0.5, // m : au-dessus du terrain de cette hauteur seulement, on cherche un appui sur les blocs (toits…)
+    supportMinAbove: 0.6,  // m : un bloc n'est un appui que si son dessus dépasse le terrain d'autant (pas un trottoir)
+    queryRadius: 1.6,    // m : rayon de recherche des blocs autour du joueur
+  },
+
   // Endurance (barre de sprint, 0..100)
   stamina: { max: 100, drain: 22, regen: 16, regenDelay: 0.8, recover: 25 },
   // Compétence d'endurance : +1 point tous les N mètres courus (« à confirmer », voir MECANIQUES.md §3)
