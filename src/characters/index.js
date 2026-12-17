@@ -10,6 +10,7 @@ import { createCharacter } from "./character.js";
 import { STATES, stateFromSpeed, stateFromPed } from "./anim.js";
 import { CONFIG } from "./config.js";
 import { weaponKey } from "./weapons.js";
+import { createSkinAnimator } from "./skin.js";
 import { syncHeldProps, clearHeldProps } from "../art/characters/props.js"; // objets tenus (D5, #172) : lecture seule
 
 let game = null;
@@ -17,6 +18,9 @@ const handles = new Set();   // personnages mis à jour automatiquement (hors jo
 let playerChar = null;
 let playerVisible = true;
 let playerState = "idle";
+const skinById = new Map();      // identifiant de piéton -> animateur de modèle à peau (Zinedine, #292)
+const skinByObject = new WeakMap(); // objet -> animateur (un objet réutilisé par le module des piétons garde le sien)
+let heldDefault = null;          // objets tenus (D5) pour les modèles à peau
 let playerOutfitId = null;    // personnage dont la tenue est affichée    // dernier état annoncé par player:state
 
 // Tenue du joueur : celle du personnage actif (CONFIG.outfits), ou l'option game.options.characters.playerColors
@@ -24,6 +28,15 @@ function activeCharacterId() { return (game && game.state && game.state.get && g
 function outfitFor(id) {
   const o = (game && game.options && game.options.characters) || {};
   return o.playerColors || CONFIG.outfits[id] || CONFIG.outfits.michael;
+}
+
+// Un modèle à peau par objet, créé à la première apparition (os au repos) ; `options.characters.skin === false` coupe l'animation.
+function animateSkin(root, o = {}) {
+  let an = skinByObject.get(root);
+  if (an !== undefined) return an;
+  an = createSkinAnimator(THREE, root, { heldProps: heldDefault || undefined, ...o });
+  skinByObject.set(root, an || null);
+  return an || null;
 }
 
 function track(h) { handles.add(h); return h; }
@@ -79,6 +92,7 @@ export function init(g) {
   game = g;
   handles.clear();
   attached.clear();
+  skinById.clear();
   bound.clear();
   reloadLeft.clear();
   playerChar = null;
@@ -88,6 +102,7 @@ export function init(g) {
   const opts = (g.options && g.options.characters) || {};
   // Option `rigFactory` (voir character.js) : bibliothèque de personnages alternative ; absente = boîtes (défaut).
   const defaults = { ...(opts.rigFactory ? { rigFactory: opts.rigFactory } : {}), ...(opts.heldProps === false ? {} : { heldProps: opts.heldProps || { sync: syncHeldProps, clear: clearHeldProps } }) };
+  heldDefault = defaults.heldProps || null;
 
   const api = {
     states: STATES,
@@ -117,11 +132,15 @@ export function init(g) {
     attach(h, vehicleId, seat = 0) { attached.set(h, { id: vehicleId, seat }); return syncAttached(h, attached.get(h)); },
     detach(h) { attached.delete(h); h.setLean(0); },
     isAttached(h) { return attached.has(h); },
+    // Modèles à PEAU (glTF MakeHuman de src/import/personnage.js) : `skin.animate(objet)` renvoie un animateur { char, update(ped, dt) }
+    // ou null si le squelette n'est pas reconnu. Les piétons de Hugo sont animés automatiquement (événements ped:model, #292 / #295).
+    skin: { animate: (root, o) => animateSkin(root, o), get count() { return skinById.size; } },
     // Objets tenus (cigarette, téléphone, tablette, gobelet, repas, appareil photo) : la bibliothèque de D5
     // `{ sync: syncHeldProps, clear: clearHeldProps }` de src/art/characters/ : branchée PAR DÉFAUT ; `setHeldProps(null)`
     // ou game.options.characters.heldProps = false pour des mains vides, ou une autre bibliothèque. S'applique aux personnages existants et futurs.
     setHeldProps(lib) {
-      defaults.heldProps = lib || undefined;
+      defaults.heldProps = lib || undefined; heldDefault = lib || null;
+      for (const an of skinById.values()) an.char.setHeldProps(lib);
       if (playerChar) playerChar.setHeldProps(lib);
       for (const h of handles) h.setHeldProps(lib);
     },
@@ -165,6 +184,17 @@ export function init(g) {
     g.on("player:visible", (d) => { playerVisible = !!(d && d.visible); playerChar.setVisible(playerVisible); });
   }
 
+  // Piétons à peau (Hugo, #292) : un `ped:model` donne l'objet de Zinedine (squelette MakeHuman) ; on l'anime avec l'état du piéton
+  // (`game.pedestrians.get(id)` : state, speed, idleKind), sans rien demander à Hugo. Au repos / hors rayon (`ped:model:drop`) : plus animé.
+  if (!(opts.skin === false)) {
+    g.on("ped:model", (d) => {
+      if (!d || !d.object) return;
+      const an = animateSkin(d.object);
+      if (an) skinById.set(d.id, an);
+    });
+    g.on("ped:model:drop", (d) => { if (d) skinById.delete(d.id); });
+  }
+
   // Armes (Iris) : arme en main, recul au tir, rechargement. Le joueur et les PNJ liés par bind().
   for (const ev of ["weapon:switch", "weapon:give", "weapon:confiscated", "weapon:ammo"]) g.on(ev, (d) => { if (d) syncWeapon(d.characterId); });
   g.on("player:respawn", () => syncWeapon(undefined));
@@ -206,6 +236,13 @@ export function lateUpdate(dt) {
     if (dead) playerChar.setSpeed(0);
     playerChar.setVisible(riding ? !dead : playerVisible);
     playerChar.update(dt);
+  }
+  if (skinById.size && game.pedestrians && game.pedestrians.get) {
+    for (const [id, an] of skinById) {
+      const ped = game.pedestrians.get(id);
+      if (!ped || !an.root.visible) continue;
+      an.update(ped, dt);
+    }
   }
   for (const [h, left] of reloadLeft) { // filet de sécurité : fin de rechargement manquée
     if (left - dt <= 0) { h.setReload(false); reloadLeft.delete(h); } else reloadLeft.set(h, left - dt);

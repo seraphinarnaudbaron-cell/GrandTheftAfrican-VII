@@ -32,7 +32,7 @@ const kindOf = (type) => (type === "bus" ? "bus" : type === "taxi" ? "taxi" : nu
 
 export function createTraffic(game, opts = {}) {
   const cfg = {
-    maxCars: 30, spawnMin: 70, spawnMax: 190, despawnRadius: 250, lodDistance: 120, metersPerCar: 35, pedRadius: 100, pedFrozenBeyond: 100, farStuckRadius: 100, pedCautionSpeed: 7, controlHz: 30, popHz: 4,
+    maxCars: 30, spawnMin: 70, spawnMax: 190, despawnRadius: 250, lodDistance: 120, metersPerCar: 35, laneChange: true, pedRadius: 100, pedFrozenBeyond: 100, farStuckRadius: 100, pedCautionSpeed: 7, controlHz: 30, popHz: 4,
     fleet: DEFAULT_FLEET, seed: (Math.random() * 2 ** 31) | 0, ...opts,
   };
   const rng = createRng(cfg.seed);
@@ -43,7 +43,7 @@ export function createTraffic(game, opts = {}) {
   const offs = [];
   const sigState = new Map();
   const sirens = new Set();
-  const stats = { spawned: 0, removed: 0, stuckRemoved: 0, carjacked: 0, panicked: 0, orbits: 0, orbitRemoved: 0 };
+  const stats = { spawned: 0, removed: 0, stuckRemoved: 0, carjacked: 0, panicked: 0, orbits: 0, orbitRemoved: 0, laneChanges: 0 };
   let net = null, signals = null, edgeList = [];
   let manualFocus = null, playerRef = null, visibleTest = null;
   let controlTick = 0, ctrlAcc = 0, popAcc = 0, sigAcc = 0, nextId = 1, desired = 0;
@@ -110,7 +110,7 @@ export function createTraffic(game, opts = {}) {
     const d = {
       id, vehicleId: veh.id, seg, next: null, cruise: rng.range(0.7, 1.0), patience: rng.range(0.85, 1.2),
       reserved: new Set(), stuck: 0, leadGap: Infinity, bornAt: game.clock.time, big: veh.params.size.l > 6, kind: cfg.stops === false ? null : kindOf(veh.type),
-      shift: 0, shiftTarget: 0, panicUntil: 0, hornUntil: 0, overtake: null, yield: false, plan: [], dest: null, lodPhase: rng.int(3),
+      shift: 0, shiftTarget: 0, panicUntil: 0, hornUntil: 0, overtake: null, lc: null, yield: false, plan: [], dest: null, lodPhase: rng.int(3),
     };
     d.next = pickNext(net, rng, seg, d);
     drivers.set(veh.id, d);
@@ -196,6 +196,7 @@ export function createTraffic(game, opts = {}) {
     audible: (x, z) => (x - fcx) ** 2 + (z - fcz) ** 2 < 90 * 90,
     onHonk: (d) => game.emit("traffic:honk", { vehicleId: d.vehicleId }),
     onOrbit: () => { stats.orbits++; },
+    laneChanged: () => { stats.laneChanges++; },
     onStop: (d, st, what) => game.emit(`traffic:stop-${what}`, { vehicleId: d.vehicleId, stopId: st.id, kind: d.kind, x: st.x, z: st.z }),
     onArrive: (d, dest) => game.emit("traffic:arrived", { vehicleId: d.vehicleId, x: dest.x, z: dest.z }),
     pedCautionSpeed: 7, speedFactor: 1, cwBusy: new Map(), net: null, signals: null, rng, time: 0, dt: 0, others, reservations, sirens: sirenList,
@@ -207,10 +208,11 @@ export function createTraffic(game, opts = {}) {
     others.length = 0;
     for (let i = 0; i < list.length; i++) {
       const v = list[i], st = v.state, sz = v.params.size;
-      const o = othersPool[i] || (othersPool[i] = { id: 0, x: 0, z: 0, vx: 0, vz: 0, heading: 0, speed: 0, len: 0, w: 0, kind: "other", stuck: 0, ped: false });
+      const o = othersPool[i] || (othersPool[i] = { id: 0, x: 0, z: 0, vx: 0, vz: 0, heading: 0, speed: 0, len: 0, w: 0, kind: "other", stuck: 0, ped: false, planStop: false });
       const dd = drivers.get(v.id);
       o.id = v.id; o.x = st.x; o.z = st.z; o.vx = st.vx; o.vz = st.vz; o.heading = st.heading; o.speed = st.speed; o.len = sz.l; o.w = sz.w;
       o.kind = dd ? "traffic" : "other"; o.stuck = dd ? dd.stuck : 0;
+      o.planStop = dd ? !!(dd.dwell || (dd.stopPlan && dd.stopPlan.stop && dd.skipStop !== dd.stopPlan.id)) : false; // bus ou taxi qui va s'arrêter ou y est
       others.push(o);
     }
     const nVehicles = others.length;
@@ -254,7 +256,7 @@ export function createTraffic(game, opts = {}) {
       si++; o.id = id; o.x = v.state.x; o.z = v.state.z; o.heading = v.state.heading;
       sirenList.push(o);
     }
-    ctx.pedCautionSpeed = cfg.pedCautionSpeed; ctx.speedFactor = speedFactor(); ctx.cwBusy.clear();
+    ctx.laneChange = cfg.laneChange !== false; ctx.pedCautionSpeed = cfg.pedCautionSpeed; ctx.speedFactor = speedFactor(); ctx.cwBusy.clear();
     ctx.net = net; ctx.signals = signals; ctx.time = game.clock.time;
     const lod2 = cfg.lodDistance * cfg.lodDistance;
     controlTick++;
@@ -436,7 +438,7 @@ export function createTraffic(game, opts = {}) {
       const d = {
         id, vehicleId, seg: lane.seg, next: null, cruise: rng.range(0.7, 1.0), patience: rng.range(0.85, 1.2),
         reserved: new Set(), stuck: 0, leadGap: Infinity, bornAt: game.clock.time, big: veh.params.size.l > 6, kind: cfg.stops === false ? null : kindOf(veh.type),
-        shift: 0, shiftTarget: 0, panicUntil: 0, hornUntil: 0, overtake: null, yield: false, plan: [], dest: null, lodPhase: rng.int(3),
+        shift: 0, shiftTarget: 0, panicUntil: 0, hornUntil: 0, overtake: null, lc: null, yield: false, plan: [], dest: null, lodPhase: rng.int(3),
       };
       d.next = pickNext(net, rng, lane.seg, d);
       drivers.set(vehicleId, d);

@@ -8,7 +8,7 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 // Objets de travail réutilisés à chaque appel (le trafic tourne 30 fois par seconde : chaque objet créé par pas pèse sur le
 // ramasse-miettes). Un par fonction, pour que deux appels imbriqués ne s'écrasent pas.
 const _pe = { s: 0, lat: 0 }, _pl = { s: 0, lat: 0 }, _pr = { s: 0, lat: 0 }, _pa = { s: 0, lat: 0 }, _pb = { s: 0, lat: 0 }, _pc = { s: 0, lat: 0 };
-const _pd = { s: 0, lat: 0 }, _po = { s: 0, lat: 0 }, _tgt = { x: 0, z: 0, y: 0 };
+const _pf = { s: 0, lat: 0 }, _pd = { s: 0, lat: 0 }, _po = { s: 0, lat: 0 }, _tgt = { x: 0, z: 0, y: 0 };
 const LEAD = { gap: 0, vLead: 0, o: null, lat: 0, s: 0 }; // résultat de findLeader, réutilisé
 const _mov = { pts: null, in: "", out: "", h: 0, straight: false, rad: 0 }; // trajectoire testée, réutilisée
 
@@ -96,6 +96,21 @@ function pathBlocked(ctx, self, mov, node, half) {
     }
   }
   return false;
+}
+
+
+/** La voie voisine (même sens) est-elle libre pour s'y glisser : personne dans les 14 m derrière et 28 m devant, et aucun véhicule rapide qui arrive derrière ? */
+function laneFree(ctx, self, edgeId, dir, lane, s, v) {
+  const seg2 = ctx.net.segment(edgeId, dir, lane), hw = self.w / 2 + 0.3; // couloir de notre carrosserie dans la voie visée, pas de toute la voie
+  for (const o of ctx.others) {
+    if (o.id === self.id) continue;
+    const p = ctx.net.projectInto(seg2, o.x, o.z, _pf);
+    if (Math.abs(p.lat) > hw + o.w / 2) continue;
+    const rel = p.s - s;
+    if (rel > -14 && rel < 28) return false;
+    if (rel <= -14 && rel > -40 && o.speed > v + 3) return false; // quelqu'un arrive vite par derrière dans cette voie
+  }
+  return true;
 }
 
 /** Voie de sortie encombrée par des véhicules lents ou arrêtés : on n'entre pas dans le carrefour (pas de blocage du carrefour). */
@@ -461,11 +476,31 @@ export function drive(ctx, d, self) {
     const pr = o && net.projectInto(seg, o.x, o.z, _po);
     if (!o || d.overtake.edge !== seg.edgeId || pr.s < s - self.len / 2 - o.len / 2 - 5 || time - d.overtake.t > 30) d.overtake = null;
     else st = d.overtake.shift;
-  } else if (lead && lead.o.kind === "other" && lead.o.speed < 0.5 && lead.gap < 25 && !nearNode && !panic && leftClear(ctx, self, seg, s, lead.o.id)) {
+  } else if (!d.lc && lead && lead.o.kind === "other" && lead.o.speed < 0.5 && lead.gap < 25 && !nearNode && !panic && net.lanesPerDir(seg.edge) < 2 && leftClear(ctx, self, seg, s, lead.o.id)) {
     // Voiture arrêtée dans la voie (en panne, abandonnée) : on la contourne par la gauche si c'est libre.
     const shift = Math.max(-net.laneWidth(seg.edge) * 1.5, lead.lat - (lead.o.w / 2 + self.w / 2 + 0.5));
     d.overtake = { id: lead.o.id, shift, edge: seg.edgeId, t: time };
     st = shift;
+  }
+  // --- Changement de voie : sur une avenue (plusieurs voies par sens), derrière un véhicule arrêté (bus à l'arrêt, panne, voiture
+  // garée dans la voie) ou un bus / taxi qui va s'arrêter, on passe dans la voie voisine si elle est libre, au lieu d'attendre ou
+  // de rouler à contresens. On démarre tant qu'on roule encore : à l'arrêt derrière le véhicule, on ne pourrait plus s'en dégager.
+  if (d.lc) {
+    const lc = d.lc; st = lc.dist;
+    if (Math.abs(d.shift - lc.dist) < 0.25) { // dans l'axe de la voie voisine : on change de voie pour de bon
+      d.seg = net.segment(seg.edgeId, seg.dir, lc.to); d.shift -= lc.dist; st = 0; d.lc = null; ctx.laneChanged(d);
+    } else if (time - lc.t > 8) { d.lc = null; st = 0; } // trop long : on abandonne et on revient dans sa voie
+  } else if (ctx.laneChange && !d.overtake && !panic && !d.yield && lead && lead.gap < 35 && remaining > 60 && s > 12 && d.reserved.size === 0 && stopGap === undefined
+    && (lead.o.kind === "traffic" || lead.o.kind === "other") && (lead.o.speed < 0.5 || lead.o.planStop)) {
+    const nl = net.lanesPerDir(seg.edge);
+    if (nl > 1) {
+      for (let k = 0; k < 2; k++) {
+        const to = k === 0 ? seg.lane - 1 : seg.lane + 1; // voie intérieure d'abord (on double par la gauche), puis extérieure
+        if (to < 0 || to >= nl || !laneFree(ctx, self, seg.edgeId, seg.dir, to, s, v)) continue;
+        d.lc = { to, dist: (to - seg.lane) * net.laneWidth(seg.edge), t: time }; st = d.lc.dist;
+        break;
+      }
+    }
   }
   d.shiftTarget = st;
 

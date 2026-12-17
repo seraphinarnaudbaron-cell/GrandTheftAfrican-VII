@@ -38,10 +38,13 @@ export function init(game) {
   const variants = (type) => [].concat(VEHICLE_MODELS[type] || []);
   const load = (type, entry, i) => new Promise((res) => {
     const key = `${type}#${i}`;
-    loader.load(BASE + entry.file, (g) => { cache.set(key, g.scene); state.loaded.push(key); state.budget[key] = measure(g.scene); res(true); },
+    loader.load(BASE + entry.file, (g) => { cache.set(key, g.scene); state.loaded.push(key); externalTypes.add(type); state.budget[key] = measure(g.scene); res(true); },
       undefined, (e) => { cache.set(key, null); state.failed.push({ type: key, message: String(e && e.message || e) }); res(false); });
   });
 
+  // Types dont AU MOINS un modèle importé est chargé : transmis au rendu par `useArt({ externalTypes })` (ensemble VIVANT, rempli au chargement). Le rendu
+  // s'en sert pour promouvoir en modèle importé un véhicule qui passe près de la caméra (#318) ; sans lui, il ne le découvrait qu'en CRÉANT un exemplaire importé.
+  const externalTypes = new Set();
   const warned = new Set();
   const build = (spec) => {
     const list = variants(spec && spec.type).map((entry, i) => ({ entry, src: cache.get(`${spec.type}#${i}`) })).filter((v) => v.src);
@@ -93,8 +96,8 @@ export function init(game) {
   })).then(() => Promise.all([assets.preload("decor"), assets.preload("batiment")]));   // les personnages se chargent À LA DEMANDE (assets.ensure) : 37 modèles, 31 Mo
   const ready = Promise.all([repoCatalogues, ...Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => load(t, e, i))), (ENVIRONMENT_FILE ? loadEnvironment(game, BASE + ENVIRONMENT_FILE) : Promise.resolve(false)).then((ok) => { state.env = ok; })]);
   // Brancher dès maintenant : les véhicules créés avant la fin du chargement utilisent D5, les suivants le GLB.
-  if (game.render && typeof game.render.useArt === "function") game.render.useArt({ buildVehicleModel: build });
-  game.zinedine = { ready, state, build, catalog: VEHICLE_MODELS, forceVariant: {}, assets };   // forceVariant : { type: indice } pour la QA
+  if (game.render && typeof game.render.useArt === "function") game.render.useArt({ buildVehicleModel: build, externalTypes });
+  game.zinedine = { ready, state, build, catalog: VEHICLE_MODELS, forceVariant: {}, assets, externalTypes };   // forceVariant : { type: indice } pour la QA
   ready.then(() => { if (typeof game.emit === "function") game.emit("zinedine:ready", { ...state }); });
   // Option de test `?showroom` (ajoutée par le chef le 2026-12-09 à la demande du propriétaire) : une fois la partie lancée,
   // pose les voitures importées (une de chaque variante du catalogue) devant le joueur, pour les voir tout de suite.

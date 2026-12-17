@@ -49,7 +49,7 @@ function wallTokens(style) {
 const intToUnit = (n) => unitOf(n);
 
 /**
- * Couleur d'un lot : parmi les 3 murs du quartier les mieux adaptés à la matière et 3 graines de vieillissement (9 candidats), celle qui s'éloigne le
+ * Couleur d'un lot : parmi les 3 murs du quartier les mieux adaptés à la matière et 5 graines de vieillissement (15 candidats), celle qui s'éloigne le
  * plus des murs des voisins déjà choisis (`avoid` : couleurs [r,g,b]) ; sans voisin, la première. Jetons d'Urus uniquement.
  */
 function colourFor(material, style, rng, seed, avoid = []) {
@@ -57,7 +57,7 @@ function colourFor(material, style, rng, seed, avoid = []) {
   const ranked = tk.walls.map((n) => ({ n, s: score(intToUnit(n)) })).sort((a, b) => b.s - a.s || a.n - b.n).slice(0, 3);
   const roof = tk.roofs[Math.floor(rng() * tk.roofs.length)];
   let best = null, bestScore = -1;
-  for (const { n } of ranked) for (let k = 0; k < 3; k++) {
+  for (const { n } of ranked) for (let k = 0; k < 5; k++) {
     const s = seed + k * 7919, col = intToUnit(wornInt(n, style, s));
     const d = avoid.length ? Math.min(...avoid.map((a) => Math.hypot((a[0] - col[0]) * 255, (a[1] - col[1]) * 255, (a[2] - col[2]) * 255))) : 0;
     if (d > bestScore) { bestScore = d; best = { token: n, color: col, seed: s }; }
@@ -75,7 +75,7 @@ const allowed = (v, style, kind) => (v.weights[style] ?? 0) > 0 && (!kind || !v.
 
 /**
  * Attribue une façade à chaque lot. `lots` : [{ id, cx, cz, w, d, tiers?, kind?, style? | district? }] ; `opts` : { seed, districtOf(lot) → 'downtown'|…,
- * neighborGap (30 m), only(lot) }. Retour : un objet par lot (null si `only` l'exclut) :
+ * neighborGap (30 m), spread (250 m : étalement des variantes dans une même rue ; mesuré 200 à 300 m les meilleurs sur le centre de Fidel), only(lot) }. Retour : un objet par lot (null si `only` l'exclut) :
  * { variant, pattern, material, relief, color, roofColor, style, source: { token, roofToken, seed } }.
  */
 export function pickFacades(lots, opts = {}) {
@@ -84,6 +84,8 @@ export function pickFacades(lots, opts = {}) {
   const order = lots.map((_, i) => i).sort((p, q) => (lots[p].id ?? p) - (lots[q].id ?? q) || p - q);
   const out = new Array(lots.length).fill(null);
   const near = lots.map((l, i) => lots.reduce((acc, o, j) => (j !== i && gap(l, o) < gp ? (acc.push(j), acc) : acc), []));
+  const sp = opts.spread ?? 250;
+  const wide = lots.map((l, i) => lots.reduce((acc, o, j) => (j !== i && gap(l, o) < sp ? (acc.push(j), acc) : acc), []));
   for (const i of order) {
     const lot = lots[i];
     if (opts.only && !opts.only(lot)) continue;
@@ -92,12 +94,21 @@ export function pickFacades(lots, opts = {}) {
     const list = pool.length ? pool : FACADE_VARIANTS.filter((v) => (v.weights[style] ?? 0) > 0);
     const used = new Map();
     for (const j of near[i]) if (out[j]) used.set(out[j].variant, (used.get(out[j].variant) ?? 0) + 1);
+    // Étalement : variantes déjà employées dans un rayon de `spread` m (250 par défaut), pour qu'une même rue ne répète pas la même variante
+    // tant qu'une autre est permise (les voisins immédiats restent exclus ci-dessus).
+    const around = new Map();
+    for (const j of wide[i]) if (out[j]) around.set(out[j].variant, (around.get(out[j].variant) ?? 0) + 1);
     const free = list.filter((v) => !used.has(v.id));
-    const cands = free.length ? free : [...list].sort((a, b) => (used.get(a.id) ?? 0) - (used.get(b.id) ?? 0)).slice(0, 2);
+    let cands = free.length ? free : [...list].sort((a, b) => (used.get(a.id) ?? 0) - (used.get(b.id) ?? 0)).slice(0, 2);
+    // Étalement : parmi les variantes permises, ne garder que les MOINS employées dans les `spread` m alentour (250 par défaut) (une rue emploie toutes les variantes permises
+    // avant d'en répéter une) ; le tirage pondéré ne départage plus que les ex æquo.
+    const minUse = Math.min(...cands.map((v) => around.get(v.id) ?? 0));
+    cands = cands.filter((v) => (around.get(v.id) ?? 0) === minUse);
     const rng = mulberry32(hashSeed(seed, lot.id ?? i, "facade-variant"));
-    const total = cands.reduce((s, v) => s + (v.weights[style] ?? 1), 0);
+    const wt = (v) => v.weights[style] ?? 1;
+    const total = cands.reduce((s, v) => s + wt(v), 0);
     let r = rng() * total, chosen = cands[cands.length - 1];
-    for (const v of cands) { r -= v.weights[style] ?? 1; if (r <= 0) { chosen = v; break; } }
+    for (const v of cands) { r -= wt(v); if (r <= 0) { chosen = v; break; } }
     const cseed = hashSeed(seed, lot.id ?? i, "facade-colour") % 100000;
     const c = colourFor(chosen.material, style, mulberry32(cseed), cseed, near[i].filter((j) => out[j]).map((j) => out[j].color));
     out[i] = { variant: chosen.id, pattern: chosen.pattern, material: chosen.material, relief: [...chosen.relief], color: c.color, roofColor: c.roofColor, style, source: { token: c.token, roofToken: c.roofToken, seed: c.seed } };

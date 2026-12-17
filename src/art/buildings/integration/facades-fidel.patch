@@ -1,0 +1,50 @@
+diff --git a/src/world/city/index.js b/src/world/city/index.js
+index 81a01bf8..b0d00571 100644
+--- a/src/world/city/index.js
++++ b/src/world/city/index.js
+@@ -5,6 +5,7 @@
+ // Après init : game.city = API complète (voir claude/fidel.md, « Infos pour les autres »).
+ 
+ import { DEFAULT_SEED, QUARTERS, generateCity, generateProps, buildColliders, frontOf, lightingFactor, makeBaseBlock, quarterAt, sprinklerLevel } from "./layout.js";
++import { pickFacades } from "../../art/buildings/index.js";
+ import { decorateBuilding, styleOfDistrict } from "../../art/buildings/index.js";
+ import { fallbackBlocks } from "./blocks.js";
+ import { createCityMeshes } from "./mesh.js";
+@@ -116,6 +117,8 @@ export function init(game, opts = {}) {
+   const wantBase = opts.base ?? CAMP_ENABLED_BY_DEFAULT; // true / false ; `init(game, opts)` ne reçoit des options que depuis les tests et shoot.py
+   const base = wantBase ? (tsrc?.base ?? tsrc?.terrain?.base ?? null) : null;
+   const { buildings, parks, pois, grounds, baseProps } = generateCity(blocks, seed, { decorate, base });
++  // Variété de façades : motifs de `pickFacades` (D5), couleurs de `diversifyFacades` conservées.
++  { const picks = pickFacades(buildings, { seed, districtOf: (b) => b.style ?? "residential", only: (b) => !b.poi && b.quarter !== "military" }); buildings.forEach((b, i) => { if (picks[i]) b.facade = picks[i].pattern; }); }
+   const allBlocks = base ? [...blocks, makeBaseBlock(base)] : blocks;
+   // Noms de rues : lignes du graphe de routes d'Elsa (sinon déduites des blocs), nommées de façon déterministe.
+   let graph = opts.graph ?? null;
+diff --git a/src/world/city/mesh.js b/src/world/city/mesh.js
+index bbf71606..c08f8396 100644
+--- a/src/world/city/mesh.js
++++ b/src/world/city/mesh.js
+@@ -5,6 +5,7 @@
+ // Convention locale des props : l'avant (+z) pointe vers la route.
+ 
+ import * as THREE from "../../render/three.js";
++import { wallPatternTextures } from "../../art/buildings/index.js";
+ import { FLOOR_HEIGHT, nightFactor, sprinklerSpots } from "./layout.js";
+ 
+ const CELLS = 8;                 // fenêtres par côté de la texture
+@@ -336,7 +337,7 @@ function accToGeometry(acc) {
+ 
+ // ---- Texture de fenêtres (canvas) ------------------------------------------
+ 
+-const FACADE_STYLE_LIST = ["punched", "curtain", "ribbon", "narrow"];
++const FACADE_STYLE_LIST = ["punched", "curtain", "ribbon", "narrow", "brick", "fins", "loft", "mosaic", "louvre"]; // + 5 motifs du kit de façades de D5 (`wallPatternTextures`)
+ 
+ /**
+  * Textures de façade, une paire (jour, éclairage de nuit) par motif. Même grille que toujours : 8 × 8 cases, une rangée par
+@@ -377,6 +378,7 @@ function facadeTextures(seed = 7) {
+     }
+     out[style] = { map: tex(day), emissive: tex(night) };
+   }
++  for (const id of ["brick", "fins", "loft", "mosaic", "louvre"]) out[id] = wallPatternTextures(id); // pixels purs de D5, même grille 8 × 8 cases de 32 px
+   return out;
+ }
+ 
