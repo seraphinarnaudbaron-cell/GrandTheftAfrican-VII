@@ -36,6 +36,14 @@ export function init(game) {
   const state = { loaded: [], failed: [], budget: {} };   // budget[type] = {triangles, meshes, materials, textures}
 
   const variants = (type) => [].concat(VEHICLE_MODELS[type] || []);
+  // Variantes `lazy` : chargées au premier véhicule du type qui les tire (spec.seed), pas au démarrage (3 à 8 Mo chacune) ; au plus `lazyMax` au total (mémoire).
+  const pending = new Set(); let lazyStarted = 0;
+  const lazyKeys = () => Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => [t, e, i]).filter(([, e]) => e && e.lazy));
+  const askLazy = (type, entry, i) => {
+    const key = `${type}#${i}`;
+    if (cache.has(key) || pending.has(key) || lazyStarted >= game.zinedine.lazyMax) return;
+    pending.add(key); lazyStarted++; load(type, entry, i).then(() => pending.delete(key));
+  };
   const load = (type, entry, i) => new Promise((res) => {
     const key = `${type}#${i}`;
     loader.load(BASE + entry.file, (g) => { cache.set(key, g.scene); state.loaded.push(key); externalTypes.add(type); state.budget[key] = measure(g.scene); res(true); },
@@ -47,7 +55,12 @@ export function init(game) {
   const externalTypes = new Set();
   const warned = new Set();
   const build = (spec) => {
-    const list = variants(spec && spec.type).map((entry, i) => ({ entry, src: cache.get(`${spec.type}#${i}`) })).filter((v) => v.src);
+    const all = variants(spec && spec.type);
+    if (all.some((e) => e && e.lazy)) {   // la variante que ce véhicule tirerait : on la demande en arrière-plan ; en attendant, une variante déjà chargée ou D5
+      const sd = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0), want = (Math.imul(sd | 0, 2654435761) >>> 0) % all.length;
+      if (all[want] && all[want].lazy) askLazy(spec.type, all[want], want);
+    }
+    const list = all.map((entry, i) => ({ entry, src: cache.get(`${spec.type}#${i}`) })).filter((v) => v.src);
     if (list.length) {
       // Variante : `game.zinedine.forceVariant[type]` (QA) sinon une fonction stable de `spec.seed` ou de la couleur de peinture.
       const seed = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0);
@@ -94,10 +107,10 @@ export function init(game) {
       assets.addCatalogue(kind, list.filter(garde));
     } catch (e) { /* pas de catalogue : rien à ajouter */ }
   })).then(() => Promise.all([assets.preload("decor"), assets.preload("batiment")]));   // les personnages se chargent À LA DEMANDE (assets.ensure) : 37 modèles, 31 Mo
-  const ready = Promise.all([repoCatalogues, ...Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => load(t, e, i))), (ENVIRONMENT_FILE ? loadEnvironment(game, BASE + ENVIRONMENT_FILE) : Promise.resolve(false)).then((ok) => { state.env = ok; })]);
+  const ready = Promise.all([repoCatalogues, ...Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => (e && e.lazy ? null : load(t, e, i))).filter(Boolean)), (ENVIRONMENT_FILE ? loadEnvironment(game, BASE + ENVIRONMENT_FILE) : Promise.resolve(false)).then((ok) => { state.env = ok; })]);
   // Brancher dès maintenant : les véhicules créés avant la fin du chargement utilisent D5, les suivants le GLB.
   if (game.render && typeof game.render.useArt === "function") game.render.useArt({ buildVehicleModel: build, externalTypes });
-  game.zinedine = { ready, state, build, catalog: VEHICLE_MODELS, forceVariant: {}, assets, externalTypes };   // forceVariant : { type: indice } pour la QA
+  game.zinedine = { ready, state, build, catalog: VEHICLE_MODELS, forceVariant: {}, assets, externalTypes, lazyMax: 24, loadLazy: () => Promise.all(lazyKeys().map(([t, e, i]) => { const k = `${t}#${i}`; return cache.has(k) ? true : (pending.add(k), load(t, e, i).then((ok) => { pending.delete(k); return ok; })); })) };   // loadLazy() : QA et tests (charge TOUTES les variantes à la demande, sans le plafond lazyMax)   // forceVariant : { type: indice } pour la QA
   ready.then(() => { if (typeof game.emit === "function") game.emit("zinedine:ready", { ...state }); });
   // Option de test `?showroom` (ajoutée par le chef le 2026-12-09 à la demande du propriétaire) : une fois la partie lancée,
   // pose les voitures importées (une de chaque variante du catalogue) devant le joueur, pour les voir tout de suite.

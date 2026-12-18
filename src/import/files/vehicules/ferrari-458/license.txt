@@ -1,0 +1,11 @@
+Model Information:
+* title: Ferrari 458 (exemple officiel three.js « webgl_materials_car »)
+* source: https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/ferrari.glb
+* author: vecarz (crédité dans l'exemple three.js)
+
+Model License:
+* license type: MIT (licence du dépôt three.js, https://github.com/mrdoob/three.js/blob/dev/LICENSE)
+* requirements: Conserver la notice de copyright et de permission de three.js.
+
+Remarque : fichier copié tel quel depuis le dépôt three.js (branche dev,
+examples/models/gltf/ferrari.glb) le 2026-12-17.

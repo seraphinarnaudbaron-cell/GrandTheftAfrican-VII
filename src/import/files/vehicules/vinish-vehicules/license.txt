@@ -1,0 +1,12 @@
+Licence des 40 modèles du pack « vinish-vehicules »
+
+Source : https://vinish.dev/free-3d-models (collections realistic-cars, sports-cars,
+vans, buses, trucks, semi-trucks, motorcycles, classic-cars, emergency-vehicles,
+pickups-and-suvs)
+
+Licence : CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+Texte du site vinish.dev : « CC BY 4.0 allows commercial use. Put the credit line
+in your credits or about screen. »
+
+Crédit obligatoire : « Modèles 3D de véhicules par vinish.dev, licence CC BY 4.0 »
+(voir aussi src/import/files/CREDITS.md et src/assets/licenses.js).

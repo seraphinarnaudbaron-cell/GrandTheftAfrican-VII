@@ -10,6 +10,7 @@
 //   envIntensity intensité des reflets du ciel (HDRI) sur les matériaux PBR du modèle (0,8 par défaut ; 0 = aucun)
 //   lod         distance (m) au-delà de laquelle on affiche la maquette D5 simple (25 par défaut ; 0 = pas de LOD)
 //   credit      crédit d'auteur affiché dans CREDITS.md
+//   lazy        true = chargé à la demande (pas au démarrage) ; voir index.js
 //
 // Les modèles de ce catalogue sont préparés par `tools/prepare.mjs` (allègement, textures WebP 1024 px).
 // Carte d'environnement (HDR) à charger, relative à `src/import/files/` ; `null` = aucune livrée dans `main` (fichier lourd, décision 0014)
@@ -62,6 +63,28 @@ export const VEHICLE_MODELS = {
     { file: "vehicules/sisu-gtp-4x4/sisu.glb", yaw: Math.PI / 2, paint: ["^GreenBase$"], credit: "SISU GTP 4x4 Armored Vehicle, tamminen (Sketchfab), CC-BY 4.0" },
   ],
 };
+
+// --- 40 véhicules du pack vinish.dev (apportés par Mistral Vibe, branche mistral/m1 ; activés par le chef le 2026-12-17 sur décision du propriétaire) ---
+// Dossier vehicules/vinish-vehicules/ ; licence CC BY 4.0 d'après le site vinish.dev (les auteurs d'origine ne sont pas précisés : voir license.txt et CREDITS.md).
+// `lazy: true` : chargés À LA DEMANDE (au premier véhicule de ce type tiré par `spec.seed`), jamais au démarrage : 3 à 8 Mo et 50 000 à 200 000 triangles chacun
+// (non allégés : mesuré avec src/import/test/init.mjs) ; plafond `game.zinedine.lazyMax` modèles chargés pour borner la mémoire (NON mesurée).
+// Orientation : avant du côté +Z (yaw 0) pour tous, déduit de la position des roues avant/arrière (31 modèles) ou du volant (9, moins sûr) : à confirmer à l'écran.
+// La Ferrari 458 (vehicules/ferrari-458/) n'est PAS activée : son GLB est compressé Draco et le jeu n'a pas de DRACOLoader.
+const VIN = "vehicules/vinish-vehicules/", VIN_CREDIT = "vinish.dev (pack de modèles libres), CC BY 4.0";
+const vin = (nom, extra = {}) => ({ file: `${VIN}${nom}.glb`, yaw: 0, lazy: true, credit: VIN_CREDIT, ...extra });
+const AJOUT_VINISH = {
+  sport_coupe: ["hypercar", "mid-engine-supercar", "track-day-coupe", "muscle-coupe", "widebody-drift-coupe", "classic-v8-fastback"].map((n) => vin(n)),
+  city_hatch: ["executive-sedan", "rally-hatchback", "electric-fastback", "vintage-roadster", "woodie-wagon"].map((n) => vin(n)),
+  suv: ["luxury-suv", "rugged-suv"].map((n) => vin(n)),
+  taxi: ["vintage-taxi", "vintage-limousine"].map((n) => vin(n)),
+  van: ["panel-van", "high-roof-van", "motorhome", "retro-camper", "ambulance"].map((n) => vin(n)),
+  bus: ["city-bus", "double-decker-bus", "school-bus", "touring-coach"].map((n) => vin(n, { lod: 0 })),
+  truck: ["box-truck", "garbage-truck", "tanker-truck", "recovery-truck", "crane-truck", "day-cab-tractor", "container-semi", "fire-engine", "ladder-truck", "crew-cab-pickup"].map((n) => vin(n)),
+  street_bike: ["sport-motorcycle", "chopper", "cafe-racer", "vintage-motorcycle", "scooter"].map((n) => vin(n)),
+  police_cruiser: [vin("police-car")],
+};
+for (const [type, liste] of Object.entries(AJOUT_VINISH)) VEHICLE_MODELS[type] = [].concat(VEHICLE_MODELS[type] || [], liste);
+// --- Fin des véhicules vinish.dev ---
 
 // Catalogue des assets NON véhicules propres à `src/import/` (QA et exemples ; les catalogues des autres comptes se branchent par
 // `game.zinedine.assets.addCatalogue(kind, entries)`). Format de assets/README.md ; `chemin` = relatif à src/import/files/.

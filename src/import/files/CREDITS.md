@@ -163,3 +163,32 @@ Déposés bruts (`scene.gltf` + `.bin` + `textures/` + `license.txt`), sur deman
 
 Les licences ne bloquent rien (projet non commercial, décision du propriétaire du 2026-12-08) ; on garde le `license.txt` d'origine de chaque modèle. Les décors bruts déposés sur la branche `zinédine` (usine, villes, forêt) ne sont pas dans `main` (décision 0014).
 Sans `license.txt` dans `main` : `pirozhok-scan-retopo`, `sisu-gtp-4x4`, `volkswagen-jetta-gli-2025` (la source figure dans les messages de commit de Zinedine, branche `zinédine` ; à compléter par Zinedine ou Bertrand).
+
+## Véhicules variés (pack « vinish-vehicules ») — licence CC BY 4.0
+
+Déposés par Mistral Vibe sur demande du propriétaire (branche `mistral/m1`, 2026-12-17).
+40 modèles de https://vinish.dev (collections realistic-cars, sports-cars, vans, buses,
+trucks, semi-trucks, motorcycles, classic-cars, emergency-vehicles, pickups-and-suvs),
+licence **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/) : usage commercial
+autorisé, **crédit obligatoire** — « Modèles 3D de véhicules par vinish.dev, licence CC BY 4.0 ».
+
+| Fichier | Modèle |
+|---|---|
+| hypercar.glb, mid-engine-supercar.glb, track-day-coupe.glb, muscle-coupe.glb, widebody-drift-coupe.glb, classic-v8-fastback.glb | Supercedes, coupés sport et muscle |
+| executive-sedan.glb, electric-fastback.glb, rally-hatchback.glb | Berlines et compactes |
+| luxury-suv.glb, rugged-suv.glb, crew-cab-pickup.glb | SUV et pickup |
+| panel-van.glb, high-roof-van.glb, motorhome.glb, retro-camper.glb | Fourgons et campers |
+| city-bus.glb, double-decker-bus.glb, school-bus.glb, touring-coach.glb | Bus |
+| box-truck.glb, garbage-truck.glb, tanker-truck.glb, recovery-truck.glb, crane-truck.glb, day-cab-tractor.glb, container-semi.glb | Camions et semi-remorques |
+| fire-engine.glb, ladder-truck.glb, police-car.glb, ambulance.glb | Urgences |
+| vintage-roadster.glb, woodie-wagon.glb, vintage-taxi.glb, vintage-limousine.glb | Classiques |
+| sport-motorcycle.glb, chopper.glb, cafe-racer.glb, vintage-motorcycle.glb, scooter.glb | Motos |
+
+## Ferrari 458 (exemple three.js) — licence MIT
+
+| Modèle | Auteur | Source |
+|---|---|---|
+| Ferrari 458 (fichier `ferrari_458.glb`) | vecarz (dépôt three.js) | https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/ferrari.glb |
+
+Copié tel quel du dépôt three.js (licence MIT, https://github.com/mrdoob/three.js/blob/dev/LICENSE)
+dans `vehicules/ferrari-458/`, branche `mistral/m1`, 2026-12-17.
