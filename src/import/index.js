@@ -16,9 +16,12 @@ const BASE = new URL("./files/", import.meta.url).href;
 
 // Niveau de détail : le modèle externe (10 000 à 31 000 triangles) de près, la maquette D5 (≈ 1 700) au-delà de `lod` mètres (25 par défaut).
 // Les roues et les lampes restent des enfants directs de la racine (contrat de Boris) : elles continuent d'être animées.
+// Décision du propriétaire (2026-12-17) : on ne voit PLUS les anciennes maquettes D5 de loin, toujours les nouveaux modèles. Niveau de détail D5 désactivé par défaut ;
+// `game.zinedine.setLodMaquette(true)` le remet (économie de triangles, au prix de l'ancien aspect de loin). Coût de rendu des modèles de loin : NON mesuré (#246).
+let LOD_MAQUETTE = false;
 function addLod(root, spec, entry) {
   const detail = root.children.find((c) => !c.name && !c.isMesh && c.children.length);   // le pivot du modèle
-  if (!detail || !(entry.lod !== 0)) return;
+  if (!LOD_MAQUETTE || !detail || !(entry.lod !== 0)) return;
   const far = d5Build(spec);
   if (!far) return;
   far.traverse((o) => { if (o.isMesh) o.castShadow = false; });
@@ -110,7 +113,8 @@ export function init(game) {
   const ready = Promise.all([repoCatalogues, ...Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => (e && e.lazy ? null : load(t, e, i))).filter(Boolean)), (ENVIRONMENT_FILE ? loadEnvironment(game, BASE + ENVIRONMENT_FILE) : Promise.resolve(false)).then((ok) => { state.env = ok; })]);
   // Brancher dès maintenant : les véhicules créés avant la fin du chargement utilisent D5, les suivants le GLB.
   if (game.render && typeof game.render.useArt === "function") game.render.useArt({ buildVehicleModel: build, externalTypes });
-  game.zinedine = { ready, state, build, catalog: VEHICLE_MODELS, forceVariant: {}, assets, externalTypes, lazyMax: 24, loadLazy: () => Promise.all(lazyKeys().map(([t, e, i]) => { const k = `${t}#${i}`; return cache.has(k) ? true : (pending.add(k), load(t, e, i).then((ok) => { pending.delete(k); return ok; })); })) };   // loadLazy() : QA et tests (charge TOUTES les variantes à la demande, sans le plafond lazyMax)   // forceVariant : { type: indice } pour la QA
+  game.zinedine = { ready, state, build, catalog: VEHICLE_MODELS, forceVariant: {}, assets, externalTypes, lazyMax: 24, setLodMaquette: (on) => { LOD_MAQUETTE = !!on; }, pending: (type) => [...pending].some((k) => k.startsWith(`${type}#`)), loadLazy: () => Promise.all(lazyKeys().map(([t, e, i]) => { const k = `${t}#${i}`; return cache.has(k) ? true : (pending.add(k), load(t, e, i).then((ok) => { pending.delete(k); return ok; })); })) };   // loadLazy() : QA et tests (charge TOUTES les variantes à la demande, sans le plafond lazyMax)   // forceVariant : { type: indice } pour la QA
+  ready.then(() => { for (const t of Object.keys(VEHICLE_MODELS)) { const l = variants(t); if (l.length && l.every((e) => e && e.lazy)) askLazy(t, l[0], 0); } });   // suv, taxi, deux-roues : aucun modèle immédiat, on charge le premier dès le démarrage
   ready.then(() => { if (typeof game.emit === "function") game.emit("zinedine:ready", { ...state }); });
   // Option de test `?showroom` (ajoutée par le chef le 2026-12-09 à la demande du propriétaire) : une fois la partie lancée,
   // pose les voitures importées (une de chaque variante du catalogue) devant le joueur, pour les voir tout de suite.

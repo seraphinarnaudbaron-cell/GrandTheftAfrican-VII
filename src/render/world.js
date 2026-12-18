@@ -189,7 +189,7 @@ export function sanitizeLamps(root, size) {
 
 // Budget des modèles importés (glTF, Zinedine) : mesuré par d1, 10 voitures importées = +680 à +916 appels de dessin et ~860 000 triangles
 // contre +180 appels pour D5. On n'en garde que `max` à la fois et seulement près de la caméra ; au-delà, le modèle de D5 (ou le nôtre).
-const external = { max: 6, near: 35, far: 45 };   // distances alignées sur le LOD interne de Zinedine (maquette D5 au-delà de 25 m) : une seule logique de distance, mon plafond de `max` reste
+const external = { max: 200, near: 600, far: 700 };   // propriétaire (2026-12-17) : toujours les nouveaux modèles, jamais l'ancienne maquette de loin (avant : 6 modèles, 35 à 45 m). Coût NON mesuré : `setExternalPolicy({ max: 6, near: 35, far: 45 })` rétablit l'ancien budget.   // distances alignées sur le LOD interne de Zinedine (maquette D5 au-delà de 25 m) : une seule logique de distance, mon plafond de `max` reste
 export function setExternalPolicy(p = {}) { for (const k of ['max', 'near', 'far']) if (typeof p[k] === 'number' && p[k] >= 0) external[k] = p[k]; return { ...external }; }
 const D5_BUILD = buildVehicleModel;
 
@@ -366,6 +366,9 @@ export function createWorldView(game, render) {
       }
       const phys = game.physics, interp = phys && typeof phys.interpolateVehicle === 'function', alpha = typeof game.alpha === 'number' ? game.alpha : 1;
       for (const { mesh, v } of meshes.values()) if (v.type === 'suv' && !mesh.userData.livery && typeof v.driver === 'string' && v.driver.startsWith('police-')) applyPoliceLivery(mesh, v.params.size);   // unités lourdes (Jules, #191)
+      // Un véhicule dont le modèle importé se charge encore reste invisible (jamais l'ancienne maquette) ; si le chargement échoue, `pending` retombe et la maquette réapparaît.
+      const zin = game.zinedine && typeof game.zinedine.pending === 'function' ? game.zinedine : null;
+      for (const { mesh, v } of meshes.values()) { if (zin && !mesh.userData.external) mesh.visible = !zin.pending(v.type); else if (mesh.visible === false && mesh.userData.external) mesh.visible = true; }
       for (const { mesh, v } of meshes.values()) syncVehicleMesh(mesh, v, night, dt, clock, interp ? phys.interpolateVehicle(v, alpha, pose) : null);
       // Caméra en voiture : cible interpolée elle aussi (sinon la voiture est fluide mais la caméra saccade).
       if (interp && render.rig.vehicleId !== undefined) {
