@@ -166,3 +166,24 @@ export const VEHICLES = {
     impactThreshold: 9, fragility: 0.35, burnTime: 12,
   },
 };
+
+// Forme unique des `params` (Issue #317) : mêmes clés, dans le même ordre, pour TOUS les types. Des formes différentes font
+// désoptimiser V8 dans les boucles chaudes qui lisent `v.params` (physique, trafic, conduite). Toute nouvelle clé s'ajoute ICI,
+// avec sa valeur par défaut : une clé absente de ce modèle fait échouer test/run.mjs.
+const SHAPE = {
+  name: "", type: "car", seats: 1, drivingSkill: true,
+  size: null, wheelbase: 0, mass: 0,
+  maxSpeed: 0, accel: 0, reverseAccel: 0, maxReverse: 0,
+  brake: 0, handbrakeBrake: 0, engineBrake: 0, drag: 0, rolling: 0,
+  grip: 0, handbrakeGripFactor: 0,
+  maxSteerAngle: 0, steerSpeedRef: 0, steerRate: 0,
+  yawResponse: 0, maxYawRate: 0, driftYawBoost: 0, slideDrag: 0,
+  gears: 1, idleRpm: 0, redlineRpm: 0,
+  torque: null,
+  ejectSpeed: 0, // 0 = le conducteur n'est pas éjecté par un choc
+  tires: 4, engineHealth: 0, bodyHealth: 0,
+  explosionRadius: null, // null = rayon par défaut (damage.js)
+  impactThreshold: 0, fragility: 0, burnTime: 0,
+};
+export const PARAM_KEYS = Object.freeze(Object.keys(SHAPE));
+for (const key of Object.keys(VEHICLES)) VEHICLES[key] = { ...SHAPE, ...VEHICLES[key] };

@@ -106,12 +106,14 @@ export function createVehicleMesh({ size, color = null, type = '' }) {
 
 // Bibliothèques de D5, branchées à la demande (aucun import à l'aveugle : un fichier absent casserait le chargement) :
 //  buildVehicleModel(spec) -> Group conforme au contrat (src/art/vehicles, Xavier) ; vehiclePaint(seed) -> 0xRRGGBB (src/style, Urus).
-const art = { buildVehicleModel, vehiclePaint, detail: 'art' };   // detail : 'art' (modèles D5) | 'simple' (notre maillage, moins de draw calls)
+const art = { buildVehicleModel, vehiclePaint, detail: 'art', externalTypes: null };   // detail : 'art' (modèles D5) | 'simple' (notre maillage, moins de draw calls)
 export function setVehicleDetail(level) { art.detail = level === 'simple' ? 'simple' : 'art'; return art.detail; }
 export function useArt(libs = {}) {
   // Une fonction remplace la bibliothèque ; `null` revient à celle de D5 (src/art/vehicles, src/style) par défaut.
   if ('buildVehicleModel' in libs) art.buildVehicleModel = typeof libs.buildVehicleModel === 'function' ? libs.buildVehicleModel : buildVehicleModel;
   if ('vehiclePaint' in libs) art.vehiclePaint = typeof libs.vehiclePaint === 'function' ? libs.vehiclePaint : vehiclePaint;
+  // Ensemble VIVANT (lu à chaque passe, jamais copié) des types dont au moins un modèle importé est chargé (src/import, #318) ; `null` l'oublie.
+  if ('externalTypes' in libs) art.externalTypes = libs.externalTypes && typeof libs.externalTypes.has === 'function' ? libs.externalTypes : null;
   return { ...art };
 }
 /** Teinte d'un véhicule : couleur imposée > peinture D5 par graine (si le modèle n'a pas de teinte propre : taxi, police…) > défaut. */
@@ -295,6 +297,8 @@ export function createWorldView(game, render) {
   const pose = { x: 0, y: 0, z: 0, heading: 0 }, camPose = { x: 0, y: 0, z: 0, heading: 0 }, camTarget = { position: new THREE.Vector3(), heading: 0, speed: 0 };
 
   const externalTypes = new Set();   // types dont le constructeur a déjà renvoyé un modèle importé
+  const isExternalType = (t) => externalTypes.has(t) || !!(art.externalTypes && art.externalTypes.has(t));   // + types annoncés par src/import dès le chargement (#318)
+  const extRetry = new Map();        // id -> instant (s de jeu) avant lequel on ne retente pas la promotion (le constructeur a renvoyé un modèle non importé)
   let reassessT = 0;
   const distToCamera = (v) => Math.hypot(v.state.x - camera.position.x, v.state.z - camera.position.z);
   const countExternal = () => { let n = 0; for (const e of meshes.values()) if (e.mesh.userData.external) n++; return n; };
@@ -324,7 +328,7 @@ export function createWorldView(game, render) {
   };
   const on = (n, f) => { if (typeof game.on === 'function') { const off = game.on(n, f); if (typeof off === 'function') unsub.push(off); } };
   on('vehicle:spawn', (d) => d && addVehicle(d.vehicleId));
-  on('vehicle:remove', (d) => d && removeVehicle(d.vehicleId));
+  on('vehicle:remove', (d) => { if (d) { removeVehicle(d.vehicleId); extRetry.delete(d.vehicleId); } });
   on('traffic:signal-change', () => { sigDirty = true; });
   // Atelier de Dante : vehicle:mod { mod: 'paint', color } repeint la carrosserie.
   on('vehicle:mod', (d) => {
@@ -344,17 +348,20 @@ export function createWorldView(game, render) {
       // Budget des modèles importés : toutes les 0,5 s, les plus proches (dans la limite de `max`) gardent leur modèle importé,
       // les autres passent au modèle de D5 ; au plus 2 échanges par passe (pas de saccade).
       reassessT += dt;
-      if (reassessT > 0.5 && externalTypes.size) {
+      if (reassessT > 0.5 && (externalTypes.size || (art.externalTypes && art.externalTypes.size))) {
         reassessT = 0; const list = [];
         for (const [id, e] of meshes) list.push({ id, e, d: distToCamera(e.v) });
         list.sort((a, b) => a.d - b.d);
         let kept = 0, swaps = 0;
         for (const it of list) {
           const isExt = !!it.e.mesh.userData.external;
-          const wants = it.d <= (isExt ? external.far : external.near) && kept < external.max;
+          // Un type sans modèle importé (suv, taxi, deux-roues) ne prend pas de place dans le budget : il ne pourrait jamais être promu.
+          const wants = (isExt || isExternalType(it.e.v.type)) && it.d <= (isExt ? external.far : external.near) && kept < external.max;
           if (wants) kept++;
-          if (swaps >= 2 || wants === isExt || (wants && !externalTypes.has(it.e.v.type))) continue;
+          if (swaps >= 2 || wants === isExt) continue;
+          if (wants && (extRetry.get(it.id) || 0) > clock) continue;   // promotion déjà tentée sans succès : pas de remplacement à chaque passe
           removeVehicle(it.id); addVehicle(it.id, wants); swaps++;
+          if (wants) { const ne = meshes.get(it.id); if (ne && !ne.mesh.userData.external) extRetry.set(it.id, clock + 10); }
         }
       }
       const phys = game.physics, interp = phys && typeof phys.interpolateVehicle === 'function', alpha = typeof game.alpha === 'number' ? game.alpha : 1;

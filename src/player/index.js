@@ -191,11 +191,29 @@ function pushTarget(snap) {
   target.speed = Math.hypot(p.vx, p.vz);
 }
 
+/**
+ * Roues d'armes et de personnages : le temps ralentit tant qu'on les tient (MECANIQUES §4). Une source par roue
+ * ("weapon-wheel" est le nom prévu par Ada ; le facteur effectif est le plus petit demandé, donc le ralenti de la
+ * capacité spéciale se combine sans conflit). Redemandé à chaque image : un game.setTimeScale() d'un autre module
+ * vide toutes les demandes.
+ */
+let weaponWheelSlow = false, charWheelSlow = false;
+function syncWheelTimeScale() {
+  if (!game || typeof game.requestTimeScale !== "function") return;
+  const scale = CONFIG.wheelTimeScale;
+  const slow = scale < 1;
+  if (wasWheel && slow) { game.requestTimeScale("weapon-wheel", scale); weaponWheelSlow = true; }
+  else if (weaponWheelSlow) { game.releaseTimeScale("weapon-wheel"); weaponWheelSlow = false; }
+  if (wasCharWheel && slow) { game.requestTimeScale("character-wheel", scale); charWheelSlow = true; }
+  else if (charWheelSlow) { game.releaseTimeScale("character-wheel"); charWheelSlow = false; }
+}
+
 function releaseActions() {
   if (wasWheel) { wasWheel = false; emit("player:wheel", { down: false }); }
   if (wasCharWheel) { wasCharWheel = false; emit("character:wheel", { down: false }); }
   if (wasAiming) { wasAiming = false; emit("player:aim", { aiming: false }); }
   if (wasFiring) { wasFiring = false; emit("player:fire", { down: false }); }
+  syncWheelTimeScale();
 }
 
 // ---------------------------------------------------------------- santé, mort, arrestation
@@ -710,6 +728,7 @@ export function update(dt) {
     if (wheel !== wasWheel) { wasWheel = wheel; emit("player:wheel", { down: wheel }); }
     const charWheel = input.down("characterWheel"); // roue des personnages (Kira) : tenue, puis character:switch-request
     if (charWheel !== wasCharWheel) { wasCharWheel = charWheel; emit("character:wheel", { down: charWheel }); }
+    syncWheelTimeScale();
     if (input.pressed("characterNext")) requestSwitch(nextCharacter(roster));
     if (input.pressed("special")) toggleSpecial();
     // Clic du stick gauche : sirène au RELÂCHEMENT (on ne sait pas si R3 va suivre pour l'accord L3 + R3)
@@ -810,6 +829,8 @@ export async function init(g) {
 }
 
 export function dispose() {
+  wasWheel = false; wasCharWheel = false;
+  syncWheelTimeScale(); // relâche les ralentis des roues
   if (timeScaleSource && game && typeof game.releaseTimeScale === "function") game.releaseTimeScale(timeScaleSource);
   timeScaleSource = null;
   if (detach) { detach(); detach = null; }

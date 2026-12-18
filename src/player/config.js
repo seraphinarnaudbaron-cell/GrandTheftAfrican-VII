@@ -46,6 +46,10 @@ export const CONFIG = {
     },
   },
 
+  // Roues (armes, personnages) : tant qu'on en tient une, le temps ralentit (MECANIQUES §4 : « légèrement »).
+  // Facteur demandé à Ada (game.requestTimeScale) ; 1 = pas de ralenti. Réglage de départ, à ajuster en jouant.
+  wheelTimeScale: 0.5,
+
   // Capacité spéciale (MECANIQUES §2). La jauge va de 0 à 1 ; elle se vide en `duration` secondes réelles (à 0 de
   // compétence « special », plus longtemps ensuite). Réglages de départ, à ajuster en jouant.
   special: {

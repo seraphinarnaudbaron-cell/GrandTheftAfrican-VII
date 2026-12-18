@@ -1,0 +1,1801 @@
+{
+ "note": "Basse-Ville : 224 arbres d'alignement sur les emplacements libres de trottoir (getSidewalkSlots, Fidel), un tous les 18 m. Arbitrage D2 (#228, voie B) : fichier séparé de layout.json car roadMargin 0 ne doit pas s'appliquer aux bâtiments. Échelle 0,8. Généré par claude/reports/aristide/gen-arbres-basse-ville.mjs puis échelle fixée à 0,8.",
+ "entrees": [
+  {
+   "asset": "tree_broadleaf",
+   "x": -391.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -391.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -391.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -391.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e0:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -306.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -306.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -306.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -306.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e1:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -384,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -366,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -330,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -384,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -366,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -330,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b6:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -391.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -391.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -391.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -306.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -306.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -306.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -384,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -366,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -330,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -384,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -366,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -330,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b7:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -293.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -293.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -293.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -293.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e0:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -206.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -206.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -206.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -206.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e1:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -286,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -268,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -232,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -214,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e2:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -286,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -268,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -232,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -214,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b14:e3:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -293.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -293.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -293.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -206.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -206.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -206.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -286,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -268,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -232,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -214,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e2:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -286,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -268,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -232,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -214,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b15:e3:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -193.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -193.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -193.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -193.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e0:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -106.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -106.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -106.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -106.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e1:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -186,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -168,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -132,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -114,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e2:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -186,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -168,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -132,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -114,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b22:e3:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -193.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -193.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -193.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -106.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -106.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -106.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -186,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -168,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -132,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -114,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e2:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -186,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -168,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -132,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -114,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b23:e3:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -93.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -93.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -93.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -93.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e0:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -8.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -8.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -8.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -8.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e1:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -86,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -68,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -32,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -86,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -68,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -32,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b30:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -93.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -93.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -93.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -8.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -8.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -8.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -86,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -68,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -32,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -86,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -68,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -32,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b31:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 8.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 8.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 8.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 8.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e0:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 93.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 93.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 93.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 93.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e1:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 16,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 34,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 70,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 16,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 34,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 70,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b38:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 8.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 8.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 8.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 93.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 93.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 93.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 16,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 34,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 70,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 16,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 34,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 70,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b39:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 106.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 106.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 106.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 106.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e0:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 193.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 193.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 193.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 193.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e1:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 114,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 132,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 168,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 186,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e2:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 114,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 132,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 168,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 186,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b46:e3:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 106.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 106.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 106.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 193.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 193.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 193.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 114,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 132,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 168,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 186,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e2:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 114,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 132,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 168,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 186,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b47:e3:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 206.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 206.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 206.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 206.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e0:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 293.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 293.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 293.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 293.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e1:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 214,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 232,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 268,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 286,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e2:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 214,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 232,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 268,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 286,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b54:e3:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 206.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 206.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 206.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 293.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 293.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 293.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 214,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 232,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 268,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 286,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e2:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 214,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 232,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 268,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 286,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b55:e3:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 306.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 306.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 306.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 306.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e0:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 391.5,
+   "z": 214,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 391.5,
+   "z": 232,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 391.5,
+   "z": 268,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 391.5,
+   "z": 286,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e1:4"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 314,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 332,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 368,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 314,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 332,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 368,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b62:e3:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 306.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e0:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 306.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e0:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 306.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e0:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 391.5,
+   "z": 314,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e1:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 391.5,
+   "z": 332,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e1:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 391.5,
+   "z": 368,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e1:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 314,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e2:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 332,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e2:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 368,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e2:3"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 314,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e3:0"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 332,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e3:1"
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 368,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 0.8,
+   "note": "slot:b63:e3:3"
+  }
+ ],
+ "validation": {
+  "roadMargin": 0,
+  "minSpacing": 3
+ }
+}

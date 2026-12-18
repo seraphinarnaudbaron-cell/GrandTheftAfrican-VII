@@ -282,7 +282,44 @@ export function generateCity(blocks, seed = DEFAULT_SEED, opts = {}) {
   pois.push(...assignShops(buildings, blockById, seed, pois.length));
   if (typeof opts.decorate === "function") decorateAll(buildings, blockById, opts.decorate);
   for (const p of parks) populatePark(p, seed);
-  return { buildings, parks, pois, grounds, baseProps };
+  if (opts.replace?.length) {
+    const r = removeBuildingsIn(buildings, pois, opts.replace);
+    return { buildings: r.buildings, parks, pois, grounds, baseProps, replaced: r.removed };
+  }
+  return { buildings, parks, pois, grounds, baseProps, replaced: [] };
+}
+
+/**
+ * Vrai si une partie du bâtiment (étage, garage plein ou haie) touche le carré de demi-côté `reach` centré en (x, z).
+ * Même test que l'index de placement (`placement.js`) : ce que la validation ignore est exactement ce que l'on retire.
+ */
+export function buildingTouches(b, x, z, reach) {
+  const hit = (minX, maxX, minZ, maxZ) => x + reach > minX && x - reach < maxX && z + reach > minZ && z - reach < maxZ;
+  if (b.tiers.some((t) => hit(b.cx - t.w / 2, b.cx + t.w / 2, b.cz - t.d / 2, b.cz + t.d / 2))) return true;
+  return (b.details ?? []).some((d) => (d.solid || d.type === "hedge") && hit(d.minX, d.maxX, d.minZ, d.maxZ));
+}
+
+/**
+ * Retire les bâtiments GÉNÉRÉS qui touchent une zone `{ x, z, r }` (rayon en m, plus 0,3 m de marge), pour qu'un bâtiment importé
+ * prenne leur place (champ `remplace` d'un fichier de placement). Jamais retirés : les lieux désignés (hôpital, police,
+ * boutiques) et le camp. Appliqué EN DERNIER : tout le reste (couleurs, façades, lieux, parcs, props, arbres de jardin) est
+ * identique à la ville sans remplacement ; seuls les identifiants `id` de bâtiment sont renumérotés (0..n-1, comme
+ * `getBuildings()[id]`) et le `buildingId` des lieux suit.
+ * @returns {{ buildings: object[], removed: Array<{ id: number, blockId: number, kind: string, quarter: string, cx: number, cz: number, w: number, d: number }> }}
+ */
+export function removeBuildingsIn(buildings, pois, areas, margin = 0.3) {
+  const keepIds = new Set(pois.map((p) => p.buildingId));
+  const keep = [], removed = [];
+  for (const b of buildings) {
+    const gone = !keepIds.has(b.id) && b.quarter !== "military" && areas.some((a) => Number.isFinite(a?.x) && Number.isFinite(a?.z) && buildingTouches(b, a.x, a.z, (a.r ?? 0.5) + margin));
+    if (gone) removed.push({ id: b.id, blockId: b.blockId, kind: b.kind, quarter: b.quarter, cx: b.cx, cz: b.cz, w: b.w, d: b.d });
+    else keep.push(b);
+  }
+  if (!removed.length) return { buildings, removed };
+  const newId = new Map(keep.map((b, i) => [b.id, i]));
+  for (const p of pois) p.buildingId = newId.get(p.buildingId) ?? p.buildingId;
+  keep.forEach((b, i) => { b.id = i; });
+  return { buildings: keep, removed };
 }
 
 /** Génère tous les bâtiments pour une liste de blocs. */

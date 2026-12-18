@@ -13,7 +13,7 @@ import { resolveCapsule as resolveCapsuleIn } from "./capsule.js";
 import { stepVehicleCollisions } from "./vehicles.js";
 import { stepVehiclePairs } from "./pairs.js";
 import { createInterpolation } from "./interp.js";
-import { getColliderIndex, queryInto, invalidateColliderIndex, newObjectBuffer } from "./colliders.js";
+import { getColliderIndex, queryInto, invalidateColliderIndex, setColliderEnabled as setCollEnabled, replaceCollider as replaceColl, newObjectBuffer } from "./colliders.js";
 import { bodyOf, refreshBodies, clearBodies } from "./body.js";
 
 const CHUNK = 24;      // m : longueur des tranches de rayon interrogées dans l'index des bâtiments
@@ -159,7 +159,17 @@ function createPhysics(game) {
    */
   function invalidateColliders() { invalidateColliderIndex(game); }
 
-  return { raycast, raycastHit, resolveCapsule, getPreviousPose: interp.getPrevious, interpolateVehicle, invalidateColliders, _interp: interp };
+  /**
+   * Colliders dynamiques (#199, proposition de Nils pour la destruction du décor ; rien n'appelle ces fonctions pour l'instant).
+   * `setColliderEnabled(id, enabled)` : retire / remet un collider de la ville (id de `city.getColliders()`) du raycast, de la
+   * capsule et des véhicules ; sans allocation ; true si l'id est connu. `replaceCollider(id, boxes)` : remplace ce collider par
+   * des boîtes ({ minX, maxX, minY, maxY, minZ, maxZ }, mètres, repère monde ; [] = retrait) ; renvoie leurs ids ou null.
+   * Ne modifient pas `game.city` : `city.getCollidersNear` (Fidel) ne les voit pas. Voir colliders.js.
+   */
+  function setColliderEnabled(id, enabled) { return setCollEnabled(game, id, enabled !== false); }
+  function replaceCollider(id, boxes) { return replaceColl(game, id, boxes); }
+
+  return { raycast, raycastHit, resolveCapsule, getPreviousPose: interp.getPrevious, interpolateVehicle, invalidateColliders, setColliderEnabled, replaceCollider, _interp: interp };
 }
 
 export function init(game) {

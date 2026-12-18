@@ -5,7 +5,7 @@
 // Après init : game.city = API complète (voir claude/fidel.md, « Infos pour les autres »).
 
 import { DEFAULT_SEED, QUARTERS, generateCity, generateProps, buildColliders, frontOf, lightingFactor, makeBaseBlock, quarterAt, sprinklerLevel } from "./layout.js";
-import { decorateBuilding, styleOfDistrict } from "../../art/buildings/index.js";
+import { decorateBuilding, styleOfDistrict, pickFacades } from "../../art/buildings/index.js";
 import { fallbackBlocks } from "./blocks.js";
 import { createCityMeshes } from "./mesh.js";
 import { createSignalMeshes } from "./signals.js";
@@ -103,6 +103,10 @@ function buildIndex(colliders) {
  * opts.base   : true = remplir le camp militaire (`terrain.base`) ; défaut : `CAMP_ENABLED_BY_DEFAULT` (désactivé pour l'instant)
  * opts.kit    : kit de façades de D5 (défaut actif) ; false pour le désactiver, { lod: 'low'|'high' } pour le régler
  * opts.decorate : (building, block) => copie du bâtiment habillée ; remplace le kit ; `tiers` et `id` inchangés, sinon ignorée
+ * opts.patterns : true = motifs de façade choisis par `pickFacades` (D5, 9 motifs, voisins < 30 m différents) ; mes couleurs sont gardées.
+ *                DÉSACTIVÉ par défaut tant qu'il n'a pas été vu en capture (+5 appels de rendu, +10 textures ≈ 3,3 Mio : mesure de Walter, #308)
+ * opts.replace : zones `[{ x, z, r }]` (m) où les bâtiments GÉNÉRÉS sont retirés pour laisser la place à des bâtiments importés
+ *                (hors lieux désignés et camp) ; en jeu, passer par `game.city.replaceBuildings(...)` (voir plus bas)
  */
 export function init(game, opts = {}) {
   dispose();
@@ -115,7 +119,11 @@ export function init(game, opts = {}) {
   const tsrc = opts.terrain ?? game.terrain;
   const wantBase = opts.base ?? CAMP_ENABLED_BY_DEFAULT; // true / false ; `init(game, opts)` ne reçoit des options que depuis les tests et shoot.py
   const base = wantBase ? (tsrc?.base ?? tsrc?.terrain?.base ?? null) : null;
-  const { buildings, parks, pois, grounds, baseProps } = generateCity(blocks, seed, { decorate, base });
+  const { buildings, parks, pois, grounds, baseProps, replaced } = generateCity(blocks, seed, { decorate, base, replace: opts.replace });
+  if (opts.patterns) { // #308 : le motif vient de D5 ; hôpitaux, commissariats et camp gardent le leur
+    const picks = pickFacades(buildings, { seed, districtOf: (b) => (b.quarter === "downtown" ? "downtown" : "residential"), only: (b) => !b.poi && b.quarter !== "military" });
+    buildings.forEach((b, i) => { if (picks[i]) b.facade = picks[i].pattern; });
+  }
   const allBlocks = base ? [...blocks, makeBaseBlock(base)] : blocks;
   // Noms de rues : lignes du graphe de routes d'Elsa (sinon déduites des blocs), nommées de façon déterministe.
   let graph = opts.graph ?? null;
@@ -155,7 +163,7 @@ export function init(game, opts = {}) {
     for (const kind of ["hospital", "police"]) player.setRespawnPoints(kind, api.getRespawnPoints(kind));
   };
   let placement = null; // construit à la demande (quelques ms), pas à l'init
-  const placementModel = () => (placement ??= createPlacementModel({ blocks: allBlocks, buildings, parks, props, trees }));
+  const placementModel = () => (placement ??= createPlacementModel({ blocks: allBlocks, buildings, parks, props, trees, pois }));
   const scratch = []; // tampon interne de getBuildingAt / isInsideBuilding (pas d'allocation par appel)
   const api = {
     seed, blocks, buildings, parks, trees, props, colliders, pois, streets,
@@ -177,8 +185,28 @@ export function init(game, opts = {}) {
     frontAt: (x, z, o) => placementModel().frontAt(x, z, o),
     /** Remplissage glouton : combien d'objets d'emprise `r` tiennent (par `quarter`, `allow`, `gap`) : [{ id, x, y, z, blockId }]. */
     packSlots: (o) => placementModel().packSlots(o),
-    /** Valide un fichier de placement `[{ asset, x, z, ry, echelle, note }]` : { ok, violations, warnings, stats }. */
+    /**
+     * Valide un fichier de placement `[{ asset, x, z, ry, echelle, note, remplace? }]` : { ok, violations, warnings, stats, replaces }.
+     * `remplace: true` : l'entrée prend la place des bâtiments générés qu'elle touche (liste dans `replaces`, nombre dans `stats.replacedBuildings`).
+     */
     validateLayout: (entries, o) => placementModel().validateLayout(entries, o),
+    /** Zones `{ x, z, r, index }` des entrées `remplace: true` (rayon = emprise du catalogue × échelle) : à donner à `replaceBuildings`. */
+    replacementAreas: (entries, o) => placementModel().replacementAreas(entries, o),
+    /** Bâtiments générés retirés par `replace` : [{ id (ancien), blockId, kind, quarter, cx, cz, w, d }] (vide par défaut). */
+    replaced,
+    /**
+     * Retire les bâtiments GÉNÉRÉS qui touchent des zones et reconstruit la ville (≈ 100 ms : à appeler UNE fois, avec toutes les zones,
+     * pas une fois par entrée). `areas` : `[{ x, z, r }]`, ou des entrées de fichier de placement (celles qui ont `remplace: true`, avec
+     * `o.footprints`). Absolu, pas cumulatif : la liste donnée remplace la précédente ; `[]` rétablit la ville d'origine. Jamais retirés :
+     * hôpitaux, commissariats, boutiques, camp. Les identifiants de bâtiment sont renumérotés (0..n-1) ; `game.city` devient une NOUVELLE
+     * API et `city:ready` est réémis : relire `game.city` après l'appel, ne pas garder l'ancienne référence.
+     * @returns {{ removed: object[], buildings: number }}
+     */
+    replaceBuildings(areas, o = {}) {
+      const list = (areas ?? []).some((a) => typeof a?.asset === "string") ? api.replacementAreas(areas, o) : (areas ?? []);
+      const next = init(game, { ...opts, replace: list });
+      return { removed: next.replaced, buildings: next.buildings.length };
+    },
     /** Quartiers : [{ id:'downtown'|'heights'|'modest'|'suburb'|'village', name, note, blocks }] (nord = -z). */
     getQuarters: () => Object.entries(QUARTERS).map(([id, q]) => ({ id, ...q, blocks: new Set(buildings.filter((x) => x.quarter === id).map((x) => x.blockId)).size })).filter((q) => q.blocks > 0),
     /** Quartier au point (x, z) : { id, name, blockId } (bloc contenant ou le plus proche à moins de 40 m), sinon null. */

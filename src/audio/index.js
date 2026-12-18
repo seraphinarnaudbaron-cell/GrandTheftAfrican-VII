@@ -21,7 +21,7 @@ export const CONFIG = {
 const SOUND_GAIN = {
   footstep: 3, jump: 6, land: 2.5, hit: 3, crash: 3.5, tireBurst: 2.5, glass: 3, explosion: 1.5, splash: 3, stroke: 5, door: 3,
   gunPistol: 2.4, gunSmg: 2.1, gunRifle: 2.2, gunSniper: 2.3, gunShotgun: 2.1, rpgLaunch: 2, meleeSwing: 3,
-  reload: 1.2, dryFire: 3, impactBody: 2.5, impactMetal: 3.2, impactHard: 3, thunder: 3, bird: 0.3, specialOn: 1.5, specialOff: 1.5, pedShout: 3, pedGrunt: 3.2,
+  reload: 1.2, dryFire: 3, impactBody: 2.5, impactMetal: 3.2, impactHard: 3, thunder: 3, bird: 0.3, specialOn: 1.5, specialOff: 1.5, pedShout: 3, pedGrunt: 3.2, copShout: 3,
 };
 
 const BUSES = ["master", "sfx", "ambience", "radio"];
@@ -358,6 +358,13 @@ export function init(game) {
   on("ped:hit", (e) => { const p = vpos(e.vehicleId); at("impactBody", { ...p, volume: 1.8, ref: 12, maxDist: 80 }); shout("pedShout", p); });
   on("ped:killed", (e) => { at("impactBody", { x: e.x, z: e.z, volume: 1.2, ref: 10, maxDist: 60 }); shout("pedGrunt", { x: e.x, z: e.z }); });
   on("ped:flee", (e) => shout("pedShout", { x: e.x, z: e.z }));
+  // Policiers à pied (Jules) : ordre crié quand un agent sort de sa voiture, chute (choc + gémissement) quand il tombe. Même limiteur de cris que les piétons :
+  // une équipe de 5 étoiles qui descend d'un coup ne doit pas faire une chorale.
+  on("police:officer-spawn", (e) => { if (typeof e.x === "number") shout("copShout", { x: e.x, z: e.z }); });
+  on("police:officer-down", (e) => {
+    if (typeof e.x !== "number") return;
+    at("impactBody", { x: e.x, z: e.z, volume: 1.2, ref: 10, maxDist: 60 }); shout("pedGrunt", { x: e.x, z: e.z });
+  });
 
   // Sous l'eau (Cleo) : tout s'étouffe. Éclair (Opale) : le tonnerre arrive après la distance / 343 m/s.
   // Capacité spéciale (Cleo) : son à l'activation et à la fin. (Événement pas encore dans `main` au moment de l'écriture.)

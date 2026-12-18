@@ -1,6 +1,7 @@
 // Module économie (Quentin). API : voir claude/quentin.md, « Infos pour les autres ».
 // Un portefeuille par personnage ; le personnage par défaut est `game.state.activeCharacter`.
 import { CONFIG } from "./config.js";
+import { createProximity } from "./proximity.js";
 import { SHOPS, CHARACTERS } from "./data/shops.js";
 import { createCatalog } from "./shops.js";
 import { STOCKS, MARKET_STEP_SECONDS } from "./data/stocks.js";
@@ -16,6 +17,7 @@ let market = createMarket(STOCKS, 1);
 let portfolios = {}; // characterId -> { symbole: { shares, invested } }
 let acc = 0;
 let incomeAcc = 0;
+const zones = createProximity(SHOPS.map((s) => s.id));
 
 function fresh() {
   wallets = {}; owned = {}; portfolios = {}; acc = 0; incomeAcc = 0;
@@ -178,8 +180,23 @@ function payIncome() {
 }
 
 /** Appelé par la boucle du jeu avec le dt de jeu (secondes) : fait avancer les cours. */
+/** Boutique devant laquelle se trouve le personnage actif : { shopId, name } ou null. */
+export function nearbyShop() {
+  const z = zones.current();
+  return z ? { shopId: z.shopId, name: catalog.shop(z.shopId).name } : null;
+}
+
+function watchShops() {
+  const change = game && zones.update(game);
+  if (!change) return;
+  const { left, entered } = change;
+  if (left) emit("economy:shop-exit", { characterId: left.characterId, shopId: left.shopId });
+  if (entered) emit("economy:shop-enter", { characterId: entered.characterId, shopId: entered.shopId, name: catalog.shop(entered.shopId).name });
+}
+
 export function update(dt) {
   if (!Number.isFinite(dt) || dt <= 0) return;
+  watchShops();
   incomeAcc += dt;
   while (incomeAcc >= CONFIG.incomeIntervalSeconds) { incomeAcc -= CONFIG.incomeIntervalSeconds; payIncome(); }
   acc += dt;
@@ -223,6 +240,7 @@ function onRespawn(d) {
 export function init(g) {
   game = g;
   fresh();
+  zones.reset();
   offs.forEach((f) => f());
   offs = [g.on("mission:passed", onMissionPassed), g.on("player:respawn", onRespawn), g.on("stocks:shift", onStockShift), g.on("vehicle:mod-failed", onModFailed)];
   for (const c of CHARACTERS) changed(c, 0, "init");

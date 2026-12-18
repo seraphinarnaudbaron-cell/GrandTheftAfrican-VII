@@ -14,6 +14,24 @@ export const DETAIL_SIZE = 64;
 export const GROUND_KINDS = ["grass", "gravel", "sand"]; // canaux R, G, B
 const CONTRAST = { grass: 0.24, gravel: 0.32, sand: 0.17 }; // écart-type du multiplicateur autour de 1 (1 + z × contraste)
 
+/** Herbe sèche (#296, constat d'Urus : 28 à 30 % de la campagne partait en gravier). Valeurs choisies sur mesure, couleur de sommet LINÉAIRE
+ *  du terrain actuel (`src/style/ground-colors.js`) : rouge − vert vaut p95 0,080 en campagne, 0,061 sur les collines, mais p5 0,075 et p50 0,106
+ *  sur la plage (sable mouillé) et ≥ 0,166 dans le désert ; 0,04 → 0,08 garde la plage et le désert en sable (testé). Le bleu relatif (vert − bleu) / vert vaut ≥ 0,53 pour l'herbe
+ *  (campagne p5 0,528), 0,14 pour le roc de la montagne et 0,24 pour la zone militaire : une première version au bleu absolu classait ces deux zones en herbe (mesuré, corrigé). */
+export const GROUND_DRY = { full: 0.04, none: 0.08, blueFrom: 0.38, blueTo: 0.5 };
+const f = (v) => (Number.isInteger(v) ? `${v}.0` : String(v)); // nombre en texte GLSL (un flottant doit avoir un point)
+const smooth = (a, b, v) => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
+
+/** Miroir JS du classement du shader (mêmes constantes, mêmes fonctions) : poids { grass, gravel, sand } d'une couleur de sommet LINÉAIRE [r, g, b].
+ *  À importer (test, outils de mesure) plutôt que recopier : une copie se périme dès que le shader change. */
+export function classifyGround([r, g, b]) {
+  const green = smooth(0, 0.05, g - Math.max(r, b));
+  const dry = smooth(GROUND_DRY.blueFrom, GROUND_DRY.blueTo, (g - b) / Math.max(g, 0.001)) * (1 - smooth(GROUND_DRY.full, GROUND_DRY.none, r - g));
+  const grass = Math.max(green, dry);
+  const sand = smooth(0.2, 0.4, (r - b) / Math.max(r, 0.001)) * smooth(0.42, 0.6, r) * (1 - grass);
+  return { grass, gravel: Math.max(0, 1 - grass - sand), sand };
+}
+
 /** Bruit de valeurs PÉRIODIQUE sur un tore de `n` cases (raccord parfait d'un bord à l'autre). */
 function torusNoise(size, n, rnd) {
   const lat = new Float32Array(n * n);
@@ -90,7 +108,11 @@ const FRAG_BODY = `
     float gdFade = (1.0 - smoothstep(uGroundDetailP.z, uGroundDetailP.w, gdDist)) * uGroundDetailP.y;
     if (gdFade > 0.002) {
       vec3 gc = diffuseColor.rgb;
-      float gGrass = smoothstep(0.0, 0.05, gc.g - max(gc.r, gc.b));                       // vert dominant
+      // Herbe : vert dominant, OU herbe sèche / paille (le rouge dépasse le vert d'au plus ${f(GROUND_DRY.full)}, pleinement herbe ; plus de ${f(GROUND_DRY.none)}, plus du tout),
+      // à condition que le bleu reste nettement plus bas que le vert, en proportion ((vert − bleu) / vert de 0,38 à 0,5 : le roc et la terre grise restent du gravier ; le sable mouillé de la plage, rouge − vert ≥ 0,075 sur le jeu, reste du sable). Miroir JS : classifyGround.
+      float gGreen = smoothstep(0.0, 0.05, gc.g - max(gc.r, gc.b));
+      float gDry = smoothstep(${f(GROUND_DRY.blueFrom)}, ${f(GROUND_DRY.blueTo)}, (gc.g - gc.b) / max(gc.g, 0.001)) * (1.0 - smoothstep(${f(GROUND_DRY.full)}, ${f(GROUND_DRY.none)}, gc.r - gc.g));
+      float gGrass = max(gGreen, gDry);
       // Sable : teinte CHAude (rouge bien au-dessus du bleu) et assez de rouge ; classé sur la teinte, pas sur la luminosité (mesuré sur la
       // couleur de sommet du désert du jeu : 0,688 ; 0,454 ; 0,187, luminance 0,49 : un seuil de luminosité le classait en gravier).
       float gSand = smoothstep(0.2, 0.4, (gc.r - gc.b) / max(gc.r, 0.001)) * smoothstep(0.42, 0.6, gc.r) * (1.0 - gGrass);
@@ -126,7 +148,7 @@ export function applyGroundDetail(material, opts = {}) {
       .replace("void main() {", `${FRAG_HEAD}\nvoid main() {`)
       .replace("#include <color_fragment>", `#include <color_fragment>\n${FRAG_BODY}`);
   };
-  material.customProgramCacheKey = () => "ground-detail-v1";
+  material.customProgramCacheKey = () => "ground-detail-v2";
   material.needsUpdate = true;
   return { uniforms };
 }

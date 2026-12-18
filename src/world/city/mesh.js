@@ -5,6 +5,7 @@
 // Convention locale des props : l'avant (+z) pointe vers la route.
 
 import * as THREE from "../../render/three.js";
+import { wallPatternTextures } from "../../art/buildings/index.js";
 import { FLOOR_HEIGHT, nightFactor, sprinklerSpots } from "./layout.js";
 
 const CELLS = 8;                 // fenêtres par côté de la texture
@@ -336,7 +337,8 @@ function accToGeometry(acc) {
 
 // ---- Texture de fenêtres (canvas) ------------------------------------------
 
-const FACADE_STYLE_LIST = ["punched", "curtain", "ribbon", "narrow"];
+const FACADE_STYLE_LIST = ["punched", "curtain", "ribbon", "narrow", "brick", "fins", "loft", "mosaic", "louvre"];
+const D5_PATTERNS = ["brick", "fins", "loft", "mosaic", "louvre"]; // motifs de D5 (`wallPatternTextures`), créés seulement s'ils sont utilisés (`opts.patterns`)
 
 /**
  * Textures de façade, une paire (jour, éclairage de nuit) par motif. Même grille que toujours : 8 × 8 cases, une rangée par
@@ -344,7 +346,7 @@ const FACADE_STYLE_LIST = ["punched", "curtain", "ribbon", "narrow"];
  *  - punched : grandes fenêtres percées ;  curtain : mur-rideau (vitrage presque continu, meneaux fins) ;
  *  - ribbon : bandeaux de vitrage continus d'un étage ;  narrow : petites fenêtres hautes (bâti ancien).
  */
-function facadeTextures(seed = 7) {
+function facadeTextures(seed = 7, used = new Set()) {
   if (typeof document === "undefined") return null;
   const size = CELLS * 32;
   let s = seed;
@@ -358,6 +360,7 @@ function facadeTextures(seed = 7) {
   };
   const out = {};
   for (const style of FACADE_STYLE_LIST) {
+    if (D5_PATTERNS.includes(style)) { if (used.has(style)) out[style] = wallPatternTextures(style); continue; } // pixels purs de D5, même grille 8 × 8 cases de 32 px
     const make = () => { const c = document.createElement("canvas"); c.width = c.height = size; return c; };
     const day = make(), night = make(), d = day.getContext("2d"), n = night.getContext("2d");
     d.fillStyle = "#ffffff"; d.fillRect(0, 0, size, size);
@@ -469,7 +472,7 @@ export function createCityMeshes(buildings, props, parks = [], grounds = []) {
   parkGround(ground, parks);
   groundPads(ground, grounds);
 
-  const facadeTex = facadeTextures();
+  const facadeTex = facadeTextures(7, new Set(buildings.map((b) => b.facade)));
   const wallMats = {}, wallMeshes = [];
   for (const style of FACADE_STYLE_LIST) {
     if (!wallsBy[style].pos.length && style !== "punched") continue; // pas de maillage vide (sauf `city-walls`, toujours là)

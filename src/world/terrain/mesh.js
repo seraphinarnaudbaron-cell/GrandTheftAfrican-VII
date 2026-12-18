@@ -5,64 +5,45 @@
 import * as THREE from "../../render/three.js";
 import { ROAD_TYPES } from "./map.js";
 import { GROUND } from "../../style/palettes.js";
-import { clamp, lerp, smoothstep } from "./noise.js";
+import { groundColorLinear } from "../../style/index.js";
+import { applyGroundDetail } from "../../art/buildings/ground-detail.js";
+import { clamp, smoothstep } from "./noise.js";
 
 const C = (hex) => new THREE.Color(hex);
 
 // Palette sol / route / eau de la direction artistique (D5, Urus) : `GROUND` dans src/style/palettes.js.
 // Règle du guide : pas de noir ni de blanc purs, lisible en niveaux de gris (l'asphalte était à ~11/255).
 const COL = {
-  militaryGround: C(0x7a7d6e), militaryWall: C(0x6b6f63), desert: C(0xdcb87c), desertDark: C(0xb98f55), lakebed: C(0x3f5a48), sand: C(GROUND.sand), seabedShallow: C(0xcfc294), seabedDeep: C(0x1d4a66),
-  downtown: C(0x85857f), residential: C(0x7b8a66),
-  grass: C(GROUND.grass), dry: C(0xa39a5e), rock: C(0x7a736b), highRock: C(0x9a948c),
+  militaryWall: C(0x6b6f63),
+  grass: C(GROUND.grass),
   sidewalk: C(GROUND.sidewalk), curb: C(GROUND.curb), concrete: C(0x8d8c86), asphalt: C(GROUND.asphalt), dashWhite: C(GROUND.roadMarking), dashYellow: C(GROUND.roadMarkingYellow),
 };
-const tmp = new THREE.Color();
-const urbanTmp = new THREE.Color();
+// Couleur du sol : bibliothèque de style (D5, Urus : `groundColorLinear`, src/style/ground-colors.js, Issues #236 et #296). Elle rend des
+// valeurs LINÉAIRES (comme `THREE.Color`) et ne connaît pas le terrain : on lui passe ses entrées (zone, pente, poids urbains, côte). Objets
+// de travail réutilisés : aucune allocation par sommet.
+const gIn = { x: 0, z: 0, h: 0, slope: 0, zone: "", desertW: 0, lakeDepth: 0, urbanW: 0, residential: 0, coast: 0, beachWidth: 0 };
+const gOut = [0, 0, 0];
+
+const tmp = new THREE.Color(); // couleur de travail réutilisée par la fabrique de chunks
 
 /** Couleur du sol en (x, z) : écrit dans `out`. */
 export function groundColor(t, x, z, h, normal, out) { // exportée pour test/ground-profile.mjs et les tests
-  const zone = t.bare.getZoneAt(x, z);
-  const slope = 1 - normal.y;
-  const d = t._field.detail(x, z); // [-1,1]
-  if (zone === "military") {
-    out.copy(COL.militaryGround);
-  } else if (zone === "river") {
-    out.copy(COL.sand).lerp(COL.lakebed, 0.6);
-  } else if (zone === "desert") {
-    // sable : crêtes claires, creux ocre ; mélange avec l'herbe au bord du désert
-    const w = clamp(t._field.desertWeight(x, z) * 1.6, 0, 1);
-    out.copy(COL.desertDark).lerp(COL.desert, clamp(0.5 + d * 0.5 + (0.5 - slope) * 0.6, 0, 1));
-    out.lerp(COL.dry, 1 - w);
-  } else if (zone === "lake") {
-    out.copy(COL.sand).lerp(COL.lakebed, clamp((t.lake.level - h) / 4, 0, 1));
-  } else if (h < -0.05) {
-    out.copy(COL.seabedShallow).lerp(COL.seabedDeep, clamp(-h / 18, 0, 1));
-  } else if (zone === "beach" || zone === "sea") {
-    out.copy(COL.sand);
-  } else {
-    // campagne / collines / montagne : herbe -> herbe sèche -> roche selon l'altitude et la pente
-    const dryness = clamp(0.35 + h / 60 + d * 0.25, 0, 1);
-    out.copy(COL.grass).lerp(COL.dry, dryness);
-    const rockiness = clamp(smoothstep(0.12, 0.4, slope) + smoothstep(90, 170, h), 0, 1);
-    out.lerp(COL.rock, rockiness);
-    out.lerp(COL.highRock, smoothstep(170, 230, h) * 0.6);
-    // Sol « construit » (ville, village) fondu dans la campagne, sans coupure de teinte (Issue #204 : bandes grises). Le sol
-    // urbain ne doit pas déborder des derniers blocs : plein jusqu'à 330 m du centre (le dernier bloc finit à ~392 m, ses
-    // bâtiments plus tôt), nul à 480 m (périphérique). Le gris du centre se fond dans le vert résidentiel entre 220 et 280 m.
-    const c = t.map.city, box = Math.max(Math.abs(x - c.x), Math.abs(z - c.z));
-    const cityW = 1 - smoothstep(330, 480, box);
-    const townW = 1 - smoothstep(90, 140, t._field.townBox(x, z)); // village : plateau de ±130 m, blocs jusqu'à ±82 m
-    const urbanW = Math.max(cityW, townW);
-    if (urbanW > 0) {
-      if (townW > cityW) urbanTmp.copy(COL.residential);
-      else urbanTmp.copy(COL.downtown).lerp(COL.residential, smoothstep(220, 280, box));
-      out.lerp(urbanTmp, urbanW);
-    }
-  }
-  const v = 1 + d * 0.06; // légère variation de détail
-  out.r *= v; out.g *= v; out.b *= v;
-  return out;
+  const f = t._field;
+  // Sol « construit » (ville, village) fondu dans la campagne, sans coupure de teinte (Issue #204 : bandes grises). Le sol urbain ne doit pas
+  // déborder des derniers blocs : plein jusqu'à 330 m du centre (le dernier bloc finit à ~392 m, ses bâtiments plus tôt), nul à 480 m
+  // (périphérique). Le gris du centre se fond dans le vert résidentiel entre 220 et 280 m. Village : plateau de ±130 m, blocs jusqu'à ±82 m.
+  const c = t.map.city, box = Math.max(Math.abs(x - c.x), Math.abs(z - c.z));
+  const cityW = 1 - smoothstep(330, 480, box);
+  const townW = 1 - smoothstep(90, 140, f.townBox(x, z));
+  gIn.x = x; gIn.z = z; gIn.h = h; gIn.slope = 1 - normal.y; gIn.zone = t.bare.getZoneAt(x, z);
+  gIn.desertW = clamp(f.desertWeight(x, z) * 1.6, 0, 1);
+  gIn.lakeDepth = t.lake.level - h;
+  gIn.urbanW = Math.max(cityW, townW);
+  gIn.residential = townW > cityW ? 1 : smoothstep(220, 280, box);
+  gIn.coast = f.coastDistance(x, z);
+  gIn.beachWidth = t.map.coast.beachWidth;
+  groundColorLinear(gIn, gOut);
+  return out.setRGB(gOut[0], gOut[1], gOut[2]);
 }
 
 /** Fabrique de chunks de sol : build(cx, cz) -> THREE.Mesh. Partage matériau et index entre chunks. */
@@ -79,6 +60,7 @@ function createChunkFactory(t) {
     }
   }
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
+  applyGroundDetail(material, { strength: 0.35, tilesPerMeter: 0.5, fadeStart: 12, fadeEnd: 70 }); // grain proche (Walter, D5), atténué : à pleine force le sable pâle ressemblait à de la boue craquelée
 
   function build(cx, cz) {
     const x0 = -map.half + cx * cs, z0 = -map.half + cz * cs;

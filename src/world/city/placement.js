@@ -9,7 +9,7 @@
 //   corner   : coin de rue (≤ 5 m du coin du bloc) : panneaux de stop, feux de Boris, passages piétons d'Elsa → interdit par défaut ;
 //   road     : chaussée ;  camp : intérieur du camp militaire ;  outside : hors de la grille.
 
-import { quarterOf } from "./layout.js";
+import { quarterOf, buildingTouches } from "./layout.js";
 
 export const SIDEWALK_WIDTH = 3;        // m : bande entre le bord du bloc et la chaussée (même valeur que Elsa)
 export const CORNER_CLEARANCE = 5;      // m : rayon réservé autour de chaque coin de bloc
@@ -54,7 +54,7 @@ function gridOf(items) {
  * Construit le modèle à partir des données de la ville.
  * @param {{ blocks: object[], buildings: object[], parks?: object[], props?: object[], trees?: object[] }} city
  */
-export function createPlacementModel({ blocks, buildings, parks = [], props = [], trees = [] }) {
+export function createPlacementModel({ blocks, buildings, parks = [], props = [], trees = [], pois = [] }) {
   // Obstacles « durs » : emprise des étages, garages (pleins) et haies ; chacun garde sa nature et son identifiant.
   const solids = [];
   for (const b of buildings) {
@@ -62,6 +62,10 @@ export function createPlacementModel({ blocks, buildings, parks = [], props = []
     for (const d of b.details ?? []) if (d.solid || d.type === "hedge") solids.push({ kind: d.type === "hedge" ? "hedge" : "building", id: `building:${b.id}:${d.type}`, minX: d.minX, maxX: d.maxX, minZ: d.minZ, maxZ: d.maxZ });
   }
   const solidGrid = gridOf(solids);
+  // Lieux désignés (hôpital, police, boutiques) et camp : jamais remplaçables par un bâtiment importé.
+  const keepIds = new Set(pois.map((p) => p.buildingId));
+  const replaceable = (b) => !keepIds.has(b.id) && b.quarter !== "military";
+  const solidIdsOf = (b) => [`building:${b.id}`, ...(b.details ?? []).filter((d) => d.solid || d.type === "hedge").map((d) => `building:${b.id}:${d.type}`)];
   const small = [
     ...props.map((p) => { const r = PROP_RADIUS[p.type] ?? 0.4; return { kind: "prop", id: p.id ?? `${p.type}@${p.x.toFixed(1)},${p.z.toFixed(1)}`, minX: p.x - r, maxX: p.x + r, minZ: p.z - r, maxZ: p.z + r }; }),
     ...trees.map((t) => ({ kind: "tree", id: t.id ?? `tree@${t.x.toFixed(1)},${t.z.toFixed(1)}`, minX: t.x - TREE_RADIUS, maxX: t.x + TREE_RADIUS, minZ: t.z - TREE_RADIUS, maxZ: t.z + TREE_RADIUS })),
@@ -134,10 +138,10 @@ export function createPlacementModel({ blocks, buildings, parks = [], props = []
    * `footprints` : { [assetId]: rayon en m } (par exemple depuis `taille_m` du catalogue) ; à défaut `entry.r` puis 0,5 m.
    * `triangles` : { [assetId]: nombre de triangles } (catalogue) : `stats.triangles` cumule `triangles × exemplaires`, `stats.unknownTriangles`
    * compte les entrées dont l'asset est absent de la table (coût non connu, donc non compté).
-   * @returns {{ ok: boolean, violations: object[], warnings: object[], stats: { total: number, byAsset: object } }}
+   * @returns {{ ok: boolean, violations: object[], warnings: object[], stats: { total: number, byAsset: object, replacedBuildings: number }, replaces: Array<{ index: number, asset: string, buildings: number[] }> }}
    */
   function validateLayout(entries, { footprints = {}, triangles = {}, allow = DEFAULT_ALLOW } = {}) {
-    const violations = [], warnings = [], byAsset = {}, placed = [];
+    const violations = [], warnings = [], byAsset = {}, placed = [], replaces = [], replacedIds = new Set();
     entries.forEach((e, index) => {
       const bad = (reason, extra = {}) => violations.push({ index, asset: e?.asset, reason, ...extra });
       if (!e || typeof e.asset !== "string" || !e.asset) return bad("asset-manquant");
@@ -146,7 +150,16 @@ export function createPlacementModel({ blocks, buildings, parks = [], props = []
       if (e.echelle !== undefined && !(Number.isFinite(e.echelle) && e.echelle > 0)) return bad("echelle-invalide");
       const r = (footprints[e.asset] ?? e.r ?? 0.5) * (e.echelle ?? 1);
       byAsset[e.asset] = (byAsset[e.asset] ?? 0) + 1;
-      const res = canPlace(e.x, e.z, { r, allow });
+      // `remplace: true` : le bâtiment importé prend la place des bâtiments GÉNÉRÉS qu'il touche (hors lieux désignés et camp) ;
+      // ceux-ci sont retirés au chargement (`api.replaceBuildings`). Les autres obstacles (route, coin, props, voisins non touchés) restent des refus.
+      let ignore = [];
+      if (e.remplace) {
+        const touched = buildings.filter((b) => replaceable(b) && buildingTouches(b, e.x, e.z, r + 0.3));
+        ignore = touched.flatMap(solidIdsOf);
+        if (touched.length) replaces.push({ index, asset: e.asset, buildings: touched.map((b) => b.id) });
+        for (const b of touched) replacedIds.add(b.id);
+      }
+      const res = canPlace(e.x, e.z, { r, allow, ignore });
       if (!res.ok) bad(res.reason, { zone: res.zone, ...(res.with ? { with: res.with } : {}), x: e.x, z: e.z });
       for (const o of placed) {
         if (Math.hypot(o.x - e.x, o.z - e.z) < (o.r + r) * 0.9) { bad("chevauchement", { with: `entrée ${o.index}`, x: e.x, z: e.z }); break; }
@@ -159,7 +172,17 @@ export function createPlacementModel({ blocks, buildings, parks = [], props = []
     if (entries.length > BUDGET.maxInstances) warnings.push({ reason: "budget-instances", detail: `${entries.length} > ${BUDGET.maxInstances}` });
     if (types > BUDGET.maxAssetTypes) warnings.push({ reason: "budget-types", detail: `${types} > ${BUDGET.maxAssetTypes}` });
     if (tris > BUDGET.maxTriangles) warnings.push({ reason: "budget-triangles", detail: `${tris} > ${BUDGET.maxTriangles}` });
-    return { ok: violations.length === 0, violations, warnings, stats: { total: entries.length, byAsset, triangles: tris, unknownTriangles } };
+    return { ok: violations.length === 0, violations, warnings, stats: { total: entries.length, byAsset, triangles: tris, unknownTriangles, replacedBuildings: replacedIds.size }, replaces };
+  }
+
+  /** Zones de remplacement `{ x, z, r, index }` des entrées marquées `remplace: true` (rayon = emprise du catalogue × échelle, sinon `r`, sinon 0,5 m). */
+  function replacementAreas(entries, { footprints = {} } = {}) {
+    const out = [];
+    entries.forEach((e, index) => {
+      if (!e?.remplace || ![e.x, e.z].every(Number.isFinite)) return;
+      out.push({ x: e.x, z: e.z, r: (footprints[e.asset] ?? e.r ?? 0.5) * (Number.isFinite(e.echelle) && e.echelle > 0 ? e.echelle : 1), index });
+    });
+    return out;
   }
 
   /**
@@ -201,5 +224,5 @@ export function createPlacementModel({ blocks, buildings, parks = [], props = []
     return out;
   }
 
-  return { zoneOf, canPlace, sidewalkSlots, frontAt, packSlots, validateLayout };
+  return { zoneOf, canPlace, sidewalkSlots, frontAt, packSlots, validateLayout, replacementAreas };
 }

@@ -46,8 +46,15 @@ export function createVehicleManager(game, { types = VEHICLES, rng = Math.random
   function setInput(id, input) {
     const v = vehicles.get(id);
     if (!v) return;
-    v.input = { ...ZERO(), ...input };
-    if (!idle(v.input)) wake(v);
+    // Recopie champ par champ dans l'objet du véhicule : aucune allocation (appelé à chaque pas pour tout le trafic).
+    // Un champ absent vaut « relâché » ; l'objet reçu n'est pas gardé, l'appelant peut le réutiliser.
+    const i = v.input;
+    i.throttle = input?.throttle || 0;
+    i.brake = input?.brake || 0;
+    i.steer = input?.steer || 0;
+    i.handbrake = !!input?.handbrake;
+    i.horn = !!input?.horn;
+    if (!idle(i)) wake(v);
   }
 
   const ZERO = () => ({ throttle: 0, brake: 0, steer: 0, handbrake: false, horn: false });

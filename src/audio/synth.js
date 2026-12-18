@@ -194,6 +194,8 @@ export const SOUNDS = {
   // Voix de piéton (Hugo) : source en dents de scie à vibrato filtrée par deux formants (voyelle « a »), `pitch` = voix.
   pedShout(ctx, out, n, t, { pitch = 1 } = {}) { return voice(ctx, out, n, t, { f0: 200 * pitch, rise: 1.3, dur: 0.5, f1: 850, f2: 1300, peak: 0.5 }); },
   pedGrunt(ctx, out, n, t, { pitch = 1 } = {}) { return voice(ctx, out, n, t, { f0: 130 * pitch, rise: 0.85, dur: 0.22, f1: 500, f2: 950, peak: 0.5 }); },
+  // Voix de policier à pied (Jules) : même source que les piétons, plus grave et voyelle « o » (« Police ! »), `pitch` = voix.
+  copShout(ctx, out, n, t, { pitch = 1 } = {}) { return voice(ctx, out, n, t, { f0: 120 * pitch, rise: 1.15, dur: 0.6, f1: 560, f2: 1000, peak: 0.5 }); },
   // Capacité spéciale (Cleo) : montée (activation) ou descente (fin) de l'effet, avec un souffle.
   specialOn(ctx, out, n, t) {
     tone(ctx, out, t, { type: "sawtooth", f0: 120, f1: 700, dur: 0.5, peak: 0.25, attack: 0.05 });
