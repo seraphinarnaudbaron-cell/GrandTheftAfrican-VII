@@ -1,0 +1,4 @@
+Données du Vercors (relief, routes, bâtiments, végétation, hydrographie) :
+  Source : IGN, RGE ALTI(R) 5 m (département 38, édition 2020-11-13) et BD TOPO(R) (département 38, édition 2025-12-15).
+  Licence Ouverte / Open Licence 2.0 (Etalab) : https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+Fichiers de ce dossier : produits hors ligne par src/world/terrain/tools/vercors_fenetre.py et vercors_couches.py à partir de assets/terrain/vercors/.

@@ -7,7 +7,7 @@ export const SPORT_COUPE = {
     top: [[0, 0.52], [0.07, 0.60], [0.22, 0.62], [0.45, 0.60], [0.7, 0.55], [0.9, 0.46], [1, 0.36]],
     width: [[0, 0.90], [0.1, 1.0], [0.25, 1.0], [0.75, 1.0], [0.92, 0.97], [1, 0.88]],
   },
-  cabin: {
+  cabin: { pillarW: 0.03, pillarOffset: 0.014,   // réglages d'origine : sur ce toit bombé, 0,05 / 0,02 faisaient flotter les montants à 67 mm du verre (limite 60)
     t0: 0.24, t1: 0.66, base: 0.56, hwBase: 0.44, hwTop: 0.33, taper: 0.14,
     roof: [[0.24, 0.62], [0.36, 0.93], [0.46, 1.0], [0.56, 0.92], [0.66, 0.60]],
     cap: { t0: 0.32, t1: 0.56 },

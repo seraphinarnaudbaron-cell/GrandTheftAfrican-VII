@@ -1,9 +1,7 @@
 # Crédits des modèles 3D importés
 
-Projet **non commercial**. Ces modèles viennent de Sketchfab, sous licence **CC-BY-NC-SA 4.0**
-(https://creativecommons.org/licenses/by-nc-sa/4.0/) : crédit obligatoire, aucun usage commercial,
-et les versions modifiées (ici : géométrie allégée, textures réduites en WebP 1024 px par `src/import/tools/prepare.mjs`)
-restent sous la même licence. Si le projet devenait commercial, **il faudrait retirer ces fichiers**.
+Projet **non commercial**. Ces modèles viennent surtout de Sketchfab ; **la licence de chacun est dans la colonne « Licence » du tableau de la section « Liste complète »** et dans son `license.txt` d'origine (le tableau ci-dessous ne donne que l'auteur et la source).
+Plusieurs licences coexistent : **CC-BY-NC-SA 4.0** pour les Bentley (3) et l'Opel GT (crédit obligatoire, aucun usage commercial, les versions modifiées — ici : géométrie allégée, textures réduites en WebP 1024 px par `src/import/tools/prepare.mjs` — restent sous la même licence) ; **CC-BY 4.0** pour la Lotus Élise, la Mustang 288, le pack Traffic AI, la Pirozhok, le SISU et le pack vinish.dev (crédit obligatoire, usage commercial permis) ; **Sketchfab Standard** pour la Jetta GLI 2025 ; **MIT** pour la Ferrari 458 (exemple de three.js). Si le projet devenait commercial, **il faudrait retirer les fichiers sous CC-BY-NC-SA** et relire les autres conditions.
 
 | Modèle | Auteur | Source |
 |---|---|---|
@@ -160,9 +158,13 @@ Déposés bruts (`scene.gltf` + `.bin` + `textures/` + `license.txt`), sur deman
 | Mustang 288 | matisosanimation | CC-BY-4.0 | `mustang-288` | https://sketchfab.com/3d-models/mustang-288-fb46371e19d84bba9c480718b0ec2af8 |
 | Opel GT Retopo | systmh | CC-BY-NC-SA-4.0 | `opel-gt` | https://sketchfab.com/3d-models/opel-gt-retopo-badcab3c8a3d42359c8416db8a7427fe |
 | Traffic Ai Vehicles Lowpoly | 00amza | CC-BY-4.0 | `traffic-ai-lowpoly` | https://sketchfab.com/3d-models/traffic-ai-vehicles-lowpoly-98cc8ffa8b764482aab05df93fa91edc |
+| Pirozhok Scan Retopo (Free Scan) | Renafox | CC-BY-4.0 | `pirozhok-scan-retopo` | https://sketchfab.com/3d-models/pirozhok-scan-retopo-free-scan-07bc48134b364d4f8a43d288b3a0282d |
+| SISU GTP 4x4 Armored Vehicle | tamminen | CC-BY-4.0 | `sisu-gtp-4x4` | https://sketchfab.com/3d-models/sisu-gtp-4x4-armored-vehicle-ed875358ba4d458d9761ada7821497b7 |
+| Volkswagen Jetta GLI (2025) | geyges | Sketchfab Standard | `volkswagen-jetta-gli-2025` | https://sketchfab.com/3d-models/volkswagen-jetta-gli-2025-4adbe6ffcf5246ddac95921cb39bd2bf |
+| Ferrari 458 (exemple three.js `webgl_materials_car`, non activée : GLB compressé Draco) | vecarz | MIT (licence du dépôt three.js, d'après son `license.txt`) | `ferrari-458` | https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/ferrari.glb |
 
 Les licences ne bloquent rien (projet non commercial, décision du propriétaire du 2026-12-08) ; on garde le `license.txt` d'origine de chaque modèle. Les décors bruts déposés sur la branche `zinédine` (usine, villes, forêt) ne sont pas dans `main` (décision 0014).
-Sans `license.txt` dans `main` : `pirozhok-scan-retopo`, `sisu-gtp-4x4`, `volkswagen-jetta-gli-2025` (la source figure dans les messages de commit de Zinedine, branche `zinédine` ; à compléter par Zinedine ou Bertrand).
+Les `license.txt` d'origine de `pirozhok-scan-retopo`, `sisu-gtp-4x4` et `volkswagen-jetta-gli-2025` sont dans `main` (rangés dans leurs dossiers) ; les copies de Bertrand sont aussi dans `assets/vehicules/licences/`.
 
 ## Véhicules variés (pack « vinish-vehicules ») — licence CC BY 4.0
 

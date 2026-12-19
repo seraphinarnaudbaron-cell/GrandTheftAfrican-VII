@@ -1,0 +1,18 @@
+{
+ "nom": "villard-5m",
+ "source": "IGN RGE ALTI 5 m (département 38, édition 2020-11-13), Licence Ouverte 2.0 : Source : IGN",
+ "crs": "EPSG:2154",
+ "centreLambert93": [
+  900822.5,
+  6444558.5
+ ],
+ "pas": 5.0,
+ "colonnes": 481,
+ "lignes": 481,
+ "tailleM": 2400,
+ "unite": "décimètre, int16 petit-boutiste, lignes du nord au sud",
+ "altMin": 943.2,
+ "altMax": 1286.0,
+ "offsetY": 941.2,
+ "repere": "x = Est depuis le centre, z = Sud depuis le centre, y = altitude - offsetY"
+}

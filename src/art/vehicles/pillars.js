@@ -7,16 +7,16 @@
 import * as THREE from '../../render/three.js';
 
 export const CABIN_STEPS = 10, CABIN_RING = 12;   // doivent être ceux du `loft` de l'habitacle dans car.js
-export const PILLAR_OFFSET = 0.014;               // m devant le vitrage, selon la normale (8 mm laissait des points à -4..-10 mm dans la vitre sur les facettes inclinées)
+export const PILLAR_OFFSET = 0.02;                // m devant le vitrage, selon la normale (8 mm laissait des points à -4..-10 mm dans la vitre sur les facettes inclinées)
 export const PILLAR_ROWS = 5;                     // sommets par ruban (4 segments, 8 triangles)
 const SIDE = { 1: [10, 11, 0, 1, 2], '-1': [8, 7, 6, 5, 4] };   // indices d'anneau du bas du flanc vers le haut (anneau de 12 : 30 degrés chacun)
 
 /**
- * @param C      `shape.cabin` (pillars? positions u dans [0, 1] le long de l'habitacle, pillarW? demi-largeur en m)
+ * @param C      `shape.cabin` (pillars? positions u dans [0, 1] le long de l'habitacle, pillarW? demi-largeur en m, pillarOffset? décollement en m)
  * @param glass  THREE.BufferGeometry du vitrage (celui qui sera ajouté au véhicule), construit avec CABIN_STEPS et CABIN_RING
  */
-export function buildPillars(C, roofDark, glass, offset = PILLAR_OFFSET) {
-  const pillars = C.pillars || [0.14, 0.5, 0.86], pw = C.pillarW ?? 0.03, col = roofDark ? [0.16, 0.16, 0.18] : [1, 1, 1];
+export function buildPillars(C, roofDark, glass, offset = C.pillarOffset ?? PILLAR_OFFSET) {
+  const pillars = C.pillars || [0.14, 0.5, 0.86], pw = C.pillarW ?? 0.05, col = roofDark ? [0.16, 0.16, 0.18] : [1, 1, 1];
   const P = glass.attributes.position, N = glass.attributes.normal, z0 = P.getZ(0), z1 = P.getZ(CABIN_STEPS * CABIN_RING), span = z1 - z0;
   const pos = [], nor = [], colr = [];
   // point et normale du sommet d'anneau k à l'abscisse z, interpolés entre les deux sections voisines

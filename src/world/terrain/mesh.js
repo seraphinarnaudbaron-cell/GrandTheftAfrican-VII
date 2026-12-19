@@ -9,6 +9,7 @@ import { groundColorLinear } from "../../style/index.js";
 import { applyGroundDetail } from "../../art/buildings/ground-detail.js";
 import { clamp, smoothstep } from "./noise.js";
 import { createWaterLook } from "./water.js";
+import { buildRealRoads, buildRealBuildings } from "./vercors-mesh.js";
 
 const C = (hex) => new THREE.Color(hex);
 
@@ -29,6 +30,7 @@ const tmp = new THREE.Color(); // couleur de travail réutilisée par la fabriqu
 
 /** Couleur du sol en (x, z) : écrit dans `out`. */
 export function groundColor(t, x, z, h, normal, out) { // exportée pour test/ground-profile.mjs et les tests
+  if (t.groundColorAt) return t.groundColorAt(x, z, h, normal, out); // terrain réel (vercors.js) : sa propre règle de couleur
   const f = t._field;
   // Sol « construit » (ville, village) fondu dans la campagne, sans coupure de teinte (Issue #204 : bandes grises). Le sol urbain ne doit pas
   // déborder des derniers blocs : plein jusqu'à 330 m du centre (le dernier bloc finit à ~392 m, ses bâtiments plus tôt), nul à 480 m
@@ -310,9 +312,12 @@ export function createTerrainBuilder(t, opts = {}) {
   const baseGroup = new THREE.Group(); // enceinte de la base militaire (ajoutée avec le premier lot de routes)
   baseGroup.name = "terrain-base";
   const baseMat = new THREE.MeshStandardMaterial({ color: COL.militaryWall, roughness: 0.95, metalness: 0 });
-  const b = { group, ground, roads, bridges, base: baseGroup, water: null, done: false, progress: 0 };
-  group.add(roads, bridges, baseGroup);
-  if (opts.water !== false) {
+  const vBati = new THREE.Group(); // bâtiments réels du Vercors (terrain de vercors.js) : volumes simples en attendant les modules de bâtiments
+  vBati.name = "terrain-vercors-bati-group";
+  const vBatiMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
+  const b = { group, ground, roads, bridges, base: baseGroup, buildings: vBati, water: null, done: false, progress: 0 };
+  group.add(roads, bridges, baseGroup, vBati);
+  if (opts.water !== false && !t.noWater) {
     b.water = buildWater(t); group.add(b.water);
     // aspect de l'eau (profondeur, écume, ondulations) : la texture de profondeur se remplit par tâches (voir WATER_TASKS)
     b.waterLook = createWaterLook(t, [...new Set(b.water.children.map((m) => m.material))]);
@@ -355,11 +360,17 @@ export function createTerrainBuilder(t, opts = {}) {
     const t0 = now();
     while (queue.length) {
       const task = queue.shift();
-      if (task.kind === "roads") {
+      if (task.kind === "roads" && t.real) { // terrain réel : routes et bâtiments de la BD TOPO, par lots
+        const part = (list) => list?.slice(Math.floor((task.i * list.length) / ROAD_BATCHES), Math.floor(((task.i + 1) * list.length) / ROAD_BATCHES)) ?? [];
+        const R = part(t.real.routes), B = part(t.real.batiments);
+        if (R.length) roads.add(buildRealRoads(t, R, roadMat));
+        if (B.length) vBati.add(buildRealBuildings(t, B, vBatiMat));
+      }
+      else if (task.kind === "roads") {
         const E = t.roads.edges, N = t.roads.nodes, ei = Math.ceil(E.length / ROAD_BATCHES), ni = Math.ceil(N.length / ROAD_BATCHES);
         const B = t.roads.blocks.filter((k) => k.id % ROAD_BATCHES === task.i);
         roads.add(buildRoads(t, E.slice(task.i * ei, (task.i + 1) * ei), N.slice(task.i * ni, (task.i + 1) * ni), roadMat, B, task.i === 0 ? t.roads.roundabouts : []));
-        if (task.i === 0) { for (const m of buildBridgeMeshes(t, bridgeMat)) bridges.add(m); for (const m of buildBaseMeshes(t, baseMat)) baseGroup.add(m); }
+        if (task.i === 0) { for (const m of buildBridgeMeshes(t, bridgeMat)) bridges.add(m); if (t.base) for (const m of buildBaseMeshes(t, baseMat)) baseGroup.add(m); }
       }
       else if (task.kind === "water") b.waterLook.fill(t, task.row0, task.row1);
       else ground.add(factory.build(task.cx, task.cz));
@@ -378,6 +389,7 @@ export function createTerrainBuilder(t, opts = {}) {
     roadMat.dispose();
     bridgeMat.dispose();
     baseMat.dispose();
+    vBatiMat.dispose();
     new Set(b.water?.children.map((m) => m.material)).forEach((m) => m.dispose());
     b.waterLook?.dispose();
   };

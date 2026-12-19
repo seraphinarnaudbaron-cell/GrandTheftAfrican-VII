@@ -20,11 +20,12 @@
 // Ombres : render.addToScene(obj) impose castShadow = true ; on passe donc { castShadow: false, receiveShadow: false }.
 import * as THREE from "../../render/three.js";
 import { makeInstancedGrid } from "../../render/lod.js";
+import { buildArbresImportes, buildPropsUrbains } from "./importes.js";
 import { PROPS, PROP_KINDS } from "../../art/props/index.js";
 import { loadZone, validateLayout } from "../../assets/zones.js";
 
 /** Fichiers de zone lus, relatifs à ce module. */
-export const ZONE_FILES = ["campagne/layout.json", "campagne/layout-rochers.json", "ville/layout.json", "campagne/layout-densite.json", "campagne/layout-densite-rochers.json"];  // lot D (#296) ajouté à la fin : les tests indexent les trois premiers
+export const ZONE_FILES = ["campagne/layout.json", "campagne/layout-rochers.json", "ville/layout.json", "campagne/layout-densite.json", "campagne/layout-densite-rochers.json", "ville/arbres.json", "campagne/layout-mobilier.json"];  // lot D (#296) ajouté à la fin : les tests indexent les trois premiers
 
 /** Règle de rendu de référence, utilisée si un fichier n'a pas de bloc `rendu`. */
 export const RENDU_DEFAUT = {
@@ -34,7 +35,7 @@ export const RENDU_DEFAUT = {
 const OPTIONS_VALIDATION = ["minNormalY", "minSpacing", "roadMargin", "waterMargin"];
 const PERIODE_MASQUAGE = 0.1; // s entre deux mises à jour du masquage
 
-let game = null, group = null, groupBat = null, update_ = null, stats = emptyStats(), ready = Promise.resolve(), acc = 0;
+let game = null, group = null, groupBat = null, groupImp = null, groupUrb = null, layoutsProps = [], update_ = null, stats = emptyStats(), ready = Promise.resolve(), acc = 0;
 const camPos = new THREE.Vector3();
 
 function emptyStats() {
@@ -112,6 +113,11 @@ export function buildZoneInstances({ layouts, terrain, props = PROPS, makeGrid =
 /** Vrai si l'identifiant n'est pas un prop procédural (donc, s'il est valide, un bâtiment du catalogue d'assets). */
 export const estProp = (e) => PROP_KINDS.includes(e.asset);
 
+/** Identifiants du catalogue de décor importé (`assets.catalogue("decor")`) : les props urbains posables par le module. */
+export function idsDecor(assets) {
+  try { return new Set((assets?.catalogue?.("decor") ?? []).filter((e) => e && e.id).map((e) => e.id)); } catch (e) { return new Set(); }
+}
+
 /** Catalogue de validation : les props procéduraux plus les bâtiments du catalogue importé (`assets.catalogue("batiment")`). */
 export function catalogueAvecBatiments(assets) {
   const cat = Object.fromEntries(PROP_KINDS.map((k) => [k, {}]));
@@ -146,7 +152,7 @@ export function buildBatiments({ layouts, terrain, assets } = {}) {
 
 export function init(g) {
   game = g; acc = 0; stats = emptyStats();
-  g.zones = { whenReady: () => ready, getStats: () => stats, getGroup: () => group, getBatimentsGroup: () => groupBat, ZONE_FILES };  // API publique : game.zones
+  g.zones = { whenReady: () => ready, getStats: () => stats, getGroup: () => group, getBatimentsGroup: () => groupBat, getArbresImportesGroup: () => groupImp?.group ?? null, getPropsUrbainsGroup: () => groupUrb?.group ?? null, ZONE_FILES };  // API publique : game.zones
   const fichiers = (layouts) => layouts.map((l) => ({ path: l.path, lu: l.lu, acceptees: l.entries.length, refusees: l.refusees, violations: l.violations.slice(0, 5) }));
   const base = new URL("./", import.meta.url).href;
   // Temps 1 : les props procéduraux (arbres, palmiers, rochers), tout de suite, sans attendre les modèles importés.
@@ -154,6 +160,7 @@ export function init(g) {
     const terrain = game.terrain;
     if (!terrain || typeof terrain.getHeightAt !== "function") throw new Error("terrain indisponible : aucune zone posée");
     const layouts = await loadZones({ files: ZONE_FILES, base, terrain, filtre: estProp });
+    layoutsProps = layouts;
     const z = buildZoneInstances({ layouts, terrain });
     stats = { ...stats, ...z.stats, fichiers: fichiers(layouts), refusees: layouts.reduce((s, l) => s + l.refusees, 0) };
     if (z.stats.instances > 0 && game.render?.addToScene) {
@@ -168,7 +175,8 @@ export function init(g) {
     const assets = game.zinedine?.assets;
     if (!assets || !game.terrain?.getHeightAt) return;
     try { await game.zinedine.ready; } catch (e) { /* chargement des véhicules échoué : les bâtiments restent possibles */ }
-    const layouts = await loadZones({ files: ZONE_FILES, base, terrain: game.terrain, catalogue: catalogueAvecBatiments(assets), filtre: (e) => !estProp(e) });
+    const decor = idsDecor(assets);   // les identifiants du catalogue de décor sont des props urbains (temps 4), pas des bâtiments
+    const layouts = await loadZones({ files: ZONE_FILES, base, terrain: game.terrain, catalogue: catalogueAvecBatiments(assets), filtre: (e) => !estProp(e) && !decor.has(e.asset) });
     const ids = [...new Set(layouts.flatMap((l) => l.entries.map((e) => e.asset)))];
     await Promise.all(ids.map((id) => assets.ensure?.("batiment", id)));
     const z = buildBatiments({ layouts, terrain: game.terrain, assets });
@@ -181,7 +189,40 @@ export function init(g) {
     }
     game.emit?.("zones:batiments", { ...z.stats });
   })().catch((e) => { stats.erreurs.push(String(e.message ?? e)); if (typeof console !== "undefined") console.warn("[zones] repli, aucun bâtiment posé :", e.message ?? e); });
-  ready = Promise.all([props, batiments]).then(() => undefined);
+  // Temps 3 (#336) : les arbres importés (chênes, sapins du catalogue de décor) à la place des procéduraux, quand les modèles sont chargés. Sans eux : rien ne change.
+  const importes = (async () => {
+    await props;
+    const assets = game.zinedine?.assets;
+    if (!assets || !group || !game.terrain?.getHeightAt) return;
+    try { await game.zinedine.ready; } catch (e) { /* les modèles de décor peuvent quand même être là */ }
+    const z = buildArbresImportes({ layouts: layoutsProps, terrain: game.terrain, assets, variante });
+    stats.arbres_importes = z.stats;
+    if (!z.stats.remplaces.length || !game.render?.addToScene) { z.dispose(); return; }
+    game.render.addToScene(z.group, { castShadow: false, receiveShadow: false });
+    for (const grille of group.children) if (z.stats.remplaces.some((a) => grille.name.startsWith(`zones-${a}-`))) grille.visible = false;   // les procéduraux remplacés ne sont plus dessinés
+    groupImp = z; const base_ = update_; update_ = (cam) => { base_?.(cam); z.update(cam); };
+    game.emit?.("zones:arbres-importes", { remplaces: z.stats.remplaces, instances: z.stats.instances });
+  })().catch((e) => { stats.erreurs.push(String(e.message ?? e)); if (typeof console !== "undefined") console.warn("[zones] arbres importés : repli sur les procéduraux :", e.message ?? e); });
+  // Temps 4 (#336) : les props urbains importés (bancs, poubelles, bornes…) : entrées des fichiers de zone dont l'identifiant est dans le catalogue de décor.
+  const urbains = (async () => {
+    await props;
+    const assets = game.zinedine?.assets;
+    if (!assets || !game.terrain?.getHeightAt || !group) return;
+    try { await game.zinedine.ready; } catch (e) { /* les modèles de décor peuvent quand même être là */ }
+    const decor = idsDecor(assets); if (!decor.size) return;
+    const cat = Object.fromEntries([...PROP_KINDS.map((k) => [k, {}]), ...assets.catalogue("decor").map((e) => [e.id, { triangles: e.triangles }])]);
+    const layouts = await loadZones({ files: ZONE_FILES, base, terrain: game.terrain, catalogue: cat, filtre: (e) => decor.has(e.asset) && !estProp(e) });
+    const ids = [...new Set(layouts.flatMap((l) => l.entries.map((e) => e.asset)))];
+    if (!ids.length) return;
+    await Promise.all(ids.map((id) => assets.ensure?.("decor", id)));
+    const z = buildPropsUrbains({ layouts, terrain: game.terrain, assets });
+    stats.props_urbains = { ...z.stats, refusees: layouts.reduce((s, l) => s + l.refusees, 0) };
+    if (!z.stats.poses || !game.render?.addToScene) { z.dispose(); return; }
+    game.render.addToScene(z.group, { castShadow: false, receiveShadow: false });
+    groupUrb = z; const base_ = update_; update_ = (cam) => { base_?.(cam); z.update(cam); };
+    game.emit?.("zones:props-urbains", { ...z.stats });
+  })().catch((e) => { stats.erreurs.push(String(e.message ?? e)); if (typeof console !== "undefined") console.warn("[zones] props urbains non posés :", e.message ?? e); });
+  ready = Promise.all([props, batiments, importes, urbains]).then(() => undefined);
   // pas de `return ready` : le noyau attend la promesse d'un init asynchrone, et le chargement des fichiers ne doit pas retarder le démarrage
 }
 
@@ -199,14 +240,18 @@ export function dispose() {
     game?.render?.removeFromScene?.(group);
     group.traverse?.((o) => { if (o.isMesh) o.geometry?.dispose?.(); });
   }
+  if (groupImp) { game?.render?.removeFromScene?.(groupImp.group); groupImp.dispose(); }
+  if (groupUrb) { game?.render?.removeFromScene?.(groupUrb.group); groupUrb.dispose(); }
   if (groupBat) game?.render?.removeFromScene?.(groupBat);   // jamais de dispose() : les bâtiments partagent géométries et matériaux avec la source chargée (adapters.js)
   if (game && game.zones) delete game.zones;
-  group = null; groupBat = null; update_ = null; game = null; stats = emptyStats();
+  group = null; groupBat = null; groupImp = null; groupUrb = null; layoutsProps = []; update_ = null; game = null; stats = emptyStats();
 }
 
 export const whenReady = () => ready;
 export const getStats = () => stats;
 export const getGroup = () => group;
 export const getBatimentsGroup = () => groupBat;
+export const getArbresImportesGroup = () => groupImp?.group ?? null;
+export const getPropsUrbainsGroup = () => groupUrb?.group ?? null;
 
-export default { init, update, dispose, getStats, getGroup, getBatimentsGroup, whenReady };
+export default { init, update, dispose, getStats, getGroup, getBatimentsGroup, getArbresImportesGroup, getPropsUrbainsGroup, whenReady };

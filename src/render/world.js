@@ -200,6 +200,21 @@ export function isValidVehicleModel(m) {
   return !!(L && Array.isArray(L.head) && Array.isArray(L.tail) && L.head.length && L.tail.length);
 }
 
+/** Reflets du ciel (HDRI de src/import/env.js, un ciel de JOUR figé) sur un modèle importé : intensité = valeur d'origine x `k` (1 de jour, 0,2 la nuit),
+ *  sinon la carrosserie reflète un ciel de plein jour sous la lune. Idempotent (la valeur d'origine est gardée une fois dans `material.userData.envBase`). */
+export function setEnvDaylight(root, k) {
+  root.userData.envK = k;
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of mats) {
+      if (!m || !m.envMap) continue;
+      if (m.userData.envBase === undefined) m.userData.envBase = m.envMapIntensity;
+      m.envMapIntensity = m.userData.envBase * k;
+    }
+  });
+}
+
 export function syncVehicleMesh(mesh, v, night, dt = 0, time = 0, pose = null) {
   const s = v.state;
   // pose : position et cap interpolés (game.physics.interpolateVehicle) pour un affichage fluide à toute fréquence ; sinon l'état brut.
@@ -375,6 +390,10 @@ export function createWorldView(game, render) {
       const zin = game.zinedine && typeof game.zinedine.pending === 'function' ? game.zinedine : null;
       for (const { mesh, v } of meshes.values()) { if (zin && !mesh.userData.external) mesh.visible = !zin.pending(v.type); else if (mesh.visible === false && mesh.userData.external) mesh.visible = true; }
       for (const { mesh, v } of meshes.values()) syncVehicleMesh(mesh, v, night, dt, clock, interp ? phys.interpolateVehicle(v, alpha, pose) : null);
+      // Reflets du ciel des modèles importés : plein de jour, 20 % la nuit (par pas de 0,05 : on ne parcourt les matériaux que lorsque la valeur change ou pour un modèle neuf).
+      const nightK = render.sky && render.sky.state && Number.isFinite(render.sky.state.night) ? render.sky.state.night : 0;
+      const envK = Math.round((0.2 + 0.8 * (1 - Math.min(1, Math.max(0, nightK)))) * 20) / 20;
+      for (const { mesh } of meshes.values()) if (mesh.userData.external && mesh.userData.envK !== envK) setEnvDaylight(mesh, envK);
       // Caméra en voiture : cible interpolée elle aussi (sinon la voiture est fluide mais la caméra saccade).
       if (interp && render.rig.vehicleId !== undefined) {
         const cv = game.vehicles && game.vehicles.get && game.vehicles.get(render.rig.vehicleId);

@@ -1,0 +1,251 @@
+{
+ "zone": "campagne",
+ "lot": "E (mobilier : aires de repos)",
+ "auteur": "ben",
+ "source": "généré par claude/reports/ben/gen-mobilier.mjs (graine fixe 20261219) ; décor importé du catalogue assets/decor ; chantier #336 (détails de rue) et #297",
+ "validation": {
+  "roadMargin": 4,
+  "minSpacing": 1,
+  "note": "banc et poubelle à 1,7 m l'un de l'autre ; entrées de décor importé : le module les pose à part des props procéduraux"
+ },
+ "rendu": {
+  "cellule_m": 500,
+  "masquage_m": 700,
+  "variantes": {
+   "tree_broadleaf": 3,
+   "tree_conifer": 3,
+   "palm": 2,
+   "rock_granite": 1,
+   "rock_sandstone": 1,
+   "rock_basalt": 1
+  },
+  "ombres": false,
+  "source": "règle de référence confirmée par D2 sur #228 (2026-12-12) ; plafond de Boris : 40 appels de dessin pour la végétation dans le champ ; mesuré par Ben sur 15 vues en rendu logiciel : au plus +19 appels (comptages, pas de FPS) ; le masquage à 700 m (distance au centre de la boundingSphere de la cellule) n'existe pas encore dans le code du jeu"
+ },
+ "entrees": [
+  {
+   "asset": "banc_public",
+   "x": 897.5,
+   "z": 5.7,
+   "ry": 1.35,
+   "echelle": 1,
+   "note": "aire de repos 1"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": 897.9,
+   "z": 4,
+   "ry": 1.23,
+   "echelle": 1,
+   "note": "aire de repos 1"
+  },
+  {
+   "asset": "banc_public",
+   "x": 725.5,
+   "z": 136.4,
+   "ry": -1.2,
+   "echelle": 1,
+   "note": "aire de repos 2"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": 726.1,
+   "z": 138,
+   "ry": -0.95,
+   "echelle": 1,
+   "note": "aire de repos 2"
+  },
+  {
+   "asset": "banc_public",
+   "x": -173.2,
+   "z": -709.2,
+   "ry": -0.52,
+   "echelle": 1,
+   "note": "aire de repos 3"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": -171.7,
+   "z": -708.4,
+   "ry": -0.33,
+   "echelle": 1,
+   "note": "aire de repos 3"
+  },
+  {
+   "asset": "banc_public",
+   "x": -612.3,
+   "z": -141.1,
+   "ry": -1.4,
+   "echelle": 1,
+   "note": "aire de repos 4"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": -612,
+   "z": -139.4,
+   "ry": -1.64,
+   "echelle": 1,
+   "note": "aire de repos 4"
+  },
+  {
+   "asset": "banc_public",
+   "x": -316.3,
+   "z": 494.3,
+   "ry": 3.14,
+   "echelle": 1,
+   "note": "aire de repos 5"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": -318,
+   "z": 494.3,
+   "ry": 3.35,
+   "echelle": 1,
+   "note": "aire de repos 5"
+  },
+  {
+   "asset": "banc_public",
+   "x": -53.5,
+   "z": -581.4,
+   "ry": 2.16,
+   "echelle": 1,
+   "note": "aire de repos 6"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": -54.4,
+   "z": -582.8,
+   "ry": 2.04,
+   "echelle": 1,
+   "note": "aire de repos 6"
+  },
+  {
+   "asset": "banc_public",
+   "x": -626.1,
+   "z": -596.8,
+   "ry": 1.52,
+   "echelle": 1,
+   "note": "aire de repos 7"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": -626,
+   "z": -598.5,
+   "ry": 1.7,
+   "echelle": 1,
+   "note": "aire de repos 7"
+  },
+  {
+   "asset": "banc_public",
+   "x": -557.1,
+   "z": 326.1,
+   "ry": 1.7,
+   "echelle": 1,
+   "note": "aire de repos 8"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": -557.3,
+   "z": 324.4,
+   "ry": 1.58,
+   "echelle": 1,
+   "note": "aire de repos 8"
+  },
+  {
+   "asset": "banc_public",
+   "x": -538.8,
+   "z": -810.8,
+   "ry": -0.03,
+   "echelle": 1,
+   "note": "aire de repos 9"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": -537.1,
+   "z": -810.8,
+   "ry": -0.03,
+   "echelle": 1,
+   "note": "aire de repos 9"
+  },
+  {
+   "asset": "banc_public",
+   "x": -213.2,
+   "z": -450,
+   "ry": 1.57,
+   "echelle": 1,
+   "note": "aire de repos 10"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": -213.2,
+   "z": -451.7,
+   "ry": 1.28,
+   "echelle": 1,
+   "note": "aire de repos 10"
+  },
+  {
+   "asset": "banc_public",
+   "x": 386.6,
+   "z": -443.3,
+   "ry": 2.36,
+   "echelle": 1,
+   "note": "aire de repos 11"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": 385.4,
+   "z": -444.5,
+   "ry": 2.1,
+   "echelle": 1,
+   "note": "aire de repos 11"
+  },
+  {
+   "asset": "banc_public",
+   "x": 466.8,
+   "z": -60.8,
+   "ry": 1.57,
+   "echelle": 1,
+   "note": "aire de repos 12"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": 466.8,
+   "z": -62.5,
+   "ry": 1.8,
+   "echelle": 1,
+   "note": "aire de repos 12"
+  },
+  {
+   "asset": "banc_public",
+   "x": 494.4,
+   "z": 358.8,
+   "ry": -1.57,
+   "echelle": 1,
+   "note": "aire de repos 13"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": 494.4,
+   "z": 360.5,
+   "ry": -1.33,
+   "echelle": 1,
+   "note": "aire de repos 13"
+  },
+  {
+   "asset": "banc_public",
+   "x": 1020.1,
+   "z": 416.4,
+   "ry": -1.46,
+   "echelle": 1,
+   "note": "aire de repos 14"
+  },
+  {
+   "asset": "poubelle_rue",
+   "x": 1020.3,
+   "z": 418.1,
+   "ry": -1.25,
+   "echelle": 1,
+   "note": "aire de repos 14"
+  }
+ ]
+}

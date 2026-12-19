@@ -284,9 +284,29 @@ export function generateCity(blocks, seed = DEFAULT_SEED, opts = {}) {
   for (const p of parks) populatePark(p, seed);
   if (opts.replace?.length) {
     const r = removeBuildingsIn(buildings, pois, opts.replace);
-    return { buildings: r.buildings, parks, pois, grounds, baseProps, replaced: r.removed };
+    const rp = removeParksIn(parks, opts.replace);
+    return { buildings: r.buildings, parks: rp.parks, pois, grounds, baseProps, replaced: r.removed, replacedParks: rp.removed };
   }
-  return { buildings, parks, pois, grounds, baseProps, replaced: [] };
+  return { buildings, parks, pois, grounds, baseProps, replaced: [], replacedParks: [] };
+}
+
+/** Vrai si le centre (x, z) est dans l'emprise du parc (marge `margin` m). Seuls les parcs (`kind: "park"`) sont remplaçables, pas les places du centre-ville. */
+export function parkContains(p, x, z, margin = 0.3) {
+  return p.kind === "park" && Math.abs(x - p.cx) <= p.w / 2 + margin && Math.abs(z - p.cz) <= p.d / 2 + margin;
+}
+
+/**
+ * Retire les PARCS dont l'emprise contient le centre d'une zone `{ x, z, r }` : pelouse, arbres, bancs et arroseur partent avec
+ * (un bâtiment importé prend la place du parc entier, ex. propositions d'Alain). Les autres parcs et leurs identifiants (`park<id>:tree:<n>`) ne changent pas.
+ * @returns {{ parks: object[], removed: Array<{ id: number, blockId: number, cx: number, cz: number, w: number, d: number, trees: number, benches: number }> }}
+ */
+export function removeParksIn(parks, areas) {
+  const removed = [], keep = [];
+  for (const p of parks) {
+    if (areas.some((a) => Number.isFinite(a?.x) && Number.isFinite(a?.z) && parkContains(p, a.x, a.z))) removed.push({ id: p.id, blockId: p.blockId, cx: p.cx, cz: p.cz, w: p.w, d: p.d, trees: p.trees.length, benches: p.benches.length });
+    else keep.push(p);
+  }
+  return removed.length ? { parks: keep, removed } : { parks, removed };
 }
 
 /**

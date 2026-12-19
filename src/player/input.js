@@ -56,9 +56,15 @@ export function createInput(bindings = DEFAULT_BINDINGS) {
   let pad = NO_PAD;
 
   const isPad = (k) => k.charCodeAt(0) === 80 && k.startsWith("Pad"); // « Pad<n> » : bouton de manette
+  /**
+   * Touche enfoncée pour cette image ? Une touche (clavier, souris) pressée PUIS relâchée avant la lecture (appui plus court
+   * qu'une image : machine lente, Issue #343) compte comme enfoncée pour cette seule image : sans cela elle disparaîtrait avant
+   * d'avoir été vue, et ni `pressed()` ni `down()` ne la verraient. `pressedNow` est vidé à chaque fin d'image.
+   */
+  const isHeld = (k) => held.has(k) || (pressedNow.has(k) && !isPad(k)); // manette : lue une fois par image, rien à rattraper
   /** Tous les boutons de l'accord sont enfoncés ? (`usePad` faux : un accord qui contient un bouton de manette ne compte pas) */
   const allHeld = (ps, usePad) => {
-    for (let j = 0; j < ps.length; j++) if (!held.has(ps[j]) || (!usePad && isPad(ps[j]))) return false;
+    for (let j = 0; j < ps.length; j++) if (!isHeld(ps[j]) || (!usePad && isPad(ps[j]))) return false;
     return true;
   };
   /** Front montant d'un code ou d'un accord : l'accord vient d'être complété par une pression de cette frame. */
@@ -85,6 +91,7 @@ export function createInput(bindings = DEFAULT_BINDINGS) {
     },
     keyUp(code) {
       if (held.delete(code)) releasedNow.add(code);
+      if (locked) pressedNow.delete(code); // appui bref pendant un verrou : rien ne doit rester au déverrouillage
     },
     mouseButton(button, isDown) {
       const code = "Mouse" + button;

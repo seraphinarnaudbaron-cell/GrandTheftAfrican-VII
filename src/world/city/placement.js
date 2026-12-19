@@ -9,7 +9,7 @@
 //   corner   : coin de rue (≤ 5 m du coin du bloc) : panneaux de stop, feux de Boris, passages piétons d'Elsa → interdit par défaut ;
 //   road     : chaussée ;  camp : intérieur du camp militaire ;  outside : hors de la grille.
 
-import { quarterOf, buildingTouches } from "./layout.js";
+import { quarterOf, buildingTouches, parkContains } from "./layout.js";
 
 export const SIDEWALK_WIDTH = 3;        // m : bande entre le bord du bloc et la chaussée (même valeur que Elsa)
 export const CORNER_CLEARANCE = 5;      // m : rayon réservé autour de chaque coin de bloc
@@ -141,7 +141,7 @@ export function createPlacementModel({ blocks, buildings, parks = [], props = []
    * @returns {{ ok: boolean, violations: object[], warnings: object[], stats: { total: number, byAsset: object, replacedBuildings: number }, replaces: Array<{ index: number, asset: string, buildings: number[] }> }}
    */
   function validateLayout(entries, { footprints = {}, triangles = {}, allow = DEFAULT_ALLOW } = {}) {
-    const violations = [], warnings = [], byAsset = {}, placed = [], replaces = [], replacedIds = new Set();
+    const violations = [], warnings = [], byAsset = {}, placed = [], replaces = [], replacedIds = new Set(), replacedParks = new Set();
     entries.forEach((e, index) => {
       const bad = (reason, extra = {}) => violations.push({ index, asset: e?.asset, reason, ...extra });
       if (!e || typeof e.asset !== "string" || !e.asset) return bad("asset-manquant");
@@ -159,6 +159,12 @@ export function createPlacementModel({ blocks, buildings, parks = [], props = []
         if (touched.length) replaces.push({ index, asset: e.asset, buildings: touched.map((b) => b.id) });
         for (const b of touched) replacedIds.add(b.id);
       }
+      // Un parc dont l'emprise contient le centre de l'entrée est retiré en entier (pelouse, arbres, bancs) : ses arbres et bancs ne comptent plus comme obstacles.
+      if (e.remplace) {
+        const pk = parks.filter((q) => parkContains(q, e.x, e.z));
+        for (const q of pk) { ignore = ignore.concat(q.trees.map((t) => t.id), q.benches.map((_, i) => `park${q.id}:bench:${i}`)); replacedParks.add(q.id); }
+        if (pk.length) replaces.push({ index, asset: e.asset, parks: pk.map((q) => q.id) });
+      }
       const res = canPlace(e.x, e.z, { r, allow, ignore });
       if (!res.ok) bad(res.reason, { zone: res.zone, ...(res.with ? { with: res.with } : {}), x: e.x, z: e.z });
       for (const o of placed) {
@@ -172,7 +178,7 @@ export function createPlacementModel({ blocks, buildings, parks = [], props = []
     if (entries.length > BUDGET.maxInstances) warnings.push({ reason: "budget-instances", detail: `${entries.length} > ${BUDGET.maxInstances}` });
     if (types > BUDGET.maxAssetTypes) warnings.push({ reason: "budget-types", detail: `${types} > ${BUDGET.maxAssetTypes}` });
     if (tris > BUDGET.maxTriangles) warnings.push({ reason: "budget-triangles", detail: `${tris} > ${BUDGET.maxTriangles}` });
-    return { ok: violations.length === 0, violations, warnings, stats: { total: entries.length, byAsset, triangles: tris, unknownTriangles, replacedBuildings: replacedIds.size }, replaces };
+    return { ok: violations.length === 0, violations, warnings, stats: { total: entries.length, byAsset, triangles: tris, unknownTriangles, replacedBuildings: replacedIds.size, replacedParks: replacedParks.size }, replaces };
   }
 
   /** Zones de remplacement `{ x, z, r, index }` des entrées marquées `remplace: true` (rayon = emprise du catalogue × échelle, sinon `r`, sinon 0,5 m). */

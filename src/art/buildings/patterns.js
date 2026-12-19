@@ -41,6 +41,9 @@ function windows(id) {
   }
 }
 
+/** Rectangles de verre [x, y, w, h] (pixels dans la case de 32 px) d'un motif : lus par `near.js` pour poser appuis et volets sur les vraies fenêtres. */
+export const windowRects = (id) => windows(id).map((r) => [...r]);
+
 /** Valeur de mur (0..255) du pixel (x, y) d'une case : la « matière ». Périodique sur 32 px : se raccorde d'une case à l'autre. */
 function wallValue(id, x, y) {
   switch (id) {

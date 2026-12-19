@@ -8,12 +8,15 @@
 // du joueur d'abord. Événements : `terrain:progress` { progress } puis `terrain:ready`.
 
 import { createTerrain } from "./core.js";
+import { createVercorsTerrain, loadVercorsData } from "./vercors.js";
 import { createTerrainBuilder } from "./mesh.js";
 import { renderMapImage as renderMap } from "./minimap.js";
 
 export { MAP, ZONES, ROAD_TYPES } from "./map.js";
 
-export const terrain = createTerrain();
+// Carte : « Baie-Nova » (procédurale, défaut) ou le relief réel du Vercors avec `?carte=vercors` (Issue #331, voir vercors.js).
+const carteVercors = typeof location !== "undefined" && new URLSearchParams(location.search).get("carte") === "vercors";
+export const terrain = carteVercors ? createVercorsTerrain(await loadVercorsData()) : createTerrain();
 terrain.ready = false;     // vrai quand le maillage est entièrement construit
 terrain.progress = 0;      // 0..1
 terrain.mesh = null;       // le constructeur (group, ground, roads, water...) après init
@@ -113,6 +116,7 @@ export function update() {
   for (const m of builder.roads.children) if (!m.receiveShadow) { m.castShadow = false; m.receiveShadow = true; }
   for (const m of builder.bridges.children) if (!m.receiveShadow) { m.castShadow = true; m.receiveShadow = true; }
   for (const m of builder.base.children) if (!m.receiveShadow) { m.castShadow = true; m.receiveShadow = true; }
+  for (const m of builder.buildings.children) if (!m.receiveShadow) { m.castShadow = true; m.receiveShadow = true; }
   emit("terrain:progress", { progress: builder.progress });
   finishIfDone();
 }

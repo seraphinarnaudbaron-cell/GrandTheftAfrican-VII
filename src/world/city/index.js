@@ -108,7 +108,7 @@ function buildIndex(colliders) {
  *                DÉSACTIVÉ par défaut tant qu'il n'a pas été vu en capture (+5 appels de rendu, +10 textures ≈ 3,3 Mio : mesure de Walter, #308)
  * opts.decor : false = ne pas poser le mobilier de rue importé (poubelles, bornes, boîtes aux lettres, parcmètres de Damiens, #297)
  * opts.replace : zones `[{ x, z, r }]` (m) où les bâtiments GÉNÉRÉS sont retirés pour laisser la place à des bâtiments importés
- *                (hors lieux désignés et camp) ; en jeu, passer par `game.city.replaceBuildings(...)` (voir plus bas)
+ *                (hors lieux désignés et camp ; et les PARCS dont l'emprise contient le centre de la zone) ; en jeu, passer par `game.city.replaceBuildings(...)` (voir plus bas)
  */
 export function init(game, opts = {}) {
   dispose();
@@ -121,7 +121,7 @@ export function init(game, opts = {}) {
   const tsrc = opts.terrain ?? game.terrain;
   const wantBase = opts.base ?? CAMP_ENABLED_BY_DEFAULT; // true / false ; `init(game, opts)` ne reçoit des options que depuis les tests et shoot.py
   const base = wantBase ? (tsrc?.base ?? tsrc?.terrain?.base ?? null) : null;
-  const { buildings, parks, pois, grounds, baseProps, replaced } = generateCity(blocks, seed, { decorate, base, replace: opts.replace });
+  const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = generateCity(blocks, seed, { decorate, base, replace: opts.replace });
   if (opts.patterns) { // #308 : le motif vient de D5 ; hôpitaux, commissariats et camp gardent le leur
     const picks = pickFacades(buildings, { seed, districtOf: (b) => (b.quarter === "downtown" ? "downtown" : "residential"), only: (b) => !b.poi && b.quarter !== "military" });
     buildings.forEach((b, i) => { if (picks[i]) b.facade = picks[i].pattern; });
@@ -204,6 +204,8 @@ export function init(game, opts = {}) {
     replacementAreas: (entries, o) => placementModel().replacementAreas(entries, o),
     /** Bâtiments générés retirés par `replace` : [{ id (ancien), blockId, kind, quarter, cx, cz, w, d }] (vide par défaut). */
     replaced,
+    /** Parcs retirés par `replace` (un bâtiment importé prend leur place) : [{ id, blockId, cx, cz, w, d, trees, benches }]. */
+    replacedParks,
     /**
      * Retire les bâtiments GÉNÉRÉS qui touchent des zones et reconstruit la ville (≈ 100 ms : à appeler UNE fois, avec toutes les zones,
      * pas une fois par entrée). `areas` : `[{ x, z, r }]`, ou des entrées de fichier de placement (celles qui ont `remplace: true`, avec
@@ -215,7 +217,7 @@ export function init(game, opts = {}) {
     replaceBuildings(areas, o = {}) {
       const list = (areas ?? []).some((a) => typeof a?.asset === "string") ? api.replacementAreas(areas, o) : (areas ?? []);
       const next = init(game, { ...opts, replace: list });
-      return { removed: next.replaced, buildings: next.buildings.length };
+      return { removed: next.replaced, removedParks: next.replacedParks, buildings: next.buildings.length };
     },
     /** Quartiers : [{ id:'downtown'|'heights'|'modest'|'suburb'|'village', name, note, blocks }] (nord = -z). */
     getQuarters: () => Object.entries(QUARTERS).map(([id, q]) => ({ id, ...q, blocks: new Set(buildings.filter((x) => x.quarter === id).map((x) => x.blockId)).size })).filter((q) => q.blocks > 0),

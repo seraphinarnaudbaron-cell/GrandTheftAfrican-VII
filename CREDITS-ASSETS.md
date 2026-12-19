@@ -1,5 +1,7 @@
 # Crédits des modèles 3D publiés (assets du dépôt)
 
+**Relief, routes et bâtiments du Vercors (carte `?carte=vercors`)** : Source : IGN (RGE ALTI® 5 m, BD TOPO®), Licence Ouverte 2.0 (Etalab). Détail : `src/world/terrain/data/SOURCE-IGN.txt`.
+
 Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/import/files/` sont dans `src/import/files/CREDITS.md`.
 
 - Agent d'entretien / balayeur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
