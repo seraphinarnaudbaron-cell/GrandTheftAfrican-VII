@@ -41,6 +41,13 @@ function resize() {
 }
 
 /** L'événement vehicle:enter / vehicle:exit concerne-t-il le joueur ? (characterId « player », ou véhicule marqué inVehicle). */
+/** combat:cover (Iris) : seul l'abri du JOUEUR (`byPlayer`) décale la caméra ; la sortie (`state: "leave"`) la recentre. Retourne vrai si l'événement a été pris en compte. */
+export function applyCoverEvent(rig, d) {
+  if (!rig || !d || !d.byPlayer) return false;
+  rig.setCover(d.state === 'enter' ? d.normal : null);
+  return true;
+}
+
 export function isPlayerVehicleEvent(game, d) {
   if (!d) return false;
   if (d.characterId === 'player') return true;
@@ -123,13 +130,15 @@ export function init(g, opts = {}) {
   on('vehicle:enter', (d) => {
     if (!isPlayerVehicleEvent(game, d)) return;
     if (d.vehicle) setCameraTarget(d.vehicle);
-    render.rig.vehicleId = d.vehicleId; setCameraMode('car');
+    render.rig.vehicleId = d.vehicleId; render.rig.setCover(null); setCameraMode('car');
   });
   on('vehicle:exit', (d) => {
     if (!isPlayerVehicleEvent(game, d)) return;
     render.rig.vehicleId = undefined; if (d.player) setCameraTarget(d.player); setCameraMode('follow');
   });
   on('player:spawn', (d) => { if (d && d.player) setCameraTarget(d.player); });
+  // Abri du joueur (Iris, #325) : la caméra passe à l'épaule opposée au mur (cameras.js, `setCover`) et revient à la sortie.
+  on('combat:cover', (d) => applyCoverEvent(render.rig, d));
   on('player:aim', (d) => { if (render.rig.mode !== 'car') setCameraMode(d && d.aiming ? 'aim' : 'follow'); });
   on('camera:look', (d) => { if (d) render.rig.look(d.dx || 0, d.dy || 0); });
   on('camera:shake', (d) => render.rig.shake(d && d.amp, d && d.duration));

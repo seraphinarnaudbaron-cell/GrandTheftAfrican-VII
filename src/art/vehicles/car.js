@@ -118,7 +118,7 @@ export function buildCar(shape, { type, size, color = null, seed = 0, wear = nul
   const cap = C.cap, roofTint = roofDark ? () => [0.16, 0.16, 0.18] : null;
   bodyParts.push(loft({
     z0: (cap.t0 - 0.5) * l, z1: (cap.t1 - 0.5) * l, steps: 6, ring: 10, taper: 0.3, end: cap.end || 0, tint: roofTint,
-    section: (t) => { const y = H * roof(cap.t0 + (cap.t1 - cap.t0) * t); return { yb: y - 0.04 * H, yt: y + 0.006 * H, hwb: C.hwTop * w * 1.04, hwt: C.hwTop * w * 1.0 }; },
+    section: (t) => { const y = H * roof(cap.t0 + (cap.t1 - cap.t0) * t); return { yb: y - 0.07 * H, yt: y + 0.006 * H, hwb: C.hwTop * w * 0.8, hwt: C.hwTop * w * 0.74 }; },   // ni visière ni débord : la tôle recouvre l'arête du vitrage (capture en jeu du 2026-12-18 : « chapeau » au-dessus du verre)
   }));
 
   // --- montants de toit : rubans plats posés devant le vitrage (voir pillars.js) ; ils découpent la « bulle noire » vue sur la capture en jeu de d5 ---
@@ -139,7 +139,7 @@ export function buildCar(shape, { type, size, color = null, seed = 0, wear = nul
     hw = Math.min(hw + 0.015, 0.5 * w * B.width); bumperY[sz > 0 ? 'front' : 'rear'] = by;
     bodyParts.push(colored(new THREE.BoxGeometry(2 * hw, bumperH, bumperD).translate(0, by, sz * (l / 2 - bumperD / 2)), 0x8c9096));
   }
-  bodyParts.push(colored(new THREE.BoxGeometry(shape.grille.width * w, shape.grille.h * h, 0.02 * l).translate(0, shape.grille.y * h, l / 2 - 0.01 * l), 0x2a2c30));
+  bodyParts.push(colored(new THREE.BoxGeometry(shape.grille.width * w, shape.grille.h * h, 0.02 * l).translate(0, shape.grille.y * h, l / 2 - NOSE_SETBACK + 0.01 - 0.01 * l), 0x2a2c30));   // calandre : sa face avant dépasse le nez de 1 cm au plus
 
   // --- accessoire de toit (enseigne de taxi, socle de barre lumineuse) : couleur par sommet sombre, dans le maillage de carrosserie ---
   const RI = shape.roofItem, roofTop = H * 1.0;

@@ -520,7 +520,7 @@ export function createCityMeshes(buildings, props, parks = [], grounds = []) {
   const signs = instanced(GEOS.sign(), propMat, of("sign"));
   const stopTex = stopTexture();
   const stopMat = new THREE.MeshLambertMaterial({ map: stopTex, vertexColors: true, color: stopTex ? 0xffffff : 0xb81616 });
-  const stops = instanced(stopPlateGeometry(), stopMat, of("sign"));
+  const stops = instanced(stopPlateGeometry(), stopMat, of("sign").filter((p) => p.stop !== false)); // pas d'octogone STOP aux carrefours à feux (`stop: false`)
   stops.name = "city-stop-signs";
   const benches = instanced(GEOS.bench(), propMat, of("bench"));
   poles.name = "city-lamp-poles"; heads.name = "city-lamp-heads"; signs.name = "city-signs"; benches.name = "city-benches";

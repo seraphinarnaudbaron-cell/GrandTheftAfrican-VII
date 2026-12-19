@@ -29,6 +29,8 @@ function lerpAngle(a, b, t) {
   return a + d * t;
 }
 
+const COVER_SIDE = 0.7;   // décalage latéral (m) à l'épaule opposée au mur, en suivi à pied ; en visée on garde la valeur du preset, de l'autre côté
+
 export function createCameraRig(camera, { sensitivity = 0.0022 } = {}) {
   const rig = {
     mode: 'follow',
@@ -43,6 +45,7 @@ export function createCameraRig(camera, { sensitivity = 0.0022 } = {}) {
     speed: 0,
     fov: camera.fov,
     onModeChange: null,
+    cover: null,           // abri en cours : { nx, nz } = normale du mur tournée VERS le joueur (combat:cover), null sinon
   };
   const cur = { ...PRESETS.follow };
   const lastTarget = new THREE.Vector3();
@@ -76,6 +79,8 @@ export function createCameraRig(camera, { sensitivity = 0.0022 } = {}) {
   };
   rig.shake = (amp = 0.15, dur = 0.35) => { rig.shakeAmp = amp; rig.shakeDur = dur; rig.shakeT = dur; };
   rig.setCollisionProbe = (fn) => { rig.probe = fn; };
+  /** Abri (combat:cover) : `normal` = { x, z } du mur vers le joueur ; `null` (ou rien) à la sortie. Le décalage suit le preset, en douceur. */
+  rig.setCover = (normal) => { rig.cover = normal && Number.isFinite(normal.x) && Number.isFinite(normal.z) ? { nx: normal.x, nz: normal.z } : null; };
   rig.getYaw = () => rig.yaw;
   // Vecteurs au sol dans lesquels le joueur doit se déplacer (pour que "avant" = vers l'écran).
   rig.getForward = (out = new THREE.Vector3()) => out.set(-Math.sin(rig.yaw), 0, -Math.cos(rig.yaw));
@@ -88,7 +93,14 @@ export function createCameraRig(camera, { sensitivity = 0.0022 } = {}) {
 
     // Transition douce des réglages de preset.
     const kp = damp(8, dt);
-    for (const k of ['dist', 'height', 'side', 'fov']) cur[k] += (preset[k] - cur[k]) * kp;
+    // À l'abri (suivi ou visée), l'épaule se place du côté OPPOSÉ au mur : le joueur voit au-delà de l'angle ; sans abri, valeur du preset.
+    let sideTarget = preset.side;
+    if (rig.cover && (rig.mode === 'follow' || rig.mode === 'aim')) {
+      const wallRight = -(rig.cover.nx * Math.cos(rig.yaw) - rig.cover.nz * Math.sin(rig.yaw));   // > 0 : le mur est à droite de la caméra
+      sideTarget = -THREE.MathUtils.clamp(wallRight * 2, -1, 1) * (rig.mode === 'aim' ? Math.abs(PRESETS.aim.side) : COVER_SIDE);
+    }
+    for (const k of ['dist', 'height', 'fov']) cur[k] += (preset[k] - cur[k]) * kp;
+    cur.side += (sideTarget - cur.side) * kp;
     cur.lag = preset.lag;
 
     if (!t || !t.position) { camera.updateMatrixWorld(); return; }

@@ -207,9 +207,16 @@ function syncWheelTimeScale() {
   if (!game || typeof game.requestTimeScale !== "function") return;
   const scale = CONFIG.wheelTimeScale;
   const slow = scale < 1;
-  if (wasWheel && slow) { game.requestTimeScale("weapon-wheel", scale); weaponWheelSlow = true; }
+  // Si l'interface (Kira) expose l'état de ses roues, on ne ralentit que si la roue s'est VRAIMENT ouverte : elle
+  // refuse de s'ouvrir sans arme, hors vie, ou en cinématique, et le temps ne doit pas ralentir devant un écran vide.
+  // Sans interface (tests, mode sans écran) : la touche tenue suffit.
+  const ui = game.ui;
+  const wUi = ui && ui.wheel, cUi = ui && ui.characterWheel;
+  const weaponOpen = wasWheel && (!wUi || wUi.open);
+  const charOpen = wasCharWheel && (!cUi || cUi.open);
+  if (weaponOpen && slow) { game.requestTimeScale("weapon-wheel", scale); weaponWheelSlow = true; }
   else if (weaponWheelSlow) { game.releaseTimeScale("weapon-wheel"); weaponWheelSlow = false; }
-  if (wasCharWheel && slow) { game.requestTimeScale("character-wheel", scale); charWheelSlow = true; }
+  if (charOpen && slow) { game.requestTimeScale("character-wheel", scale); charWheelSlow = true; }
   else if (charWheelSlow) { game.releaseTimeScale("character-wheel"); charWheelSlow = false; }
 }
 

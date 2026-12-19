@@ -18,11 +18,16 @@
 export const ENVIRONMENT_FILE = "env/sky.hdr";   // livré avec 7572991 (1,4 Mo) ; remettre null pour ne plus le demander
 
 export const VEHICLE_MODELS = {
-  // Citadine : l'Opel GT (coupé de 4,1 m) pour que des modèles importés apparaissent dans la circulation normale, pas seulement
-  // pour les types `sport_coupe` et `police_cruiser` (rares). Provisoire, ajouté par le chef le 2026-12-09 : Zinedine ajuste.
-  // Le budget de Boris (`setExternalPolicy`, 6 modèles importés à la fois, près de la caméra) borne le coût.
+  // `city_hatch` (voitures de ville : Jetta, voitures du pack de trafic, Pirozhok, puis le pack vinish.dev ajouté plus bas). Il y avait ici un second bloc `city_hatch`
+  // (Opel GT, ajouté provisoirement par le chef le 2026-12-09) : en JavaScript la dernière clé gagne, il n'a jamais été pris en compte ; l'Opel GT reste dans `sport_coupe`.
   city_hatch: [
-    { file: "vehicules/opel-gt/opel_gt.glb", yaw: 0, length: 4.1, paint: ["^bodyMAT$"], credit: "Opel GT Retopo, systmh (Sketchfab), CC-BY-NC-SA 4.0" },
+    // Berline : habitacle retiré par prepare.mjs (DROP), ~42 000 triangles ; LOD court (18 m) car c'est la voiture de trafic la plus courante.
+    { file: "vehicules/volkswagen-jetta-gli-2025/jetta.glb", yaw: Math.PI, length: 4.75, lod: 18, paint: ["^nopaint$"], credit: "Volkswagen Jetta GLI 2025 (Sketchfab, licence Sketchfab Standard)" },
+
+    { file: "vehicules/traffic-ai-lowpoly/cubara.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+    { file: "vehicules/traffic-ai-lowpoly/liga.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
+    // Petite voiture scannée puis retopologisée : 4 851 triangles, texture cuite (pas de repeinte).
+    { file: "vehicules/pirozhok-scan-retopo/pirozhok.glb", yaw: -Math.PI / 2, length: 4.0, lod: 0, paint: ["^nopaint$"], credit: "Pirozhok Scan Retopo (Sketchfab), CC-BY 4.0" },
   ],
   sport_coupe: [
     { file: "vehicules/opel-gt/opel_gt.glb", yaw: 0, length: 4.1, paint: ["^bodyMAT$"], credit: "Opel GT Retopo, systmh (Sketchfab), CC-BY-NC-SA 4.0" },
@@ -48,15 +53,6 @@ export const VEHICLE_MODELS = {
     { file: "vehicules/traffic-ai-lowpoly/policesedan.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
 
     { file: "vehicules/bentley-continental-gt-patrol/bentley_patrol.glb", yaw: 0, paint: ["^nopaint$"], credit: "2013 Bentley Continental GT V8 Patrol, Ddiaz Design (Sketchfab), CC-BY-NC-SA 4.0" },
-  ],
-  city_hatch: [
-    // Berline : habitacle retiré par prepare.mjs (DROP), ~42 000 triangles ; LOD court (18 m) car c'est la voiture de trafic la plus courante.
-    { file: "vehicules/volkswagen-jetta-gli-2025/jetta.glb", yaw: Math.PI, length: 4.75, lod: 18, paint: ["^nopaint$"], credit: "Volkswagen Jetta GLI 2025 (Sketchfab, licence Sketchfab Standard)" },
-
-    { file: "vehicules/traffic-ai-lowpoly/cubara.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
-    { file: "vehicules/traffic-ai-lowpoly/liga.glb", yaw: 0, lod: 0, paint: ["^nopaint$"], credit: "Traffic AI Vehicles (Low Poly), 00amza (Sketchfab), CC-BY 4.0" },
-    // Petite voiture scannée puis retopologisée : 4 851 triangles, texture cuite (pas de repeinte).
-    { file: "vehicules/pirozhok-scan-retopo/pirozhok.glb", yaw: -Math.PI / 2, length: 4.0, lod: 0, paint: ["^nopaint$"], credit: "Pirozhok Scan Retopo (Sketchfab), CC-BY 4.0" },
   ],
   armored_truck: [
     // Blindé : intérieur retiré (DROP), 65 759 → 29 964 triangles, couleurs unies sans texture ; longueur sur l'axe X du modèle, avant du côté −X (feux avant mesurés) donc yaw +π/2.

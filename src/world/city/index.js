@@ -4,7 +4,7 @@
 // Enregistrement (chef) : game.register("city", city, { deps: ["render", "terrain"] });
 // Après init : game.city = API complète (voir claude/fidel.md, « Infos pour les autres »).
 
-import { DEFAULT_SEED, QUARTERS, generateCity, generateProps, buildColliders, frontOf, lightingFactor, makeBaseBlock, quarterAt, sprinklerLevel } from "./layout.js";
+import { DEFAULT_SEED, QUARTERS, generateCity, generateProps, buildColliders, buildPropColliders, shelterSpots, frontOf, lightingFactor, makeBaseBlock, quarterAt, sprinklerLevel } from "./layout.js";
 import { decorateBuilding, styleOfDistrict, pickFacades } from "../../art/buildings/index.js";
 import { fallbackBlocks } from "./blocks.js";
 import { createCityMeshes } from "./mesh.js";
@@ -132,9 +132,16 @@ export function init(game, opts = {}) {
   if (!graph) { try { graph = (opts.terrain ?? game.terrain)?.getRoadGraph?.() ?? null; } catch { graph = null; } }
   const streets = nameStreets(deriveStreetLines(blocks, graph), seed);
   const props = [...generateProps(blocks, seed, parks, streets), ...baseProps];
+  // Panneaux STOP (Gaia) : le trafic ne s'arrête pas aux STOP ; on ne dessine pas l'octogone aux carrefours à FEUX (le mât et les noms de rues restent).
+  const lights = (graph?.nodes ?? []).filter((n) => n.signal);
+  for (const p of props) if (p.type === "sign") p.stop = !lights.some((n) => Math.hypot(n.x - p.x, n.z - p.z) < 20);
   const trees = [...parks.flatMap((p) => p.trees), ...buildings.flatMap((b) => b.garden ?? [])]; // parcs + jardins des villas (Les Hauteurs)
   const colliders = buildColliders(buildings);
-  const index = buildIndex(colliders);
+  // Lampadaires et bancs (Nils, #199) : colliders `type: "prop"` SANS `buildingId`, après ceux des bâtiments. Pas dans `getColliders()` tant que
+  // personne ne les demande (`opts.propColliders: true` ou `api.attachPropColliders()`), car des tests de physique supposent que tout collider est un bâtiment.
+  const propColliders = buildPropColliders(props, colliders.length);
+  if (opts.propColliders === true) colliders.push(...propColliders);
+  let index = buildIndex(colliders);
 
   let meshes = null;
   if (opts.mesh !== false) {
@@ -166,6 +173,7 @@ export function init(game, opts = {}) {
   };
   let placement = null; // construit à la demande (quelques ms), pas à l'init
   const placementModel = () => (placement ??= createPlacementModel({ blocks: allBlocks, buildings, parks, props, trees, pois }));
+  const shelters = shelterSpots(buildings);
   const scratch = []; // tampon interne de getBuildingAt / isInsideBuilding (pas d'allocation par appel)
   const api = {
     seed, blocks, buildings, parks, trees, props, colliders, pois, streets,
@@ -226,6 +234,18 @@ export function init(game, opts = {}) {
     getTrees: () => trees,
     getColliders: () => colliders,
     /**
+     * Colliders AABB des lampadaires (poteau de 0,2 m, 7 m de haut) et des bancs (boîte alignée sur les axes, 0,9 m de haut) :
+     * `{ id, type:'prop', propId, minX..maxZ, minY, maxY }` SANS `buildingId`, `id` = indice dans `getColliders()` une fois attachés.
+     * Absents de `getColliders()` par défaut ; `attachPropColliders()` les y ajoute EN PLACE (même tableau, longueur plus grande : l'index de
+     * physique de Nils se reconstruit quand la longueur change) et reconstruit mon index. Idempotent. Retourne le nombre ajouté.
+     */
+    getPropColliders: () => propColliders,
+    attachPropColliders() {
+      if (colliders.length > propColliders[0]?.id) return 0;
+      colliders.push(...propColliders); index = buildIndex(colliders);
+      return propColliders.length;
+    },
+    /**
      * Colliders AABB dont la boîte touche le disque (x, z, r). `out` (facultatif) : tableau à réutiliser, vidé puis rempli et
      * rendu : aucune allocation par appel (à privilégier dans une boucle par image). Sans `out`, un nouveau tableau.
      */
@@ -233,13 +253,23 @@ export function init(game, opts = {}) {
     /** Bâtiment dont l'emprise contient (x, z), sinon null. */
     getBuildingAt(x, z) {
       const hits = index.near(x, z, 0, scratch);
-      if (hits.length) return buildings[hits[0].buildingId];
+      for (const c of hits) if (c.buildingId !== undefined) return buildings[c.buildingId]; // les colliders de lampadaires et de bancs n'ont pas de bâtiment
       return null;
     },
     /** Vrai si (x, z) est dans l'emprise d'un bâtiment (marge en m). */
-    isInsideBuilding: (x, z, margin = 0) => index.near(x, z, margin, scratch).length > 0,
+    isInsideBuilding: (x, z, margin = 0) => index.near(x, z, margin, scratch).some((c) => c.buildingId !== undefined),
     /** 0 (jour) .. 1 (nuit) : allume fenêtres et lampadaires. Normalement piloté par time:update. */
     setNight: (n) => meshes?.setNight(n),
+    /**
+     * Abris contre la pluie (#97, Hugo) : auvents et porches des façades, [{ x, y, z, heading, w, d, kind:'awning'|'porch', buildingId, minX, maxX, minZ, maxZ, minY }].
+     * (x, z) est le centre du dessous, `y` le sol ; `heading` regarde vers la rue (avant = (sin h, cos h)) ; `minY` : dessous de l'auvent.
+     */
+    getShelters: () => shelters,
+    /** Vrai si le point (x, z) est sous un auvent ou un porche (et, si `y` est donné, entre le sol et le dessous de l'auvent). */
+    isSheltered(x, z, y) {
+      for (const sh of shelters) if (x >= sh.minX && x <= sh.maxX && z >= sh.minZ && z <= sh.maxZ && (y === undefined || (y <= sh.minY + 0.05 && y >= sh.y - 0.5))) return true;
+      return false;
+    },
     /** Mobilier de rue importé posé (#297) : { placements: [{ asset, x, y, z, ry, slot }], stats } ; vide tant que les modèles ne sont pas chargés. */
     getDecor: () => ({ placements: state?.decorPlan ?? [], stats: state?.decor?.stats ?? null }),
     /** Poteaux de feux posés (vide tant que le trafic n'a pas de réseau) : [{ nodeId, axis, x, y, z, heading, state }]. */

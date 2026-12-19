@@ -693,6 +693,39 @@ export function buildColliders(buildings) {
 }
 
 /**
+ * Colliders AABB des lampadaires (poteau de 0,2 m de côté, 7 m) et des bancs (1,6 × 0,45 m, 0,9 m de haut, boîte alignée sur les axes
+ * qui contient le banc tourné), demandés par Nils (#199). Même forme que les colliders de bâtiment, mais SANS `buildingId` : `type: "prop"`,
+ * `propId` = identifiant stable du prop. Les panneaux, haies, vitrines, auvents et balcons n'en ont pas.
+ * `start` : premier `id` à attribuer (= nombre de colliders de bâtiment, l'`id` est l'indice dans le tableau).
+ */
+export function buildPropColliders(props, start = 0) {
+  const out = [];
+  for (const p of props) {
+    let hx, hz, h;
+    if (p.type === "lamp") { hx = hz = 0.1; h = 7; }
+    else if (p.type === "bench") { const c = Math.abs(Math.cos(p.heading)), n = Math.abs(Math.sin(p.heading)); hx = 0.8 * c + 0.225 * n; hz = 0.8 * n + 0.225 * c; h = 0.9; }
+    else continue;
+    out.push({ id: start + out.length, type: "prop", propId: p.id, minX: p.x - hx, maxX: p.x + hx, minY: p.y, maxY: p.y + h, minZ: p.z - hz, maxZ: p.z + hz });
+  }
+  return out;
+}
+
+/**
+ * Abris contre la pluie (#97) : auvents et porches des façades, `[{ x, y, z, heading, w, d, kind, buildingId, minX, maxX, minZ, maxZ, minY }]`.
+ * (x, y, z) est le centre du dessous au niveau du sol ; `heading` regarde vers la rue (avant = (sin h, cos h)) ; `minY` est le dessous de l'auvent.
+ */
+export function shelterSpots(buildings) {
+  const out = [];
+  for (const b of buildings) for (const d of b.details ?? []) {
+    if (d.type !== "awning" && d.type !== "porch") continue;
+    const w = d.maxX - d.minX, dd = d.maxZ - d.minZ;
+    out.push({ x: (d.minX + d.maxX) / 2, y: b.y, z: (d.minZ + d.maxZ) / 2, heading: Math.atan2(d.nx ?? 0, d.nz ?? 1), w, d: dd, kind: d.type, buildingId: b.id,
+      minX: d.minX, maxX: d.maxX, minZ: d.minZ, maxZ: d.maxZ, minY: d.minY });
+  }
+  return out;
+}
+
+/**
  * Mobilier urbain sur les trottoirs (1,5 m hors du bloc) :
  * lampadaires, panneaux de stop aux coins, bancs en centre-ville.
  * `heading` : direction vers la route (avant = (sin h, cos h)).
