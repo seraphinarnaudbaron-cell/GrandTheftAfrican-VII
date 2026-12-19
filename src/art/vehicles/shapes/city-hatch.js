@@ -6,6 +6,7 @@ export const CITY_HATCH = {
   wheelW: 0.14,         // largeur de pneu, part de w
   wheelbase: 0.64,      // empattement, part de l (écrasé par `spec.wheelbase` si fourni)
   bottom: 0.45,         // garde au sol, part du rayon de roue
+  bodyEnd: 0.85, bodyPow: 3, bodyTaper: 0.05,   // nez et cul carrés : pare-chocs et lampes se posent sur la caisse (#300)
   body: {
     top: [[0, 0.50], [0.06, 0.56], [0.2, 0.60], [0.5, 0.60], [0.8, 0.58], [0.92, 0.52], [1, 0.42]],  // dessus de caisse, part de h
     width: [[0, 0.88], [0.08, 0.97], [0.2, 1.0], [0.8, 1.0], [0.93, 0.96], [1, 0.84]],               // demi-largeur, part de w/2

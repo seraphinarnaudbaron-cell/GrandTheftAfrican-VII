@@ -20,6 +20,7 @@ export const DEFAULT_BINDINGS = {
   aim: ["Mouse2", "Pad6"],   // clic droit, LT
   fire: ["Mouse0", "Pad7"],  // clic gauche, RT
   handbrake: ["Space", "Pad1"],                          // B en voiture
+  cover: ["KeyQ"],                                       // abri (à pied) : Q, bascule ; pas de bouton de manette (RB sert au sprint)
   reload: ["KeyR", "Pad2"],                              // recharger (à pied) : R, X
   radioNext: ["KeyR", "Pad15"],                          // radio (en voiture) : R / croix droite = suivante
   radioPrev: ["KeyQ", "Pad14"],                          // Q / croix gauche = précédente

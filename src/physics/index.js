@@ -13,7 +13,7 @@ import { resolveCapsule as resolveCapsuleIn } from "./capsule.js";
 import { stepVehicleCollisions } from "./vehicles.js";
 import { stepVehiclePairs } from "./pairs.js";
 import { createInterpolation } from "./interp.js";
-import { getColliderIndex, queryInto, invalidateColliderIndex, setColliderEnabled as setCollEnabled, replaceCollider as replaceColl, newObjectBuffer } from "./colliders.js";
+import { getColliderIndex, queryInto, invalidateColliderIndex, setColliderEnabled as setCollEnabled, replaceCollider as replaceColl, setTreeColliders as setTrees, TREE_ID0, newObjectBuffer } from "./colliders.js";
 import { bodyOf, refreshBodies, clearBodies } from "./body.js";
 
 const CHUNK = 24;      // m : longueur des tranches de rayon interrogées dans l'index des bâtiments
@@ -77,7 +77,7 @@ function createPhysics(game) {
             const c = list[i];
             if (seen) { if (seen.has(c.id)) continue; seen.add(c.id); }
             const t = rayAabb(ox, oy, oz, dx, dy, dz, c, bestT);
-            if (t !== null && t < bestT) { bestT = t; kind = "building"; id = c.id; }
+            if (t !== null && t < bestT) { bestT = t; kind = c.id >= TREE_ID0 ? "tree" : "building"; id = c.id; }
           }
         }
       }
@@ -169,7 +169,16 @@ function createPhysics(game) {
   function setColliderEnabled(id, enabled) { return setCollEnabled(game, id, enabled !== false); }
   function replaceCollider(id, boxes) { return replaceColl(game, id, boxes); }
 
-  return { raycast, raycastHit, resolveCapsule, getPreviousPose: interp.getPrevious, interpolateVehicle, invalidateColliders, setColliderEnabled, replaceCollider, _interp: interp };
+  /**
+   * Troncs d'arbres (#199) : un collider par arbre de `game.city.getTrees()`, actifs par défaut (rayon de tronc 0,3 m, du pied à la
+   * hauteur de l'arbre ; la couronne `r` ne bloque pas). `treeColliderId(i)` : id du collider de l'arbre d'indice `i` de getTrees()
+   * (pour `setColliderEnabled`, p. ex. un arbre abattu). `setTreeColliders(false)` les coupe tous. Le raycast les renvoie avec
+   * `kind: "tree"` (les autres bâtiments : `kind: "building"`).
+   */
+  function treeColliderId(i) { return TREE_ID0 + i; }
+  function setTreeColliders(enabled) { return setTrees(game, enabled !== false); }
+
+  return { raycast, raycastHit, resolveCapsule, getPreviousPose: interp.getPrevious, interpolateVehicle, invalidateColliders, setColliderEnabled, replaceCollider, treeColliderId, setTreeColliders, _interp: interp };
 }
 
 export function init(game) {

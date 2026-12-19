@@ -12,4 +12,4 @@ export { makeDitherFade, lodFade, bayer4, showsDetailed } from "./lodfade.js";
 export { recolorBuildings, tintStats, footprintGap } from "./tint.js";
 export { WALL_PATTERNS, PATTERN_IDS, wallPatternPixels, wallPatternTextures, glassShare, assignWallPatterns, applyWallPatterns } from "./patterns.js";
 export { FACADE_VARIANTS, FIDEL_PATTERNS, pickFacade, pickFacades } from "./facades.js";
-export { groundDetailPixels, groundDetailTexture, applyGroundDetail, GROUND_KINDS, DETAIL_SIZE, GROUND_DRY, classifyGround } from "./ground-detail.js";
+export { groundDetailPixels, groundDetailTexture, applyGroundDetail, GROUND_KINDS, DETAIL_SIZE, GROUND_DRY, GROUND_SAND, RIPPLE, classifyGround } from "./ground-detail.js";

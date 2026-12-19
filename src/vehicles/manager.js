@@ -19,17 +19,27 @@ export function createVehicleManager(game, { types = VEHICLES, rng = Math.random
   const emitAll = (evts) => { for (const e of evts) game.emit(e.name, e.data); };
   const wake = (v) => { v.asleep = false; v.idleTime = 0; };
 
-  function spawn(type, { x = 0, z = 0, y = 0, heading = 0, color = null, driver = null, persistent = false } = {}) {
+  // `model` : nom d'une variante (famille sonore ou modèle importé), choisi par qui compose le véhicule (trafic, boutique, rendu).
+  // Chaîne non vide d'au plus 64 caractères, sinon null (= la valeur par défaut du type). Le gestionnaire ne l'interprète pas.
+  const cleanModel = (m) => (typeof m === "string" && m.length > 0 && m.length <= 64 ? m : null);
+  function setModel(id, model) {
+    const v = vehicles.get(id);
+    if (!v) return false;
+    v.model = cleanModel(model);
+    return true;
+  }
+
+  function spawn(type, { x = 0, z = 0, y = 0, heading = 0, color = null, driver = null, persistent = false, model = null } = {}) {
     const params = types[type];
     if (!params) throw new Error(`vehicles: type inconnu "${type}"`);
     const id = nextId++;
     const state = createState(params, { id, x, y: heightAt ? heightAt(x, z) : y, z, heading });
     // Cible pour la caméra de Boris : { position, heading, speed } suivant l'état en direct.
     const target = { get position() { return state; }, get heading() { return state.heading; }, get speed() { return state.speed; } };
-    const v = { id, type, params, baseParams: params, mods: emptyMods(), state, target, color, input: { throttle: 0, brake: 0, steer: 0, handbrake: false, horn: false }, driver: null, seats: Array(params.seats).fill(null), asleep: false, idleTime: 0, persistent: !!persistent, lastUsed: 0, skill: { pending: 0, pause: 0 }, humanDriver: false };
+    const v = { id, type, params, baseParams: params, mods: emptyMods(), state, target, color, model: cleanModel(model), input: { throttle: 0, brake: 0, steer: 0, handbrake: false, horn: false }, driver: null, seats: Array(params.seats).fill(null), asleep: false, idleTime: 0, persistent: !!persistent, lastUsed: 0, skill: { pending: 0, pause: 0 }, humanDriver: false };
     if (persistent) v.lastUsed = ++useCounter;
     vehicles.set(id, v);
-    game.emit("vehicle:spawn", { vehicleId: id, type, size: params.size, color });
+    game.emit("vehicle:spawn", { vehicleId: id, type, size: params.size, color, model: v.model });
     if (driver) enter(id, driver);
     return v;
   }
@@ -196,7 +206,7 @@ export function createVehicleManager(game, { types = VEHICLES, rng = Math.random
         // y dérive des coordonnées ARRONDIES : au chargement on recalcule y de la même façon, donc save -> load -> save est un point fixe.
         const y = heightAt ? r3(heightAt(x, z)) : r3(s.y);
         return {
-          type: v.type, x, y, z, heading: r3(s.heading), color: v.color ?? null,
+          type: v.type, x, y, z, heading: r3(s.heading), color: v.color ?? null, model: v.model,
           mods: { ...v.mods }, lights: !!s.lights, siren: !!s.siren, onFire: !!s.onFire, burn: r3(s.burn),
           health: { engine: r3(h.engine), body: r3(h.body), tires: [...h.tires], windshield: !!h.windshield },
         };
@@ -211,7 +221,7 @@ export function createVehicleManager(game, { types = VEHICLES, rng = Math.random
     // compteurs d'usage conservent cet ordre (sinon chaque chargement l'inverserait : Issue #153).
     for (const d of data.vehicles.slice(0, SAVE_MAX).reverse()) {
       if (!d || !types[d.type]) continue;
-      const v = spawn(d.type, { x: num(d.x), y: num(d.y), z: num(d.z), heading: num(d.heading), color: Number.isFinite(d.color) ? d.color : null, persistent: true });
+      const v = spawn(d.type, { x: num(d.x), y: num(d.y), z: num(d.z), heading: num(d.heading), color: Number.isFinite(d.color) ? d.color : null, model: d.model, persistent: true });
       if (!heightAt) v.state.y = num(d.y);
       const mods = emptyMods();
       for (const m of MODS) mods[m] = Number.isInteger(d.mods?.[m]) ? Math.min(MAX_LEVEL, Math.max(0, d.mods[m])) : 0;
@@ -369,7 +379,7 @@ export function createVehicleManager(game, { types = VEHICLES, rng = Math.random
   }
 
   return {
-    types, spawn, remove, get, list, nearest, box, zoneAt, seatPosition, puncture, puncturesOnSegment, setMod, vehicleOf, serialize, deserialize, setInput, enter, exit, setLights, setSiren, freePassengerSeat,
+    types, spawn, remove, get, list, nearest, box, zoneAt, seatPosition, puncture, puncturesOnSegment, setMod, vehicleOf, serialize, deserialize, setInput, setModel, enter, exit, setLights, setSiren, freePassengerSeat,
     damage, applyImpact, repair, setState, fixedUpdate,
     setGroundProvider(fn) { heightAt = fn; },
     bindEvents,

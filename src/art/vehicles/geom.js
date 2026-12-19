@@ -34,15 +34,16 @@ const lerp = (a, b, f) => a + (b - a) * f;
  * Chaque section est une super-ellipse (coins arrondis) ; les extrémités se referment en ellipse sur `taper` (part de t).
  * `end` (0 à 1, 0 par défaut) : taille minimale de la section d'extrémité ; si > 0 l'extrémité n'est pas refermée en pointe
  * mais par une face plate (véhicules hauts et longs : bus, camion, fourgon).
+ * `pow` (2 par défaut = ellipse) : plus il est grand, plus l'extrémité reste large avant de s'arrondir (nez et culs de voiture carrés, pièces posées dessus).
  * `tint(y01, t)` (facultatif) renvoie un RVB multiplié à la couleur du matériau (saleté, usure).
  * Le maillage a toujours un attribut `color` (blanc si pas de teinte) pour pouvoir utiliser `vertexColors`.
  */
-export function loft({ z0, z1, section, steps = 24, ring = 16, taper = 0.07, n = 3, tint = null, end = 0 }) {
+export function loft({ z0, z1, section, steps = 24, ring = 16, taper = 0.07, n = 3, tint = null, end = 0, pow = 2 }) {
   const pos = [], col = [], idx = [];
   const e = 2 / n;
   for (let i = 0; i <= steps; i++) {
     const t = i / steps, s = section(t);
-    const u = Math.min(1, Math.min(t, 1 - t) / taper), m = end + (1 - end) * Math.sqrt(Math.max(0, 1 - (1 - u) * (1 - u)));
+    const u = Math.min(1, Math.min(t, 1 - t) / taper), m = end + (1 - end) * Math.max(0, 1 - (1 - u) ** pow) ** (1 / pow);
     const yc = (s.yb + s.yt) / 2, b = ((s.yt - s.yb) / 2) * m, z = lerp(z0, z1, t);
     for (let k = 0; k < ring; k++) {
       const th = (2 * Math.PI * k) / ring, c = Math.cos(th), sn = Math.sin(th);

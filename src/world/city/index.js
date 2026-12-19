@@ -10,6 +10,7 @@ import { fallbackBlocks } from "./blocks.js";
 import { createCityMeshes } from "./mesh.js";
 import { createSignalMeshes } from "./signals.js";
 import { createPlacementModel } from "./placement.js";
+import { planStreetDecor, buildStreetDecor } from "./decor.js";
 import { deriveStreetLines, nameStreets, streetNameAt } from "./streets.js";
 
 export { DEFAULT_SEED, nightFactor } from "./layout.js";
@@ -105,6 +106,7 @@ function buildIndex(colliders) {
  * opts.decorate : (building, block) => copie du bâtiment habillée ; remplace le kit ; `tiers` et `id` inchangés, sinon ignorée
  * opts.patterns : true = motifs de façade choisis par `pickFacades` (D5, 9 motifs, voisins < 30 m différents) ; mes couleurs sont gardées.
  *                DÉSACTIVÉ par défaut tant qu'il n'a pas été vu en capture (+5 appels de rendu, +10 textures ≈ 3,3 Mio : mesure de Walter, #308)
+ * opts.decor : false = ne pas poser le mobilier de rue importé (poubelles, bornes, boîtes aux lettres, parcmètres de Damiens, #297)
  * opts.replace : zones `[{ x, z, r }]` (m) où les bâtiments GÉNÉRÉS sont retirés pour laisser la place à des bâtiments importés
  *                (hors lieux désignés et camp) ; en jeu, passer par `game.city.replaceBuildings(...)` (voir plus bas)
  */
@@ -238,6 +240,8 @@ export function init(game, opts = {}) {
     isInsideBuilding: (x, z, margin = 0) => index.near(x, z, margin, scratch).length > 0,
     /** 0 (jour) .. 1 (nuit) : allume fenêtres et lampadaires. Normalement piloté par time:update. */
     setNight: (n) => meshes?.setNight(n),
+    /** Mobilier de rue importé posé (#297) : { placements: [{ asset, x, y, z, ry, slot }], stats } ; vide tant que les modèles ne sont pas chargés. */
+    getDecor: () => ({ placements: state?.decorPlan ?? [], stats: state?.decor?.stats ?? null }),
     /** Poteaux de feux posés (vide tant que le trafic n'a pas de réseau) : [{ nodeId, axis, x, y, z, heading, state }]. */
     getSignalPoles: () => state?.signals?.poles ?? [],
     dispose,
@@ -263,9 +267,29 @@ export function init(game, opts = {}) {
     unsub.push(game.on("terrain:ready", () => trySignals()));
   }
 
+  // Mobilier de rue importé (#297) : une fois les modèles de Zinedine chargés, posé sur les trottoirs, instancié par matériau.
+  const tryDecor = async () => {
+    const st = state, assets = game.zinedine?.assets;
+    if (!st || st.decor || st.decorPending || opts.decor === false || opts.mesh === false || typeof assets?.catalogue !== "function") return;
+    st.decorPending = true;
+    try {
+      const have = new Set(assets.catalogue("decor").map((e) => e.id));
+      const plan = planStreetDecor(api).filter((p) => have.has(p.asset));
+      await Promise.all([...new Set(plan.map((p) => p.asset))].map((id) => assets.ensure("decor", id)));
+      if (state !== st) return; // la ville a été reconstruite entre-temps
+      const built = buildStreetDecor(plan, assets);
+      if (!built.stats.instances) { built.dispose(); return; }
+      if (game.render?.addToScene) game.render.addToScene(built.group, { castShadow: false, receiveShadow: false });
+      else if (game.scene?.add) game.scene.add(built.group);
+      st.decor = built; st.decorPlan = plan.filter((p) => !built.stats.ignores.includes(p.asset));
+    } catch { /* le mobilier est facultatif : la ville reste intacte */ } finally { st.decorPending = false; }
+  };
+  if (game.on) unsub.push(game.on("zinedine:ready", () => tryDecor()));
+  game.zinedine?.ready?.then?.(() => tryDecor());
+
   pushRespawns(); // si le joueur est déjà là ; sinon dès qu'il est prêt
   if (game.on) unsub.push(game.on("core:module-ready", (d) => { if (d?.name === "player") pushRespawns(); else if (d?.name === "traffic") trySignals(); }));
-  state = { api, meshes, unsub, game, signals: null, timer: 0, trySignals };
+  state = { api, meshes, unsub, game, signals: null, timer: 0, trySignals, decor: null, decorPlan: null, decorPending: false };
   trySignals();
   game.city = api;
   game.emit?.("city:ready", { buildings: buildings.length, colliders: colliders.length, city: api });
@@ -279,6 +303,8 @@ export function update(dt) {
   state.timer += dt;
   if (state.timer < 0.5) return;
   state.timer = 0;
+  const cam0 = state.game.camera?.position;
+  if (cam0 && state.decor) state.decor.update(cam0);
   if (!state.signals) { state.trySignals(); return; }
   const cam = state.game.camera?.position;
   if (cam && typeof state.game.traffic?.getSignalHeads === "function") state.signals.sync(state.game.traffic.getSignalHeads(cam.x, cam.z, 250));
@@ -289,6 +315,7 @@ export function dispose() {
   for (const u of state.unsub) u?.();
   state.meshes?.dispose();
   state.signals?.dispose();
+  state.decor?.dispose();
   if (state.game.city === state.api) state.game.city = null;
   state = null;
 }

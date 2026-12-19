@@ -2,22 +2,22 @@
 // Types : clear (clair), cloudy (nuageux), rain (pluie), fog (brouillard),
 //         smog (voile jaune-brun), storm (orage, avec éclairs), clearing (éclaircie après la pluie).
 // Les valeurs lissées vont vers la cible du type courant ; la pluie mouille la chaussée (wetness),
-// qui sèche ensuite plus lentement.
+// qui sèche ensuite plus lentement. Le vent (force 0..1) suit le type de temps ; sa direction dérive avec l'heure.
 
 export const TYPES = ["clear", "cloudy", "rain", "fog", "smog", "storm", "clearing"];
 
 /**
  * Cibles par type. overcast / fogScale / smog suivent render.setWeather (Boris, valeurs conseillées dans
- * sa fiche, #168). `blend` (facultatif) : secondes pour parcourir toute la plage, 30 par défaut.
+ * sa fiche, #168) ; `wind` (force 0..1) est un choix d'Opale, pas une valeur de GTA V. `blend` (facultatif) : secondes pour parcourir toute la plage, 30 par défaut.
  */
 export const TARGETS = {
-  clear:    { overcast: 0.05, fogScale: 1,    rain: 0, smog: 0 },
-  cloudy:   { overcast: 0.6,  fogScale: 1,    rain: 0, smog: 0 },
-  rain:     { overcast: 0.9,  fogScale: 0.7,  rain: 1, smog: 0 },
-  fog:      { overcast: 0.4,  fogScale: 0.25, rain: 0, smog: 0 },
-  smog:     { overcast: 0.35, fogScale: 0.5,  rain: 0, smog: 0.85 },
-  storm:    { overcast: 1,    fogScale: 0.55, rain: 1, smog: 0 },
-  clearing: { overcast: 0.15, fogScale: 1,    rain: 0, smog: 0, blend: 60 }, // le ciel se dégage lentement
+  clear:    { overcast: 0.05, fogScale: 1,    rain: 0, smog: 0,    wind: 0.15 },
+  cloudy:   { overcast: 0.6,  fogScale: 1,    rain: 0, smog: 0,    wind: 0.3 },
+  rain:     { overcast: 0.9,  fogScale: 0.7,  rain: 1, smog: 0,    wind: 0.5 },
+  fog:      { overcast: 0.4,  fogScale: 0.25, rain: 0, smog: 0,    wind: 0.05 },
+  smog:     { overcast: 0.35, fogScale: 0.5,  rain: 0, smog: 0.85, wind: 0.1 },
+  storm:    { overcast: 1,    fogScale: 0.55, rain: 1, smog: 0,    wind: 1 },
+  clearing: { overcast: 0.15, fogScale: 1,    rain: 0, smog: 0,    wind: 0.3, blend: 60 }, // le ciel se dégage lentement
 };
 
 /**
@@ -45,6 +45,17 @@ export function hourFactor(type, hour) {
   if (type === "fog") return h >= 4 && h < 9 ? 3 : h >= 11 && h < 19 ? 0.2 : 1;
   if (type === "smog") return h >= 10 && h < 18 ? 2 : h >= 22 || h < 6 ? 0.3 : 1;
   return 1;
+}
+
+/**
+ * Direction du vent en radians (vers où il souffle ; 0 = vers +x, π/2 = vers +z), dans [0, 2π[.
+ * Fonction pure de la graine et du temps de jeu absolu (heures) : aucun tirage aléatoire, rien de plus à sauvegarder.
+ */
+export function windDirection(seed, absHours) {
+  const base = (((seed >>> 0) % 3600) / 3600) * Math.PI * 2;
+  const t = Number.isFinite(absHours) ? absHours : 0;
+  const a = base + 1.1 * Math.sin(t / 5.3) + 0.7 * Math.sin(t / 2.1 + 1);
+  return ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
 }
 
 /** Durée d'un type [min, max] en secondes de jeu ; l'éclaircie est courte. */
@@ -82,11 +93,12 @@ export class Weather {
     this._rand = mulberry32(this._seed);
     this.type = TYPES.includes(type) ? type : "clear";
     const t = TARGETS[this.type];
-    this.overcast = t.overcast; this.fogScale = t.fogScale; this.rain = t.rain; this.smog = t.smog; this.wetness = 0;
+    this.overcast = t.overcast; this.fogScale = t.fogScale; this.rain = t.rain; this.smog = t.smog; this.wind = t.wind; this.wetness = 0;
     this.timer = this._duration();
     this.lightningTimer = 0; // 0 = pas d'éclair programmé (hors orage)
   }
 
+  get seed() { return this._seed; }
   _next() { this._draws++; return this._rand(); }
   _duration() {
     const [lo, hi] = DURATIONS[this.type] || DURATIONS.default;
@@ -130,6 +142,7 @@ export class Weather {
     this.fogScale = toward(this.fogScale, t.fogScale, k);
     this.rain = toward(this.rain, t.rain, k);
     this.smog = toward(this.smog, t.smog, k);
+    this.wind = toward(this.wind, t.wind, k);
     this.wetness = this.rain > 0.2
       ? toward(this.wetness, 1, (dt / WET_SECONDS) * this.rain)
       : toward(this.wetness, 0, dt / DRY_SECONDS);
@@ -147,7 +160,7 @@ export class Weather {
   }
 
   snapshot() {
-    return { type: this.type, overcast: this.overcast, fogScale: this.fogScale, rain: this.rain, smog: this.smog, wetness: this.wetness };
+    return { type: this.type, overcast: this.overcast, fogScale: this.fogScale, rain: this.rain, smog: this.smog, wind: this.wind, wetness: this.wetness };
   }
 
   serialize() { return { seed: this._seed, draws: this._draws, timer: this.timer, lightningTimer: this.lightningTimer, ...this.snapshot() }; }
@@ -165,6 +178,7 @@ export class Weather {
     const t = TARGETS[d.type];
     this.overcast = num(d.overcast, t.overcast); this.fogScale = num(d.fogScale, t.fogScale);
     this.rain = num(d.rain, t.rain); this.smog = num(d.smog, t.smog); // anciennes sauvegardes : pas de smog
+    this.wind = Math.min(1, Math.max(0, num(d.wind, t.wind))); // anciennes sauvegardes : pas de vent
     this.wetness = Math.min(1, Math.max(0, num(d.wetness, 0)));
     this.timer = num(d.timer, MIN_DURATION);
     this.lightningTimer = Math.max(0, num(d.lightningTimer, 0));

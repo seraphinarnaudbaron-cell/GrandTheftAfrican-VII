@@ -24,7 +24,7 @@ import { PROPS, PROP_KINDS } from "../../art/props/index.js";
 import { loadZone, validateLayout } from "../../assets/zones.js";
 
 /** Fichiers de zone lus, relatifs à ce module. */
-export const ZONE_FILES = ["campagne/layout.json", "campagne/layout-rochers.json", "ville/layout.json"];
+export const ZONE_FILES = ["campagne/layout.json", "campagne/layout-rochers.json", "ville/layout.json", "campagne/layout-densite.json", "campagne/layout-densite-rochers.json"];  // lot D (#296) ajouté à la fin : les tests indexent les trois premiers
 
 /** Règle de rendu de référence, utilisée si un fichier n'a pas de bloc `rendu`. */
 export const RENDU_DEFAUT = {

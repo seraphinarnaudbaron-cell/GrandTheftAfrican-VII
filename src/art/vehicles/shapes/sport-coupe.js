@@ -2,6 +2,7 @@
 // Proportions de la boîte `size {w,h,l}` de Dante ; empattement 2,7 / 4,4 = 0,614 (donnée de `vehicles.js`).
 export const SPORT_COUPE = {
   wheelR: 0.235, wheelW: 0.16, wheelbase: 0.614, bottom: 0.35,
+  bodyEnd: 0.85, bodyPow: 3, bodyTaper: 0.05,   // nez et cul carrés : pare-chocs et lampes se posent sur la caisse (#300)
   body: {
     top: [[0, 0.52], [0.07, 0.60], [0.22, 0.62], [0.45, 0.60], [0.7, 0.55], [0.9, 0.46], [1, 0.36]],
     width: [[0, 0.90], [0.1, 1.0], [0.25, 1.0], [0.75, 1.0], [0.92, 0.97], [1, 0.88]],

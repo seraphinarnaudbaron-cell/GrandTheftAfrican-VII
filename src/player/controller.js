@@ -6,6 +6,7 @@
 
 import { CONFIG } from "./config.js";
 import { findLedge, startClimb, stepClimb } from "./climb.js";
+import { coverVelocity, coverHeading } from "./cover.js";
 
 export function createPlayer(opts = {}) {
   return {
@@ -17,6 +18,7 @@ export function createPlayer(opts = {}) {
     climb: null,        // escalade en cours (voir climb.js : { t, T, u, height, … }), sinon null
     crouching: false,
     aiming: false,
+    covering: false,    // à l'abri contre un mur (Iris détecte, voir cover.js) : on ne fait que glisser le long
     coyote: 0,
     jumpBuffer: 0,
     stamina: CONFIG.stamina.max,
@@ -205,10 +207,13 @@ export function turnToward(current, target, maxStep) {
   return wrapAngle(current + Math.sign(d) * maxStep);
 }
 
+const COVER_V = { vx: 0, vz: 0, along: 0, slide: 0 }; // tampon réutilisé (cover.js)
+
 /**
  * Avance le joueur d'un pas dt.
  * @param p      état (createPlayer)
- * @param intent { dx, dz (direction MONDE, norme <= 1), sprint, crouch, aim, faceHeading? }
+ * @param intent { dx, dz (direction MONDE, norme <= 1), sprint, crouch, aim, faceHeading?,
+ *                 cover? : { nx, nz, ax, az, low } abri en cours (normale du mur, ancre, abri bas), voir cover.js }
  * @param env    { groundAt(x,z)=>y, resolve(from,to,capsule)=>{x,y,z} (collision, optionnel),
  *                 waterAt(x,z)=>niveau de l'eau ou null (optionnel),
  *                 boxesNear(x,z,r)=>boîtes AABB proches (escalade, optionnel),
@@ -249,24 +254,36 @@ export function stepPlayer(p, intent, dt, env = {}) {
   const ndx = has ? intent.dx / Math.hypot(intent.dx, intent.dz) : 0;
   const ndz = has ? intent.dz / Math.hypot(intent.dx, intent.dz) : 0;
 
-  p.crouching = !!intent.crouch && p.onGround;
+  // À l'abri (au sol seulement) : posture imposée par la hauteur du mur, allure et cap de l'abri, ni saut ni sprint
+  const cv = intent.cover && p.onGround ? intent.cover : null;
+  p.covering = cv !== null;
+  p.crouching = (!!intent.crouch || (cv !== null && cv.low)) && p.onGround;
   p.aiming = !!intent.aim;
+  if (cv) p.jumpBuffer = 0;
 
   // --- Allure ---
   let gait;
-  if (p.crouching) gait = "crouch";
+  if (cv) gait = "cover";
+  else if (p.crouching) gait = "crouch";
   else if (p.aiming) gait = "aim";
   else if (intent.sprint && has && !p.exhausted && p.onGround) gait = "sprint";
   else if (mag < C.walkThreshold) gait = "walk";
   else gait = "run";
-  let top = C.speed[gait];
+  let top = cv ? C.cover.speed : C.speed[gait];
   if (depth > W.wadeDepth) top *= W.wadeFactor; // à gué
 
   // --- Vitesse horizontale (on tend vers la vitesse voulue) ---
   if (p.onGround || has) {
-    const rate = p.onGround ? (has ? C.accel.ground : C.accel.groundStop) : C.accel.air;
-    const wx = ndx * top;
-    const wz = ndz * top;
+    let wx = ndx * top;
+    let wz = ndz * top;
+    let moving = has;
+    if (cv) {
+      // Glisse le long du mur ; le reste de l'intention est perdu, un léger rappel garde la ligne d'abri
+      coverVelocity(p, cv, intent.dx, intent.dz, C.cover, COVER_V);
+      wx = COVER_V.vx * (top / C.cover.speed); wz = COVER_V.vz * (top / C.cover.speed);
+      moving = true;
+    }
+    const rate = p.onGround ? (moving ? C.accel.ground : C.accel.groundStop) : C.accel.air;
     const ax = wx - p.vx;
     const az = wz - p.vz;
     const d = Math.hypot(ax, az);
@@ -278,6 +295,7 @@ export function stepPlayer(p, intent, dt, env = {}) {
   // --- Orientation ---
   let target = p.heading;
   if (p.aiming && typeof intent.faceHeading === "number") target = intent.faceHeading;
+  else if (cv) target = coverHeading(cv); // dos au mur
   else if (has) target = Math.atan2(intent.dx, intent.dz);
   p.heading = turnToward(p.heading, target, C.turnRate * dt);
 
@@ -386,7 +404,7 @@ export function stepPlayer(p, intent, dt, env = {}) {
   if (!p.onGround) p.state = p.vy > 0 ? "jump" : "fall";
   else if (p.crouching) p.state = speed > 0.3 ? "crouchwalk" : "crouch";
   else if (speed < 0.3) p.state = "idle";
-  else p.state = sprinting ? "sprint" : gait === "walk" ? "walk" : "run";
+  else p.state = sprinting ? "sprint" : gait === "walk" || gait === "cover" ? "walk" : "run";
 
   return events;
 }

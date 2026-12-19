@@ -24,7 +24,7 @@ const ACTION_LABELS = {
   forward: "Avancer", back: "Reculer", left: "Gauche", right: "Droite", sprint: "Sprint",
   crouch: "Accroupi", jump: "Saut", interact: "Interaction", handbrake: "Frein à main", wheel: "Roue d'armes",
   aim: "Viser", fire: "Tirer", reload: "Recharger", characterWheel: "Roue des personnages", characterNext: "Personnage suivant",
-  special: "Capacité spéciale", horn: "Klaxon", lights: "Phares", siren: "Sirène", radioNext: "Radio suivante",
+  special: "Capacité spéciale", cover: "Abri", horn: "Klaxon", lights: "Phares", siren: "Sirène", radioNext: "Radio suivante",
   radioPrev: "Radio précédente", radioOff: "Éteindre la radio",
 };
 const MOUSE_NAMES = { Mouse0: "Clic gauche", Mouse1: "Clic molette", Mouse2: "Clic droit" };

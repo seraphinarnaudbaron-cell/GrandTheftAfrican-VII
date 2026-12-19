@@ -2,6 +2,7 @@
 // Proportions de la boîte `size {w,h,l}` de Dante ; empattement 2,9 / 4,8 = 0,604 (donnée de `vehicles.js`).
 export const SUV = {
   wheelR: 0.19, wheelW: 0.12, wheelbase: 0.604, bottom: 0.65,
+  bodyEnd: 0.85, bodyPow: 3, bodyTaper: 0.05,   // nez et cul carrés : pare-chocs et lampes se posent sur la caisse (#300)
   body: {
     top: [[0, 0.60], [0.05, 0.64], [0.2, 0.66], [0.7, 0.66], [0.88, 0.62], [1, 0.50]],
     width: [[0, 0.92], [0.06, 0.99], [0.2, 1.0], [0.85, 1.0], [0.95, 0.97], [1, 0.90]],

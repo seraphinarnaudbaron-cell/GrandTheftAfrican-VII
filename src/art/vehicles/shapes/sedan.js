@@ -2,6 +2,7 @@
 // Proportions de la boîte `size {w,h,l}` de Dante. Les formes `taxi` et `police_cruiser` la surchargent.
 export const SEDAN = {
   wheelR: 0.225, wheelW: 0.135, wheelbase: 0.614, bottom: 0.45,
+  bodyEnd: 0.85, bodyPow: 3, bodyTaper: 0.05,   // nez et cul carrés : pare-chocs et lampes se posent sur la caisse (#300)
   body: {
     top: [[0, 0.50], [0.08, 0.58], [0.22, 0.60], [0.5, 0.60], [0.78, 0.58], [0.92, 0.52], [1, 0.42]],
     width: [[0, 0.90], [0.08, 0.98], [0.2, 1.0], [0.8, 1.0], [0.93, 0.96], [1, 0.85]],

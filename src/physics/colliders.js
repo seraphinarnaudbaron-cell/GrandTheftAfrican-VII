@@ -17,6 +17,11 @@
 // pas). Ces changements vivent dans l'index de la physique, jamais dans le tableau de la ville : le code de Fidel n'est pas
 // modifié et les lecteurs qui appellent `city.getCollidersNear` directement ne les voient pas. Ils sont oubliés si la ville
 // change de tableau (nouvelle instance).
+// Troncs d'arbres : `game.city.getTrees()` ({ x, y, z, h, r } ; `r` est le rayon de la COURONNE) donne un collider par arbre, id
+// numérique TREE_ID0 + indice dans getTrees(), du pied de l'arbre à sa hauteur h. Rayon de tronc : 0,3 m (le repli proposé à Damien et
+// à Fidel, en attendant la mesure sur les maillages, #199), représenté par un carré de même aire (demi-côté 0,266 m) puisque tout
+// l'index est en boîtes alignées. Ils se désactivent comme les autres (`setColliderEnabled`) et se coupent d'un coup
+// (`setTreeColliders(false)`).
 // Construction (586 colliders : ~0,6 ms, ~500 Ko alloués) : faite au chargement par physics.init, pas en pleine partie.
 
 const CELL = 16;   // m
@@ -33,15 +38,22 @@ let builds = 0;
 /** Nombre de constructions de la grille depuis le début du processus (tests). */
 export function colliderIndexBuilds() { return builds; }
 
+export const TREE_ID0 = 2000000;   // id du collider du 1er arbre de city.getTrees() ; les ids de remplacement sont entre 1 000 000 et 2 000 000
+const TRUNK_HALF = 0.3 * Math.sqrt(Math.PI) / 2;   // carré de même aire qu'un cercle de 0,3 m de rayon
 const EXTRA_ID0 = 1000000;   // ids des boîtes ajoutées par replaceCollider (ceux de la ville sont des indices, bien plus petits)
 
-function build(list, ov) {
+function build(list, ov, trees) {
   builds++;
   const grid = new Map();
   // Colliders de la ville, puis boîtes de remplacement : une seule suite, une seule forme d'enregistrement.
   const src = list.slice();
   for (const recs of ov.repl.values()) for (const r of recs) src.push(r);
   const baseLength = list.length;
+  if (ov.trees) for (let i = 0; i < trees.length; i++) {
+    const t = trees[i];
+    if (!t || !Number.isFinite(t.x) || !Number.isFinite(t.y) || !Number.isFinite(t.z) || !Number.isFinite(t.h) || t.h <= 0) continue;
+    src.push({ id: TREE_ID0 + i, minX: t.x - TRUNK_HALF, maxX: t.x + TRUNK_HALF, minY: t.y, maxY: t.y + t.h, minZ: t.z - TRUNK_HALF, maxZ: t.z + TRUNK_HALF });
+  }
   for (let n = 0; n < src.length; n++) {
     const c = src[n];
     const i0 = Math.floor(c.minX / CELL), i1 = Math.floor(c.maxX / CELL);
@@ -67,7 +79,7 @@ function build(list, ov) {
     if (!byId.has(r.id)) byId.set(r.id, k);
     if (ov.off.has(r.id) || ov.repl.has(r.id)) off[k] = 1;
   }
-  return { grid, list, recs, length: baseLength, total: n, off, byId, stamp: new Int32Array(n), gen: 0, minX, maxX, minZ, maxZ };
+  return { grid, list, trees, recs, length: baseLength, total: n, off, byId, stamp: new Int32Array(n), gen: 0, minX, maxX, minZ, maxZ };
 }
 
 /**
@@ -94,6 +106,7 @@ export function queryInto(idx, x, z, r, out, fresh = true) {
   return out;
 }
 
+const NO_TREES = [];
 const caches = new WeakMap();   // game -> { city, idx }
 const overs = new WeakMap();    // game -> { list, off: Set(id), repl: Map(id -> enregistrements), next }
 
@@ -102,7 +115,7 @@ export function invalidateColliderIndex(game) { caches.delete(game); }
 
 function overridesOf(game, list) {
   let o = overs.get(game);
-  if (!o || o.list !== list) { o = { list, off: new Set(), repl: new Map(), next: EXTRA_ID0 }; overs.set(game, o); }
+  if (!o || o.list !== list) { o = { list, off: new Set(), repl: new Map(), next: EXTRA_ID0, trees: true }; overs.set(game, o); }
   return o;
 }
 
@@ -116,8 +129,10 @@ export function getColliderIndex(game) {
   const list = city.getColliders();
   if (!Array.isArray(list) || list.length === 0) return null;
   let c = caches.get(game);
-  if (!c || c.city !== city || c.idx.list !== list || c.idx.length !== list.length) {
-    c = { city, idx: build(list, overridesOf(game, list)) };
+  const trees = typeof city.getTrees === "function" ? (city.getTrees() ?? NO_TREES) : NO_TREES;
+  if (!c || c.city !== city || c.idx.list !== list || c.idx.length !== list.length || c.idx.trees !== trees || c.idx.treesLength !== trees.length) {
+    c = { city, idx: build(list, overridesOf(game, list), trees) };
+    c.idx.treesLength = trees.length;
     caches.set(game, c);
   }
   return c.idx;
@@ -169,4 +184,19 @@ export function replaceCollider(game, id, boxes) {
   caches.delete(game);
   getColliderIndex(game);
   return recs.map((r) => r.id);
+}
+
+/**
+ * Active (défaut) ou coupe les colliders de troncs d'arbres ; reconstruit l'index aussitôt (~0,6 ms). Les désactivations par id
+ * des autres colliders sont conservées. Renvoie false si l'index n'existe pas.
+ */
+export function setTreeColliders(game, enabled) {
+  const idx = getColliderIndex(game);
+  if (!idx) return false;
+  const ov = overridesOf(game, idx.list);
+  if (ov.trees === !!enabled) return true;
+  ov.trees = !!enabled;
+  caches.delete(game);
+  getColliderIndex(game);
+  return true;
 }

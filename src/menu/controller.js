@@ -5,12 +5,12 @@
 // n'existent qu'à la manette : on ne les propose pas ici.
 const KEY_ACTIONS = [
   "forward", "back", "left", "right", "sprint", "crouch", "jump", "interact", "aim", "fire", "reload", "wheel",
-  "characterWheel", "characterNext", "special",
+  "characterWheel", "characterNext", "special", "cover",
   "handbrake", "horn", "lights", "siren", "radioNext", "radioPrev", "radioOff",
 ];
 // Contexte d'utilisation : une même touche peut servir à pied ET en voiture (ex. Espace = saut / frein à main,
 // R = recharger / radio suivante). Deux actions du même contexte, ou une action valable partout, restent en conflit.
-const ON_FOOT = new Set(["jump", "reload", "aim", "fire", "crouch", "sprint"]);
+const ON_FOOT = new Set(["jump", "reload", "aim", "fire", "crouch", "sprint", "cover"]);
 const IN_CAR = new Set(["handbrake", "horn", "lights", "siren", "radioNext", "radioPrev", "radioOff"]);
 const compatible = (a, b) => (ON_FOOT.has(a) && IN_CAR.has(b)) || (IN_CAR.has(a) && ON_FOOT.has(b));
 import { AUTO_SLOT, PIXEL_RATIOS, SENSITIVITIES } from "./storage.js";

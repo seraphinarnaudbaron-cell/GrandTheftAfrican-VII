@@ -8,6 +8,7 @@ import { GROUND } from "../../style/palettes.js";
 import { groundColorLinear } from "../../style/index.js";
 import { applyGroundDetail } from "../../art/buildings/ground-detail.js";
 import { clamp, smoothstep } from "./noise.js";
+import { createWaterLook } from "./water.js";
 
 const C = (hex) => new THREE.Color(hex);
 
@@ -302,7 +303,7 @@ export function createTerrainBuilder(t, opts = {}) {
   const roads = new THREE.Group(); // lots de routes ajoutés au fil de la construction
   roads.name = "terrain-roads";
   const roadMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  const ROAD_BATCHES = 12;
+  const ROAD_BATCHES = 12, WATER_TASKS = 96; // la carte de profondeur de l'eau se relève en 96 tâches de 4 lignes (≈ 4 ms chacune)
   const bridges = new THREE.Group(); // dalles et garde-corps des ponts (ajoutés avec le premier lot de routes)
   bridges.name = "terrain-bridges";
   const bridgeMat = new THREE.MeshStandardMaterial({ color: COL.concrete, roughness: 0.95, metalness: 0 });
@@ -311,7 +312,11 @@ export function createTerrainBuilder(t, opts = {}) {
   const baseMat = new THREE.MeshStandardMaterial({ color: COL.militaryWall, roughness: 0.95, metalness: 0 });
   const b = { group, ground, roads, bridges, base: baseGroup, water: null, done: false, progress: 0 };
   group.add(roads, bridges, baseGroup);
-  if (opts.water !== false) { b.water = buildWater(t); group.add(b.water); }
+  if (opts.water !== false) {
+    b.water = buildWater(t); group.add(b.water);
+    // aspect de l'eau (profondeur, écume, ondulations) : la texture de profondeur se remplit par tâches (voir WATER_TASKS)
+    b.waterLook = createWaterLook(t, [...new Set(b.water.children.map((m) => m.material))]);
+  }
 
   let queue = [];
   let total = 0, count = 0;
@@ -331,6 +336,7 @@ export function createTerrainBuilder(t, opts = {}) {
     if (!roadsQueued) {
       roadsQueued = true;
       const roadTasks = Array.from({ length: ROAD_BATCHES }, (_, i) => ({ kind: "roads", i }));
+      if (b.waterLook) { const rows = Math.ceil(b.waterLook.size / WATER_TASKS); for (let i = 0; i < WATER_TASKS; i++) roadTasks.push({ kind: "water", row0: i * rows, row1: (i + 1) * rows }); }
       tasks.splice(Math.min(9, tasks.length), 0, ...roadTasks);
     } else {
       for (const r of pendingRoads) tasks.splice(Math.min(9, tasks.length), 0, r);
@@ -342,7 +348,7 @@ export function createTerrainBuilder(t, opts = {}) {
   total = queue.length;
 
   b.setFocus = (x, z) => {
-    pendingRoads = queue.filter((k) => k.kind === "roads"); // les lots de routes pas encore faits restent à faire
+    pendingRoads = queue.filter((k) => k.kind === "roads" || k.kind === "water"); // les lots de routes et de relevé d'eau pas encore faits restent à faire
     queue = makeQueue({ x, z });
   };
   b.step = (budgetMs = 4) => {
@@ -355,6 +361,7 @@ export function createTerrainBuilder(t, opts = {}) {
         roads.add(buildRoads(t, E.slice(task.i * ei, (task.i + 1) * ei), N.slice(task.i * ni, (task.i + 1) * ni), roadMat, B, task.i === 0 ? t.roads.roundabouts : []));
         if (task.i === 0) { for (const m of buildBridgeMeshes(t, bridgeMat)) bridges.add(m); for (const m of buildBaseMeshes(t, baseMat)) baseGroup.add(m); }
       }
+      else if (task.kind === "water") b.waterLook.fill(t, task.row0, task.row1);
       else ground.add(factory.build(task.cx, task.cz));
       count++;
       if (now() - t0 >= budgetMs) break;
@@ -372,6 +379,7 @@ export function createTerrainBuilder(t, opts = {}) {
     bridgeMat.dispose();
     baseMat.dispose();
     new Set(b.water?.children.map((m) => m.material)).forEach((m) => m.dispose());
+    b.waterLook?.dispose();
   };
   return b;
 }

@@ -11,11 +11,12 @@ const STYLE = `
 .gw-armor .gw-fill{background:#4a8fd6}
 .gw-stamina .gw-fill{background:#e0b232}
 .gw-bar.gw-low{animation:gw-pulse .6s ease-in-out infinite alternate}
+.gw-health.gw-low{background:rgba(0,0,0,.85)}
 .gw-health.gw-low .gw-fill{background:#d03a2f}
 .gw-flash{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(200,0,0,0) 40%,rgba(200,0,0,.55) 100%);opacity:0}
 .gw-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden}
 .gw-overlay-text{font-size:min(14vw,160px);font-weight:900;letter-spacing:.08em;text-shadow:0 0 3px #000,0 0 3px #000,0 2px 8px rgba(0,0,0,.8)}
-.gw-overlay.gw-wasted{background:rgba(20,0,0,.7)}
+.gw-overlay.gw-wasted{background:rgba(20,0,0,.85)}
 .gw-overlay.gw-wasted .gw-overlay-text{color:#e0645a}
 .gw-overlay.gw-busted{background:rgba(0,10,30,.7)}
 .gw-overlay.gw-busted .gw-overlay-text{color:#7fb0f0}
@@ -50,11 +51,11 @@ const STYLE = `
 .gw-objective-timer.gw-urgent{color:#e0645a}
 .gw-toast{position:absolute;left:50%;top:22%;transform:translateX(-50%);color:#fff;font-size:34px;font-weight:800;letter-spacing:.06em;text-shadow:0 3px 14px rgba(0,0,0,.9);opacity:0;white-space:nowrap}
 .gw-result{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;visibility:hidden;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85)}
-.gw-result.gw-passed{background:rgba(0,0,0,.35)}
-.gw-result.gw-failed{background:rgba(25,0,0,.6)}
+.gw-result.gw-passed{background:rgba(0,0,0,.7)}
+.gw-result.gw-failed{background:rgba(25,0,0,.8)}
 .gw-result-title{font-size:min(9vw,84px);font-weight:900;letter-spacing:.06em}
 .gw-result.gw-passed .gw-result-title{color:#e0b232}
-.gw-result.gw-failed .gw-result-title{color:#d03a2f}
+.gw-result.gw-failed .gw-result-title{color:#ef6a5c}
 .gw-result-line{font-size:24px;font-weight:600}
 .gw-result-buttons{display:flex;gap:14px;margin-top:18px}
 .gw-result-buttons button{pointer-events:auto;cursor:pointer;font:inherit;font-size:18px;font-weight:700;padding:10px 22px;border:2px solid #fff;border-radius:3px;background:rgba(0,0,0,.55);color:#fff;text-shadow:none}

@@ -25,7 +25,7 @@ export const render = {
   world: null,
   police: null,
   rain: null,
-  stats: { calls: 0, triangles: 0, fps: 0, frameMs: 0, frameMsMax: 0, fpsRaw: 0, geometries: 0, textures: 0, programs: 0 },   // frameMs / fpsRaw : horloge réelle, NON écrêtés (contrairement à dt)
+  stats: { calls: 0, triangles: 0, fps: 0, frameMs: 0, frameMsMax: 0, fpsRaw: 0, geometries: 0, textures: 0, programs: 0, externalVehicles: 0 },   // externalVehicles : véhicules en modèle importé (plafond de setExternalPolicy) ; frameMs / fpsRaw : horloge réelle, NON écrêtés (contrairement à dt)
 };
 
 let game = null;
@@ -264,6 +264,8 @@ export function draw() {
   render.stats.triangles = r.info.render.triangles - 2 * extra;
   // Mémoire GPU suivie par Three (doit redescendre quand un objet est retiré et libéré) : overlay de Tess, mesures de d1.
   render.stats.geometries = r.info.memory.geometries; render.stats.textures = r.info.memory.textures; render.stats.programs = r.info.programs ? r.info.programs.length : 0;
+  // Véhicules en modèle importé, la seule catégorie que le plafond `max` régule (bâtiments, personnages et décor importés ont leurs propres budgets) : garde-fou de budget (#247).
+  render.stats.externalVehicles = render.world && typeof render.world.externalCount === 'function' ? render.world.externalCount() : 0;
 }
 
 /** update(dt) : caméra + ciel (dt réel, module non pausable). */

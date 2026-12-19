@@ -8,6 +8,7 @@ import { CONFIG } from "./config.js";
 import { createInput } from "./input.js";
 import { readGamepad, pickGamepad, rumble as rumbleGamepad } from "./gamepad.js";
 import { createPlayer, stepPlayer } from "./controller.js";
+import { coverFromEvent, coverHeading } from "./cover.js";
 import { supportTop } from "./climb.js";
 import { createVitals, applyDamage, heal as healVitals, addArmor, tickVitals, resetVitals } from "./vitals.js";
 import {
@@ -60,7 +61,10 @@ let timeScaleSource = null;    // source de ralenti actuellement demandée au no
 const lastSpecialEmit = { gauge: -1, active: false, ready: false };
 let emittingSkill = false;     // garde : nos propres skill:gain ne doivent pas être recomptés par notre écouteur
 let wasCharWheel = false;
-const intent = { dx: 0, dz: 0, sprint: false, crouch: false, aim: false, faceHeading: 0 };
+const intent = { dx: 0, dz: 0, sprint: false, crouch: false, aim: false, faceHeading: 0, cover: null };
+// Abri en cours (Iris : combat:cover) : `cover` est l'objet lu par le contrôleur (normale, ancre, abri bas), null sinon
+const coverBuf = { nx: 0, nz: 0, ax: 0, az: 0, low: false };
+let cover = null, wasInCover = false;
 const IDLE = { dx: 0, dz: 0, sprint: false, crouch: false, aim: false };
 const stepEnv = { groundAt: null, resolve: null, waterAt: null, boxesNear: null, supportAt: null, events: [] }; // réutilisé à chaque pas fixe
 const boxBuf = []; // tampon de game.city.getCollidersNear (escalade, appuis) : pas d'allocation à chaque pas
@@ -92,6 +96,7 @@ function place(x, z, heading, y) {
   p.y = typeof y === "number" ? y : groundAt(x, z);
   p.vx = p.vy = p.vz = 0;
   p.climb = null;
+  cover = null; // déplacement brusque (téléport, réapparition, chargement, changement de personnage) : plus d'abri
   if (typeof heading === "number") p.heading = heading;
   p.onGround = true;
   p.swimming = false;
@@ -745,6 +750,13 @@ export function update(dt) {
       if (input.pressed("siren")) emit("vehicle:siren-request", { vehicleId: inVehicle, characterId: PLAYER_ID });
     } else {
       if (input.pressed("reload")) emit("weapon:reload-request", { characterId: PLAYER_ID }); // R ou X
+      // Abri (Iris détecte et tient l'état, je déplace) : Q bascule ; sauter ou sprinter en sort
+      wasInCover = cover !== null; // Iris sort de l'abri de façon synchrone : on retient l'état d'AVANT la demande (saut avalé plus bas)
+      if (input.pressed("cover") && (cover || (p.onGround && !p.swimming && !p.climb))) {
+        emit("combat:cover-request", { characterId: PLAYER_ID, action: "toggle" });
+      } else if (cover && (input.pressed("jump") || input.pressed("sprint"))) {
+        emit("combat:cover-request", { characterId: PLAYER_ID, action: "leave" });
+      }
       for (const dir of ["Up", "Down", "Left", "Right"]) {
         if (input.pressed("dpad" + dir)) emit("player:dpad", { direction: dir.toLowerCase() });
       }
@@ -759,9 +771,11 @@ export function update(dt) {
       intent.crouch = input.down("crouch");
       intent.aim = aim;
       intent.faceHeading = Math.atan2(basisF.x, basisF.z);
-      if (input.pressed("jump")) p.jumpBuffer = CONFIG.jumpBuffer;
+      intent.cover = cover;
+      if (input.pressed("jump") && !wasInCover) p.jumpBuffer = CONFIG.jumpBuffer; // à l'abri, sauter n'en fait que sortir
     }
   }
+  if (cover && (inVehicle || vitals.status !== "alive")) cover = null; // filet : Iris en sort aussi (combat:cover, reason)
   updateSpecial(dt);
   input.endFrame();
 
@@ -787,7 +801,7 @@ export async function init(g) {
   switchLocks.clear(); timeScaleSource = null; emittingSkill = false; wasCharWheel = false; sirenChord = false;
   lastSpecialEmit.gauge = -1; lastSpecialEmit.active = false; lastSpecialEmit.ready = false;
   inVehicle = game.state && game.state.get ? (game.state.get("inVehicle") || null) : null;
-  pending = null; steer = 0; lastState = "idle"; wasAiming = false; wasFiring = false;
+  pending = null; steer = 0; lastState = "idle"; wasAiming = false; wasFiring = false; cover = null; intent.cover = null;
   groundAt = () => 0; waterAt = () => null; lastPad = null; wasWheel = false; groundExplicit = false; userPlaced = false; spawnedFromTerrain = false; padSource = null; resolveFn = null;
   makeTarget();
   pushTarget(true);
@@ -818,6 +832,11 @@ export async function init(g) {
   }));
   unsubs.push(game.on("core:module-ready", (d) => { if (d && d.name === "terrain") wireTerrain(); }));
   unsubs.push(game.on("vehicle:enter", onVehicleEnter));
+  // Abri d'Iris : entrée = on se colle au mur, sortie (touche, éloignement, voiture, mort) = on le lâche
+  unsubs.push(game.on("combat:cover", (d) => {
+    if (!d || d.byPlayer === false) return;
+    cover = d.state === "enter" ? coverFromEvent(d, coverBuf) : null;
+  }));
   unsubs.push(game.on("vehicle:exit", onVehicleExit));
   unsubs.push(game.on("player:hit", (d) => { if (d) damagePlayer(d.amount, d.cause || "hit"); }));
   unsubs.push(game.on("player:arrest-request", arrest));
@@ -900,6 +919,10 @@ const api = {
   get underwater() { return p.underwater; },
   get inVehicle() { return inVehicle; },
   /** Escalade en cours : `null`, ou { progress (0..1), height (m), heading } (Paco : pose d'escalade ; voir aussi player:climb). */
+  /** Abri en cours (voir cover.js, Iris) : null, ou { normal: {x, z}, anchor: {x, z}, height: "low" | "high", heading } */
+  get cover() {
+    return cover ? { normal: { x: cover.nx, z: cover.nz }, anchor: { x: cover.ax, z: cover.az }, height: cover.low ? "low" : "high", heading: coverHeading(cover) } : null;
+  },
   get climb() { return p.climb ? { progress: p.climb.u, height: p.climb.height, heading: p.climb.heading } : null; },
   get health() { return vitals.health; },
   /** Valeurs maximales, pour que le HUD (Kira) ne recopie pas les chiffres. */

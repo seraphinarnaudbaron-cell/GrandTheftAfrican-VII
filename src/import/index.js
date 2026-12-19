@@ -3,6 +3,7 @@
 // pour un type absent du catalogue ou un fichier manquant/invalide, on rend la main aux modèles procéduraux de D5.
 import * as THREE from "../render/three.js";
 import { GLTFLoader } from "./vendor/GLTFLoader.js";
+import { MeshoptDecoder } from "./vendor/meshopt_decoder.module.js";   // #313 (Sacha) : lit les .glb compressés par meshopt (EXT_meshopt_compression) ; sans lui un tel fichier échoue
 import { buildVehicleModel as d5Build } from "../art/vehicles/index.js";
 import { VEHICLE_MODELS, ENVIRONMENT_FILE, ASSET_CATALOG, SOUS_CATALOGUES } from "./catalog.js";
 import { adaptVehicle, isAdapted, measure } from "./adapt.js";
@@ -35,6 +36,7 @@ function addLod(root, spec, entry) {
 
 export function init(game) {
   const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);   // inoffensif pour un .glb non compressé (utilisé seulement si le fichier déclare l'extension)
   const cache = new Map();                 // type -> Group source (ou null si échec)
   const state = { loaded: [], failed: [], budget: {} };   // budget[type] = {triangles, meshes, materials, textures}
 

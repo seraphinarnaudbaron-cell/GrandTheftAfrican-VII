@@ -5,7 +5,7 @@
 //  - visibilité (Gaia)  : game.traffic.setVisibilityTest = « ce point est-il dans le champ de la caméra ? »
 //  - sol (Elsa)         : sonde de collision caméra via game.terrain.getHeightAt
 import * as THREE from './three.js';
-import { applyPoliceLivery } from './police.js';
+import { applyPoliceLivery, addSirenBar, isPoliceDriver } from './police.js';
 import { buildVehicleModel } from '../art/vehicles/index.js';   // D5 (Xavier) : carrosseries lisses ; null pour un type non géré -> repli sur notre maillage
 import { vehiclePaint, timeOfDayTokens } from '../style/index.js';   // D5 (Urus) : peintures par graine, moments de la journée
 
@@ -156,6 +156,7 @@ export function disposeVehicleMesh(root) {
       if (m.material && m.material.dispose) m.material.dispose();
       if (m.name && m.name.startsWith('lamp-') && m.geometry) m.geometry.dispose();
     }
+    for (const m of root.userData.ownSiren || []) { if (m.geometry) m.geometry.dispose(); if (m.material && m.material.dispose) m.material.dispose(); }   // barre de sirène créée pour CE véhicule
     return;
   }
   root.traverse((o) => {
@@ -317,7 +318,11 @@ export function createWorldView(game, render) {
       if (isValidVehicleModel(m)) { mesh = m; break; }
     }
     if (!mesh) mesh = createVehicleMesh(spec);
-    if (mesh.userData.external) { externalTypes.add(v.type); sanitizeLamps(mesh, spec.size); neutralizeTransmission(mesh); }
+    if (mesh.userData.external) {
+      externalTypes.add(v.type); sanitizeLamps(mesh, spec.size); neutralizeTransmission(mesh);
+      // L'adaptateur d'import ne crée pas de gyrophare : un véhicule de police promu en modèle importé garde sa barre lumineuse (clignote sur `state.siren`, de jour comme de nuit).
+      if (isPoliceDriver(v) && !(mesh.userData.siren && mesh.userData.siren.length)) mesh.userData.ownSiren = addSirenBar(mesh, spec.size).slice();
+    }
     mesh.rotation.order = 'YXZ'; mesh.name = 'vehicle-' + id;   // convention de nommage : vehicle-<id>, signals-*, sky-*, rain (classement des mesures de Yann)
     render.scene.add(mesh); meshes.set(id, { mesh, v }); syncVehicleMesh(mesh, v, night);
   };
@@ -403,6 +408,7 @@ export function createWorldView(game, render) {
     },
     meshes, signals,
     /** Un point est-il dans le champ de la caméra ? (apparitions de la police, #191 ; même test que `traffic.setVisibilityTest`). radius en mètres. */
+    externalCount: countExternal,   // véhicules affichés avec un modèle importé : ce que le plafond `max` de setExternalPolicy régule (lu par render.stats.externalVehicles)
     isVisible(x, y, z, radius = 6) { sphere.center.set(x, y, z); sphere.radius = radius; return frustum.intersectsSphere(sphere); },
     /** Change le niveau de détail des véhicules ('art' | 'simple') et reconstruit ceux qui existent. */
     get detail() { return art.detail; },

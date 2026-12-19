@@ -12,6 +12,7 @@ import { mulberry32, hashSeed } from "./rng.js";
 
 export const DETAIL_SIZE = 64;
 export const GROUND_KINDS = ["grass", "gravel", "sand"]; // canaux R, G, B
+export const RIPPLE = { kx: 3, ky: 2, warpA: 9, warpB: 6, grain: 0.62, amp: 0.38, ampMin: 0.2, ampVar: 1.6 }; // rides du sable (voir groundDetailPixels)
 const CONTRAST = { grass: 0.24, gravel: 0.32, sand: 0.17 }; // écart-type du multiplicateur autour de 1 (1 + z × contraste)
 
 /** Herbe sèche (#296, constat d'Urus : 28 à 30 % de la campagne partait en gravier). Valeurs choisies sur mesure, couleur de sommet LINÉAIRE
@@ -19,6 +20,10 @@ const CONTRAST = { grass: 0.24, gravel: 0.32, sand: 0.17 }; // écart-type du mu
  *  sur la plage (sable mouillé) et ≥ 0,166 dans le désert ; 0,04 → 0,08 garde la plage et le désert en sable (testé). Le bleu relatif (vert − bleu) / vert vaut ≥ 0,53 pour l'herbe
  *  (campagne p5 0,528), 0,14 pour le roc de la montagne et 0,24 pour la zone militaire : une première version au bleu absolu classait ces deux zones en herbe (mesuré, corrigé). */
 export const GROUND_DRY = { full: 0.04, none: 0.08, blueFrom: 0.38, blueTo: 0.5 };
+/** Sable (#296, demande d'Elsa : le sable pâle ressemblait à de la boue craquelée). Teinte chaude exigée (rouge − bleu relatif de 0,2 à 0,4) et rouge
+ *  minimal de 0,34 à 0,46 (avant : 0,42 à 0,6). Mesuré sur la couleur de sommet du jeu : le sable sombre ou mouillé de la plage a un rouge moyen de 0,44,
+ *  donc partait en gravier cellulaire (22,2 % de la plage) ; avec ce seuil il reste 1,2 % de gravier sur la plage et 0 % dans le désert. */
+export const GROUND_SAND = { hueFrom: 0.2, hueTo: 0.4, lumFrom: 0.34, lumTo: 0.46 };
 const f = (v) => (Number.isInteger(v) ? `${v}.0` : String(v)); // nombre en texte GLSL (un flottant doit avoir un point)
 const smooth = (a, b, v) => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
 
@@ -28,7 +33,7 @@ export function classifyGround([r, g, b]) {
   const green = smooth(0, 0.05, g - Math.max(r, b));
   const dry = smooth(GROUND_DRY.blueFrom, GROUND_DRY.blueTo, (g - b) / Math.max(g, 0.001)) * (1 - smooth(GROUND_DRY.full, GROUND_DRY.none, r - g));
   const grass = Math.max(green, dry);
-  const sand = smooth(0.2, 0.4, (r - b) / Math.max(r, 0.001)) * smooth(0.42, 0.6, r) * (1 - grass);
+  const sand = smooth(GROUND_SAND.hueFrom, GROUND_SAND.hueTo, (r - b) / Math.max(r, 0.001)) * smooth(GROUND_SAND.lumFrom, GROUND_SAND.lumTo, r) * (1 - grass);
   return { grass, gravel: Math.max(0, 1 - grass - sand), sand };
 }
 
@@ -78,9 +83,14 @@ export function groundDetailPixels({ size = DETAIL_SIZE, seed = 11 } = {}) {
   // Gravier : cailloux (cellulaire inversé) + grain.
   const cells = torusCells(size, 10, rnd), gr = torusNoise(size, 32, rnd);
   const gravel = standardize(Float32Array.from(cells, (d, i) => -d * 1.0 + gr[i] * 0.25));
-  // Sable : grain très fin + rides douces.
-  const sg = torusNoise(size, 32, rnd), sr = torusNoise(size, 4, rnd);
-  const sand = standardize(Float32Array.from(sg, (v, i) => v * 0.6 + Math.sin(((i % size) / size) * Math.PI * 2 * 4 + sr[i] * 5) * 0.4));
+  // Sable : grain très fin + rides. Les rides d'origine étaient une sinusoïde unique (4 crêtes parallèles par tuile) : 28 à 45 % de l'énergie de la
+  // texture sur UNE fréquence, d'où le désert « rayé » (Elsa, #296). Maintenant : crêtes diagonales (nombre d'onde entier (3, 2), la texture reste
+  // périodique), phase déformée par deux bruits basse fréquence (les crêtes serpentent), amplitude modulée (les rides vont et viennent par plaques).
+  const sg = torusNoise(size, 32, rnd), sr = torusNoise(size, 4, rnd), sw = torusNoise(size, 3, rnd), sa = torusNoise(size, 3, rnd);
+  const sand = standardize(Float32Array.from(sg, (v, i) => {
+    const x = (i % size) / size, y = Math.floor(i / size) / size;
+    return v * RIPPLE.grain + Math.sin((RIPPLE.kx * x + RIPPLE.ky * y) * Math.PI * 2 + sr[i] * RIPPLE.warpA + sw[i] * RIPPLE.warpB) * RIPPLE.amp * (RIPPLE.ampMin + RIPPLE.ampVar * sa[i]);
+  }));
   const data = new Uint8Array(size * size * 4);
   const put = (z, kind) => Math.max(0, Math.min(255, Math.round(128 + z * 128 * CONTRAST[kind])));
   for (let i = 0; i < size * size; i++) {
@@ -113,9 +123,9 @@ const FRAG_BODY = `
       float gGreen = smoothstep(0.0, 0.05, gc.g - max(gc.r, gc.b));
       float gDry = smoothstep(${f(GROUND_DRY.blueFrom)}, ${f(GROUND_DRY.blueTo)}, (gc.g - gc.b) / max(gc.g, 0.001)) * (1.0 - smoothstep(${f(GROUND_DRY.full)}, ${f(GROUND_DRY.none)}, gc.r - gc.g));
       float gGrass = max(gGreen, gDry);
-      // Sable : teinte CHAude (rouge bien au-dessus du bleu) et assez de rouge ; classé sur la teinte, pas sur la luminosité (mesuré sur la
+      // Sable : teinte CHAude (rouge bien au-dessus du bleu) et assez de rouge (GROUND_SAND) ; classé surtout sur la teinte (mesuré sur la
       // couleur de sommet du désert du jeu : 0,688 ; 0,454 ; 0,187, luminance 0,49 : un seuil de luminosité le classait en gravier).
-      float gSand = smoothstep(0.2, 0.4, (gc.r - gc.b) / max(gc.r, 0.001)) * smoothstep(0.42, 0.6, gc.r) * (1.0 - gGrass);
+      float gSand = smoothstep(${f(GROUND_SAND.hueFrom)}, ${f(GROUND_SAND.hueTo)}, (gc.r - gc.b) / max(gc.r, 0.001)) * smoothstep(${f(GROUND_SAND.lumFrom)}, ${f(GROUND_SAND.lumTo)}, gc.r) * (1.0 - gGrass);
       float gGravel = max(0.0, 1.0 - gGrass - gSand);
       vec3 gt = texture2D(uGroundDetail, vGroundWPos.xz * uGroundDetailP.x).rgb;
       vec3 gt2 = texture2D(uGroundDetail, vGroundWPos.xz * uGroundDetailP.x * 0.213 + vec2(0.37, 0.61)).rgb; // grandes plaques : casse la répétition
@@ -128,7 +138,7 @@ const FRAG_BODY = `
 
 /**
  * Ajoute le détail de sol au matériau (MeshStandard/Lambert avec couleurs de sommet). `opts` : { texture, tilesPerMeter (0.25 = une tuile de 4 m),
- * strength (1), fadeStart (m, 25), fadeEnd (m, 110) }. Retour : { uniforms } pour régler en direct. Aucun triangle, 2 échantillons de texture par
+ * strength (1), fadeStart (m, 25), fadeEnd (m, 110) }. Retour : { uniforms } pour régler en direct (aussi dans `material.userData.groundDetail`). Aucun triangle, 2 échantillons de texture par
  * fragment tant que le fondu n'est pas fini (aucun au-delà de `fadeEnd`). Le matériau doit utiliser `#include <color_fragment>` (tous les
  * matériaux Three.js standard le font).
  */
@@ -148,7 +158,9 @@ export function applyGroundDetail(material, opts = {}) {
       .replace("void main() {", `${FRAG_HEAD}\nvoid main() {`)
       .replace("#include <color_fragment>", `#include <color_fragment>\n${FRAG_BODY}`);
   };
-  material.customProgramCacheKey = () => "ground-detail-v2";
+  material.customProgramCacheKey = () => "ground-detail-v3";
   material.needsUpdate = true;
-  return { uniforms };
+  const handle = { uniforms };
+  (material.userData ??= {}).groundDetail = handle; // réglable en direct (force, fondu) même si l'appelant n'a pas gardé le retour : sondes, captures
+  return handle;
 }

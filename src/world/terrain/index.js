@@ -102,6 +102,7 @@ export function setFocus(x, z) {
 
 /** À appeler à chaque image par le noyau : poursuit la construction du maillage dans le budget. */
 export function update() {
+  builder?.waterLook?.tick((typeof performance !== "undefined" ? performance.now() : Date.now()) / 1000); // l'eau bouge même une fois tout construit
   if (!builder || builder.done) return;
   // Avec le budget de frame d'Ada : on prend ce qui reste (moins 2 ms de marge), borné ; au moins une tâche par image.
   const left = game?.budget?.msLeft?.();

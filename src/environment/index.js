@@ -9,10 +9,11 @@
 //   événement  weather:lightning { strength }   éclair (0,5..1) pendant un orage, toutes les 4 à 15 s de jeu
 //   événement  weather:change { type, previous, rain, wetness }   quand le type de temps change (clear|cloudy|rain|fog|smog|storm|clearing)
 //   état       game.state.get("weather") (type), "rain" (0..1), "wetness" (0..1, chaussée mouillée)
-//   API        game.environment.hour / .day / .setHours(h) / .weekday / .isWeekend / .weather / .setWeather(type)
+//   état       game.state.get("wind") (force 0..1), "windDir" (radians, vers où il souffle, 0 = +x, π/2 = +z) ; pas d'événement
+//   API        game.environment.hour / .day / .setHours(h) / .weekday / .isWeekend / .weather / .wind { speed, dir } / .setWeather(type)
 
 import { GameClock, REAL_SECONDS_PER_GAME_HOUR } from "./clock.js";
-import { Weather } from "./weather.js";
+import { Weather, windDirection } from "./weather.js";
 
 /** Intervalle d'émission : ~0,2 s réelle (soit ~0,1 minute de jeu), mesuré en temps de jeu. */
 export const EMIT_INTERVAL_HOURS = 0.2 / REAL_SECONDS_PER_GAME_HOUR;
@@ -30,6 +31,19 @@ const WEATHER_EPS = 0.002;
 let weather = new Weather({ seed: 1 });
 let weatherSince = Infinity;
 let lastWeather = null; // dernière valeur publiée
+let lastWind = null;    // dernière force et direction du vent publiées
+
+/** Heures de jeu absolues (jours entiers compris) : fait dériver la direction du vent. */
+const absHours = () => clock.day * 24 + clock.hours;
+const currentWind = () => ({ speed: weather.wind, dir: windDirection(weather.seed, absHours()) });
+
+function publishWind() {
+  const w = currentWind();
+  if (lastWind && Math.abs(w.speed - lastWind.speed) < WEATHER_EPS && Math.abs(w.dir - lastWind.dir) < 0.01) return;
+  game.state.set("wind", Math.round(w.speed * 1000) / 1000);
+  game.state.set("windDir", Math.round(w.dir * 1000) / 1000);
+  lastWind = w;
+}
 
 function publishWeather(changedType, previous) {
   const w = weather.snapshot();
@@ -45,6 +59,7 @@ function publishWeather(changedType, previous) {
     game.emit("weather:update", { overcast: w.overcast, fogScale: w.fogScale, smog: w.smog });
   }
   lastWeather = w;
+  publishWind();
 }
 
 function publish() {
@@ -68,6 +83,8 @@ const api = {
   /** Samedi ou dimanche : circulation plus dense (Gaia, #170). */
   get isWeekend() { return ((START_WEEKDAY + clock.day) % 7) >= 5; },
   get weather() { return weather.snapshot(); },
+  /** Vent : force 0..1 (suit le type de temps) et direction en radians (vers où il souffle). */
+  get wind() { return currentWind(); },
 
   /** Force un type de temps (clear|cloudy|rain|fog|smog|storm|clearing) et le publie tout de suite. */
   setWeather(type) {
@@ -96,9 +113,12 @@ export function init(g) {
   weather = new Weather({ seed: (Math.random() * 4294967296) >>> 0 });
   weatherSince = Infinity;
   lastWeather = null;
+  lastWind = null;
   game.state.set("weather", weather.type);
   game.state.set("rain", 0);
   game.state.set("wetness", 0);
+  game.state.set("wind", weather.wind);
+  game.state.set("windDir", Math.round(currentWind().dir * 1000) / 1000);
 }
 
 export function update(dt) {
@@ -121,7 +141,7 @@ export function deserialize(data) {
   clock.set(data.hours, data.day);
   lastWholeHour = -1;
   sinceEmit = Infinity; // republié au prochain update
-  if (data.weather) { weather.deserialize(data.weather); lastWeather = null; weatherSince = Infinity; }
+  if (data.weather) { weather.deserialize(data.weather); lastWeather = null; lastWind = null; weatherSince = Infinity; }
 }
 
 export function dispose() { game = null; }

@@ -9,6 +9,8 @@ import { BRANDS } from '../props/brands.js';
 import { logoGeometry } from '../props/logo.js';
 import { pickPaint, paintByName, RIMS, GLASS, TIRE, DIRT, LAMP_OFF } from './palette.js';
 
+const NOSE_SETBACK = 0.03;   // retrait du nez et du cul de la caisse par rapport à la boîte de Dante (m) ; les lampes saillent d'autant au plus
+
 /** Roue : un seul maillage (pneu, disque de jante et branches à couleurs par sommet). Axe local X. */
 export function makeWheel(name, x, y, z, r, ww, rim, spokes, phase, mat, twin = 0) {
   const g = new THREE.Group();
@@ -28,17 +30,32 @@ export function makeWheel(name, x, y, z, r, ww, rim, spokes, phase, mat, twin = 
   return g;
 }
 
-/** Paire de lampes (gauche + droite) fusionnée en un seul maillage ; la géométrie est déjà à sa place. */
-function lampPair(L, w, h, l, mat) {
-  const parts = [-1, 1].map((sx) => new THREE.SphereGeometry(1, 6, 4).scale(L.rx * w, L.ry * h, L.rz * l).translate(sx * L.x * w, L.y * h, Math.sign(L.t) * Math.min(Math.abs(L.t) * l, l / 2 - L.rz * l)));   // jamais au-delà de la boîte, même sur un bus de 11,5 m
+/**
+ * Paire de lampes (gauche + droite) fusionnée en un seul maillage ; la géométrie est déjà à sa place.
+ * `at` = { x, z } (positions mesurées sur la caisse, voir `onSurface`) : la lampe est posée sur la surface réelle, enfoncée de 30 % de son plus petit demi-axe.
+ */
+function lampPair(L, w, h, l, mat, at) {
+  const parts = [-1, 1].map((sx) => new THREE.SphereGeometry(1, 6, 4).scale(L.rx * w, L.ry * h, at.rz).translate(sx * at.x, L.y * h, at.z));
   return new THREE.Mesh(mergeGeometries(parts), mat);
+}
+
+/** Point de la caisse où un rayon parallèle à Z, lancé de l'extérieur à (x, y), touche la surface : { x, z }. Réduit x jusqu'à toucher (lampe hors de la caisse). */
+function onSurface(bodyMesh, L, w, h, l) {
+  const rc = new THREE.Raycaster(), sg = Math.sign(L.t) || 1, y = L.y * h, rz = Math.min(L.rz * l, 1.5 * NOSE_SETBACK), depth = Math.min(0.3 * Math.min(L.rx * w, L.ry * h, rz), rz / 3);   // la lampe est une lentille : elle saille de 2/3 de son épaisseur, au plus du retrait du nez
+  for (let k = 0; k < 10; k++) {
+    const x = L.x * w * 0.9 ** k;
+    rc.set(new THREE.Vector3(x, y, sg * l), new THREE.Vector3(0, 0, -sg));
+    const hit = rc.intersectObject(bodyMesh, false)[0];
+    if (hit) return { x, z: hit.point.z - sg * depth, rz };
+  }
+  return { x: L.x * w * 0.35, z: sg * (l / 2 - rz), rz };   // repli : jamais au-delà de la boîte
 }
 
 /**
  * @param shape  forme (shapes/*.js)
  * @param spec   { type, size:{w,h,l}, color?, seed?, wear?, wheelbase? }
  */
-export function buildCar(shape, { type, size, color = null, seed = 0, wear = null, wheelbase = null }) {
+export function buildCar(shape, { type, size, color = null, seed = 0, wear = null, wheelbase = null }, opts = {}) {
   const { w, h, l } = size;
   const rng = mulberry32(hashSeed(seed, hashString(type)));
   // Tirages dans un ordre fixe (ne pas réordonner sans raison : ça change tous les véhicules existants).
@@ -83,10 +100,13 @@ export function buildCar(shape, { type, size, color = null, seed = 0, wear = nul
   // --- caisse ---
   const top = curve(shape.body.top), wid = curve(shape.body.width);
   const bodyHw = (t) => 0.5 * w * 0.97 * wid(t);
-  bodyParts.push(loft({
-    z0: -l / 2, z1: l / 2, steps: 16, ring: 12, taper: shape.bodyTaper || 0.07, n: shape.bodyN || 3, end: shape.bodyEnd || 0, tint,
+  const bodyLoft = loft({
+    z0: -l / 2 + NOSE_SETBACK, z1: l / 2 - NOSE_SETBACK, steps: 16,   // 3 cm plus court : lampes (lentilles) et pare-chocs affleurent la longueur de Dante sans dépasser, sans surface coplanaire avec le nez
+ ring: 12, taper: shape.bodyTaper || 0.07, n: shape.bodyN || 3, end: shape.bodyEnd || 0, pow: shape.bodyPow || 2, tint,
     section: (t) => ({ yb: yBot, yt: H * top(t), hwb: bodyHw(t) * 1.03, hwt: bodyHw(t) * 0.93 }),
-  }));
+  });
+  if (opts.keepBody) g.userData.bodyOnly = new THREE.Mesh(bodyLoft.clone(), new THREE.MeshBasicMaterial());   // tests seulement : la caisse seule, sans pièces rapportées
+  bodyParts.push(bodyLoft);
 
   // --- habitacle vitré (maillage à part, matériau de verre) + tôle de toit (peinte ou sombre par sommet) ---
   const C = shape.cabin, roof = curve(C.roof);
@@ -106,9 +126,19 @@ export function buildCar(shape, { type, size, color = null, seed = 0, wear = nul
 
   // --- plastiques sombres (couleur par sommet, multipliée par la peinture) : pare-chocs, calandre ---
   const B = shape.bumpers;
-  // Pare-chocs : gris moyen multiplié par la peinture (donc une teinte plus sombre de la carrosserie, pas une planche noire) et moins
-  // profond (65 %) pour ne pas dépasser en lame des extrémités effilées : correctif après la capture en jeu de d5 (`lineup-13.jpg`).
-  for (const sz of [-1, 1]) bodyParts.push(colored(new THREE.BoxGeometry(B.width * 0.96 * w, B.h * h, B.d * 0.65 * l).translate(0, B.y * h, sz * (l / 2 - (B.d * 0.65 * l) / 2)), 0x8c9096));
+  // Pare-chocs : gris moyen multiplié par la peinture. Largeur et hauteur MESURÉES sur la caisse (rayon parallèle à X juste derrière le nez, voir `bodyAt`) : le pare-chocs
+  // épouse le nez au lieu de dépasser en planche (capture en jeu du 2026-12-17 : 77 cm de trop de chaque côté avec une largeur fixe).
+  const bodyRay = new THREE.Mesh(bodyLoft, new THREE.MeshBasicMaterial());
+  const rcx = new THREE.Raycaster(), bodyAt = (y, z) => { rcx.set(new THREE.Vector3(5, y, z), new THREE.Vector3(-1, 0, 0)); const r = rcx.intersectObject(bodyRay, false)[0]; return r ? r.point.x : 0; };
+  const bumperD = B.d * 0.65 * l, bumperH = B.h * h, bumperY = {};
+  for (const sz of [-1, 1]) {
+    const zq = sz * (l / 2 - NOSE_SETBACK - 0.01);   // juste derrière le nez de la caisse (qui s'arrête NOSE_SETBACK avant la boîte)
+    const zd = sz * (l / 2 - bumperD - NOSE_SETBACK);   // largeur de la caisse à l'arrière du pare-chocs : le nez doit en être proche à la hauteur choisie
+    let by = B.y * h, hw = bodyAt(by, zq);
+    for (let k = 0; k < 14 && !(hw > 0 && hw >= 0.75 * bodyAt(by, zd)); k++) { by += 0.03; hw = bodyAt(by, zq); }   // on monte jusqu'à une hauteur où le nez est large
+    hw = Math.min(hw + 0.015, 0.5 * w * B.width); bumperY[sz > 0 ? 'front' : 'rear'] = by;
+    bodyParts.push(colored(new THREE.BoxGeometry(2 * hw, bumperH, bumperD).translate(0, by, sz * (l / 2 - bumperD / 2)), 0x8c9096));
+  }
   bodyParts.push(colored(new THREE.BoxGeometry(shape.grille.width * w, shape.grille.h * h, 0.02 * l).translate(0, shape.grille.y * h, l / 2 - 0.01 * l), 0x2a2c30));
 
   // --- accessoire de toit (enseigne de taxi, socle de barre lumineuse) : couleur par sommet sombre, dans le maillage de carrosserie ---
@@ -153,7 +183,7 @@ export function buildCar(shape, { type, size, color = null, seed = 0, wear = nul
   const lamps = { head: [], tail: [], rev: [] };
   for (const key of ['head', 'tail', 'rev']) {
     if (!shape.lamps[key]) continue;   // `rev` est facultatif dans le contrat de Boris
-    const m = lampPair(shape.lamps[key], w, h, l, new THREE.MeshBasicMaterial({ color: LAMP_OFF[key] }));
+    const m = lampPair(shape.lamps[key], w, h, l, new THREE.MeshBasicMaterial({ color: LAMP_OFF[key] }), onSurface(bodyRay, shape.lamps[key], w, h, l));
     g.add(m); lamps[key].push(m);
   }
 
@@ -163,6 +193,6 @@ export function buildCar(shape, { type, size, color = null, seed = 0, wear = nul
   g.userData.lamps = lamps;
   g.userData.paint = paint;
   g.userData.glass = glass;   // pour atténuer l'émissif la nuit (aucun consommateur aujourd'hui)
-  g.userData.art = { type, seed, wear: wearV, paint: paintHex, accent: accentHex, brand: brandId, roofH: H, rim: rim.name, spokes, roofDark };
+  g.userData.art = { type, seed, wear: wearV, paint: paintHex, accent: accentHex, brand: brandId, roofH: H, bumperY, bumperD, rim: rim.name, spokes, roofDark };
   return g;
 }

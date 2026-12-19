@@ -65,6 +65,14 @@ export const CONFIG = {
     trevor:   { kind: "rage", duration: 30, damageDealt: 2, damageTaken: 0.5, fill: { kill: 0.12, headshot: 0.05 } },
   },
 
+  // Abris (MECANIQUES §5) : Iris détecte (`combat:cover`), le joueur se colle au mur et glisse le long. Réglages de départ.
+  cover: {
+    speed: 1.8,        // m/s le long du mur
+    pull: 10,          // 1/s : rappel vers la ligne d'abri (0,4 m du mur)
+    maxPull: 2.5,      // m/s : plafond du rappel
+    slideLimit: 1.1,   // m : glissement maximal de part et d'autre de l'ancre (Iris sort de l'abri à 1,3 m)
+  },
+
   // Escalade (Issue #304, J2) : saut face à un rebord à portée de main (haut d'un mur, d'un muret, d'un toit bas) =
   // on s'agrippe et on se hisse dessus. Réglages de départ.
   climb: {
