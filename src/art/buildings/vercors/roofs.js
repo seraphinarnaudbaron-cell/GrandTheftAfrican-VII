@@ -13,10 +13,10 @@
 // Hypothèse NON VÉRIFIÉE : `h` (BD TOPO « hauteur ») est lu comme la hauteur à l'égout ; le faîtage s'ajoute au-dessus. Le rendu de remplacement
 // d'Elsa lit h comme hauteur totale. À confirmer avec le descriptif IGN avant de s'y fier.
 import * as THREE from "../../../render/three.js";
-import { couleurMur, couleurToit, penteToit, dominant, TOIT } from "./codes.js";
+import { couleurMur, couleurToit, penteToit, hex } from "./codes.js";
 
 const EPS = 1e-6;
-const COULEUR_CHEMINEE = [0x80, 0x72, 0x68].map((c) => c / 255);
+const COULEUR_CHEMINEE = hex(0x807268);
 
 /** Hachage déterministe 0..1 d'après une position (même emprise = même choix à chaque chargement). */
 export const hash = (a, b) => { let h = Math.imul(Math.round(a * 10) ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(Math.round(b * 10) + 0x7f4a7c15, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };

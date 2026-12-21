@@ -11,6 +11,7 @@ import { createMinimapModel } from "./minimap-model.js";
 import { createMinimap } from "./minimap.js";
 import { createWheelModel } from "./wheel-model.js";
 import { createWheel } from "./wheel.js";
+import { createCoords } from "./coords.js";
 import { createCharacterModel, CHARACTER_CONFIG } from "./character-model.js";
 import { renderMapImage as renderTerrainMap } from "../world/terrain/minimap.js";
 
@@ -35,6 +36,8 @@ let charModel = null;
 let charWheelModel = null;
 let charWheel = null;
 let lastDt = 0;
+let coords = null;
+let coordsOff = false;
 
 export function init(g, opts = {}) {
   dispose();
@@ -117,6 +120,7 @@ export function init(g, opts = {}) {
       add("keydown", (e) => { const w = openModel(); if (w && /^[1-9]$/.test(e.key)) w.choose(Number(e.key) - 1); });
     }
   }
+  coordsOff = opts.coords === false;
   minimapOpts = { doc, enabled: opts.minimap !== false && !!hud, render: opts.renderMapImage, config: opts.minimapConfig };
   game.ui = api;
   syncInitial();
@@ -202,6 +206,16 @@ export function update(dt) {
   if (charWheel) charWheel.render(charWheelModel.view);
   if (hud && visible) hud.render(view);
   if (visible) updateMinimap();
+  if (hud) updateCoords();
+}
+
+/** Coordonnées du joueur en bas à droite (option `coords: false` à l'init pour les couper). */
+function updateCoords() {
+  const p = game.player;
+  if (coordsOff || !p || !p.position) { if (coords) coords.setVisible(false); return; }
+  if (!coords) coords = createCoords(minimapOpts.doc, hud.root);
+  coords.setVisible(visible);
+  if (visible) coords.render(p.position.x, p.position.y, p.position.z);
 }
 
 function safeGet(name) { try { return game.get(name); } catch { return null; } }
@@ -250,6 +264,8 @@ export function dispose() {
   wheel = null; wheelModel = null;
   if (charWheel) charWheel.dispose();
   charWheel = null; charWheelModel = null; charModel = null;
+  if (coords) coords.dispose();
+  coords = null;
   if (minimap) minimap.dispose();
   minimap = null; minimapModel = null; minimapOpts = null;
   if (hud) hud.dispose();

@@ -60,6 +60,7 @@ export function adaptVehicle(source, spec = {}, entry = {}) {
   pivot.updateMatrixWorld(true);
   const bc = box.getCenter(new THREE.Vector3()).multiplyScalar(k);
   pivot.position.set(-bc.x, -box.min.y * k, -bc.z);  // centré, posé au sol
+  root.updateMatrixWorld(true);                       // sinon la 1re roue (fl) est mesuree avec le pivot AVANT centrage : pivot de rotation decale
 
   // Roues : on les range dans des pivots nommés pour que le rendu puisse les faire tourner (axe X local).
   const found = findWheels(model);

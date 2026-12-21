@@ -39,6 +39,20 @@ export function createNetwork(graph, { rightHand = true, crosswalks = [], stops 
       if (!r) { restricted.add(e.id); continue; }
       edges.set(e.id, { ...e, type: r.type, width: r.width, lanes: r.lanes, speed: r.speed, oneway: e.oneway ?? (r.oneway || undefined) });
     }
+    // Impasses courtes (≤ 300 m, jusqu'au premier carrefour) : fermées à la circulation aléatoire. Le Vercors en compte beaucoup (accès, cours) et
+    // un demi-tour à leur bout, sur 4 à 5 m de chaussée, fait se chevaucher les voitures. Les longues routes en cul-de-sac restent ouvertes.
+    for (const n of nodes.values()) {
+      if (n.edges.length !== 1 || !edges.get(n.edges[0])?.bd) continue;
+      const chain = []; let cur = n, prev = -1, len = 0, junction = false;
+      for (let guard = 0; guard < 200; guard++) {
+        const next = cur.edges.filter((id) => id !== prev);
+        if (next.length !== 1) { junction = next.length > 1; break; }
+        const e = edges.get(next[0]); chain.push(e.id); len += e.length; prev = e.id;
+        cur = nodes.get(e.a === cur.id ? e.b : e.a);
+        if (len > 300) break;
+      }
+      if (junction && len <= 300) for (const id of chain) restricted.add(id);
+    }
   }
   const isRestricted = (edgeId) => restricted.has(edgeId);
   // Passages piétons (format d'Elsa : getCrosswalks()), indexés par arête.

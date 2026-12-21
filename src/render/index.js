@@ -7,7 +7,7 @@ import { createPost } from './post.js';
 import { createWorldView, useArt, setVehicleDetail, setExternalPolicy } from './world.js';
 import { createRain } from './rain.js';
 import { createPoliceView } from './police.js';
-export { makeLOD, makeInstanced, makeInstancedGrid, makeInstancedGridLOD, makeInstancedGridFromObject, estimateDrawCalls, createDistanceCuller } from './lod.js';
+export { makeLOD, makeInstanced, makeInstancedGrid, makeInstancedGridLOD, makeInstancedGridFromObject, estimateDrawCalls, createDistanceCuller, SECTOR_BUDGET, checkSectorBudget } from './lod.js';
 
 export { THREE };
 

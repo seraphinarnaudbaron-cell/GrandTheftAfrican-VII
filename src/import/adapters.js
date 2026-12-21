@@ -110,6 +110,8 @@ export function createAssets({ load }) {
     },
     stats: () => ({ ...st }),
     sources,
+    /** Source brute partagée d'une entrée (ou null) : accès stable, sans lire la Map `sources` (demande de ben, #336). */
+    source: (kind, id) => sources.get(`${kind}:${id}`) || null,
   };
   return api;
 }

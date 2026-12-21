@@ -33,4 +33,7 @@ export const MODULES = [
   { name: "zinedine",    path: "./import/index.js",            opts: { deps: ["render"] } },
   { name: "zones",       path: "./world/zones/index.js",         opts: { deps: ["render", "terrain"] } },
   { name: "vercors-batiments", path: "./art/buildings/vercors/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "vercors-sentiers", path: "./world/terrain/vercors-sentiers/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "projectiles", path: "./combat/projectiles/index.js", opts: { deps: ["combat"] } },
+  { name: "streaming",   path: "./streaming/index.js",           opts: { deps: ["terrain"], pausable: false } },
 ];

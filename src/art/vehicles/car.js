@@ -9,6 +9,7 @@ import { BRANDS } from '../props/brands.js';
 import { logoGeometry } from '../props/logo.js';
 import { pickPaint, paintByName, RIMS, GLASS, TIRE, DIRT, LAMP_OFF } from './palette.js';
 
+const ROOF_SKIN = 0.04;   // fraction de h : épaisseur visible de la tôle de toit au-dessus du vitrage
 const NOSE_SETBACK = 0.03;   // retrait du nez et du cul de la caisse par rapport à la boîte de Dante (m) ; les lampes saillent d'autant au plus
 
 /** Roue : un seul maillage (pneu, disque de jante et branches à couleurs par sommet). Axe local X. */
@@ -113,7 +114,7 @@ export function buildCar(shape, { type, size, color = null, seed = 0, wear = nul
   const cz0 = (C.t0 - 0.5) * l, cz1 = (C.t1 - 0.5) * l, tt = (t) => C.t0 + (C.t1 - C.t0) * t;
   const cabin = loft({
     z0: cz0, z1: cz1, steps: CABIN_STEPS, ring: CABIN_RING, taper: C.taper, end: C.end || 0,
-    section: (t) => ({ yb: H * C.base, yt: H * roof(tt(t)), hwb: C.hwBase * w, hwt: C.hwTop * w }),
+    section: (t) => ({ yb: H * C.base, yt: H * (roof(tt(t)) - (C.roofSkin ?? ROOF_SKIN)), hwb: C.hwBase * w, hwt: C.hwTop * w }),   // le vitrage s'arrête ROOF_SKIN x h sous la tôle de toit : la tôle (peinte) se voit au-dessus du verre au lieu de s'y noyer (capture en jeu du 2026-12-21 : dessus noir, « bulle »)
   });
   const cap = C.cap, roofTint = roofDark ? () => [0.16, 0.16, 0.18] : null;
   bodyParts.push(loft({

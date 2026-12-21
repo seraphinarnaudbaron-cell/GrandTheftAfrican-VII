@@ -51,6 +51,7 @@ export function buildRealRoadGraph(routes, heightAt) {
       const e = { id: edges.length, a: na.id, b: nb.id, type, width, lanes, speed: T.speed, flatten: false, length,
         ax: na.x, ay: na.y, az: na.z, bx: nb.x, by: nb.y, bz: nb.z, dirX: (nb.x - na.x) / length, dirZ: (nb.z - na.z) / length };
       if (r.sens === "Sens direct" || inverse) e.oneway = 1; // de a vers b seulement (convention de Gaia, voir roads.js)
+      e.bd = { nature: r.nature, importance: r.importance, largeur: r.largeur, voies: r.voies, sens: r.sens }; // attributs BD TOPO bruts, lus par la règle de circulation de Gaia (#335, #459)
       na.edges.push(e.id); nb.edges.push(e.id); edges.push(e);
     }
   }

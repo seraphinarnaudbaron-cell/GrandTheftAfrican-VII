@@ -12,6 +12,8 @@
 // y correspondent, mais je n'ai pas lu le descriptif IGN). C'est une hypothèse de travail, isolée dans ce fichier.
 // Pour un code à deux chiffres, le chiffre des dizaines est pris comme matériau dominant (choix de Gaspard, non confirmé).
 
+import * as THREE from "../../../render/three.js";
+
 export const MUR = { INDET: 0, PIERRE: 1, MEULIERE: 2, BETON: 3, BRIQUES: 4, AGGLO: 5, BOIS: 6, AUTRES: 9 };
 export const TOIT = { INDET: 0, TUILES: 1, ARDOISES: 2, ZINC: 3, BETON: 4, AUTRES: 9 };
 
@@ -30,7 +32,8 @@ export function materiaux(code) {
   return s.length === 1 ? [Number(s), Number(s)] : [Number(s[0]), Number(s[1])];
 }
 
-const hex = (h) => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
+/** Hex sRGB -> RVB de travail (linéaire) de THREE, comme `new THREE.Color(hex)` : sans cette conversion les couleurs sortent délavées (constaté sur les captures de survol). */
+export const hex = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
 
 /** Couleur des murs (RVB 0-1) : d'après le matériau si connu, sinon d'après l'usage. */
 const COULEUR_MUR = { 1: 0xcbbfa8, 2: 0xbdb099, 3: 0xc4c2bb, 4: 0xb0604a, 5: 0xddd6c6, 6: 0x8c6a47, 9: 0xd2cbbb };

@@ -12,7 +12,7 @@
 //     - double sens : 1 → alternat IGN, simplifié en lanes 2 sur une chaussée d'au moins 5 m et vitesse réduite ; 2 → 2 ; 3 → 2 ; 4 et + → 4 ;
 //       vide → 4 pour une 2 chaussées ou un type autoroutier, sinon 2.
 //     - sens unique : toutes les voies vont dans le même sens : voies si renseigné (1 à 3), sinon 2 si largeur ≥ 6,5 m, sinon 1.
-//  4. Largeur : `largeur` (chaussée, m) bornée à 3 – 20 m ; si vide : 12 (2 chaussées), 14 (autoroutier), 6 sinon, 4 (empierrée), 3,5 (rond-point à 1 voie).
+//  4. Largeur : `largeur` (chaussée, m) bornée à 3 – 20 m, portée à 5 m au moins sur une route à double sens à 2 voies (voir limites) ; si vide : 12 (2 chaussées), 14 (autoroutier), 6 sinon, 4 (empierrée), 3,5 (rond-point à 1 voie).
 //  5. Vitesse selon `importance` (1 = autoroute … 5 = voie de desserte, 6 = accès) puis réduite pour les routes étroites :
 //       autoroutier ou importance 1 : 30 ; 2 chaussées : 25 ; importance 2 : 22 ; importance 3 : 20 ; importance 4 : 16 ; importance 5 : 12 ;
 //       importance 6 ou inconnue : 6. Route empierrée : au plus 8. Rond-point : au plus 7.
@@ -47,6 +47,7 @@ export function realRoadRule(bd) {
   else if (voies === 2 || voies === 3) lanes = 2;
   else if (voies >= 4) lanes = 4;
   else lanes = divided ? 4 : 2;
+  if (!oneway && lanes === 2) width = Math.max(width, 5); // deux voitures (ou un bus) doivent pouvoir se croiser : voies de 2,5 m au moins ; elles débordent du bitume étroit
 
   let speed = nature === "Type autoroutier" ? SPEED_BY_IMPORTANCE[1] : nature === "Route à 2 chaussées" ? 25 : SPEED_BY_IMPORTANCE[imp] ?? SPEED_BY_IMPORTANCE[6];
   if (nature === "Route empierrée") speed = Math.min(speed, 8);

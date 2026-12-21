@@ -106,7 +106,7 @@ function buildIndex(colliders) {
  * opts.decorate : (building, block) => copie du bâtiment habillée ; remplace le kit ; `tiers` et `id` inchangés, sinon ignorée
  * opts.patterns : false = ancien choix de motifs (4 motifs de ma génération). Par défaut ACTIVÉ (#338, 2026-12-19) : motifs de façade choisis par
  *                `pickFacades` (D5, 9 motifs, voisins < 30 m différents), mes couleurs gardées. Mesuré dans le jeu (Chromium logiciel, même vue) :
- *                +15 appels de rendu (182 → 197), +2 642 triangles, +16 textures (≈ 3,3 Mio) ; captures : claude/reports/fidel/2026-12-19-patterns/
+ *                +15 appels de rendu (182 → 197), +2 642 triangles, +16 textures (≈ 3,3 Mio) ; captures : src/world/city/reports/2026-12-19-patterns/
  * opts.decorate : (building, block) => copie du bâtiment habillée ; remplace le kit ; `tiers` et `id` inchangés, sinon ignorée
  * opts.patterns : true = motifs de façade choisis par `pickFacades` (D5, 9 motifs, voisins < 30 m différents) ; mes couleurs sont gardées.
  *                DÉSACTIVÉ par défaut tant qu'il n'a pas été vu en capture (+5 appels de rendu, +10 textures ≈ 3,3 Mio : mesure de Walter, #308)

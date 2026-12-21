@@ -10,6 +10,7 @@
 // Les bancs ne sont pas posés ici : ceux de la ville (procéduraux, 48 triangles) restent la masse (Damiens : « garde le tien »).
 import * as THREE from "../../render/three.js";
 import { mulberry32, hashSeed } from "./rng.js";
+import { adaptDecor } from "../../import/decor.js";
 
 /**
  * Règles par type. `quarters` : probabilité par emplacement de trottoir selon le quartier ; `cap` : exemplaires au plus ;
@@ -77,6 +78,13 @@ export function buildStreetDecor(placements, assets, { cell = 150, maxDistance =
   for (const id of new Set(placements.map((p) => p.asset))) {
     let model = null;
     try { model = assets?.build?.("decor", id, {}) ?? null; } catch { model = null; }
+    // Mesuré dans le jeu (2026-12-19) : `assets.build` refuse ces 4 modèles (budget des décors `instancier` : 300 triangles et 2 appels de rendu
+    // PAR EXEMPLAIRE ; poubelle 440, borne 356, parcmètre 3 maillages, boîte 4) et rend la boîte grise de repli. Or ce module les fusionne par cellule : le
+    // budget par exemplaire n'est pas le sien (coût mesuré : 46 016 triangles, 4 à 12 appels). On adapte donc la source chargée directement.
+    if ((!model || model.userData?.external !== true) && assets?.sources?.get) {
+      const src = assets.sources.get(`decor:${id}`), entry = assets.catalogue?.("decor")?.find((e) => e.id === id);
+      if (src && entry) { try { model = adaptDecor(src, {}, entry); } catch { model = null; } }
+    }
     if (!model || model.userData?.external !== true) { stats.ignores.push(id); continue; }
     model.updateMatrixWorld(true);
     const parts = [];

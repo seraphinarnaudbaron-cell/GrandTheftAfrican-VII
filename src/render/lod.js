@@ -162,3 +162,38 @@ export function estimateDrawCalls(object, { level = 0 } = {}) {
   visit(object);
   return { meshes, calls, callsAvecOmbres: callsShadow, triangles: Math.round(tris), trianglesAvecOmbres: Math.round(trisShadow) };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Budget de rendu par secteur du Vercors (#348). GARDE-FOU, PAS une mesure de performance :
+// aucune mesure GPU n'existe (#69, #246). Les valeurs sont un partage des plafonds collectifs
+// « dans le champ » (bâtiments 60 + végétation 40 + décor instancié 20 = 120 appels ; véhicules et
+// personnages sont régis à part, décision 0007) entre les secteurs qu'une vue peut contenir à la fois :
+// la caméra a far = 600 m, un coin de 4 secteurs de 400 m est le pire cas (2 urbains + 1 rural + 1 sauvage
+// = 120 appels). Triangles : même partage de ~200 000 (réf. : lot D d'arbres de Ben, +75 000 au plus ;
+// 13 maillages de bâtiments d'Aristide, +26 000). Détail et justification : src/render/docs/budget-secteurs.md.
+// Les valeurs comptent TOUT le secteur visible en même temps (pire cas), sans ombres portées.
+export const SECTOR_BUDGET = Object.freeze({
+  400: Object.freeze({
+    urbain:  Object.freeze({ calls: 40, triangles: 60000 }),
+    rural:   Object.freeze({ calls: 25, triangles: 35000 }),
+    sauvage: Object.freeze({ calls: 15, triangles: 25000 }),
+  }),
+  // Secteurs coupés en quatre (C4, D4 : les plus denses). Pas de « sauvage » à 200 m.
+  200: Object.freeze({
+    urbain: Object.freeze({ calls: 20, triangles: 30000 }),
+    rural:  Object.freeze({ calls: 12, triangles: 18000 }),
+  }),
+});
+
+// Compare un secteur (THREE.Group dont tous les enfants sont considérés visibles en même temps) à son budget.
+// Renvoie { ok, kind, size, calls, triangles, limit: {calls, triangles}, over: [...] } ; `callsAvecOmbres`
+// est donné à titre d'information (le budget porte sur `calls`).
+export function checkSectorBudget(group, kind, { size = 400 } = {}) {
+  const limit = SECTOR_BUDGET[size] && SECTOR_BUDGET[size][kind];
+  if (!limit) throw new TypeError(`checkSectorBudget : type « ${kind} » inconnu pour un secteur de ${size} m (types : ${Object.keys(SECTOR_BUDGET[400]).join(", ")} ; à 200 m : urbain, rural)`);
+  const e = estimateDrawCalls(group, { level: 0 });
+  const over = [];
+  if (e.calls > limit.calls) over.push(`appels ${e.calls} > ${limit.calls}`);
+  if (e.triangles > limit.triangles) over.push(`triangles ${e.triangles} > ${limit.triangles}`);
+  return { ok: over.length === 0, kind, size, calls: e.calls, triangles: e.triangles, callsAvecOmbres: e.callsAvecOmbres, limit: { ...limit }, over };
+}

@@ -305,6 +305,7 @@ export function createTerrainBuilder(t, opts = {}) {
   const roads = new THREE.Group(); // lots de routes ajoutés au fil de la construction
   roads.name = "terrain-roads";
   const roadMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  applyGroundDetail(roadMat, { strength: 0.35, tilesPerMeter: 0.5, fadeStart: 12, fadeEnd: 70 }); // même grain proche que le sol (#338, proposition d'Urus ; non vérifié sur GPU)
   const ROAD_BATCHES = 12, WATER_TASKS = 96; // la carte de profondeur de l'eau se relève en 96 tâches de 4 lignes (≈ 4 ms chacune)
   const bridges = new THREE.Group(); // dalles et garde-corps des ponts (ajoutés avec le premier lot de routes)
   bridges.name = "terrain-bridges";

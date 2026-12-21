@@ -4,6 +4,9 @@ import { attachDebugView } from "./debug.js";
 
 let manager = null;
 let debugView = null;
+let gameRef = null;
+let fx = null;
+let fxState = 0; // 0 pas encore, 1 chargement, 2 prêt, 3 indisponible ou coupé
 
 /**
  * init(game, opts)
@@ -15,6 +18,7 @@ let debugView = null;
 export function init(game, opts = {}) {
   const wanted = opts.rng ?? game.options?.vehicles?.rng;
   if (wanted !== undefined && typeof wanted !== "function") console.warn("[vehicles] option rng ignorée : ce n'est pas une fonction");
+  gameRef = game; fx = null; fxState = game.options?.vehicles?.fx === false ? 3 : 0; // `game.options.vehicles.fx = false` coupe les effets visuels
   manager = createVehicleManager(game, typeof wanted === "function" ? { rng: wanted } : {});
   manager.bindEvents();
   game.vehicles = manager; // API : game.vehicles.spawn(...), .enter(...), etc.
@@ -33,8 +37,23 @@ export function deserialize(data) {
   if (manager) manager.deserialize(data);
 }
 
-export function update() {
+export function update(dt) {
   if (debugView) debugView.sync();
+  if (fx) fx.update(dt);
+  else if (fxState === 0 && gameRef) {
+    // Effets visuels (fumée de pneus, traces, feu) : chargés à la première image où le rendu existe. Sans rendu, rien n'est importé.
+    const mod = gameRef.get?.("render"), obj = gameRef.render; // module (addToScene) + objet d'état (scene, camera)
+    if (obj?.scene && (mod?.addToScene || obj.addToScene)) {
+      fxState = 1;
+      const g = gameRef;
+      import("./fx.js").then((m) => {
+        if (gameRef !== g) return; // le jeu a été réinitialisé entre-temps
+        fx = m.createVehicleFx(g, { rng: g.options?.vehicles?.rng });
+        fxState = fx ? 2 : 3;
+        if (fx && manager) manager.fx = fx;
+      }).catch((e) => { fxState = 3; console.warn("[vehicles] effets visuels indisponibles :", e && e.message); });
+    }
+  }
 }
 
 /** Affiche les véhicules en boîtes (provisoire, tant que Paco n'a pas livré les modèles). */

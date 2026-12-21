@@ -1,0 +1,5 @@
+foret.bin : types de forêt de la fenêtre du Vercors, rasterisés sur la grille de 5 m du relief (villard-5m).
+  Source : IGN, BD TOPO (département 38, édition 2025-12-15), table zone_de_vegetation, colonne nature.
+  Licence Ouverte / Open Licence 2.0 (Etalab) : https://www.etalab.gouv.fr/licence-ouverte-open-licence/ — « Source : IGN ».
+  Produit hors ligne par src/world/terrain/vercors-sentiers/tools/foret_types.py à partir de assets/terrain/vercors/bdtopo_vegetation_vercors.gpkg.
+  Codes : 0 rien, 1 Bois, 2 forêt fermée de feuillus, 3 forêt fermée de conifères, 4 forêt fermée mixte, 5 forêt ouverte, 6 lande ligneuse.

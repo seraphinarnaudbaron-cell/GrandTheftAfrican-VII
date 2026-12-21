@@ -1,0 +1,741 @@
+{
+ "zone": "ville",
+ "lot": "mobilier de la Basse-Ville (#336 point 4) — variantes *_instance",
+ "auteur": "aristide",
+ "source": "généré par claude/reports/aristide/gen-mobilier-basse-ville.mjs (déterministe, hachage) ; emplacements de trottoir de Fidel (getSidewalkSlots) ; ids du catalogue assets/decor de Ben",
+ "validation": {
+  "roadMargin": 0,
+  "minSpacing": 1
+ },
+ "entrees": [
+  {
+   "asset": "banc_public_instance",
+   "x": -391.5,
+   "z": 226,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b6:e0:1"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": -391.5,
+   "z": 274,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b6:e0:5"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": -306.5,
+   "z": 238,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b6:e1:2"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": -360,
+   "z": 206.5,
+   "ry": 4.71,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b6:e2:2"
+  },
+  {
+   "asset": "boite_aux_lettres_instance",
+   "x": -336,
+   "z": 293.5,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b6:e3:4"
+  },
+  {
+   "asset": "boite_aux_lettres_instance",
+   "x": -391.5,
+   "z": 326,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b7:e0:1"
+  },
+  {
+   "asset": "boite_aux_lettres_instance",
+   "x": -391.5,
+   "z": 374,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b7:e0:5"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": -306.5,
+   "z": 362,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b7:e1:4"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": -336,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b7:e2:4"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": -360,
+   "z": 391.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b7:e3:2"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": -293.5,
+   "z": 262,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b14:e0:4"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": -206.5,
+   "z": 238,
+   "ry": 4.71,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b14:e1:2"
+  },
+  {
+   "asset": "barriere_chantier_instance",
+   "x": -262,
+   "z": 206.5,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b14:e2:2"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": -274,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b14:e3:1"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": -226,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b14:e3:5"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": -293.5,
+   "z": 338,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b15:e0:2"
+  },
+  {
+   "asset": "boite_aux_lettres_instance",
+   "x": -206.5,
+   "z": 362,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b15:e1:4"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": -238,
+   "z": 306.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b15:e2:4"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": -274,
+   "z": 391.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b15:e3:1"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": -226,
+   "z": 391.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b15:e3:5"
+  },
+  {
+   "asset": "cone_signalisation_instance",
+   "x": -193.5,
+   "z": 262,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b22:e0:4"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": -106.5,
+   "z": 226,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b22:e1:1"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": -106.5,
+   "z": 274,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b22:e1:5"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": -162,
+   "z": 206.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b22:e2:2"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": -138,
+   "z": 293.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b22:e3:4"
+  },
+  {
+   "asset": "barriere_chantier_instance",
+   "x": -193.5,
+   "z": 326,
+   "ry": 4.71,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b23:e0:1"
+  },
+  {
+   "asset": "barriere_chantier_instance",
+   "x": -193.5,
+   "z": 374,
+   "ry": 4.71,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b23:e0:5"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": -106.5,
+   "z": 362,
+   "ry": 4.71,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b23:e1:4"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": -162,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b23:e2:2"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": -174,
+   "z": 391.5,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b23:e3:1"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": -126,
+   "z": 391.5,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b23:e3:5"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": -93.5,
+   "z": 238,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b30:e0:2"
+  },
+  {
+   "asset": "cone_signalisation_instance",
+   "x": -8.5,
+   "z": 226,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b30:e1:1"
+  },
+  {
+   "asset": "cone_signalisation_instance",
+   "x": -8.5,
+   "z": 274,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b30:e1:5"
+  },
+  {
+   "asset": "barriere_chantier_instance",
+   "x": -38,
+   "z": 206.5,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b30:e2:4"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": -62,
+   "z": 293.5,
+   "ry": 4.71,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b30:e3:2"
+  },
+  {
+   "asset": "cone_signalisation_instance",
+   "x": -93.5,
+   "z": 362,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b31:e0:4"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": -8.5,
+   "z": 326,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b31:e1:1"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": -8.5,
+   "z": 374,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b31:e1:5"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": -62,
+   "z": 306.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b31:e2:2"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": -38,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b31:e3:4"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": 8.5,
+   "z": 238,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b38:e0:2"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": 93.5,
+   "z": 226,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b38:e1:1"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": 93.5,
+   "z": 274,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b38:e1:5"
+  },
+  {
+   "asset": "boite_aux_lettres_instance",
+   "x": 64,
+   "z": 206.5,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b38:e2:4"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": 40,
+   "z": 293.5,
+   "ry": 4.71,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b38:e3:2"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": 8.5,
+   "z": 362,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b39:e0:4"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": 93.5,
+   "z": 326,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b39:e1:1"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": 93.5,
+   "z": 374,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b39:e1:5"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": 40,
+   "z": 306.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b39:e2:2"
+  },
+  {
+   "asset": "boite_aux_lettres_instance",
+   "x": 64,
+   "z": 391.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b39:e3:4"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": 106.5,
+   "z": 226,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b46:e0:1"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": 106.5,
+   "z": 274,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b46:e0:5"
+  },
+  {
+   "asset": "boite_aux_lettres_instance",
+   "x": 193.5,
+   "z": 238,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b46:e1:2"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": 138,
+   "z": 206.5,
+   "ry": 4.71,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b46:e2:2"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": 162,
+   "z": 293.5,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b46:e3:4"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": 106.5,
+   "z": 326,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b47:e0:1"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": 106.5,
+   "z": 374,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b47:e0:5"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": 193.5,
+   "z": 362,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b47:e1:4"
+  },
+  {
+   "asset": "barriere_chantier_instance",
+   "x": 162,
+   "z": 306.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b47:e2:4"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": 138,
+   "z": 391.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b47:e3:2"
+  },
+  {
+   "asset": "barriere_chantier_instance",
+   "x": 206.5,
+   "z": 226,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b54:e0:1"
+  },
+  {
+   "asset": "barriere_chantier_instance",
+   "x": 206.5,
+   "z": 274,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b54:e0:5"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": 293.5,
+   "z": 262,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b54:e1:4"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": 262,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b54:e2:4"
+  },
+  {
+   "asset": "cone_signalisation_instance",
+   "x": 238,
+   "z": 293.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b54:e3:2"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": 206.5,
+   "z": 338,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b55:e0:2"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": 293.5,
+   "z": 362,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b55:e1:4"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": 262,
+   "z": 306.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b55:e2:4"
+  },
+  {
+   "asset": "boite_aux_lettres_instance",
+   "x": 226,
+   "z": 391.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b55:e3:1"
+  },
+  {
+   "asset": "boite_aux_lettres_instance",
+   "x": 274,
+   "z": 391.5,
+   "ry": 1.57,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b55:e3:5"
+  },
+  {
+   "asset": "borne_incendie_instance",
+   "x": 306.5,
+   "z": 238,
+   "ry": 4.71,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b62:e0:2"
+  },
+  {
+   "asset": "boite_aux_lettres_instance",
+   "x": 391.5,
+   "z": 262,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b62:e1:4"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": 326,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b62:e2:1"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": 374,
+   "z": 206.5,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b62:e2:5"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": 338,
+   "z": 293.5,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b62:e3:2"
+  },
+  {
+   "asset": "parcmetre_instance",
+   "x": 306.5,
+   "z": 338,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b63:e0:2"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": 391.5,
+   "z": 326,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b63:e1:1"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": 391.5,
+   "z": 374,
+   "ry": 0,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b63:e1:5"
+  },
+  {
+   "asset": "poubelle_rue_instance",
+   "x": 362,
+   "z": 306.5,
+   "ry": 3.14,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b63:e2:4"
+  },
+  {
+   "asset": "banc_public_instance",
+   "x": 338,
+   "z": 391.5,
+   "ry": 4.71,
+   "echelle": 1,
+   "r": 0.4,
+   "note": "slot:b63:e3:2"
+  }
+ ]
+}
