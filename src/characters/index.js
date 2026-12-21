@@ -21,6 +21,11 @@ let playerState = "idle";
 const skinById = new Map();      // identifiant de piéton -> animateur de modèle à peau (Zinedine, #292)
 const skinByObject = new WeakMap(); // objet -> animateur (un objet réutilisé par le module des piétons garde le sien)
 let heldDefault = null;          // objets tenus (D5) pour les modèles à peau
+// Joueur en modèle MakeHuman (claude en chef, 2026-12-21, demande du propriétaire : « le personnage jouable est cubique et moche »). Le joueur en boîtes (playerChar) reste le
+// repli et la poignée d'API ; dès que le protagoniste est chargé (game.zinedine.assets), il est caché et le modèle à peau copie son état, sa vitesse, son arme.
+// `game.options.characters.playerModel` : id du catalogue (défaut « protagoniste_00 ») ; `false` : boîtes seules.
+let playerSkin = null, playerSkinAsked = false, playerSkinFailed = false, playerSkinTimer = 0, playerSkinTries = 0;
+const PLAYER_SKIN_FORWARD = ["setState", "setSpeed", "setAim", "setWeapon", "setWeaponHidden", "setReload", "kick", "act", "setLean", "setHeldProps"];
 let playerOutfitId = null;    // personnage dont la tenue est affichée    // dernier état annoncé par player:state
 
 // Tenue du joueur : celle du personnage actif (CONFIG.outfits), ou l'option game.options.characters.playerColors
@@ -96,6 +101,7 @@ export function init(g) {
   bound.clear();
   reloadLeft.clear();
   playerChar = null;
+  playerSkin = null; playerSkinAsked = false; playerSkinFailed = false; playerSkinTimer = 0; playerSkinTries = 0;
   playerVisible = true;
   playerState = "idle";
   playerOutfitId = null;
@@ -214,6 +220,39 @@ export function init(g) {
 }
 
 // Après tous les update : le joueur est déjà à sa position interpolée (même source que la caméra).
+/** Charge le protagoniste MakeHuman (une tentative par seconde tant qu'il n'est pas prêt) et branche l'animateur à peau sur le joueur. */
+function tryPlayerSkin(dt) {
+  playerSkinTimer -= dt; if (playerSkinTimer > 0) return; playerSkinTimer = 1;
+  if (++playerSkinTries > 150) { playerSkinFailed = true; return; }          // le catalogue et le modèle arrivent après le démarrage : on réessaie ~2 min, puis boîtes
+  const want = (game.options && game.options.characters && game.options.characters.playerModel);
+  if (want === false) { playerSkinFailed = true; return; }
+  const id = typeof want === "string" ? want : "protagoniste_00";
+  const A = game.zinedine && game.zinedine.assets;
+  if (!A || !A.build || !A.catalogue) return;                              // module d'import pas encore prêt
+  const entry = (A.catalogue("personnage") || []).find((e) => e && e.id === id);
+  if (!entry) return;                                                       // catalogue pas encore lu (ou absent : boîtes après les essais)
+  if (A.sources && !A.sources.get("personnage:" + id)) {                    // pas encore chargé : on le demande une fois
+    if (!playerSkinAsked && typeof A.ensure === "function") { playerSkinAsked = true; try { const r = A.ensure("personnage", id); if (r && r.catch) r.catch(() => { playerSkinFailed = true; }); } catch { playerSkinFailed = true; } }
+    return;
+  }
+  let obj = null; try { obj = A.build("personnage", id, { foule: false }); } catch { obj = null; }
+  const scene = game.render && game.render.scene;
+  if (!obj || !obj.userData || obj.userData.external !== true || !scene) { playerSkinFailed = true; return; }   // repli de l'adaptateur : on garde les boîtes
+  scene.add(obj);
+  const an = animateSkin(obj);
+  if (!an) { scene.remove(obj); playerSkinFailed = true; return; }          // squelette non reconnu
+  for (const m of obj.children) if (m.isMesh || m.isSkinnedMesh) m.castShadow = true;
+  playerSkin = { obj, an, id };
+  // Tout ce que le reste du module demande au joueur en boîtes (état, vitesse, arme, recul, visée…) est aussi appliqué au modèle à peau.
+  for (const k of PLAYER_SKIN_FORWARD) {
+    const orig = playerChar[k]; if (typeof orig !== "function") continue;
+    playerChar[k] = (...a) => { const r = orig.apply(playerChar, a); try { const f = an.char[k]; if (typeof f === "function") f.apply(an.char, a); } catch { /* sans effet sur le modèle */ } return r; };
+  }
+  an.char.setState(playerState);
+  syncWeapon(undefined);
+  if (game.emit) game.emit("player:model", { id });
+}
+
 export function lateUpdate(dt) {
   if (!game) return;
   for (const [h, att] of attached) {
@@ -236,6 +275,16 @@ export function lateUpdate(dt) {
     if (dead) playerChar.setSpeed(0);
     playerChar.setVisible(riding ? !dead : playerVisible);
     playerChar.update(dt);
+    if (!playerSkin && !playerSkinFailed) tryPlayerSkin(dt);
+    if (playerSkin) {                                   // modèle MakeHuman : remplace les boîtes (sauf sur une moto, pas de pose adaptée)
+      const o = playerSkin.obj, ch = playerSkin.an.char;
+      if (!riding) playerChar.root.visible = false;
+      o.visible = !riding && (dead || playerVisible);
+      o.position.set(t.position.x, t.position.y + (dead ? 0.2 : 0), t.position.z);
+      o.rotation.y = t.heading; o.rotation.x = dead ? -Math.PI / 2 : 0;
+      ch.setState(dead ? "idle" : playerState); ch.setSpeed(dead ? 0 : (t.speed || 0));
+      if (o.visible) ch.update(dt);
+    }
   }
   if (skinById.size && game.pedestrians && game.pedestrians.get) {
     for (const [id, an] of skinById) {

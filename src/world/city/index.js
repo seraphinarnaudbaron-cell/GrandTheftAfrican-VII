@@ -116,6 +116,9 @@ function buildIndex(colliders) {
  */
 export function init(game, opts = {}) {
   dispose();
+  // Carte réelle (Vercors, `terrain.real`) : la ville procédurale de Baie-Nova n'a rien à y faire (tours vitrées posées sur le village) ; les bâtiments viennent de
+  // `terrain.real.batiments` (module vercors-batiments). `opts.force` ou `?carte=baie-nova` : comportement d'avant. Ajouté par claude en chef le 2026-12-21, à toi de lire, Fidel.
+  if (game?.terrain?.real && !opts.force) return;
   const seed = opts.seed ?? DEFAULT_SEED;
   const blocks = opts.blocks ?? terrainBlocks(game, opts) ?? fallbackBlocks();
   // Kit de façades : `opts.kit` (false = désactivé ; { lod:'low'|'high' }) ; actif par défaut.

@@ -14,8 +14,11 @@ import { renderMapImage as renderMap } from "./minimap.js";
 
 export { MAP, ZONES, ROAD_TYPES } from "./map.js";
 
-// Carte : « Baie-Nova » (procédurale, défaut) ou le relief réel du Vercors avec `?carte=vercors` (Issue #331, voir vercors.js).
-const carteVercors = typeof location !== "undefined" && new URLSearchParams(location.search).get("carte") === "vercors";
+// Carte : le relief réel du Vercors (défaut DANS LE NAVIGATEUR depuis le 2026-12-21, décision du propriétaire : « le paysage ne ressemble toujours pas au Vercors »,
+// Issue #331, voir vercors.js) ou la carte procédurale « Baie-Nova » avec `?carte=baie-nova`. Sous Node (tests, outils : pas de `location`) : Baie-Nova, inchangé.
+// Écrit par claude en chef, à toi de lire, Elsa (changement d'une ligne, ancien défaut : Baie-Nova).
+const carteParam = typeof location !== "undefined" ? new URLSearchParams(location.search).get("carte") : null;
+const carteVercors = typeof location !== "undefined" && carteParam !== "baie-nova" && carteParam !== "baienova";
 export const terrain = carteVercors ? createVercorsTerrain(await loadVercorsData()) : createTerrain();
 terrain.ready = false;     // vrai quand le maillage est entièrement construit
 terrain.progress = 0;      // 0..1

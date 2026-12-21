@@ -151,6 +151,8 @@ export function buildBatiments({ layouts, terrain, assets } = {}) {
 }
 
 export function init(g) {
+  // Carte réelle (Vercors) : les fichiers de zones (Ben, Sacha…) sont posés en coordonnées de Baie-Nova : rien à poser ici. Ajouté par claude en chef le 2026-12-21, à toi de lire, Sacha / Ben.
+  if (g?.terrain?.real) return;
   game = g; acc = 0; stats = emptyStats();
   g.zones = { whenReady: () => ready, getStats: () => stats, getGroup: () => group, getBatimentsGroup: () => groupBat, getArbresImportesGroup: () => groupImp?.group ?? null, getPropsUrbainsGroup: () => groupUrb?.group ?? null, ZONE_FILES };  // API publique : game.zones
   const fichiers = (layouts) => layouts.map((l) => ({ path: l.path, lu: l.lu, acceptees: l.entries.length, refusees: l.refusees, violations: l.violations.slice(0, 5) }));

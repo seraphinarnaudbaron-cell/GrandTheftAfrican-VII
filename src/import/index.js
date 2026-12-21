@@ -93,7 +93,9 @@ export function init(game) {
   }) });
   assets.registerAdapter("decor", { adapt: adaptDecor, fallback: decorFallback });
   assets.registerAdapter("batiment", { adapt: adaptBatiment, fallback: batimentFallback });
-  assets.registerAdapter("personnage", { adapt: adaptPersonnage, fallback: personnageFallback });
+  // Plafond relevé pour le type « protagoniste » (le joueur : UN exemplaire, 14 439 triangles mesurés) ; piétons et PNJ gardent le plafond par défaut (8 000).
+  // Sans cela `build` rendait le repli « bonhomme » et le joueur restait en boîtes (claude en chef, 2026-12-21, à toi de lire, Zinedine).
+  assets.registerAdapter("personnage", { adapt: adaptPersonnage, fallback: personnageFallback, budget: (e) => (e && e.type === "protagoniste" ? { triangles: 24000, drawCalls: 12, textureMo: 24 } : undefined) });
   for (const k of Object.keys(ASSET_CATALOG)) assets.addCatalogue(k, ASSET_CATALOG[k]);
 
   // Catalogues des autres comptes (assets/<catégorie>/catalogue.json, format de assets/README.md) : ajoutés puis préchargés ; absents ou vides : sans effet.
