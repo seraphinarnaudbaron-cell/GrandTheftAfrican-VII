@@ -331,16 +331,32 @@ function updateShade(dt, p) {
   if (Math.abs(k - render.sky.state.shade) > 1e-3) render.sky.setShade(k);
 }
 
-// Abri : un rayon vertical (physique de Nils) toutes les 0,25 s ; sous un toit, un auvent, dans un tunnel, la pluie s'efface.
+/** Abri contre la pluie : deux rayons verticaux (physique de Nils, 40 m) ; la caméra est à plusieurs mètres AU-DESSUS du joueur, donc sous un auvent plus bas qu'elle
+ *  le rayon de la caméra ne touche rien : on lance aussi un rayon depuis la tête du joueur (ou le toit du véhicule piloté, sans se toucher lui-même). */
+export function computeShelter(game, camera, rig) {
+  const phys = game && game.physics;
+  if (!phys || typeof phys.raycast !== 'function') return { camera: false, target: false, any: false };
+  const up = { x: 0, y: 1, z: 0 };
+  const camHit = typeof phys.raycast({ x: camera.x, y: camera.y, z: camera.z }, up, 40) === 'number';
+  let tgtHit = false;
+  const t = rig && rig.target && rig.target.position;
+  if (t && Number.isFinite(t.x) && Number.isFinite(t.y) && Number.isFinite(t.z)) {
+    const inCar = rig.vehicleId !== undefined && rig.vehicleId !== null;
+    const head = { x: t.x, y: t.y + (inCar ? 2.2 : 1.9), z: t.z };
+    if (head.y < camera.y + 40) tgtHit = typeof phys.raycast(head, up, 40, inCar ? { ignoreVehicleId: rig.vehicleId } : undefined) === 'number';
+  }
+  return { camera: camHit, target: tgtHit, any: camHit || tgtHit };
+}
+
+// Abri : toutes les 0,25 s ; sous un toit, un auvent, dans un tunnel, la pluie s'efface. `render.shelter` = dernier résultat de computeShelter (lisible par Opale et les autres).
 let shelterT = 0, sheltered = false;
 function updateRain(dt) {
   if (!render.rain) return;
   shelterT -= dt;
   if (shelterT <= 0 && render.rain.state.rain > 0) {
     shelterT = 0.25;
-    const phys = game && game.physics, c = render.camera.position;
-    const hit = phys && typeof phys.raycast === 'function' ? phys.raycast({ x: c.x, y: c.y, z: c.z }, { x: 0, y: 1, z: 0 }, 40) : null;
-    sheltered = typeof hit === 'number';
+    render.shelter = computeShelter(game, render.camera.position, render.rig);
+    sheltered = render.shelter.any;
   }
   render.rain.update(dt, render.camera.position, { sheltered, light: render.sky.hemi.intensity / 1.4 });
 }

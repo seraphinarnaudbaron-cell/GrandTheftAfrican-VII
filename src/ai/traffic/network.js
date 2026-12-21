@@ -2,13 +2,15 @@
 // Circulation à droite. Un segment = une voie, dans un sens, sur une arête du graphe.
 // Repère (celui de Dante) : avant = (sin h, cos h), droite = (-cos h, sin h) = (-fz, fx).
 
+import { realRoadRule } from "./realroads.js";
+
 export const wrapPi = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 
 /**
  * @param {{nodes:object[], edges:object[]}} graph  format de getRoadGraph() (Elsa)
  * @param {{rightHand?:boolean}} opts
  */
-export function createNetwork(graph, { rightHand = true, crosswalks = [], stops = null } = {}) {
+export function createNetwork(graph, { rightHand = true, crosswalks = [], stops = null, realRules = true } = {}) {
   const nodes = new Map(graph.nodes.map((n) => [n.id, n]));
   const edges = new Map(graph.edges.map((e) => [e.id, e]));
   const cache = new Map();
@@ -24,6 +26,18 @@ export function createNetwork(graph, { rightHand = true, crosswalks = [], stops 
       restricted.add(next[0]); prev = next[0];
       const e = edges.get(prev); cur = nodes.get(e.a === cur.id ? e.b : e.a);
       if (cur.edges.length >= 3) break;
+    }
+  }
+  // Routes réelles (BD TOPO, Issue #335) : une arête qui porte `bd` ({ nature, importance, largeur, voies, sens }) reçoit sa vitesse, ses voies, sa
+  // largeur et son sens de la règle `realRoadRule` (realroads.js) ; une nature non carrossable (sentier, chemin) est interdite aux voitures.
+  // Copie de l'arête : le graphe d'Elsa n'est pas modifié. Un `oneway` déjà posé par le constructeur du graphe (nœuds permutés) l'emporte.
+  // Bascule : `realRules: false` ignore `bd` (vitesses et voies du graphe telles quelles). Sans `bd`, rien ne change (ville actuelle).
+  if (realRules) {
+    for (const e of graph.edges) {
+      if (!e.bd) continue;
+      const r = realRoadRule(e.bd);
+      if (!r) { restricted.add(e.id); continue; }
+      edges.set(e.id, { ...e, type: r.type, width: r.width, lanes: r.lanes, speed: r.speed, oneway: e.oneway ?? (r.oneway || undefined) });
     }
   }
   const isRestricted = (edgeId) => restricted.has(edgeId);
@@ -203,7 +217,7 @@ export function createNetwork(graph, { rightHand = true, crosswalks = [], stops 
   // Un tronçon d'avenue sur trois en reçoit, dans les deux sens. `stops` peut être fourni de l'extérieur (même format).
   const stopList = stops ?? [];
   if (!stops) {
-    for (const e of graph.edges) {
+    for (const e of edges.values()) {
       if (!((e.width || 0) >= 12 && e.length >= 90) || (Math.imul(e.id + 1, 2654435761) >>> 0) % 3 !== 0) continue;
       for (const dir of [1, -1]) {
         if (!allows(e, dir)) continue;

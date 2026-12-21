@@ -14,3 +14,4 @@ export { WALL_PATTERNS, PATTERN_IDS, wallPatternPixels, wallPatternTextures, gla
 export { FACADE_VARIANTS, FIDEL_PATTERNS, pickFacade, pickFacades } from "./facades.js";
 export { groundDetailPixels, groundDetailTexture, applyGroundDetail, GROUND_KINDS, DETAIL_SIZE, GROUND_DRY, GROUND_SAND, RIPPLE, classifyGround } from "./ground-detail.js";
 export { createNearDetails, dressBuilding, windowRects3D, LAYOUTS as NEAR_LAYOUTS, OCCUPIED as NEAR_OCCUPIED, MAX_FLOORS as NEAR_MAX_FLOORS } from "./near.js";
+export { createFootprintGroup, buildFootprintArrays, describeFootprint, isGableCandidate, orientedRect, GABLE as FOOTPRINT_GABLE } from "./footprint.js";

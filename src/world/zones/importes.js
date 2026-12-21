@@ -15,14 +15,16 @@ import * as THREE from "../../render/three.js";
 import { makeInstancedGrid } from "../../render/lod.js";
 import { adaptDecor } from "../../import/decor.js";
 
-/** Quel arbre importé remplace quel asset procédural. `proche` / `loin` = noms de nœuds du glTF du paquet (voir assets/decor/catalogue.json, `objets`). */
+/** Quel arbre importé remplace quel asset procédural. `proche` / `loin` = noms de nœuds du glTF du paquet (voir assets/decor/catalogue.json, `objets`).
+ *  `eclat` : facteur de luminosité du feuillage (matériaux à alpha, billboards compris, pour que le changement de niveau de détail ne se voie pas). Les textures du paquet sont sombres
+ *  (feuillage moyen sRGB 71, 88, 46 soit une luminance linéaire de 0,085 ; sapin 0,071) face aux arbres procéduraux (environ 0,2) : sans cela le feuillage ressort presque noir (retour de D2 sur #336). */
 export const ARBRES_IMPORTES = {
-  tree_broadleaf: { pack: "oak_trees", variantes: [
+  tree_broadleaf: { pack: "oak_trees", eclat: 2.1, variantes: [
     { proche: "oak_medium_001_lod2", loin: "oak_medium_001_billboard" },
     { proche: "oak_medium_003_lod2", loin: "oak_medium_003_billboard" },
     { proche: "oak_small_002_lod2", loin: "oak_small_002_billboard" },
   ] },
-  tree_conifer: { pack: "fir_trees", variantes: [
+  tree_conifer: { pack: "fir_trees", eclat: 2.0, variantes: [
     { proche: "fir_1_mass", loin: "fir_1_billboard" },
     { proche: "fir_2_mass", loin: "fir_2_billboard" },
     { proche: "fir_3_mass", loin: "fir_3_billboard" },
@@ -63,12 +65,12 @@ const triObjet = (o) => { let n = 0; o.traverse((m) => { if (m.isMesh && m.geome
 /** Matériau du jeu à partir de celui du modèle, toujours sur une COPIE (la source de Zinedine n'est jamais modifiée) :
  *  - métal = 1 sans carte de métal (défaut d'export fréquent) : noir sans carte de reflets ; traité en diélectrique, comme `dielectrique()` de src/import/env.js ;
  *  - mélange alpha (BLEND) : trie mal des milliers d'instances ; remplacé par un test d'alpha. */
-function regler(m, cache, aLiberer) {
+function regler(m, cache, aLiberer, eclat = 1) {
   if (!m) return m;
   if (cache.has(m)) return cache.get(m);
   const c = m.clone();
   if (c.isMeshStandardMaterial && !c.metalnessMap && c.metalness >= 0.99) c.metalness = 0;
-  if (m.transparent || m.alphaMap) { c.transparent = false; c.alphaTest = m.alphaTest > 0 ? m.alphaTest : 0.5; c.depthWrite = true; c.side = THREE.DoubleSide; }
+  if (m.transparent || m.alphaMap) { c.transparent = false; c.alphaTest = m.alphaTest > 0 ? m.alphaTest : 0.5; c.depthWrite = true; c.side = THREE.DoubleSide; if (c.color) c.color.multiplyScalar(eclat); }
   cache.set(m, c); aLiberer.push(c); return c;
 }
 
@@ -81,10 +83,9 @@ export function buildArbresImportes({ layouts, terrain, assets, variante, config
   const g = new THREE.Group(); g.name = "zones-arbres-importes"; g.userData.ombres = false;
   const st = { remplaces: [], absents: {}, detail: [], variantes: 0, instances: 0, cellules_loin: 0, unites_proches: 0, triangles_proches_affiches: 0, regle: R, erreurs: [] };
   const loin = [], unites = new Map(), cache = new Map(), aLiberer = [], grilles = [];
-  const reperer = (grille, nom, tris) => {
-    grille.traverse((o) => { if (o.isInstancedMesh) o.material = Array.isArray(o.material) ? o.material.map((m) => regler(m, cache, aLiberer)) : regler(o.material, cache, aLiberer); });
+  const reperer = (grille, eclat) => {
+    grille.traverse((o) => { if (o.isInstancedMesh) o.material = Array.isArray(o.material) ? o.material.map((m) => regler(m, cache, aLiberer, eclat)) : regler(o.material, cache, aLiberer, eclat); });
     grilles.push(grille); g.add(grille);
-    return nom;
   };
   for (const [asset, cfg] of Object.entries(config)) {
     const scene = assets?.sources?.get?.(`decor:${cfg.pack}`);
@@ -108,10 +109,10 @@ export function buildArbresImportes({ layouts, terrain, assets, variante, config
       const liste = listes[i]; if (!liste.length) return;
       try {
         const gl = makeGrid(v.ln, liste, { cell: R.cellule_loin_m, castShadow: false, receiveShadow: false, name: `zones-imp-loin-${asset}-${i}` });
-        reperer(gl, "loin");
+        reperer(gl, cfg.eclat ?? 1);
         gl.traverse((o) => { if (o.isInstancedMesh) { loin.push(o); st.cellules_loin++; } });
         const gp = makeGrid(v.pn, liste, { cell: R.cellule_proche_m, castShadow: false, receiveShadow: false, name: `zones-imp-proche-${asset}-${i}` });
-        reperer(gp, "proche");
+        reperer(gp, cfg.eclat ?? 1);
         gp.traverse((o) => {
           if (!o.isInstancedMesh) return;
           o.visible = false;

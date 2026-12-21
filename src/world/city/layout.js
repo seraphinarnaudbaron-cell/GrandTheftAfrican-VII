@@ -282,6 +282,7 @@ export function generateCity(blocks, seed = DEFAULT_SEED, opts = {}) {
   pois.push(...assignShops(buildings, blockById, seed, pois.length));
   if (typeof opts.decorate === "function") decorateAll(buildings, blockById, opts.decorate);
   for (const p of parks) populatePark(p, seed);
+  opts.finalize?.(buildings); // choix de motifs de façade (D5) sur la ville COMPLÈTE, avant tout remplacement
   if (opts.replace?.length) {
     const r = removeBuildingsIn(buildings, pois, opts.replace);
     const rp = removeParksIn(parks, opts.replace);

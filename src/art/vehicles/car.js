@@ -137,7 +137,12 @@ export function buildCar(shape, { type, size, color = null, seed = 0, wear = nul
     let by = B.y * h, hw = bodyAt(by, zq);
     for (let k = 0; k < 14 && !(hw > 0 && hw >= 0.75 * bodyAt(by, zd)); k++) { by += 0.03; hw = bodyAt(by, zq); }   // on monte jusqu'à une hauteur où le nez est large
     hw = Math.min(hw + 0.015, 0.5 * w * B.width); bumperY[sz > 0 ? 'front' : 'rear'] = by;
-    bodyParts.push(colored(new THREE.BoxGeometry(2 * hw, bumperH, bumperD).translate(0, by, sz * (l / 2 - bumperD / 2)), 0x8c9096));
+    if (shape.bodyPow) {   // voitures à nez carré : pare-chocs en coque arrondie (loft court), pas une planche ; les formes à nez plat (bus, camion, fourgon, blindé) gardent la boîte (budget de triangles)
+      bodyParts.push(loft({
+        z0: sz > 0 ? l / 2 - bumperD : -l / 2, z1: sz > 0 ? l / 2 : -l / 2 + bumperD, steps: 2, ring: 8, taper: 0.4, n: 3, end: 0.8, tint: () => [0.549, 0.565, 0.588],
+        section: () => ({ yb: by - bumperH / 2, yt: by + bumperH / 2, hwb: hw, hwt: hw }),
+      }));
+    } else bodyParts.push(colored(new THREE.BoxGeometry(2 * hw, bumperH, bumperD).translate(0, by, sz * (l / 2 - bumperD / 2)), 0x8c9096));
   }
   bodyParts.push(colored(new THREE.BoxGeometry(shape.grille.width * w, shape.grille.h * h, 0.02 * l).translate(0, shape.grille.y * h, l / 2 - NOSE_SETBACK + 0.01 - 0.01 * l), 0x2a2c30));   // calandre : sa face avant dépasse le nez de 1 cm au plus
 

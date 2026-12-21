@@ -11,12 +11,17 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Artiste peintre : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
 - Avocate élégante : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1003), allégé avec Blender (optimise_pnj.py)
 - Baigneuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7003, profil écrit à la main dans profils.json), corps basse résolution officiel female1605, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
+- Banc public à lattes (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Banc public à lattes : licence non renseignée : création originale (Forma, source.forma)
+- Barrière de chantier (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Barrière de chantier : licence non renseignée : création originale (Forma, source.forma)
+- Borne à incendie (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Borne à incendie : licence non renseignée : création originale (Forma, source.forma)
 - Boutique de quartier (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/boutique.forma
+- Boîte aux lettres de rue (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Boîte aux lettres de rue : licence non renseignée : création originale (Forma, source.forma)
 - Cadre en costume : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1001), allégé avec Blender (optimise_pnj.py)
+- Caisse en bois (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Caisse en bois : licence non renseignée : création originale (Forma, source.forma)
 - Chaudière industrielle ancienne (allégée) : licence non renseignée : https://sketchfab.com/3d-models/old-industrial-boiler-82d77b2f4fe346f3b662929d763f1cdc
 - Chauffeur de taxi : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
@@ -27,6 +32,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Commerçant de marché : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1004), allégé avec Blender (optimise_pnj.py)
 - Couturière : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2010), allégé avec Blender (optimise_pnj.py)
 - Cuisinier : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2009), allégé avec Blender (optimise_pnj.py)
+- Cône de signalisation (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Cône de signalisation : licence non renseignée : création originale (Forma, source.forma)
 - Desert Mud Concrete House : maison en béton gris, forme 1 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
 - Desert Mud Concrete House : maison en béton gris, forme 2 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
@@ -65,28 +71,30 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - PNJ 16 : grand-mère : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 4016, genere.sh de Solal) avec le corps basse résolution officiel (female1605), allégé par optimise-pnj.py du chef
 - PNJ 17 : mère de famille : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 4017, genere.sh de Solal) avec le corps basse résolution officiel (female1605), allégé par optimise-pnj.py du chef
 - PNJ 18 : père de famille en tenue du dimanche : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 4018, genere.sh de Solal) avec le corps basse résolution officiel (male1591), allégé par optimise-pnj.py du chef
+- Parcmètre (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Parcmètre : licence non renseignée : création originale (Forma, source.forma)
 - Paysage de forêt de montagne (allégé) : licence non renseignée : https://sketchfab.com/3d-models/the-landscape-is-a-forest-in-the-mountains-27b7e06431f244ef84e28bada7560c98
 - Pile de briques (allégée) : licence non renseignée : https://sketchfab.com/3d-models/stack-of-bricks-game-ready-2k-pbr-1a9092ab6cb243d990fddad116f04825
 - Piéton MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_00), allégé avec Blender
-- Piéton MakeHuman 00, version « loin » : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_00), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_01), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_02), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 03 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_03), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 04 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_04), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 05 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_05), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 06 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_06), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 07 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_07), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 08 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_08), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 09 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_09), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 10 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_10), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Piéton MakeHuman 11 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_11), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
+- Piéton MakeHuman 00, version « loin » : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_00), allégé avec Blender
+- Piéton MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_01), allégé avec Blender
+- Piéton MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_02), allégé avec Blender
+- Piéton MakeHuman 03 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_03), allégé avec Blender
+- Piéton MakeHuman 04 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_04), allégé avec Blender
+- Piéton MakeHuman 05 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_05), allégé avec Blender
+- Piéton MakeHuman 06 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_06), allégé avec Blender
+- Piéton MakeHuman 07 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_07), allégé avec Blender
+- Piéton MakeHuman 08 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_08), allégé avec Blender
+- Piéton MakeHuman 09 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_09), allégé avec Blender
+- Piéton MakeHuman 10 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_10), allégé avec Blender
+- Piéton MakeHuman 11 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_11), allégé avec Blender
+- Poubelle de rue (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Poubelle de rue : licence non renseignée : création originale (Forma, source.forma)
 - Poubelle métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/trash-metal-4mb-6c3491c2128d40ae9621cf382b9ab045
 - Poutre ou colonne métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/building-building-beam-metal-column-bfdf517d850842f9a904e2a70d62de5b
-- Protagoniste MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_00), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Protagoniste MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_01), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
-- Protagoniste MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_02), corps basse résolution, allégé avec optimise-pnj.py (chaîne du chef)
+- Protagoniste MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_00), allégé avec Blender
+- Protagoniste MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_01), allégé avec Blender
+- Protagoniste MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_02), allégé avec Blender
 - Pêcheur : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7001, profil écrit à la main dans profils.json), corps basse résolution officiel male1591, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
 - Quarry - fictional long-range air-to-air missile : CC-BY-NC-4.0 (crédit : hannes.thurnherr ; usage non commercial) : https://sketchfab.com/3d-models/quarry-fictional-long-range-air-to-air-missile-8f67bdbb994f41859f0ba00e658ae257
 - RPG7 : CC-BY-4.0 (crédit : m7md_3bdh) : https://sketchfab.com/3d-models/rpg7-ba38024def3449eda57261d43ecab7db

@@ -1389,10 +1389,10 @@
     "type": "maison",
     "source": "assets/batiments/forma/maison_pignon.forma",
     "licence": "création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V",
-    "poids_mo": 0.03,
+    "poids_mo": 0.04,
     "triangles": 548,
-    "maillages": 7,
-    "materiaux": 6,
+    "maillages": 1,
+    "materiaux": 1,
     "textures": 0,
     "memoire_textures_mo": 0,
     "taille_m": {
@@ -1447,10 +1447,10 @@
     "type": "immeuble",
     "source": "assets/batiments/forma/immeuble_brique.forma",
     "licence": "création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V",
-    "poids_mo": 0.06,
+    "poids_mo": 0.09,
     "triangles": 1208,
-    "maillages": 7,
-    "materiaux": 5,
+    "maillages": 1,
+    "materiaux": 1,
     "textures": 0,
     "memoire_textures_mo": 0,
     "taille_m": {
@@ -1488,7 +1488,7 @@
       "moyen": {
         "fichier": "scene_moyen.glb",
         "triangles": 548,
-        "poids_mo": 0.032,
+        "poids_mo": 0.045,
         "conforme": true
       },
       "loin": {
@@ -1512,10 +1512,10 @@
     "type": "maison",
     "source": "assets/batiments/forma/villa.forma",
     "licence": "création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V",
-    "poids_mo": 0.04,
+    "poids_mo": 0.06,
     "triangles": 1028,
-    "maillages": 7,
-    "materiaux": 6,
+    "maillages": 1,
+    "materiaux": 1,
     "textures": 0,
     "memoire_textures_mo": 0,
     "taille_m": {
@@ -1553,7 +1553,7 @@
       "moyen": {
         "fichier": "scene_moyen.glb",
         "triangles": 396,
-        "poids_mo": 0.023,
+        "poids_mo": 0.03,
         "conforme": true
       },
       "loin": {
@@ -1579,8 +1579,8 @@
     "licence": "création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V",
     "poids_mo": 0.02,
     "triangles": 264,
-    "maillages": 5,
-    "materiaux": 5,
+    "maillages": 1,
+    "materiaux": 1,
     "textures": 0,
     "memoire_textures_mo": 0,
     "taille_m": {
@@ -1642,10 +1642,10 @@
     "type": "immeuble de bureaux",
     "source": "assets/batiments/forma/immeuble_bureaux.forma",
     "licence": "création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V",
-    "poids_mo": 0.1,
+    "poids_mo": 0.16,
     "triangles": 2148,
-    "maillages": 3,
-    "materiaux": 3,
+    "maillages": 1,
+    "materiaux": 1,
     "textures": 0,
     "memoire_textures_mo": 0,
     "taille_m": {
@@ -1676,7 +1676,7 @@
       "moyen": {
         "fichier": "scene_moyen.glb",
         "triangles": 668,
-        "poids_mo": 0.036,
+        "poids_mo": 0.054,
         "conforme": true
       },
       "loin": {

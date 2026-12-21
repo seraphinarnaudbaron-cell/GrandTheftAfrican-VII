@@ -104,6 +104,10 @@ function buildIndex(colliders) {
  * opts.base   : true = remplir le camp militaire (`terrain.base`) ; défaut : `CAMP_ENABLED_BY_DEFAULT` (désactivé pour l'instant)
  * opts.kit    : kit de façades de D5 (défaut actif) ; false pour le désactiver, { lod: 'low'|'high' } pour le régler
  * opts.decorate : (building, block) => copie du bâtiment habillée ; remplace le kit ; `tiers` et `id` inchangés, sinon ignorée
+ * opts.patterns : false = ancien choix de motifs (4 motifs de ma génération). Par défaut ACTIVÉ (#338, 2026-12-19) : motifs de façade choisis par
+ *                `pickFacades` (D5, 9 motifs, voisins < 30 m différents), mes couleurs gardées. Mesuré dans le jeu (Chromium logiciel, même vue) :
+ *                +15 appels de rendu (182 → 197), +2 642 triangles, +16 textures (≈ 3,3 Mio) ; captures : claude/reports/fidel/2026-12-19-patterns/
+ * opts.decorate : (building, block) => copie du bâtiment habillée ; remplace le kit ; `tiers` et `id` inchangés, sinon ignorée
  * opts.patterns : true = motifs de façade choisis par `pickFacades` (D5, 9 motifs, voisins < 30 m différents) ; mes couleurs sont gardées.
  *                DÉSACTIVÉ par défaut tant qu'il n'a pas été vu en capture (+5 appels de rendu, +10 textures ≈ 3,3 Mio : mesure de Walter, #308)
  * opts.decor : false = ne pas poser le mobilier de rue importé (poubelles, bornes, boîtes aux lettres, parcmètres de Damiens, #297)
@@ -121,11 +125,12 @@ export function init(game, opts = {}) {
   const tsrc = opts.terrain ?? game.terrain;
   const wantBase = opts.base ?? CAMP_ENABLED_BY_DEFAULT; // true / false ; `init(game, opts)` ne reçoit des options que depuis les tests et shoot.py
   const base = wantBase ? (tsrc?.base ?? tsrc?.terrain?.base ?? null) : null;
-  const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = generateCity(blocks, seed, { decorate, base, replace: opts.replace });
-  if (opts.patterns) { // #308 : le motif vient de D5 ; hôpitaux, commissariats et camp gardent le leur
-    const picks = pickFacades(buildings, { seed, districtOf: (b) => (b.quarter === "downtown" ? "downtown" : "residential"), only: (b) => !b.poi && b.quarter !== "military" });
-    buildings.forEach((b, i) => { if (picks[i]) b.facade = picks[i].pattern; });
-  }
+    // Motifs de façade de D5 (#308, #338), choisis AVANT un éventuel remplacement : retirer un bâtiment ne change pas le motif de ses voisins.
+  const applyPatterns = opts.patterns === false ? undefined : (list) => {
+    const picks = pickFacades(list, { seed, districtOf: (b) => (b.quarter === "downtown" ? "downtown" : "residential"), only: (b) => !b.poi && b.quarter !== "military" });
+    list.forEach((b, i) => { if (picks[i]) b.facade = picks[i].pattern; });
+  };
+const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = generateCity(blocks, seed, { decorate, base, replace: opts.replace, finalize: applyPatterns });
   const allBlocks = base ? [...blocks, makeBaseBlock(base)] : blocks;
   // Noms de rues : lignes du graphe de routes d'Elsa (sinon déduites des blocs), nommées de façon déterministe.
   let graph = opts.graph ?? null;

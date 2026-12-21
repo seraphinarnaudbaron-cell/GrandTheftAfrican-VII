@@ -32,4 +32,5 @@ export const MODULES = [
   { name: "assets",      path: "./assets/index.js",          opts: { pausable: false } },
   { name: "zinedine",    path: "./import/index.js",            opts: { deps: ["render"] } },
   { name: "zones",       path: "./world/zones/index.js",         opts: { deps: ["render", "terrain"] } },
+  { name: "vercors-batiments", path: "./art/buildings/vercors/index.js", opts: { deps: ["render", "terrain"] } },
 ];

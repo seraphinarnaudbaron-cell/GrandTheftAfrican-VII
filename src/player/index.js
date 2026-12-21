@@ -93,7 +93,10 @@ function cameraBasis() {
 
 function place(x, z, heading, y) {
   p.x = x; p.z = z;
-  p.y = typeof y === "number" ? y : groundAt(x, z);
+  // Jamais sous le terrain : les points de réapparition de la ville sont à y = 4 (sol plat de Baie-Nova), or sur le Vercors
+  // le sol est à 60 m ou plus (joueur enterré une image, événement `player:respawn` faux, caméra sous terre).
+  const ground = groundAt(x, z);
+  p.y = typeof y === "number" ? Math.max(y, ground) : ground;
   p.vx = p.vy = p.vz = 0;
   p.climb = null;
   cover = null; // déplacement brusque (téléport, réapparition, chargement, changement de personnage) : plus d'abri

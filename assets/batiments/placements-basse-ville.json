@@ -1,0 +1,122 @@
+{
+  "note": "Basse-Ville : bâtiments importés qui REMPLACENT des bâtiments générés sur le devant des rues (Issue #307, Alain). Même format que src/world/zones/ville/layout.json ; entrées validées après les 12 d'Aristide. Généré par assets/batiments/outils/gen-placements-basse-ville.mjs ; ne pas éditer à la main.",
+  "entrees": [
+    {
+      "asset": "forma_immeuble_brique",
+      "x": 81.27,
+      "z": 321.31,
+      "ry": 90,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace apartment n°231 (bloc 39), façade vers +x"
+    },
+    {
+      "asset": "forma_immeuble_brique",
+      "x": 119.15,
+      "z": 321.81,
+      "ry": -90,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace apartment n°269 (bloc 47), façade vers -x"
+    },
+    {
+      "asset": "forma_immeuble_brique",
+      "x": 117.93,
+      "z": 277.1,
+      "ry": -90,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace apartment n°259 (bloc 46), façade vers -x"
+    },
+    {
+      "asset": "forma_immeuble_brique",
+      "x": 80.99,
+      "z": 277.55,
+      "ry": 90,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace apartment n°222 (bloc 38), façade vers +x"
+    },
+    {
+      "asset": "forma_maison_pignon",
+      "x": 82.33,
+      "z": 249.02,
+      "ry": 90,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace house n°221 (bloc 38), façade vers +x"
+    },
+    {
+      "asset": "forma_immeuble_brique",
+      "x": 118.18,
+      "z": 250.79,
+      "ry": -90,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace apartment n°258 (bloc 46), façade vers -x"
+    },
+    {
+      "asset": "forma_boutique",
+      "x": 61.73,
+      "z": 322.14,
+      "ry": 180,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace house n°228 (bloc 39), façade vers -z"
+    },
+    {
+      "asset": "forma_maison_pignon",
+      "x": 139.45,
+      "z": 320.73,
+      "ry": 180,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace house n°272 (bloc 47), façade vers -z"
+    },
+    {
+      "asset": "forma_boutique",
+      "x": 139.68,
+      "z": 278.68,
+      "ry": 0,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace house n°262 (bloc 46), façade vers +z"
+    },
+    {
+      "asset": "forma_maison_pignon",
+      "x": 61.32,
+      "z": 249.96,
+      "ry": 90,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace house n°218 (bloc 38), façade vers +x"
+    },
+    {
+      "asset": "forma_boutique",
+      "x": 139.72,
+      "z": 250.69,
+      "ry": -90,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace house n°261 (bloc 46), façade vers -x"
+    },
+    {
+      "asset": "forma_maison_pignon",
+      "x": 60.56,
+      "z": 348.02,
+      "ry": 90,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace house n°229 (bloc 39), façade vers +x"
+    },
+    {
+      "asset": "forma_maison_pignon",
+      "x": 41.48,
+      "z": 322.16,
+      "ry": 180,
+      "echelle": 1,
+      "remplace": true,
+      "note": "basse-ville, remplace house n°225 (bloc 39), façade vers -z"
+    }
+  ]
+}
