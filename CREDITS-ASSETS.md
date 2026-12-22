@@ -6,32 +6,61 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 
 - Agent d'entretien / balayeur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
 - Agent de sécurité privé : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
+- Agriculteur âgé : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287007), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
 - Agricultrice : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7002, profil écrit à la main dans profils.json), corps basse résolution officiel female1605, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
+- Ambulancier : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json
+- Ambulancière : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json
+- Ancien du trottoir : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 8104, profils.json), allégé avec Blender (optimise-pnj.py)
+- Architecte : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7004), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Army soldier Character : CC-BY-4.0 (crédit : joneborden123) : https://sketchfab.com/3d-models/army-soldier-character-cc995450452744ec8f852d8bf5f335d6
 - Artiste peintre : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
+- Asphalte (Poly Haven asphalt_01) : CC0 1.0 : Poly Haven https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_01/asphalt_01_diff_1k.jpg (copie zuujis-cc0), CC0 1.0
+- Asphalte propre (Poly Haven clean_asphalt) : CC0 1.0 : Poly Haven https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clean_asphalt/clean_asphalt_diff_1k.jpg (copie zuujis-cc0), CC0 1.0
+- Asphalte usé (Poly Haven asphalt_04) : CC0 1.0 : Poly Haven https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_diff_1k.jpg (copie zuujis-cc0), CC0 1.0
+- Au Pain des Cimes : original (généré par genere.py)
 - Avocate élégante : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1003), allégé avec Blender (optimise_pnj.py)
 - Baigneuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7003, profil écrit à la main dans profils.json), corps basse résolution officiel female1605, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
 - Banc public à lattes (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Banc public à lattes : licence non renseignée : création originale (Forma, source.forma)
+- Bar du Col : original (généré par genere.py)
+- Barre de station, toit d’ardoise : création originale (agent Tu) ; aucun contenu de GTA V : assets/batiments/tu/generer.py
 - Barrière de chantier (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Barrière de chantier : licence non renseignée : création originale (Forma, source.forma)
+- Bentley Continental GT Platinum Motorsports 2011 : CC-BY-NC-SA-4.0 (auteur à créditer ; usage non commercial) : https://sketchfab.com/3d-models/2011-bentley-continental-gt-platinum-motorsports-a349bdde0c474b67a963cc9c65a5d0a4
+- Bentley Continental GT V8 Patrol 2013 : CC-BY-NC-SA-4.0 (auteur à créditer ; usage non commercial) : https://sketchfab.com/3d-models/2013-bentley-continental-gt-v8-patrol-fccfc5c236d949179479a59dc05076b0
+- Bentley Continental Supersports 2010 : CC-BY-NC-SA-4.0 (auteur à créditer ; usage non commercial) : https://sketchfab.com/3d-models/2010-bentley-continental-supersports-3ca2bed784ab44298c04f43c89f4a106
 - Borne à incendie (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Borne à incendie : licence non renseignée : création originale (Forma, source.forma)
+- Boucherie des Alpages : original (généré par genere.py)
 - Boutique de quartier (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/boutique.forma
 - Boîte aux lettres de rue (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Boîte aux lettres de rue : licence non renseignée : création originale (Forma, source.forma)
+- Briques rouges : CC0 1.0 (wwwriks, copie du texte dans license.txt) : wwwriks/wrad-textures (seamless/bricks1.png), CC0 1.0
+- Béton coffré (planches) : CC0 1.0 (wwwriks, copie du texte dans license.txt) : wwwriks/wrad-textures (seamless/concrete2.png), CC0 1.0
+- Béton lisse : CC0 1.0 (wwwriks, copie du texte dans license.txt) : wwwriks/wrad-textures (seamless/concrete1.png), CC0 1.0
 - Cadre en costume : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1001), allégé avec Blender (optimise_pnj.py)
 - Caisse en bois (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Caisse en bois : licence non renseignée : création originale (Forma, source.forma)
+- Chalet à balcon : création du projet : création originale (generer.py)
+- Chalet à soubassement crépi : création du projet : création originale (generer.py)
+- Chalet étroit à étages : création du projet : création originale (generer.py)
 - Chaudière industrielle ancienne (allégée) : licence non renseignée : https://sketchfab.com/3d-models/old-industrial-boiler-82d77b2f4fe346f3b662929d763f1cdc
 - Chauffeur de taxi : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
+- Cheffe de bande : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 8102, profils.json), allégé avec Blender (optimise-pnj.py)
 - Chicago buildings : immeuble 1 (briques, 6 étages) : CC-BY-4.0 : https://sketchfab.com/3d-models/chicago-buildings-950b3d8a998c41ecb06e6ba85da3e1f6
 - Chicago buildings : immeuble 2 (briques, 6 étages) : CC-BY-4.0 : https://sketchfab.com/3d-models/chicago-buildings-950b3d8a998c41ecb06e6ba85da3e1f6
 - Château d'eau à réservoir (allégé) : licence non renseignée : https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219
 - Chênes : 17 arbres en LOD2 et billboard (allégé) : licence non renseignée : https://sketchfab.com/3d-models/oak-trees-pack-17var-lods-seasons-gameready-a5e4e64f9f1d4089bdcc6170a9333393
+- Collectif blanc à balcons bois : création originale (agent Tu) ; aucun contenu de GTA V : assets/batiments/tu/generer.py
 - Commerçant de marché : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1004), allégé avec Blender (optimise_pnj.py)
+- Commerçante du marché : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7005), corps basse résolution female1605, allégé avec optimise-pnj.py
+- Commerçante âgée : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287005), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
+- Costaud : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 8103, profils.json), allégé avec Blender (optimise-pnj.py)
 - Couturière : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2010), allégé avec Blender (optimise_pnj.py)
+- Cuisinier : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287006), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
 - Cuisinier : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2009), allégé avec Blender (optimise_pnj.py)
+- Cycliste (femme) : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9004), allégé avec Blender (pnj/lya/optimise_pnj.py)
+- Cycliste (homme) : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9003), allégé avec Blender (pnj/lya/optimise_pnj.py)
 - Cône de signalisation (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Cône de signalisation : licence non renseignée : création originale (Forma, source.forma)
 - Desert Mud Concrete House : maison en béton gris, forme 1 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
@@ -48,21 +77,47 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Desert Mud Concrete House : maison en terre, forme 6 : CC-BY-4.0 : https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
 - Docker : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2008), allégé avec Blender (optimise_pnj.py)
 - Employée de bureau : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1002), allégé avec Blender (optimise_pnj.py)
+- Entraîneuse de club : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7008), corps basse résolution female1605, allégé avec optimise-pnj.py
+- Ferme avec grange : création du projet : création originale (generer.py)
+- Ferme à toit raide : création du projet : création originale (generer.py)
+- Ferrari 458 (exemple three.js) : MIT (licence du dépôt three.js ; auteur : vecarz) : https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/ferrari.glb
 - G36 Semi Automatic germany : CC-BY-4.0 (crédit : RC-3106) : https://sketchfab.com/3d-models/g36-semi-automatic-germany-00a66524a99244b28207c8e41bbff3af
 - Grand arbre feuillu isolé (allégé) : licence non renseignée : https://sketchfab.com/3d-models/tree-gn-40da979cb23f492583ec89c4196cff4e
+- Grand chalet : création du projet : création originale (generer.py)
+- Grange habitée en bois : création du projet : création originale (generer.py)
+- Guetteur : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 8101, profils.json), allégé avec Blender (optimise-pnj.py)
+- Herbe : CC0 1.0 (wwwriks, copie du texte dans license.txt) : wwwriks/wrad-textures (seamless/grass1.png), CC0 1.0
 - Herbe : disque de touffes et deux petits bouquets (allégé) : licence non renseignée : https://sketchfab.com/3d-models/grass-f2f2bddb2728483a9105c5f5114eb15e
+- Immeuble béton 1 (extrait du pack allégé) : CC-BY-4.0 (auteur Frid.blend à créditer) : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
+- Immeuble béton 1, niveau de détail moyen (~750 triangles) : CC-BY-4.0 (auteur Frid.blend à créditer) : dérivé de assets/batiments/old_concrete_building_1 (Alain), pack de Frid.blend sur Sketchfab
+- Immeuble béton 4 (extrait du pack allégé) : CC-BY-4.0 (auteur Frid.blend à créditer) : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
+- Immeuble béton 4, niveau de détail moyen (~750 triangles) : CC-BY-4.0 (auteur Frid.blend à créditer) : dérivé de assets/batiments/old_concrete_building_4 (Alain), pack de Frid.blend sur Sketchfab
+- Immeuble béton 5 (extrait du pack allégé) : CC-BY-4.0 (auteur Frid.blend à créditer) : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
+- Immeuble béton 5, niveau de détail moyen (~750 triangles) : CC-BY-4.0 (auteur Frid.blend à créditer) : dérivé de assets/batiments/old_concrete_building_5 (Alain), pack de Frid.blend sur Sketchfab
 - Immeuble de brique (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/immeuble_brique.forma
+- Joggeuse : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7002), corps basse résolution female1605, allégé avec optimise-pnj.py
+- Libraire retraitée : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7010), corps basse résolution female1605, allégé avec optimise-pnj.py
+- Librairie Le Cairn : original (généré par genere.py)
 - Livreur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
+- Longue ferme basse : création du projet : création originale (generer.py)
 - Maison à pignon (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/maison_pignon.forma
+- Maraîchère âgée : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287008), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
 - Musicien de rue : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
 - Mécanicien : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2007), allégé avec Blender (optimise_pnj.py)
+- Médecin : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json
+- Médecin hors service : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7007), corps basse résolution female1605, allégé avec optimise-pnj.py
+- Médecin urgentiste : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json
 - Noctambule en costume : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
 - Noctambule en tenue de soirée : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
 - Old Building | Lowpoly (Fridqeir) : CC-BY-4.0 : https://sketchfab.com/3d-models/old-building-lowpoly-1f304c6e56324c19955a18aa79b15b9f
 - Old Concrete Building Pack : immeuble 1 : CC-BY-4.0 : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
 - Old Concrete Building Pack : immeuble 4 : CC-BY-4.0 : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
 - Old Concrete Building Pack : immeuble 5 : CC-BY-4.0 : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
+- Old Concrete Building Pack | Lowpoly (version allégée) : CC-BY-4.0 (auteur Frid.blend à créditer ; usage commercial permis) : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
+- Opel GT (retopo) : CC-BY-NC-SA-4.0 (auteur à créditer ; usage non commercial) : https://sketchfab.com/3d-models/opel-gt-retopo-badcab3c8a3d42359c8416db8a7427fe
+- Ouvrier de voirie : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287003), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
 - Ouvrier du bâtiment : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2006), allégé avec Blender (optimise_pnj.py)
+- Ouvrière d'atelier : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287004), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
 - PNJ 11 : étudiant : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 3011, genre 1.0, âge ~21 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, matériaux corrigés (OPAQUE, MASK pour les cheveux, simple face sauf cheveux), textures ≤ 256 px, 38 os)
 - PNJ 12 : skateur en streetwear : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 3012, genre 1.0, âge ~20 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, matériaux corrigés (OPAQUE, MASK pour les cheveux, simple face sauf cheveux), textures ≤ 256 px, 38 os)
 - PNJ 13 : joggeuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 3013, genre 0.0, âge ~28 ans), allégé avec Blender (vêtements décalés de 0,6 cm vers l'extérieur, ratio 0.15, normales personnalisées effacées et maillages lissés, matériaux corrigés (OPAQUE, MASK pour les cheveux, simple face sauf cheveux), textures ≤ 256 px, 38 os)
@@ -74,36 +129,101 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Parcmètre (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Parcmètre : licence non renseignée : création originale (Forma, source.forma)
 - Paysage de forêt de montagne (allégé) : licence non renseignée : https://sketchfab.com/3d-models/the-landscape-is-a-forest-in-the-mountains-27b7e06431f244ef84e28bada7560c98
+- Petit chalet : création du projet : création originale (generer.py)
+- Petit collectif ocre : création originale (agent Tu) ; aucun contenu de GTA V : assets/batiments/tu/generer.py
+- Pharmacie des Sapins : original (généré par genere.py)
+- Pierre / béton rugueux : CC0 1.0 (wwwriks, copie du texte dans license.txt) : wwwriks/wrad-textures (seamless/stone1.png), CC0 1.0
 - Pile de briques (allégée) : licence non renseignée : https://sketchfab.com/3d-models/stack-of-bricks-game-ready-2k-pbr-1a9092ab6cb243d990fddad116f04825
 - Piéton MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_00), allégé avec Blender
-- Piéton MakeHuman 00, version « loin » : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_00), allégé avec Blender
-- Piéton MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_01), allégé avec Blender
-- Piéton MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_02), allégé avec Blender
-- Piéton MakeHuman 03 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_03), allégé avec Blender
-- Piéton MakeHuman 04 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_04), allégé avec Blender
-- Piéton MakeHuman 05 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_05), allégé avec Blender
-- Piéton MakeHuman 06 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_06), allégé avec Blender
-- Piéton MakeHuman 07 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_07), allégé avec Blender
-- Piéton MakeHuman 08 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_08), allégé avec Blender
-- Piéton MakeHuman 09 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_09), allégé avec Blender
-- Piéton MakeHuman 10 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_10), allégé avec Blender
-- Piéton MakeHuman 11 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_11), allégé avec Blender
+- Piéton MakeHuman 00, version « loin » : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_00), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_01), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_02), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 03 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_03), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 04 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_04), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 05 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_05), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 06 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_06), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 07 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_07), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 08 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_08), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 09 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_09), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 10 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_10), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Piéton MakeHuman 11 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 101, perso_11), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Pompier : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json
+- Pompière : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json
 - Poubelle de rue (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Poubelle de rue : licence non renseignée : création originale (Forma, source.forma)
 - Poubelle métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/trash-metal-4mb-6c3491c2128d40ae9621cf382b9ab045
 - Poutre ou colonne métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/building-building-beam-metal-column-bfdf517d850842f9a904e2a70d62de5b
-- Protagoniste MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_00), allégé avec Blender
-- Protagoniste MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_01), allégé avec Blender
-- Protagoniste MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_02), allégé avec Blender
+- Protagoniste MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_00), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Protagoniste MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_01), corps basse résolution, allégé avec optimise-pnj-aligne.py
+- Protagoniste MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_02), corps basse résolution, allégé avec optimise-pnj-aligne.py
 - Pêcheur : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7001, profil écrit à la main dans profils.json), corps basse résolution officiel male1591, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
 - Quarry - fictional long-range air-to-air missile : CC-BY-NC-4.0 (crédit : hannes.thurnherr ; usage non commercial) : https://sketchfab.com/3d-models/quarry-fictional-long-range-air-to-air-missile-8f67bdbb994f41859f0ba00e658ae257
 - RPG7 : CC-BY-4.0 (crédit : m7md_3bdh) : https://sketchfab.com/3d-models/rpg7-ba38024def3449eda57261d43ecab7db
+- Randonneur : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9001), allégé avec Blender (pnj/lya/optimise_pnj.py)
+- Randonneuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9002), allégé avec Blender (pnj/lya/optimise_pnj.py)
+- Refuge en pierre : création du projet : création originale (generer.py)
+- Retraité au chapeau : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287001), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
+- Retraitée : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287002), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
+- Retraitée jardinière : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7009), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Rocket Launcher | free 3d : CC-BY-4.0 (crédit : Denis.Cherkasov1) : https://sketchfab.com/3d-models/rocket-launcher-free-3d-61b9e78bcb884450b1fc1380e7f6743a
+- Résidence beige, tuiles brunes : création originale (agent Tu) ; aucun contenu de GTA V : assets/batiments/tu/generer.py
 - S.W.A.T Operator Cop - Game Ready [ANIMATED] : CC-BY-4.0 (crédit : Sihgames) : https://sketchfab.com/3d-models/swat-operator-cop-game-ready-animated-1b30188ed90449fea1777bb17637f54c
+- Sable : CC0 1.0 (wwwriks, copie du texte dans license.txt) : wwwriks/wrad-textures (seamless/sand1.png), CC0 1.0
 - Sapins : 9 arbres en LOD2, version de masse et billboard (allégé) : licence non renseignée : https://sketchfab.com/3d-models/realistic-fir-trees-pack-lods-gameready-f58e8b6d733e4b0586e5b7db847b89e7
 - Serveur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
+- Serveuse en repos : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7003), corps basse résolution female1605, allégé avec optimise-pnj.py
+- Skieur de fond : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9005), allégé avec Blender (pnj/lya/optimise_pnj.py)
+- Skieuse de fond : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9006), allégé avec Blender (pnj/lya/optimise_pnj.py)
+- Terre et gravillons : CC0 1.0 (wwwriks, copie du texte dans license.txt) : wwwriks/wrad-textures (seamless/dirt1.png), CC0 1.0
 - Tour de bureaux (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/immeuble_bureaux.forma
+- Touriste (femme) : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9008), allégé avec Blender (pnj/lya/optimise_pnj.py)
+- Touriste (homme âgé) : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9007), allégé avec Blender (pnj/lya/optimise_pnj.py)
+- Touriste : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7006), corps basse résolution female1605, allégé avec optimise-pnj.py
+- Tôle métal à damier (antidérapante) : CC0 1.0 (wwwriks, copie du texte dans license.txt) : wwwriks/wrad-textures (seamless/metal1.png), CC0 1.0
+- Tôle rouillée : CC0 1.0 (wwwriks, copie du texte dans license.txt) : wwwriks/wrad-textures (seamless/rust1.png), CC0 1.0
 - Vendeuse de boutique : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1005), allégé avec Blender (optimise_pnj.py)
 - Vieille porte métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/door--old--metal-12mb-89cce5f241e24ce4b5308deb066d0143
 - Villa avec garage (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/villa.forma
 - Water Tower Water Tanker_14_MB (Mehdi Shahsavan) : non indiquée dans CREDITS.md : https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219
+- ambulance : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- box truck : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- cafe racer : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- chopper : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- city bus : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- classic v8 fastback : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- container semi : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- crane truck : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- crew cab pickup : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- day cab tractor : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- double decker bus : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- electric fastback : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- executive sedan : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- fire engine : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- garbage truck : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- high roof van : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- hypercar : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- ladder truck : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- luxury suv : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- mid engine supercar : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- motorhome : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- muscle coupe : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- panel van : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- police car : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- rally hatchback : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- recovery truck : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- retro camper : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- rugged suv : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- school bus : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- scooter : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- sport motorcycle : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- tanker truck : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- touring coach : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- track day coupe : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- vintage limousine : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- vintage motorcycle : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- vintage roadster : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- vintage taxi : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- widebody drift coupe : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- woodie wagon : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- Épicerie La Combe : original (généré par genere.py)
+- Étudiante de l'université : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7001), corps basse résolution female1605, allégé avec optimise-pnj.py

@@ -17,6 +17,7 @@ export { SimBudget } from "./budget.js";
 export { Profiler } from "./profiler.js";
 export { createState } from "./state.js";
 export { watchVisibility } from "./visibility.js";
+export { CommandRegistry, tokenize } from "./commands.js";
 
 /** Convention des modules : init(game). Pour le noyau, expose `game` en console (window.__game) pour le debug. */
 export function init(game) {

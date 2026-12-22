@@ -1,0 +1,138 @@
+[
+ {
+  "id": "ri_01",
+  "dossier": "assets/personnages/ri/ri_01",
+  "fichier": "ri_01.glb",
+  "nom": "Guetteur",
+  "type": "pieton",
+  "source": "MakeHuman généré par script (graine 8101, profils.json), allégé avec Blender (optimise-pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.29,
+  "triangles": 7712,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "1024 (ri_02, ri_04 : peau 768, vêtements 384)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.155,
+   "h": 1.83,
+   "p": 0.515
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z",
+  "etat": "mesure",
+  "remarques": "A-pose, aucune animation. Aperçu Blender seulement, pas vu dans le jeu. Logo MakeHuman et taches de teinte possibles sur les vêtements. Boîte l/p lue sur les sommets de repos.",
+  "profil": {
+   "role": "guetteur",
+   "age_apparent": 27,
+   "demarche": "nonchalante (non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "ri_02",
+  "dossier": "assets/personnages/ri/ri_02",
+  "fichier": "ri_02.glb",
+  "nom": "Cheffe de bande",
+  "type": "pieton",
+  "source": "MakeHuman généré par script (graine 8102, profils.json), allégé avec Blender (optimise-pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.25,
+  "triangles": 7738,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "texture_max": "1024 (ri_02, ri_04 : peau 768, vêtements 384)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.015,
+   "h": 1.683,
+   "p": 0.428
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z",
+  "etat": "mesure",
+  "remarques": "A-pose, aucune animation. Aperçu Blender seulement, pas vu dans le jeu. Logo MakeHuman et taches de teinte possibles sur les vêtements. Boîte l/p lue sur les sommets de repos.",
+  "profil": {
+   "role": "cheffe de bande",
+   "age_apparent": 35,
+   "demarche": "assurée (non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "ri_03",
+  "dossier": "assets/personnages/ri/ri_03",
+  "fichier": "ri_03.glb",
+  "nom": "Costaud",
+  "type": "pieton",
+  "source": "MakeHuman généré par script (graine 8103, profils.json), allégé avec Blender (optimise-pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.3,
+  "triangles": 7711,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "1024 (ri_02, ri_04 : peau 768, vêtements 384)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.243,
+   "h": 1.982,
+   "p": 0.567
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z",
+  "etat": "mesure",
+  "remarques": "A-pose, aucune animation. Aperçu Blender seulement, pas vu dans le jeu. Logo MakeHuman et taches de teinte possibles sur les vêtements. Boîte l/p lue sur les sommets de repos.",
+  "profil": {
+   "role": "gros bras",
+   "age_apparent": 32,
+   "demarche": "lourde (non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "ri_04",
+  "dossier": "assets/personnages/ri/ri_04",
+  "fichier": "ri_04.glb",
+  "nom": "Ancien du trottoir",
+  "type": "pieton",
+  "source": "MakeHuman généré par script (graine 8104, profils.json), allégé avec Blender (optimise-pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.26,
+  "triangles": 7709,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "texture_max": "1024 (ri_02, ri_04 : peau 768, vêtements 384)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.081,
+   "h": 1.726,
+   "p": 0.515
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z",
+  "etat": "mesure",
+  "remarques": "A-pose, aucune animation. Aperçu Blender seulement, pas vu dans le jeu. Logo MakeHuman et taches de teinte possibles sur les vêtements. Boîte l/p lue sur les sommets de repos.",
+  "profil": {
+   "role": "habitué de la rue",
+   "age_apparent": 45,
+   "demarche": "lente (non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ }
+]

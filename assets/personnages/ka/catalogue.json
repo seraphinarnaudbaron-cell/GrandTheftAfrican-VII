@@ -1,0 +1,238 @@
+[
+ {
+  "id": "ka_01",
+  "dossier": "assets/personnages/ka/ka_01",
+  "fichier": "ka_01.glb",
+  "nom": "Retraité au chapeau",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 287001), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.25,
+  "triangles": 5697,
+  "os": 38,
+  "animations": [],
+  "taille_m": {
+   "l": 1.052,
+   "h": 1.733,
+   "p": 0.466
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (rendu Blender ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "retraité au chapeau",
+   "age_apparent": "78 ans",
+   "demarche": "non animé",
+   "zones": [
+    "downtown",
+    "countryside"
+   ]
+  }
+ },
+ {
+  "id": "ka_02",
+  "dossier": "assets/personnages/ka/ka_02",
+  "fichier": "ka_02.glb",
+  "nom": "Retraitée",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 287002), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.16,
+  "triangles": 7504,
+  "os": 38,
+  "animations": [],
+  "taille_m": {
+   "l": 1.002,
+   "h": 1.626,
+   "p": 0.456
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (rendu Blender ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "retraitée",
+   "age_apparent": "68 ans",
+   "demarche": "non animé",
+   "zones": [
+    "downtown",
+    "beach"
+   ]
+  }
+ },
+ {
+  "id": "ka_03",
+  "dossier": "assets/personnages/ka/ka_03",
+  "fichier": "ka_03.glb",
+  "nom": "Ouvrier de voirie",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 287003), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.14,
+  "triangles": 6989,
+  "os": 38,
+  "animations": [],
+  "taille_m": {
+   "l": 1.117,
+   "h": 1.781,
+   "p": 0.488
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (rendu Blender ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "ouvrier de voirie",
+   "age_apparent": "50 ans",
+   "demarche": "non animé",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "ka_04",
+  "dossier": "assets/personnages/ka/ka_04",
+  "fichier": "ka_04.glb",
+  "nom": "Ouvrière d'atelier",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 287004), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.22,
+  "triangles": 7304,
+  "os": 38,
+  "animations": [],
+  "taille_m": {
+   "l": 1.047,
+   "h": 1.725,
+   "p": 0.449
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (rendu Blender ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "ouvrière d'atelier",
+   "age_apparent": "36 ans",
+   "demarche": "non animé",
+   "zones": [
+    "downtown",
+    "countryside"
+   ]
+  }
+ },
+ {
+  "id": "ka_05",
+  "dossier": "assets/personnages/ka/ka_05",
+  "fichier": "ka_05.glb",
+  "nom": "Commerçante âgée",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 287005), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.05,
+  "triangles": 7166,
+  "os": 38,
+  "animations": [],
+  "taille_m": {
+   "l": 1.009,
+   "h": 1.665,
+   "p": 0.454
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (rendu Blender ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "commerçante âgée",
+   "age_apparent": "63 ans",
+   "demarche": "non animé",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "ka_06",
+  "dossier": "assets/personnages/ka/ka_06",
+  "fichier": "ka_06.glb",
+  "nom": "Cuisinier",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 287006), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 0.95,
+  "triangles": 6398,
+  "os": 38,
+  "animations": [],
+  "taille_m": {
+   "l": 1.122,
+   "h": 1.78,
+   "p": 0.494
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (rendu Blender ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "cuisinier",
+   "age_apparent": "58 ans",
+   "demarche": "non animé",
+   "zones": [
+    "downtown",
+    "beach"
+   ]
+  }
+ },
+ {
+  "id": "ka_07",
+  "dossier": "assets/personnages/ka/ka_07",
+  "fichier": "ka_07.glb",
+  "nom": "Agriculteur âgé",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 287007), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.29,
+  "triangles": 6726,
+  "os": 38,
+  "animations": [],
+  "taille_m": {
+   "l": 1.111,
+   "h": 1.809,
+   "p": 0.484
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (rendu Blender ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "agriculteur âgé",
+   "age_apparent": "66 ans",
+   "demarche": "non animé",
+   "zones": [
+    "countryside"
+   ]
+  }
+ },
+ {
+  "id": "ka_08",
+  "dossier": "assets/personnages/ka/ka_08",
+  "fichier": "ka_08.glb",
+  "nom": "Maraîchère âgée",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 287008), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.29,
+  "triangles": 7606,
+  "os": 38,
+  "animations": [],
+  "taille_m": {
+   "l": 0.957,
+   "h": 1.609,
+   "p": 0.433
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (rendu Blender ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "maraîchère âgée",
+   "age_apparent": "72 ans",
+   "demarche": "non animé",
+   "zones": [
+    "countryside"
+   ]
+  }
+ }
+]

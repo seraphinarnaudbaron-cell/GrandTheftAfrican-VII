@@ -18,13 +18,15 @@
 // N'écrit dans aucun module des autres : il LIT `game.terrain`, `game.zones`, `game.zinedine` et appelle `game.terrain.mesh.step`.
 import { cellsWithin, cellKey } from "./cells.js";
 
-export const CONFIG = Object.freeze({ boostMs: 40, ringM: 400, leaveTasks: 2, enabled: true });
+// boostAvecZones : sur Baie-Nova, les zones (Ben) posent bâtiments et mobilier après le terrain ; tant que le menu n'attend pas
+// `streaming.ready` (patch demandé à Rosa), accélérer le terrain y ouvrirait la partie sur des trous. À passer à true avec le patch.
+export const CONFIG = Object.freeze({ boostMs: 40, ringM: 400, leaveTasks: 2, enabled: true, boostAvecZones: false, playerWaitFrames: 150 });
 
 let game = null, cfg = { ...CONFIG }, offs = [];
 let st = null;
 
 const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
-const fresh = () => ({ boostFrames: 0, boostTasks: 0, boostMs: 0, firstBoostAt: null, total: 0, ringReady: false, ringAt: null, ready: false, readyAt: null, terrainReadyAt: null, zonesReady: false, zonesAt: null, t0: now(), frames: 0, framesAtTerrainReady: null });
+const fresh = () => ({ playerSeen: false, rate: 0, lastProgress: null, boostFrames: 0, boostTasks: 0, boostMs: 0, firstBoostAt: null, total: 0, ringReady: false, ringAt: null, ready: false, readyAt: null, terrainReadyAt: null, zonesReady: false, zonesAt: null, t0: now(), frames: 0, framesAtTerrainReady: null });
 
 /** Couronne : toutes les cellules de `ringM` m autour de (x, z) sont-elles des chunks construits du terrain ? */
 export function ringComplete(terrain, x, z, ringM) {
@@ -39,6 +41,27 @@ function focus() {
   if (p && Number.isFinite(p.x)) return { x: p.x, z: p.z };
   const s = game?.terrain?.getSpawnPoints?.().player;
   return s ? { x: s.x, z: s.z } : { x: 0, z: 0 };
+}
+
+/**
+ * Tâches de terrain à laisser au rythme normal. Les bâtiments du Vercors (Gaspard) se posent d'un lot par image et le terrain masque ses
+ * boîtes de remplacement dès le départ : tant qu'il reste des lots, le boost laisse assez de tâches pour que le terrain ait encore
+ * (lots restants + 1) images à faire, à son propre rythme (`rate` tâches par image, observé ; au moins 2). Le + 1 : le menu passe avant
+ * les bâtiments dans une même image. Sans cela, mesuré le 2026-12-22 : écran fermé avec 9 à 11 lots sur 12.
+ */
+export function tasksToLeave(g, leaveTasks, rate = 2) {
+  const b = g?.vercorsBatiments?.getStats?.();
+  const pending = Math.max(0, (b?.lots ?? 0) - (b?.lotsFaits ?? 0));
+  return pending ? leaveTasks + Math.ceil((pending + 1) * Math.max(2, rate)) : leaveTasks;
+}
+
+/**
+ * Vrai tant que le modèle du joueur est attendu (`characters` le remplace aux boîtes puis émet `player:model`). Il ne réessaie qu'une fois
+ * par seconde de jeu : il arrive vers l'image 45. Fermer l'écran avant montre le personnage de remplacement (mesuré le 2026-12-22 : image 13,
+ * modèle à l'image 46). Au-delà de `playerWaitFrames` images, on n'attend plus (modèle en échec : `characters` garde les boîtes).
+ */
+export function waitingForPlayer(g, seen, frames, maxFrames) {
+  return !seen && !!g?.characters && !!g?.zinedine?.assets && g?.options?.characters?.playerModel !== false && frames <= maxFrames;
 }
 
 /** Fait avancer le terrain pendant le chargement. Renvoie le nombre de tâches faites. */
@@ -72,11 +95,13 @@ export function status() {
 export function init(g, opts = {}) {
   game = g; cfg = { ...CONFIG, ...opts }; st = fresh(); offs = [];
   const on = (name, fn) => { const off = game.on?.(name, fn); if (typeof off === "function") offs.push(off); };
+  on("player:model", () => { st.playerSeen = true; check(); });
   on("terrain:ready", () => { st.terrainReadyAt = Math.round(now() - st.t0); st.framesAtTerrainReady = st.frames; check(); });
   game.streaming = { status, config: () => ({ ...cfg }), ringComplete: (r = cfg.ringM) => { const f = focus(); return ringComplete(game.terrain, f.x, f.z, r); }, whenReady: () => new Promise((res) => { if (st.ready) res(status()); else on("streaming:ready", () => res(status())); }) };
   // Zones (Ben) : `whenReady` couvre les props, les bâtiments importés, les arbres importés et le mobilier ; absent : on n'attend rien.
   const zr = game.zones?.whenReady?.();
-  if (zr?.then) zr.then(() => { st.zonesReady = true; st.zonesAt = Math.round(now() - st.t0); check(); }); else { st.zonesReady = true; st.zonesAt = 0; }
+  const mine = st;   // la promesse peut se résoudre après dispose()
+  if (zr?.then) zr.then(() => { if (st !== mine) return; st.zonesReady = true; st.zonesAt = Math.round(now() - st.t0); check(); }); else { st.zonesReady = true; st.zonesAt = 0; }
   if (game.terrain?.ready) { st.terrainReadyAt = 0; st.framesAtTerrainReady = 0; }
   check();
 }
@@ -87,7 +112,7 @@ function check() {
     const f = focus();
     if (ringComplete(game.terrain, f.x, f.z, cfg.ringM)) { st.ringReady = true; st.ringAt = Math.round(now() - st.t0); game.emit?.("streaming:ring-ready", { ringM: cfg.ringM, at_ms: st.ringAt }); }
   }
-  if (!st.ready && game.terrain?.ready && st.zonesReady) { st.ready = true; st.readyAt = Math.round(now() - st.t0); game.emit?.("streaming:ready", status()); }
+  if (!st.ready && game.terrain?.ready && st.zonesReady && !waitingForPlayer(game, st.playerSeen, st.frames, cfg.playerWaitFrames)) { st.ready = true; st.readyAt = Math.round(now() - st.t0); game.emit?.("streaming:ready", status()); }
 }
 
 export function update() {
@@ -95,7 +120,13 @@ export function update() {
   st.frames++;
   if (!cfg.enabled || game.terrain?.ready) { if (!st.ready) check(); return; }
   const t0 = now();
-  const n = boost(game.terrain, { budgetMs: cfg.boostMs, leaveTasks: cfg.leaveTasks });
+  if (game.zones && !st.zonesReady && !cfg.boostAvecZones) { check(); return; }
+  if (waitingForPlayer(game, st.playerSeen, st.frames, cfg.playerWaitFrames)) { st.lastProgress = null; check(); return; }
+  // Rythme propre du terrain : progression faite depuis la fin du boost précédent (terrain.update passe avant ce module).
+  const mesh = game.terrain?.mesh;
+  if (st.lastProgress !== null && st.total > 0 && mesh) st.rate = Math.max(st.rate, (mesh.progress - st.lastProgress) * st.total);
+  const n = boost(game.terrain, { budgetMs: cfg.boostMs, leaveTasks: tasksToLeave(game, cfg.leaveTasks, st.rate) });
+  st.lastProgress = mesh?.progress ?? null;
   if (n > 0) { st.boostFrames++; st.boostTasks += n; st.boostMs += now() - t0; if (st.firstBoostAt === null) st.firstBoostAt = Math.round(t0 - st.t0); }
   check();
 }
@@ -106,4 +137,4 @@ export function dispose() {
   game = null; st = null;
 }
 
-export default { init, update, dispose, status, boost, ringComplete };
+export default { init, update, dispose, status, boost, ringComplete, tasksToLeave, waitingForPlayer };

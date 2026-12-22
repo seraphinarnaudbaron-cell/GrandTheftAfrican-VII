@@ -1,0 +1,140 @@
+[
+ {
+  "id": "pnj_ki_01",
+  "graine": 7701,
+  "age_apparent_ans": 31,
+  "genre": 1.0,
+  "poids": 0.55,
+  "muscles": 0.75,
+  "taille": 0.6,
+  "vet": "male_worksuit01",
+  "ch": "shoes04",
+  "cheveux": "short02",
+  "peau": "young_caucasian_male",
+  "modificateurs_visage": {
+   "nose/nose-greek-decr|incr": -0.11,
+   "nose/nose-nostrils-width-decr|incr": -0.0,
+   "chin/chin-height-decr|incr": 0.12,
+   "eyes/r-eye-height1-decr|incr": -0.32,
+   "chin/chin-jaw-drop-decr|incr": -0.04,
+   "mouth/mouth-cupidsbow-decr|incr": -0.26,
+   "cheek/l-cheek-inner-decr|incr": -0.04,
+   "nose/nose-septumangle-decr|incr": -0.32
+  }
+ },
+ {
+  "id": "pnj_ki_02",
+  "graine": 7702,
+  "age_apparent_ans": 28,
+  "genre": 0.0,
+  "poids": 0.5,
+  "muscles": 0.7,
+  "taille": 0.55,
+  "vet": "male_worksuit01",
+  "ch": "shoes04",
+  "cheveux": "ponytail01",
+  "peau": "young_african_female",
+  "modificateurs_visage": {
+   "eyes/r-eye-scale-decr|incr": 0.01,
+   "ears/l-ear-scale-decr|incr": -0.27,
+   "nose/nose-flaring-decr|incr": -0.06,
+   "head/head-scale-horiz-decr|incr": 0.25,
+   "cheek/r-cheek-inner-decr|incr": -0.07,
+   "mouth/mouth-lowerlip-height-decr|incr": -0.1,
+   "chin/chin-prognathism-decr|incr": 0.13,
+   "nose/nose-width3-decr|incr": -0.2
+  }
+ },
+ {
+  "id": "pnj_ki_03",
+  "graine": 7703,
+  "age_apparent_ans": 42,
+  "genre": 1.0,
+  "poids": 0.55,
+  "muscles": 0.55,
+  "taille": 0.52,
+  "vet": "male_casualsuit04",
+  "ch": "shoes04",
+  "cheveux": "short01",
+  "peau": "middleage_african_male",
+  "modificateurs_visage": {
+   "chin/chin-width-decr|incr": -0.28,
+   "nose/nose-septumangle-decr|incr": -0.18,
+   "head/head-age-decr|incr": -0.13,
+   "nose/nose-point-width-decr|incr": 0.18,
+   "mouth/mouth-lowerlip-width-decr|incr": -0.22,
+   "head/head-scale-depth-decr|incr": -0.25,
+   "ears/l-ear-scale-vert-decr|incr": -0.2,
+   "head/head-scale-horiz-decr|incr": 0.08
+  }
+ },
+ {
+  "id": "pnj_ki_04",
+  "graine": 7704,
+  "age_apparent_ans": 36,
+  "genre": 0.0,
+  "poids": 0.48,
+  "muscles": 0.5,
+  "taille": 0.48,
+  "vet": "female_casualsuit01",
+  "ch": "shoes05",
+  "cheveux": "bob01",
+  "peau": "young_caucasian_female",
+  "modificateurs_visage": {
+   "eyes/r-eye-height3-decr|incr": 0.12,
+   "nose/nose-greek-decr|incr": 0.05,
+   "mouth/mouth-upperlip-volume-decr|incr": 0.18,
+   "mouth/mouth-cupidsbow-decr|incr": 0.33,
+   "nose/nose-scale-depth-decr|incr": 0.07,
+   "neck/neck-double-decr|incr": 0.14,
+   "neck/neck-scale-horiz-decr|incr": -0.29,
+   "eyes/r-eye-bag-height-decr|incr": 0.26
+  }
+ },
+ {
+  "id": "pnj_ki_05",
+  "graine": 7705,
+  "age_apparent_ans": 52,
+  "genre": 1.0,
+  "poids": 0.52,
+  "muscles": 0.4,
+  "taille": 0.52,
+  "vet": "male_casualsuit02",
+  "ch": "shoes02",
+  "cheveux": "short04",
+  "peau": "middleage_asian_male",
+  "modificateurs_visage": {
+   "eyes/l-eye-bag-height-decr|incr": 0.03,
+   "eyes/l-eye-height2-decr|incr": -0.07,
+   "forehead/forehead-scale-vert-decr|incr": -0.33,
+   "cheek/l-cheek-volume-decr|incr": 0.1,
+   "nose/nose-greek-decr|incr": -0.31,
+   "chin/chin-height-decr|incr": -0.11,
+   "mouth/mouth-upperlip-volume-decr|incr": 0.29,
+   "mouth/mouth-lowerlip-volume-decr|incr": 0.17
+  }
+ },
+ {
+  "id": "pnj_ki_06",
+  "graine": 7706,
+  "age_apparent_ans": 45,
+  "genre": 0.0,
+  "poids": 0.5,
+  "muscles": 0.45,
+  "taille": 0.5,
+  "vet": "female_casualsuit01",
+  "ch": "shoes05",
+  "cheveux": "long01",
+  "peau": "middleage_caucasian_female",
+  "modificateurs_visage": {
+   "chin/chin-prominent-decr|incr": 0.04,
+   "mouth/mouth-upperlip-height-decr|incr": -0.04,
+   "chin/chin-height-decr|incr": -0.13,
+   "nose/nose-septumangle-decr|incr": 0.35,
+   "ears/r-ear-scale-depth-decr|incr": 0.24,
+   "nose/nose-volume-decr|incr": -0.13,
+   "neck/neck-double-decr|incr": -0.04,
+   "eyes/l-eye-height3-decr|incr": 0.1
+  }
+ }
+]

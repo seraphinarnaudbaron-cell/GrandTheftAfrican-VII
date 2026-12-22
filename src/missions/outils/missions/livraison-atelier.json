@@ -1,0 +1,14 @@
+{
+  "_note": "Mission d'exemple de Da (textes inventés) : aucune coordonnée, le lieu est désigné par son type.",
+  "id": "livraison-atelier",
+  "title": "Livraison à l'atelier",
+  "repeatable": true,
+  "reward": { "money": 100 },
+  "steps": [
+    { "id": "consigne", "text": "Écoute la consigne",
+      "objective": { "type": "say", "lines": [ { "speaker": "Contact", "text": "Trouve une voiture et amène-la à l'atelier mécanique." } ] } },
+    { "id": "vehicule", "text": "Prends un véhicule", "objective": { "type": "inVehicle" } },
+    { "id": "atelier", "text": "Conduis jusqu'à l'atelier mécanique", "timeLimit": 300, "checkpoint": true,
+      "objective": { "type": "deliver", "poi": { "kind": "garage-mods", "index": 0 }, "radius": 10 } }
+  ]
+}

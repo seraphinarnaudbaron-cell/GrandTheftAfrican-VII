@@ -1,0 +1,37 @@
+diff --git a/src/world/city/index.js b/src/world/city/index.js
+index 050605b..8d92bde 100644
+--- a/src/world/city/index.js
++++ b/src/world/city/index.js
+@@ -6,5 +6,5 @@
+ 
+ import { DEFAULT_SEED, QUARTERS, generateCity, generateProps, buildColliders, buildPropColliders, shelterSpots, frontOf, lightingFactor, makeBaseBlock, quarterAt, sprinklerLevel } from "./layout.js";
+-import { decorateBuilding, styleOfDistrict, pickFacades } from "../../art/buildings/index.js";
++import { decorateBuilding, styleOfDistrict, pickFacades, createTowerDetails } from "../../art/buildings/index.js";
+ import { fallbackBlocks } from "./blocks.js";
+ import { createCityMeshes } from "./mesh.js";
+@@ -162,4 +162,11 @@ const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } =
+     }
+   }
++  // Tours du centre-ville (D5 / Walter, #338 point 2) : ailerons, ceintures, piliers d'angle, couronnements. Un InstancedMesh statique (1 appel de rendu), sans ombre portée.
++  let towers = null;
++  if (opts.mesh !== false && opts.towers !== false) {
++    towers = createTowerDetails({ buildings });
++    if (game.render?.addToScene) game.render.addToScene(towers.group, { castShadow: false, receiveShadow: true });
++    else if (game.scene?.add) game.scene.add(towers.group);
++  }
+ 
+   const unsub = [];
+@@ -327,5 +334,5 @@ const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } =
+   pushRespawns(); // si le joueur est déjà là ; sinon dès qu'il est prêt
+   if (game.on) unsub.push(game.on("core:module-ready", (d) => { if (d?.name === "player") pushRespawns(); else if (d?.name === "traffic") trySignals(); }));
+-  state = { api, meshes, unsub, game, signals: null, timer: 0, trySignals, decor: null, decorPlan: null, decorPending: false };
++  state = { api, meshes, towers, unsub, game, signals: null, timer: 0, trySignals, decor: null, decorPlan: null, decorPending: false };
+   trySignals();
+   game.city = api;
+@@ -352,4 +359,6 @@ export function dispose() {
+   for (const u of state.unsub) u?.();
+   state.meshes?.dispose();
++  state.towers?.group.parent?.remove(state.towers.group);
++  state.towers?.dispose();
+   state.signals?.dispose();
+   state.decor?.dispose();

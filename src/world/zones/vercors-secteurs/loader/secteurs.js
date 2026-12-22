@@ -11,12 +11,15 @@
 // Repli voulu (comme le module « zones » de Ben) : fichier absent = secteur vide (pas une erreur) ; fichier illisible, objet invalide
 // ou modèle inconnu = écarté et compté, jamais d'exception.
 //
-// NON FAIT ICI (hors de ma mission ou non vérifié) : refuser les objets sur route / dans un bâtiment / dans l'eau (règle 3, contrôle de Ba) ;
-// on offre le crochet `refuse(objet, secteurId) -> motif|null`. Budget de rendu par secteur (règle 6, Boris) : valeurs par défaut de Ben.
+// Contrôle de terrain (règle 3, critère de #347) : `init` branche `creerControleTerrain(terrain)` (loader/controle.js) : tout objet sur une route, dans un
+// bâtiment ou dans l'eau est refusé, compté et expliqué. Le crochet `refuse(objet, secteurId) -> motif|null` reste ouvert pour des contrôles en plus (Ba).
+// Budget de rendu par secteur (règle 6, Boris) : valeurs par défaut de Ben.
 import * as THREE from "../../../../render/three.js";
 import { makeInstancedGrid } from "../../../../render/lod.js";
 import { PROPS } from "../../../../art/props/index.js";
 import { variante, RENDU_DEFAUT } from "../../index.js";
+import { creerControleTerrain } from "./controle.js";
+export { creerControleTerrain };
 
 const COLONNES = ["A", "B", "C", "D", "E", "F"];   // d'ouest en est
 const TAILLE = 400, ORIGINE = -1200, DEMI = 200;    // fenêtre de 2 400 m, secteurs de 400 m, C4 et D4 coupés en 200 m
@@ -164,14 +167,14 @@ export function buildSecteurs({ secteurs, terrain, props = PROPS, makeGrid = mak
   }
   st.cellules = cellules.length;
   const update = (cam) => { for (const c of cellules) { const bs = c.boundingSphere; if (bs) c.visible = bs.center.distanceTo(cam) - bs.radius <= R.masquage_m; } };
-  return { group: g, update, stats: st, cellules };
+  return { group: g, update, stats: st, cellules, material: mat ? null : m };   // `material` : renvoyé seulement s'il a été créé ici (à libérer par l'appelant)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Module de jeu (même convention que le module « zones » de Ben) : init(game), update(dt), dispose(), API publique `game.secteurs`.
 // NON enregistré dans src/modules.js : à confirmer avec le chef (règle 5 : tant que le chargeur n'est pas validé, personne ne lance le jeu avec ces fichiers).
 // Repli voulu : terrain absent, fichier illisible, rien à poser = le jeu continue, l'erreur est notée dans getStats().erreurs.
-let game = null, groupe = null, majCamera = null, chargement = Promise.resolve(), stats = statsVides(), acc = 0, secteursLus = {};
+let game = null, groupe = null, materiau = null, majCamera = null, chargement = Promise.resolve(), stats = statsVides(), acc = 0, secteursLus = {};
 const PERIODE_MASQUAGE = 0.1; // s entre deux mises à jour du masquage, comme le module « zones »
 const camPos = new THREE.Vector3();
 
@@ -179,16 +182,20 @@ function statsVides() { return { secteursLus: 0, objets: 0, refusees: 0, groupes
 
 /** @param {object} g le noyau du jeu ; @param {object} [opts] { base?, readFile?, fetchFn?, ids?, refuse? } (tests, branchement du contrôle de terrain) */
 export function init(g, opts = {}) {
-  game = g; acc = 0; stats = statsVides(); groupe = null; majCamera = null;
+  game = g; acc = 0; stats = statsVides(); groupe = null; materiau = null; majCamera = null;
   g.secteurs = { whenReady: () => chargement, getStats: () => stats, getGroup: () => groupe, getSecteurs: () => secteursLus, comptes: () => comptes(secteursLus), secteurDe, SECTEUR_IDS };
   const base = opts.base ?? new URL("../", import.meta.url).href;   // dossier vercors-secteurs/
   chargement = (async () => {
     const terrain = game.terrain;
     if (!terrain || typeof terrain.getHeightAt !== "function") throw new Error("terrain indisponible : aucun secteur posé");
-    secteursLus = await loadSecteurs({ base, readFile: opts.readFile, fetchFn: opts.fetchFn, ids: opts.ids, refuse: opts.refuse ?? null });
+    const controle = opts.controle === false ? null : creerControleTerrain(terrain, opts.controleOptions), extra = opts.refuse ?? null;
+    const refuse = controle || extra ? (o, id) => (controle ? controle(o, id) : null) ?? (extra ? extra(o, id) : null) : null;
+    secteursLus = await loadSecteurs({ base, readFile: opts.readFile, fetchFn: opts.fetchFn, ids: opts.ids, refuse });
     const c = comptes(secteursLus), z = buildSecteurs({ secteurs: secteursLus, terrain });
+    materiau = z.material;
     stats = { ...stats, secteursLus: c.total.secteursLus, objets: c.total.objets, refusees: c.total.refusees, comptes: c.secteurs, ...z.stats,
-      problemes: Object.values(secteursLus).flatMap((s) => s.problemes).slice(0, 20) };
+      problemes: Object.values(secteursLus).flatMap((s) => s.problemes).slice(0, 20),
+      controle: controle ? { couverture: controle.couverture, ...controle.stats } : null };
     if (z.stats.instances > 0 && game.render?.addToScene) { game.render.addToScene(z.group, { castShadow: false, receiveShadow: false }); groupe = z.group; majCamera = z.update; }
     game.emit?.("secteurs:ready", { secteursLus: stats.secteursLus, objets: stats.objets, instances: stats.instances, cellules: stats.cellules });
   })().catch((e) => { stats.erreurs.push(String(e.message ?? e)); if (typeof console !== "undefined") console.warn("[secteurs] repli, aucun secteur posé :", e.message ?? e); });
@@ -202,7 +209,10 @@ export function update(dt) {
 }
 
 export function dispose() {
-  if (groupe) { groupe.parent?.remove(groupe); groupe.traverse?.((o) => { o.geometry?.dispose?.(); }); }
+  // Remarque de D1 : les géométries viennent de PROPS (partagées avec les autres modules) et makeInstancedGrid ne les clone pas : on ne les libère PAS.
+  // On retire le groupe de la scène et on ne libère que les InstancedMesh (tampons d'instances) et le matériau créés par ce module.
+  if (groupe) { groupe.parent?.remove(groupe); groupe.traverse?.((o) => { if (o.isInstancedMesh) o.dispose?.(); }); }
+  if (materiau) { materiau.dispose?.(); materiau = null; }
   if (game?.secteurs) delete game.secteurs;
   game = null; groupe = null; majCamera = null; secteursLus = {}; stats = statsVides();
 }

@@ -37,6 +37,47 @@ export const GROUND_TONES = {
   urban: { downtown: 0x85857f, lawnLush: 0x6c8d56, lawn: 0x7b8a66, lawnDry: 0x93966c },
 };
 
+// Sol du plateau du Vercors (Villard-de-Lans, 940..1 290 m) : prairie de montagne, forêt d'épicéas et de sapins, hêtraie en bas, calcaire clair.
+// Pas dans GROUND_TONES : ces teintes ne servent qu'à `vercorsGroundColor` (ground-vercors.js), la carte de Baie-Nova garde les siennes.
+// Prairie plus fraîche que l'ancienne (le jaune-olive 0xa39a5e donnait une herbe de plaine brûlée) ; forêt bleu-vert sombre, pas de l'herbe assombrie.
+export const VERCORS_TONES = {
+  meadow: { lush: 0x5d8c3f, base: 0x739a4a, fresh: 0x86a455, dry: 0x9ea75e, straw: 0xb0a96f },
+  conifer: { dark: 0x2f4b2d, base: 0x3b5a35, light: 0x4a6a3c },
+  beech: 0x587a3a,
+  rock: { shade: 0x7e786e, limestone: 0x9a9488, scree: 0xa8a398 },
+  earth: 0x8a7456,
+  water: 0x12303f,
+};
+
+// Murs et toits des 2 007 bâtiments BD TOPO du Vercors (Villard-de-Lans), pour `vercorsBuildingColors` (vercors-buildings.js).
+// Les familles de matériaux reprennent les teintes centrales du module de Gaspard (`src/art/buildings/vercors/codes.js`, COULEUR_MUR / COULEUR_TOIT) :
+// un code connu reste reconnaissable (sauf la terre cuite, désaturée à 0,62 comme tous les décors), on ajoute des variantes autour. Les poids des familles sont un CHOIX DE STYLE (non mesuré sur le terrain),
+// pas une statistique de la commune. Murs en valeur moyenne-claire (pas de blanc pur), toits plus sombres que les murs.
+export const VERCORS_BUILDINGS = {
+  walls: {
+    render: [0xe3d9c6, 0xdcd3c3, 0xd8c8a8, 0xe0d2b6, 0xcdbf9f, 0xd4b99a, 0xe6ddd0, 0xc9a98a, 0xcfd2c4, 0xd9cdb0], // crépi : blanc cassé, beige, sable, ocre clair, rosé, vert pâle
+    stone: [0xcbbfa8, 0xbdb099, 0xb4ab9a, 0xc7baa0],
+    wood: [0x8c6a47, 0x7a5a3c, 0x9a7a55, 0x6f5740], // chalet : bois clair à vieux bois
+    brick: [0xb0604a, 0xa65a44, 0xb8705a],
+    concrete: [0xc4c2bb, 0xb9b8b1, 0xcfcdc6],
+    industrial: [0xa9adb0, 0xb7babb, 0x9ea3a0],
+    barn: [0xb89b72, 0xa88a62, 0xc2a67e], // agricole : bois et pierre sèche
+  },
+  roofs: {
+    // Calage sur les photos Street View du propriétaire (images/1-google.png et 4-google.png, médiane de 13 x 13 px sur des toits) :
+    // tuile brune #5c473b / #684e45 (teinte 15..22°, saturation 0,34..0,36), ardoise #75756d / #54524e (gris neutre chaud, teinte 40..60°, saturation 0,07).
+    // Les photos mêlent matériau et éclairage : on en tire la TEINTE et la SATURATION, pas la valeur. Deux photos seulement : à confirmer sur les huit autres.
+    tile: [0x9c6248, 0x8e5c46, 0xa56c52, 0x965f4a], // terre cuite : plus claire et plus orangée que la tuile brune, saturation ~0,5 (Gaspard : 0xa5522f, 0,72)
+    tileBrown: [0x7a5c4f, 0x6c5043, 0x846452, 0x72584b], // tuile vieillie, brun désaturé comme sur les photos
+    slate: [0x54524e, 0x625f5a, 0x75756d, 0x494846], // ardoise : gris neutre chaud (l'ancien 0x4d5159 était bleuté)
+    zinc: [0x929aa0, 0x868e94, 0xa1a8ad],
+    concrete: [0x9c9b96, 0x8f8e89],
+    steel: [0x6f7a73, 0x7a7e80, 0x5f6b66], // bac acier gris-vert
+  },
+  // Toit sans code de matériau (55 % des bâtiments) : famille tirée au sort selon ces poids (somme 100).
+  unknownRoofWeights: { tileBrown: 38, tile: 20, slate: 20, steel: 12, zinc: 10 },
+};
+
 // ── Quartiers : 60 % murs, 30 % secondaire, 10 % accent (règle indicative) ──────────────────────
 export const DISTRICTS = ["downtown", "residential", "industrial", "seaside"];
 

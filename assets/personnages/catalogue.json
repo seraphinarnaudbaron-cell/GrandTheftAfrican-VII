@@ -216,7 +216,7 @@
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.72 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.58, âge 0.45, vêtements male_casualsuit03.mhclo, shoes01.mhclo, cheveux afro01.mhclo, peau young_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.72 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.58, âge 0.45, vêtements male_casualsuit03.mhclo, shoes01.mhclo, cheveux afro01.mhclo, peau young_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo). NON régénéré avec la chaîne corrigée (2026-12-20) : ce fichier reste celui de la première génération (décimation uniforme, squelette aligné d'après le script de d5) car le test d'adaptateur de Zinedine (`src/import/test/adapters.mjs`, ligne 127) attend 5 582 triangles pour `pieton_00`. @zinedine : quand le test est relâché, je le remplace (rejouer `regenere-makehuman.sh`)."
   },
   {
     "id": "pieton_01",
@@ -224,25 +224,25 @@
     "fichier": "pieton_01.glb",
     "nom": "Piéton MakeHuman 01",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_01), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_01), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.68,
-    "triangles": 5787,
+    "poids_mo": 1.28,
+    "triangles": 7740,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 1.019,
-      "h": 1.659,
-      "p": 0.446
+      "l": 1.015,
+      "h": 1.652,
+      "p": 0.448
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.659 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.49, âge 0.74, vêtements female_sportsuit01.mhclo, shoes03.mhclo, cheveux long01.mhclo, peau old_african_male.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.652 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.49, âge 0.74, vêtements female_sportsuit01.mhclo, shoes03.mhclo, cheveux long01.mhclo, peau old_african_male.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_02",
@@ -250,25 +250,25 @@
     "fichier": "pieton_02.glb",
     "nom": "Piéton MakeHuman 02",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_02), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_02), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.66,
-    "triangles": 5327,
+    "poids_mo": 1.26,
+    "triangles": 7688,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 1.053,
-      "h": 1.712,
-      "p": 0.439
+      "l": 1.05,
+      "h": 1.707,
+      "p": 0.447
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.712 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.37, âge 0.59, vêtements female_sportsuit01.mhclo, shoes03.mhclo, cheveux short04.mhclo, peau old_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.707 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.37, âge 0.59, vêtements female_sportsuit01.mhclo, shoes03.mhclo, cheveux short04.mhclo, peau old_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_03",
@@ -276,25 +276,25 @@
     "fichier": "pieton_03.glb",
     "nom": "Piéton MakeHuman 03",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_03), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_03), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.77,
-    "triangles": 5473,
+    "poids_mo": 1.27,
+    "triangles": 7690,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 1.057,
-      "h": 1.724,
-      "p": 0.437
+      "l": 1.06,
+      "h": 1.73,
+      "p": 0.45
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.724 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.3, âge 0.41, vêtements female_casualsuit02.mhclo, shoes06.mhclo, cheveux short04.mhclo, peau old_caucasian_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.73 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.3, âge 0.41, vêtements female_casualsuit02.mhclo, shoes06.mhclo, cheveux short04.mhclo, peau old_caucasian_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_04",
@@ -302,25 +302,25 @@
     "fichier": "pieton_04.glb",
     "nom": "Piéton MakeHuman 04",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_04), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_04), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.84,
-    "triangles": 5672,
+    "poids_mo": 1.47,
+    "triangles": 7739,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 1.087,
-      "h": 1.762,
-      "p": 0.466
+      "l": 1.086,
+      "h": 1.764,
+      "p": 0.479
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.762 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.42, âge 0.55, vêtements female_elegantsuit01.mhclo, shoes02.mhclo, cheveux short01.mhclo, peau young_caucasian_male_special_suit.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.764 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.42, âge 0.55, vêtements female_elegantsuit01.mhclo, shoes02.mhclo, cheveux short01.mhclo, peau young_caucasian_male_special_suit.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_05",
@@ -328,25 +328,25 @@
     "fichier": "pieton_05.glb",
     "nom": "Piéton MakeHuman 05",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_05), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_05), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.86,
-    "triangles": 6664,
+    "poids_mo": 1.35,
+    "triangles": 7709,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 0.917,
-      "h": 1.457,
-      "p": 0.416
+      "l": 0.913,
+      "h": 1.454,
+      "p": 0.429
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.457 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.7, âge 0.35, vêtements male_casualsuit05.mhclo, shoes02.mhclo, cheveux bob01.mhclo, peau young_asian_male.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.454 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.7, âge 0.35, vêtements male_casualsuit05.mhclo, shoes02.mhclo, cheveux bob01.mhclo, peau young_asian_male.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_06",
@@ -354,25 +354,25 @@
     "fichier": "pieton_06.glb",
     "nom": "Piéton MakeHuman 06",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_06), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_06), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.71,
-    "triangles": 5347,
+    "poids_mo": 1.28,
+    "triangles": 7740,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
       "l": 1.106,
-      "h": 1.81,
-      "p": 0.475
+      "h": 1.814,
+      "p": 0.492
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.81 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.4, âge 0.85, vêtements female_sportsuit01.mhclo, shoes06.mhclo, cheveux bob02.mhclo, peau young_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.814 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.4, âge 0.85, vêtements female_sportsuit01.mhclo, shoes06.mhclo, cheveux bob02.mhclo, peau young_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_07",
@@ -380,25 +380,25 @@
     "fichier": "pieton_07.glb",
     "nom": "Piéton MakeHuman 07",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_07), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_07), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.74,
-    "triangles": 5772,
+    "poids_mo": 1.33,
+    "triangles": 7710,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
       "l": 1.273,
-      "h": 2.045,
-      "p": 0.55
+      "h": 2.046,
+      "p": 0.572
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (2.045 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.87, âge 0.44, vêtements male_casualsuit02.mhclo, shoes03.mhclo, cheveux short02.mhclo, peau young_caucasian_male_special_suit.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (2.046 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.87, âge 0.44, vêtements male_casualsuit02.mhclo, shoes03.mhclo, cheveux short02.mhclo, peau young_caucasian_male_special_suit.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_08",
@@ -406,25 +406,25 @@
     "fichier": "pieton_08.glb",
     "nom": "Piéton MakeHuman 08",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_08), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_08), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.85,
-    "triangles": 7283,
+    "poids_mo": 1.28,
+    "triangles": 7712,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 1.172,
-      "h": 1.901,
-      "p": 0.51
+      "l": 1.169,
+      "h": 1.895,
+      "p": 0.526
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.901 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.53, âge 0.7, vêtements male_casualsuit01.mhclo, shoes05.mhclo, cheveux short03.mhclo, peau middleage_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.895 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.53, âge 0.7, vêtements male_casualsuit01.mhclo, shoes05.mhclo, cheveux short03.mhclo, peau middleage_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_09",
@@ -432,25 +432,25 @@
     "fichier": "pieton_09.glb",
     "nom": "Piéton MakeHuman 09",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_09), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_09), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.66,
-    "triangles": 5457,
+    "poids_mo": 1.26,
+    "triangles": 7739,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 1.039,
-      "h": 1.708,
-      "p": 0.444
+      "l": 1.036,
+      "h": 1.706,
+      "p": 0.457
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.708 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.18, âge 0.75, vêtements female_sportsuit01.mhclo, shoes03.mhclo, cheveux short03.mhclo, peau young_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.706 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.18, âge 0.75, vêtements female_sportsuit01.mhclo, shoes03.mhclo, cheveux short03.mhclo, peau young_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_10",
@@ -458,25 +458,25 @@
     "fichier": "pieton_10.glb",
     "nom": "Piéton MakeHuman 10",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_10), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_10), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.86,
-    "triangles": 5988,
+    "poids_mo": 1.06,
+    "triangles": 7738,
     "maillages": 5,
     "materiaux": 5,
     "textures": 7,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 256x256 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 0.946,
-      "h": 1.531,
-      "p": 0.411
+      "l": 0.943,
+      "h": 1.526,
+      "p": 0.412
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.531 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.34, âge 0.38, vêtements female_elegantsuit01.mhclo, shoes04.mhclo, cheveux braid01.mhclo, peau middleage_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.526 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.34, âge 0.38, vêtements female_elegantsuit01.mhclo, shoes04.mhclo, cheveux braid01.mhclo, peau middleage_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_11",
@@ -484,25 +484,25 @@
     "fichier": "pieton_11.glb",
     "nom": "Piéton MakeHuman 11",
     "type": "pieton",
-    "source": "MakeHuman généré par script (graine 101, perso_11), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_11), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.94,
-    "triangles": 5952,
+    "poids_mo": 1.09,
+    "triangles": 7709,
     "maillages": 5,
     "materiaux": 5,
     "textures": 7,
-    "texture_max": "256x256",
+    "texture_max": "1024x1024 (peau, JPEG) ; 256x256 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 0.993,
-      "h": 1.55,
-      "p": 0.456
+      "l": 0.996,
+      "h": 1.552,
+      "p": 0.461
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.15, textures ≤ 256 px. Taille tirée au hasard par le générateur (1.55 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.82, âge 0.4, vêtements male_casualsuit02.mhclo, shoes01.mhclo, cheveux ponytail01.mhclo, peau old_caucasian_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.552 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.82, âge 0.4, vêtements male_casualsuit02.mhclo, shoes01.mhclo, cheveux ponytail01.mhclo, peau old_caucasian_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "protagoniste_00",
@@ -510,25 +510,25 @@
     "fichier": "protagoniste_00.glb",
     "nom": "Protagoniste MakeHuman 00",
     "type": "protagoniste",
-    "source": "MakeHuman généré par script (graine 202, perso_00), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 202, perso_00), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 1.92,
-    "triangles": 14439,
+    "poids_mo": 1.32,
+    "triangles": 7710,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "384x384",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 1.204,
-      "h": 1.94,
-      "p": 0.54
+      "l": 1.201,
+      "h": 1.935,
+      "p": 0.545
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.35, textures ≤ 384 px. Taille tirée au hasard par le générateur (1.94 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.76, âge 0.67, vêtements male_casualsuit06.mhclo, shoes06.mhclo, cheveux long01.mhclo, peau old_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.935 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.76, âge 0.67, vêtements male_casualsuit06.mhclo, shoes06.mhclo, cheveux long01.mhclo, peau old_african_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "protagoniste_01",
@@ -536,25 +536,25 @@
     "fichier": "protagoniste_01.glb",
     "nom": "Protagoniste MakeHuman 01",
     "type": "protagoniste",
-    "source": "MakeHuman généré par script (graine 202, perso_01), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 202, perso_01), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 1.86,
-    "triangles": 13569,
+    "poids_mo": 1.4,
+    "triangles": 7737,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "384x384",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 1.085,
-      "h": 1.792,
-      "p": 0.47
+      "l": 1.089,
+      "h": 1.8,
+      "p": 0.472
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.35, textures ≤ 384 px. Taille tirée au hasard par le générateur (1.792 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.04, âge 0.61, vêtements female_sportsuit01.mhclo, shoes06.mhclo, cheveux ponytail01.mhclo, peau middleage_caucasian_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.8 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.04, âge 0.61, vêtements female_sportsuit01.mhclo, shoes06.mhclo, cheveux ponytail01.mhclo, peau middleage_caucasian_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "protagoniste_02",
@@ -562,25 +562,25 @@
     "fichier": "protagoniste_02.glb",
     "nom": "Protagoniste MakeHuman 02",
     "type": "protagoniste",
-    "source": "MakeHuman généré par script (graine 202, perso_02), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 202, perso_02), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 1.77,
-    "triangles": 13135,
+    "poids_mo": 1.29,
+    "triangles": 7738,
     "maillages": 5,
     "materiaux": 5,
     "textures": 6,
-    "texture_max": "384x384",
+    "texture_max": "1024x1024 (peau, JPEG) ; 512x512 pour le reste",
     "animations": [],
     "os": 38,
     "taille_m": {
       "l": 0.945,
-      "h": 1.528,
-      "p": 0.391
+      "h": 1.533,
+      "p": 0.398
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "Squelette MakeHuman réduit à 38 os (os des doigts et des orteils retirés, leurs poids reportés sur le poignet et le pied ; 104 os avant), A-pose, AUCUNE animation. Allègement : décimation ratio 0.35, textures ≤ 384 px. Taille tirée au hasard par le générateur (1.528 m ; la plage va de 1,46 à 2,05 m sur les 15). Apparence : genre 0.13, âge 0.58, vêtements female_sportsuit01.mhclo, shoes02.mhclo, cheveux long01.mhclo, peau middleage_caucasian_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "Squelette MakeHuman réduit à 38 os (doigts et orteils retirés), A-pose, AUCUNE animation. Régénéré le 2026-12-20 avec la chaîne du chef (corps basse résolution + `optimise-pnj.py`) CORRIGÉE pour #344 (`optimise-pnj-aligne.py` : maillages tournés de −90° par rapport au squelette) : plus de taches sombres sur les pantalons, matériaux MASK/OPAQUE simple face (#287), squelette aligné d'après `verifie-squelette.mjs` (8 à 12 %), PAS vérifié en mouvement. Paramètres du manifeste arrondis à 2 décimales : apparence très proche des premiers fichiers, pas identique. Taille tirée au hasard par le générateur (1.533 m ; la plage va de 1,45 à 2,05 m). Apparence : genre 0.13, âge 0.58, vêtements female_sportsuit01.mhclo, shoes02.mhclo, cheveux long01.mhclo, peau middleage_caucasian_female.mhmat. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
   },
   {
     "id": "pieton_00_loin",
@@ -588,24 +588,24 @@
     "fichier": "pieton_00_loin.glb",
     "nom": "Piéton MakeHuman 00, version « loin »",
     "type": "pieton_loin",
-    "source": "MakeHuman généré par script (graine 101, perso_00), allégé avec Blender",
+    "source": "MakeHuman généré par script (graine 101, perso_00), corps basse résolution, allégé avec optimise-pnj-aligne.py",
     "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-    "poids_mo": 0.26,
-    "triangles": 1112,
+    "poids_mo": 0.35,
+    "triangles": 2175,
     "maillages": 5,
     "materiaux": 5,
     "textures": 7,
-    "texture_max": "128x128",
+    "texture_max": "256x256",
     "animations": [],
     "os": 38,
     "taille_m": {
-      "l": 1.068,
-      "h": 1.708,
-      "p": 0.465
+      "l": 1.071,
+      "h": 1.704,
+      "p": 0.482
     },
     "origine": "pieds à y = 0, centré en x et z (mesuré : piedsY = 0)",
     "avant": "+z (visage de face vers +z sur le rendu de contrôle des 15 personnages ; non vérifié dans le jeu)",
     "etat": "mesure",
-    "remarques": "ÉCHANTILLON pour mesurer le coût GPU d'une version « loin » (demande de Victor) : même personnage que pieton_00, décimation ratio 0,03 (1 112 triangles au lieu de 5 582), textures ≤ 128 px, 38 os. Qualité : la silhouette tient, mais sur un rendu Blender des plaques de peau apparaissent à travers les vêtements et le visage est brouillé : à n'utiliser que très loin, après mesure sur GPU. Un seul échantillon déposé pour ménager la marge de 100 Mo ; les 11 autres se génèrent avec le script. Matériaux corrigés le 2026-12-15 (#287) avec le script de Cléo : cheveux en MASK (seuil 0,5), le reste OPAQUE et simple face (l'export les mettait tous en BLEND et double face, d'où des vêtements translucides). Les taches sombres visibles sur certains vêtements ne venaient pas de la transparence (rendu identique avant et après) : probablement des coutures UV déchirées et de la peau qui perce après la décimation (même diagnostic que le chef et Cléo)."
+    "remarques": "ÉCHANTILLON « loin » pour mesurer le coût GPU (demande de Victor) : même personnage que pieton_00, budget de triangles demandé 1 500, **2 175 obtenus** (le corps basse résolution à lui seul en fait ~1 800), textures ≤ 256 px, 38 os. Matériaux conformes (0/5 BLEND, 0/5 double face), squelette aligné (script de d5). Rendu non regardé de près ; à mesurer sur GPU avant tout usage en foule."
   }
 ]

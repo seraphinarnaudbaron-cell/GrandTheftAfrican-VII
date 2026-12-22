@@ -3,10 +3,13 @@
 import * as THREE from './three.js';
 import { createCameraRig } from './cameras.js';
 import { createSky } from './sky.js';
+import { createSkyEnvironment, scaleSceneEnv } from './envmap.js';
+import { createGpuTimer } from './gputimer.js';
 import { createPost } from './post.js';
 import { createWorldView, useArt, setVehicleDetail, setExternalPolicy } from './world.js';
 import { createRain } from './rain.js';
 import { createPoliceView } from './police.js';
+export { scaleSceneEnv };
 export { makeLOD, makeInstanced, makeInstancedGrid, makeInstancedGridLOD, makeInstancedGridFromObject, estimateDrawCalls, createDistanceCuller, SECTOR_BUDGET, checkSectorBudget } from './lod.js';
 
 export { THREE };
@@ -25,7 +28,7 @@ export const render = {
   world: null,
   police: null,
   rain: null,
-  stats: { calls: 0, triangles: 0, fps: 0, frameMs: 0, frameMsMax: 0, fpsRaw: 0, geometries: 0, textures: 0, programs: 0, externalVehicles: 0 },   // externalVehicles : véhicules en modèle importé (plafond de setExternalPolicy) ; frameMs / fpsRaw : horloge réelle, NON écrêtés (contrairement à dt)
+  stats: { calls: 0, triangles: 0, fps: 0, frameMs: 0, frameMsMax: 0, fpsRaw: 0, gpuMs: null, gpuPassMs: null, geometries: 0, textures: 0, programs: 0, externalVehicles: 0 },   // externalVehicles : véhicules en modèle importé (plafond de setExternalPolicy) ; frameMs / fpsRaw : horloge réelle, NON écrêtés (contrairement à dt)
 };
 
 let game = null;
@@ -65,7 +68,7 @@ export function isPlayerVehicleEvent(game, d) {
  */
 export function init(g, opts = {}) {
   game = g || {};
-  const { parent = document.body, pixelRatioMax = 2, shadows = true, pointerLock = true, postProcessing = true } = opts;
+  const { parent = document.body, pixelRatioMax = 2, shadows = true, pointerLock = true, postProcessing = true, skyEnvironment = false } = opts;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioMax));
@@ -90,6 +93,9 @@ export function init(g, opts = {}) {
   render.post.enabled = postProcessing;
   render.sky = createSky(scene);
   renderer.toneMappingExposure = render.sky.state.exposure;
+  render.gpu = createGpuTimer(renderer);   // éteint par défaut : render.gpu.enable(true) ; render.gpu.supported dit si l'extension existe
+  if (render.post) render.post.gpu = render.gpu;
+  render.skyEnv = createSkyEnvironment(renderer, scene, render.sky, { enabled: skyEnvironment });   // #328 : environnement de ciel sur toute la scène (désactivé par défaut tant que non validé)
 
   render.rain = createRain(scene);
   render.world = createWorldView(game, render);
@@ -222,6 +228,8 @@ export function flashLightning(strength = 1) { render.sky?.flash(strength); }
 
 /** Pluie 0..1 (Opale : game.state.get('rain') ou événement weather:change). Dessinée en 1 draw call, effacée sous un abri. */
 export function setRain(v) { render.rain?.setRain(v); }
+/** Couleurs et lumières du ciel de l'image courante (objet réutilisé, lecture seule) : zenith, horizon, fog, hemiSky, hemiGround, sun, sunIntensity, sunDir, cover, night. */
+export function getSkyColors() { return render.sky.colors(); }
 
 /** Sous l'eau (Cleo : player:underwater) : filtre bleuté, brouillard dense, ciel masqué ; revient à l'état précédent en sortant. */
 let fxBeforeWater = null;
@@ -267,6 +275,7 @@ export function setCameraCollisionProbe(fn) { render.rig.setCollisionProbe(fn); 
 export function draw() {
   const r = render.renderer;
   r.info.reset();
+  render.gpu?.frame();
   if (render.post) render.post.render(render.scene, render.camera); else r.render(render.scene, render.camera);
   const extra = render.post && render.post.enabled ? 1 + render.post.bloomPasses : 0;   // les passes plein écran (finale + bloom) ne sont pas de la scène
   render.stats.calls = r.info.render.calls - extra;
@@ -275,6 +284,7 @@ export function draw() {
   render.stats.geometries = r.info.memory.geometries; render.stats.textures = r.info.memory.textures; render.stats.programs = r.info.programs ? r.info.programs.length : 0;
   // Véhicules en modèle importé, la seule catégorie que le plafond `max` régule (bâtiments, personnages et décor importés ont leurs propres budgets) : garde-fou de budget (#247).
   render.stats.externalVehicles = render.world && typeof render.world.externalCount === 'function' ? render.world.externalCount() : 0;
+  if (render.gpu) { render.gpu.collect(performance.now()); render.stats.gpuMs = render.gpu.gpuMs; render.stats.gpuPassMs = render.gpu.passMs; }   // temps GPU réel (null si absent/éteint)
 }
 
 /** update(dt) : caméra + ciel (dt réel, module non pausable). */
@@ -282,6 +292,7 @@ export function update(dt) {
   if (!render.renderer) return;
   render.rig.update(dt);
   render.sky.update(dt);
+  render.skyEnv?.update(dt);
   render.world?.update(dt);
   for (const g of lodGroups) g.update(render.camera.position);
   render.police?.update(dt);
@@ -394,4 +405,4 @@ export function dispose() {
   render.canvas?.remove();
 }
 
-Object.assign(render, { addToScene, removeFromScene, setCameraTarget, setCameraMode, getCameraYaw, getCameraForward, getCameraRight, shakeCamera, setTimeOfDay, setWeather, setRain, setUnderwater, flashLightning, freezeStatic, isVisible, registerLOD, useArt, setExternalPolicy, setVehicleDetail, setPixelRatioMax, setShadows, setPostProcessing, setClouds, setBloom, setScreenEffects, setCameraCollisionProbe, draw, update, lateUpdate, dispose });
+Object.assign(render, { addToScene, removeFromScene, setCameraTarget, setCameraMode, getCameraYaw, getCameraForward, getCameraRight, shakeCamera, setTimeOfDay, setWeather, setRain, getSkyColors, setUnderwater, flashLightning, freezeStatic, isVisible, registerLOD, useArt, setExternalPolicy, setVehicleDetail, setPixelRatioMax, setShadows, setPostProcessing, setClouds, setBloom, setScreenEffects, setCameraCollisionProbe, draw, update, lateUpdate, dispose });

@@ -1,0 +1,152 @@
+[
+ {
+  "fichier": "suv-alpin.glb",
+  "triangles": 892,
+  "ko": 72.1
+ },
+ {
+  "fichier": "suv-alpin-neige.glb",
+  "triangles": 916,
+  "ko": 74.2
+ },
+ {
+  "fichier": "suv-alpin-boue.glb",
+  "triangles": 1144,
+  "ko": 90.2
+ },
+ {
+  "fichier": "suv-compact.glb",
+  "triangles": 892,
+  "ko": 72
+ },
+ {
+  "fichier": "suv-compact-neige.glb",
+  "triangles": 916,
+  "ko": 74.1
+ },
+ {
+  "fichier": "suv-compact-boue.glb",
+  "triangles": 1144,
+  "ko": 90.2
+ },
+ {
+  "fichier": "suv-long.glb",
+  "triangles": 892,
+  "ko": 72.1
+ },
+ {
+  "fichier": "suv-long-neige.glb",
+  "triangles": 916,
+  "ko": 74.2
+ },
+ {
+  "fichier": "suv-long-boue.glb",
+  "triangles": 1144,
+  "ko": 90.2
+ },
+ {
+  "fichier": "4x4-refuge.glb",
+  "triangles": 904,
+  "ko": 73.3
+ },
+ {
+  "fichier": "4x4-refuge-neige.glb",
+  "triangles": 928,
+  "ko": 75.4
+ },
+ {
+  "fichier": "4x4-refuge-boue.glb",
+  "triangles": 1156,
+  "ko": 91.4
+ },
+ {
+  "fichier": "4x4-court.glb",
+  "triangles": 904,
+  "ko": 73.4
+ },
+ {
+  "fichier": "4x4-court-neige.glb",
+  "triangles": 928,
+  "ko": 75.5
+ },
+ {
+  "fichier": "4x4-court-boue.glb",
+  "triangles": 1156,
+  "ko": 91.5
+ },
+ {
+  "fichier": "4x4-expedition.glb",
+  "triangles": 904,
+  "ko": 73.4
+ },
+ {
+  "fichier": "4x4-expedition-neige.glb",
+  "triangles": 928,
+  "ko": 75.5
+ },
+ {
+  "fichier": "4x4-expedition-boue.glb",
+  "triangles": 1156,
+  "ko": 91.5
+ },
+ {
+  "fichier": "pickup-simple.glb",
+  "triangles": 916,
+  "ko": 73.8
+ },
+ {
+  "fichier": "pickup-simple-neige.glb",
+  "triangles": 940,
+  "ko": 75.9
+ },
+ {
+  "fichier": "pickup-simple-boue.glb",
+  "triangles": 1168,
+  "ko": 91.9
+ },
+ {
+  "fichier": "pickup-double.glb",
+  "triangles": 916,
+  "ko": 73.7
+ },
+ {
+  "fichier": "pickup-double-neige.glb",
+  "triangles": 940,
+  "ko": 75.8
+ },
+ {
+  "fichier": "pickup-double-boue.glb",
+  "triangles": 1168,
+  "ko": 91.8
+ },
+ {
+  "fichier": "pickup-forestier.glb",
+  "triangles": 916,
+  "ko": 73.7
+ },
+ {
+  "fichier": "pickup-forestier-neige.glb",
+  "triangles": 940,
+  "ko": 75.8
+ },
+ {
+  "fichier": "pickup-forestier-boue.glb",
+  "triangles": 1168,
+  "ko": 91.9
+ },
+ {
+  "fichier": "pickup-ferme.glb",
+  "triangles": 916,
+  "ko": 73.8
+ },
+ {
+  "fichier": "pickup-ferme-neige.glb",
+  "triangles": 940,
+  "ko": 75.9
+ },
+ {
+  "fichier": "pickup-ferme-boue.glb",
+  "triangles": 1168,
+  "ko": 92
+ }
+]

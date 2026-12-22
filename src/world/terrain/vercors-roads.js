@@ -4,6 +4,7 @@
 // (visibles dans le maillage, utilisables à pied), jamais pour les voitures. Les tracés sont simplifiés (2 m) puis découpés en arêtes de 4 à 60 m.
 
 import { ROAD_TYPES } from "./map.js";
+import { largeurChaussee } from "./vercors-profil.js";
 
 /** Nature BD TOPO -> type de route du jeu (ROAD_TYPES) pour les routes carrossables. */
 export const NATURE_TO_TYPE = { "Route à 1 chaussée": "street", "Route à 2 chaussées": "highway", "Type autoroutier": "highway", "Rond-point": "street", "Route empierrée": "country" };
@@ -35,7 +36,7 @@ export function buildRealRoadGraph(routes, heightAt) {
   for (const r of routes) {
     const type = NATURE_TO_TYPE[r.nature];
     if (!type || r.pont) continue; // pas de pont : la hauteur du jeu est celle du sol, la voiture tomberait dans la vallée
-    const T = ROAD_TYPES[type], width = r.largeur > 0 ? Math.min(r.largeur, 20) : WIDTH_DEFAULT[r.nature];
+    const T = ROAD_TYPES[type], width = r.largeurJeu ?? largeurChaussee(r); // une seule règle de largeur (vercors-profil.js, #515)
     const lanes = r.voies >= 1 ? Math.min(4, r.voies) : width >= 9 ? T.lanes : 2;
     let pts = simplify(r.pts, 2), dens = [pts[0]];
     for (let i = 1; i < pts.length; i++) { // découpe les longs tronçons en arêtes de 60 m au plus

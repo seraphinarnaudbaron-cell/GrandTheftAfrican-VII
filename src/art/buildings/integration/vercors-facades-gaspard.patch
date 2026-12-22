@@ -1,0 +1,92 @@
+diff --git a/src/art/buildings/vercors/index.js b/src/art/buildings/vercors/index.js
+index c2b037f..02c6bc4 100644
+--- a/src/art/buildings/vercors/index.js
++++ b/src/art/buildings/vercors/index.js
+@@ -8,7 +8,8 @@
+ import * as THREE from "../../../render/three.js";
+ import { buildVercorsBuildings } from "./roofs.js";
++import { createFacadeMaterial, disposeFacadeArrays, lightingFactor } from "../vercors-facade.js"; // façades et facteur de nuit (Walter, #516) : aucune dépendance à la ville de Baie-Nova
+ 
+ export const LOTS = 12;
+-let game = null, group = null, mat = null, lots = [], stats = vide(), masque = null;
++let game = null, group = null, mat = null, lots = [], stats = vide(), masque = null, unsub = [], hoursNow = 12, overcastNow = 0;
+ function vide() { return { actif: false, lots: 0, lotsFaits: 0, batiments: 0, triangles: 0, pignon: 0, croupe: 0, plat: 0, cheminees: 0, ms: 0 }; }
+ 
+@@ -17,5 +18,10 @@ export function init(g) {
+   const t = g.terrain, liste = t?.real?.batiments;
+   if (!liste?.length) return; // carte procédurale : rien à faire
+-  mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
++  mat = createFacadeMaterial(); // couleurs de sommets conservées + motif de façade sur les murs (Walter, #516) ; 1 matériau, mêmes appels de rendu
++  const relight = () => mat?.userData.setNight(lightingFactor(hoursNow, overcastNow));
++  if (g.on) {
++    unsub.push(g.on("time:update", (d) => { if (d && typeof d.hours === "number") { hoursNow = d.hours; relight(); } }));
++    unsub.push(g.on("weather:update", (d) => { if (d && typeof d.overcast === "number") { overcastNow = d.overcast; relight(); } }));
++  }
+   group = new THREE.Group(); group.name = "vercors-batiments-group";
+   g.render?.addToScene?.(group, { castShadow: false, receiveShadow: true });
+@@ -38,5 +44,6 @@ export function update() {
+ export function dispose() {
+   if (group) { game?.render?.removeFromScene?.(group); group.traverse?.((o) => o.isMesh && o.geometry?.dispose?.()); }
+-  mat?.dispose?.();
++  for (const u of unsub) u?.(); unsub = [];
++  mat?.dispose?.(); disposeFacadeArrays();
+   if (masque) masque.visible = true;
+   if (game?.vercorsBatiments) delete game.vercorsBatiments;
+diff --git a/src/art/buildings/vercors/roofs.js b/src/art/buildings/vercors/roofs.js
+index b27bc5d..3adaf6c 100644
+--- a/src/art/buildings/vercors/roofs.js
++++ b/src/art/buildings/vercors/roofs.js
+@@ -15,4 +15,5 @@
+ import * as THREE from "../../../render/three.js";
+ import { couleurMur, couleurToit, penteToit, hex } from "./codes.js";
++import { facadeSpec, FACADE_METERS, FACADE_ROWS, FACADE_NO_PATTERN } from "../vercors-facade.js"; // façades (Walter, #516) : motif par emprise, UV des murs
+ 
+ const EPS = 1e-6;
+@@ -92,4 +93,5 @@ function hauteurLocale(forme, s, hl, hw, e, v) {
+ export function ajouterBatiment(T, t, b) {
+   const pts = b.pts; if (!pts || pts.length < 3) return null;
++  if (!T.uv) { T.uv = []; T.pat = []; } // attributs de façade (Walter, #516) ; absents si l'appelant ne les a pas créés
+   const n = pts.length, sgn = aireSignee(pts) >= 0 ? 1 : -1, aire = Math.abs(aireSignee(pts));
+   const r = rectangleOriente(pts); if (!r) return null;
+@@ -109,10 +111,10 @@ export function ajouterBatiment(T, t, b) {
+   const D = choix.forme === "plat" ? [] : droites(choix.forme, r.hl, r.hw);
+   const tris0 = T.pos.length / 9;
+-  const tri = (A, B, C, want, c0, c1, c2) => { // A,B,C = [x,y,z] ; oriente la face vers `want`
++  const tri = (A, B, C, want, c0, c1, c2, uvs, pat = FACADE_NO_PATTERN) => { // A,B,C = [x,y,z] ; oriente la face vers `want` ; uvs = [uvA, uvB, uvC] pour un mur
+     const ax = B[0] - A[0], ay = B[1] - A[1], az = B[2] - A[2], bx = C[0] - A[0], by = C[1] - A[1], bz = C[2] - A[2];
+     const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+     if (nx * want[0] + ny * want[1] + nz * want[2] === 0 && nx === 0 && ny === 0 && nz === 0) return; // dégénéré
+-    const flip = nx * want[0] + ny * want[1] + nz * want[2] < 0, P = flip ? [A, C, B] : [A, B, C], K = flip ? [c0, c2, c1] : [c0, c1, c2];
+-    for (let i = 0; i < 3; i++) { T.pos.push(P[i][0], P[i][1], P[i][2]); T.col.push(K[i][0], K[i][1], K[i][2]); }
++    const flip = nx * want[0] + ny * want[1] + nz * want[2] < 0, P = flip ? [A, C, B] : [A, B, C], K = flip ? [c0, c2, c1] : [c0, c1, c2], Q = uvs ? (flip ? [uvs[0], uvs[2], uvs[1]] : uvs) : null;
++    for (let i = 0; i < 3; i++) { T.pos.push(P[i][0], P[i][1], P[i][2]); T.col.push(K[i][0], K[i][1], K[i][2]); T.uv.push(Q ? Q[i][0] : 0, Q ? Q[i][1] : 0); T.pat.push(Q ? pat : FACADE_NO_PATTERN); }
+   };
+   // --- toit : triangulation de l'emprise puis découpe par les droites ---
+@@ -131,4 +133,6 @@ export function ajouterBatiment(T, t, b) {
+   }
+   // --- murs : arêtes coupées aux droites de découpe, haut du mur = toit ---
++  const fac = facadeSpec(b), vDen = FACADE_ROWS * fac.floorH, per = []; // façade : U = périmètre cumulé / 32 m, V = (y − sol bas) / (8 étages)
++  { let acc = 0; for (let i = 0; i < n; i++) { per[i] = acc; acc += Math.hypot(pts[(i + 1) % n][0] - pts[i][0], pts[(i + 1) % n][1] - pts[i][1]); } }
+   for (let i = 0; i < n; i++) {
+     const [x, z] = pts[i], [x2, z2] = pts[(i + 1) % n], dx = x2 - x, dz = z2 - z, l = Math.hypot(dx, dz); if (l < 1e-6) continue;
+@@ -142,5 +146,6 @@ export function ajouterBatiment(T, t, b) {
+       const a = [p0[0], yBas, p0[1]], bb = [p1[0], yBas, p1[1]], c = [p1[0], yEgout + h1, p1[1]], d = [p0[0], yEgout + h0, p0[1]];
+       const basC = cm.map((k) => k * 0.88), W = [ox, 0, oz];
+-      tri(a, bb, c, W, basC, basC, cm); tri(a, c, d, W, basC, cm, cm);
++      const uA = (per[i] + l * t0) / FACADE_METERS, uB = (per[i] + l * t1) / FACADE_METERS, vB = (yBas - yMin) / vDen, vC = (c[1] - yMin) / vDen, vD = (d[1] - yMin) / vDen;
++      tri(a, bb, c, W, basC, basC, cm, [[uA, vB], [uB, vB], [uB, vC]], fac.pat); tri(a, c, d, W, basC, cm, cm, [[uA, vB], [uB, vC], [uA, vD]], fac.pat);
+     }
+   }
+@@ -170,5 +175,5 @@ export function ajouterBatiment(T, t, b) {
+  */
+ export function buildVercorsBuildings(t, bati, material, name = "vercors-batiments") {
+-  const T = { pos: [], col: [] }, stats = { batiments: 0, triangles: 0, pignon: 0, croupe: 0, plat: 0, cheminees: 0 };
++  const T = { pos: [], col: [], uv: [], pat: [] }, stats = { batiments: 0, triangles: 0, pignon: 0, croupe: 0, plat: 0, cheminees: 0 };
+   for (const b of bati) {
+     const r = ajouterBatiment(T, t, b); if (!r) continue;
+@@ -179,4 +184,5 @@ export function buildVercorsBuildings(t, bati, material, name = "vercors-batimen
+   g.setAttribute("position", new THREE.Float32BufferAttribute(T.pos, 3));
+   g.setAttribute("color", new THREE.Float32BufferAttribute(T.col, 3));
++  g.setAttribute("facadeUv", new THREE.Float32BufferAttribute(T.uv, 2)); g.setAttribute("facadePat", new THREE.Float32BufferAttribute(T.pat, 1)); // Walter, #516
+   g.computeVertexNormals(); // non indexé : une normale par face (ombrage plat, voulu pour des toits à pans)
+   g.computeBoundingSphere();

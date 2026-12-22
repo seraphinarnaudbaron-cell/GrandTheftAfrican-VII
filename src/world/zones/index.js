@@ -27,6 +27,9 @@ import { loadZone, validateLayout } from "../../assets/zones.js";
 /** Fichiers de zone lus, relatifs à ce module. */
 export const ZONE_FILES = ["campagne/layout.json", "campagne/layout-rochers.json", "ville/layout.json", "campagne/layout-densite.json", "campagne/layout-densite-rochers.json", "ville/arbres.json", "campagne/layout-mobilier.json"];  // lot D (#296) ajouté à la fin : les tests indexent les trois premiers
 
+/** Fichiers de zone de la carte réelle (Vercors, carte par défaut depuis le 2026-12-21) : les fichiers de ZONE_FILES sont en coordonnées de Baie-Nova et ne s'y posent pas. */
+export const ZONE_FILES_VERCORS = ["vercors/layout-foret.json"];
+
 /** Règle de rendu de référence, utilisée si un fichier n'a pas de bloc `rendu`. */
 export const RENDU_DEFAUT = {
   cellule_m: 500, masquage_m: 700, ombres: false,
@@ -151,8 +154,8 @@ export function buildBatiments({ layouts, terrain, assets } = {}) {
 }
 
 export function init(g) {
-  // Carte réelle (Vercors) : les fichiers de zones (Ben, Sacha…) sont posés en coordonnées de Baie-Nova : rien à poser ici. Ajouté par claude en chef le 2026-12-21, à toi de lire, Sacha / Ben.
-  if (g?.terrain?.real) return;
+  // Carte réelle (Vercors) : les fichiers de ZONE_FILES sont en coordonnées de Baie-Nova (retour anticipé posé par le chef le 2026-12-21) ; on lit alors ZONE_FILES_VERCORS à la place (forêt réelle, `gen-foret-vercors.mjs`).
+  const FICHIERS = g?.terrain?.real ? ZONE_FILES_VERCORS : ZONE_FILES;
   game = g; acc = 0; stats = emptyStats();
   g.zones = { whenReady: () => ready, getStats: () => stats, getGroup: () => group, getBatimentsGroup: () => groupBat, getArbresImportesGroup: () => groupImp?.group ?? null, getPropsUrbainsGroup: () => groupUrb?.group ?? null, ZONE_FILES };  // API publique : game.zones
   const fichiers = (layouts) => layouts.map((l) => ({ path: l.path, lu: l.lu, acceptees: l.entries.length, refusees: l.refusees, violations: l.violations.slice(0, 5) }));
@@ -161,7 +164,7 @@ export function init(g) {
   const props = (async () => {
     const terrain = game.terrain;
     if (!terrain || typeof terrain.getHeightAt !== "function") throw new Error("terrain indisponible : aucune zone posée");
-    const layouts = await loadZones({ files: ZONE_FILES, base, terrain, filtre: estProp });
+    const layouts = await loadZones({ files: FICHIERS, base, terrain, filtre: estProp });
     layoutsProps = layouts;
     const z = buildZoneInstances({ layouts, terrain });
     stats = { ...stats, ...z.stats, fichiers: fichiers(layouts), refusees: layouts.reduce((s, l) => s + l.refusees, 0) };
@@ -178,7 +181,7 @@ export function init(g) {
     if (!assets || !game.terrain?.getHeightAt) return;
     try { await game.zinedine.ready; } catch (e) { /* chargement des véhicules échoué : les bâtiments restent possibles */ }
     const decor = idsDecor(assets);   // les identifiants du catalogue de décor sont des props urbains (temps 4), pas des bâtiments
-    const layouts = await loadZones({ files: ZONE_FILES, base, terrain: game.terrain, catalogue: catalogueAvecBatiments(assets), filtre: (e) => !estProp(e) && !decor.has(e.asset) });
+    const layouts = await loadZones({ files: FICHIERS, base, terrain: game.terrain, catalogue: catalogueAvecBatiments(assets), filtre: (e) => !estProp(e) && !decor.has(e.asset) });
     const ids = [...new Set(layouts.flatMap((l) => l.entries.map((e) => e.asset)))];
     await Promise.all(ids.map((id) => assets.ensure?.("batiment", id)));
     const z = buildBatiments({ layouts, terrain: game.terrain, assets });
@@ -213,7 +216,7 @@ export function init(g) {
     try { await game.zinedine.ready; } catch (e) { /* les modèles de décor peuvent quand même être là */ }
     const decor = idsDecor(assets); if (!decor.size) return;
     const cat = Object.fromEntries([...PROP_KINDS.map((k) => [k, {}]), ...assets.catalogue("decor").map((e) => [e.id, { triangles: e.triangles }])]);
-    const layouts = await loadZones({ files: ZONE_FILES, base, terrain: game.terrain, catalogue: cat, filtre: (e) => decor.has(e.asset) && !estProp(e) });
+    const layouts = await loadZones({ files: FICHIERS, base, terrain: game.terrain, catalogue: cat, filtre: (e) => decor.has(e.asset) && !estProp(e) });
     const ids = [...new Set(layouts.flatMap((l) => l.entries.map((e) => e.asset)))];
     if (!ids.length) return;
     await Promise.all(ids.map((id) => assets.ensure?.("decor", id)));

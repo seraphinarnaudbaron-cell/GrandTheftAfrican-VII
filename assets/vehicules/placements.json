@@ -1,0 +1,482 @@
+[
+  {
+    "asset": "opel_gt_retopo",
+    "x": 95.4,
+    "z": 353.5,
+    "ry": 0,
+    "echelle": 0.152,
+    "note": "voiture garée (petit coupé), place park-100a-5, zone residential"
+  },
+  {
+    "asset": "bentley_gt_platinum_2011",
+    "x": 246.5,
+    "z": -104.6,
+    "ry": -1.571,
+    "echelle": 0.892,
+    "note": "voiture garée (grand coupé), place park-108b-5, zone downtown"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": 204.6,
+    "z": -29.5,
+    "ry": -3.142,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-109b-1, zone downtown"
+  },
+  {
+    "asset": "lotus_elise",
+    "x": -321,
+    "z": 95.4,
+    "ry": -1.571,
+    "echelle": 0.775,
+    "note": "voiture garée (coupé de sport), place park-10b-0, zone residential"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": 227,
+    "z": 195.4,
+    "ry": -1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-114b-8, zone downtown"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": 266,
+    "z": 295.4,
+    "ry": -1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-116b-2, zone residential"
+  },
+  {
+    "asset": "bentley_supersports_2010",
+    "x": 295.4,
+    "z": -331.5,
+    "ry": 0,
+    "echelle": 0.917,
+    "note": "voiture garée (grand coupé), place park-120a-7, zone residential"
+  },
+  {
+    "asset": "opel_gt_retopo",
+    "x": 360,
+    "z": -295.4,
+    "ry": 1.571,
+    "echelle": 0.152,
+    "note": "voiture garée (petit coupé), place park-121a-6, zone residential"
+  },
+  {
+    "asset": "bentley_gt_platinum_2011",
+    "x": 321,
+    "z": -95.4,
+    "ry": 1.571,
+    "echelle": 0.892,
+    "note": "voiture garée (grand coupé), place park-125a-0, zone residential"
+  },
+  {
+    "asset": "lotus_elise",
+    "x": 295.4,
+    "z": -66,
+    "ry": 0,
+    "echelle": 0.775,
+    "note": "voiture garée (coupé de sport), place park-126a-2, zone residential"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": 360,
+    "z": 104.6,
+    "ry": 1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-129a-6, zone residential"
+  },
+  {
+    "asset": "pirozhok_scan_retopo",
+    "x": 373,
+    "z": 204.6,
+    "ry": 1.571,
+    "echelle": 0.025,
+    "note": "voiture garée (citadine), place park-131a-8, zone residential"
+  },
+  {
+    "asset": "opel_gt_retopo",
+    "x": 429.5,
+    "z": 104.6,
+    "ry": 1.571,
+    "echelle": 0.152,
+    "note": "voiture garée (petit coupé), place park-154a-1, zone residential"
+  },
+  {
+    "asset": "mustang_288",
+    "x": 431,
+    "z": 195.4,
+    "ry": -1.571,
+    "echelle": 0.936,
+    "note": "voiture garée (coupé), place park-156b-4, zone residential"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": -195.4,
+    "z": 431,
+    "ry": -3.142,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-173b-4, zone residential"
+  },
+  {
+    "asset": "mustang_288",
+    "x": -436,
+    "z": 95.4,
+    "ry": -1.571,
+    "echelle": 0.936,
+    "note": "voiture garée (coupé), place park-184a-2, zone residential"
+  },
+  {
+    "asset": "pirozhok_scan_retopo",
+    "x": -295.4,
+    "z": -347,
+    "ry": -3.142,
+    "echelle": 0.025,
+    "note": "voiture garée (citadine), place park-18b-4, zone residential"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": -279,
+    "z": -295.4,
+    "ry": 1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-19a-0, zone residential"
+  },
+  {
+    "asset": "pirozhok_scan_retopo",
+    "x": -304.6,
+    "z": -159.5,
+    "ry": 0,
+    "echelle": 0.025,
+    "note": "voiture garée (citadine), place park-22a-3, zone residential"
+  },
+  {
+    "asset": "mustang_288",
+    "x": -304.6,
+    "z": -33.5,
+    "ry": 0,
+    "echelle": 0.936,
+    "note": "voiture garée (coupé), place park-24a-7, zone residential"
+  },
+  {
+    "asset": "pirozhok_scan_retopo",
+    "x": -295.4,
+    "z": -62,
+    "ry": -3.142,
+    "echelle": 0.025,
+    "note": "voiture garée (citadine), place park-24b-6, zone residential"
+  },
+  {
+    "asset": "bentley_gt_platinum_2011",
+    "x": -240.5,
+    "z": 95.4,
+    "ry": -1.571,
+    "echelle": 0.892,
+    "note": "voiture garée (grand coupé), place park-27b-3, zone downtown"
+  },
+  {
+    "asset": "mustang_288",
+    "x": -295.4,
+    "z": 133.5,
+    "ry": -3.142,
+    "echelle": 0.936,
+    "note": "voiture garée (coupé), place park-28b-7, zone residential"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": -240.5,
+    "z": 195.4,
+    "ry": -1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-29b-3, zone downtown"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": -353.5,
+    "z": -304.6,
+    "ry": -1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-2b-5, zone residential"
+  },
+  {
+    "asset": "opel_gt_retopo",
+    "x": 914.6,
+    "z": 616,
+    "ry": -3.142,
+    "echelle": 0.152,
+    "note": "voiture garée (petit coupé), place park-311b-2, zone residential"
+  },
+  {
+    "asset": "bentley_gt_platinum_2011",
+    "x": 972.5,
+    "z": 645.4,
+    "ry": -1.571,
+    "echelle": 0.892,
+    "note": "voiture garée (grand coupé), place park-312b-1, zone residential"
+  },
+  {
+    "asset": "lotus_elise",
+    "x": 1004.6,
+    "z": 609.5,
+    "ry": -3.142,
+    "echelle": 0.775,
+    "note": "voiture garée (coupé de sport), place park-316b-3, zone residential"
+  },
+  {
+    "asset": "opel_gt_retopo",
+    "x": 995.4,
+    "z": 703.5,
+    "ry": 0,
+    "echelle": 0.152,
+    "note": "voiture garée (petit coupé), place park-318a-5, zone residential"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": 1069,
+    "z": 735.4,
+    "ry": -1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-319b-0, zone residential"
+  },
+  {
+    "asset": "opel_gt_retopo",
+    "x": 1085.4,
+    "z": 620,
+    "ry": 0,
+    "echelle": 0.152,
+    "note": "voiture garée (petit coupé), place park-320a-6, zone residential"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": 1085.4,
+    "z": 671,
+    "ry": 0,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-321a-0, zone residential"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": 1085.4,
+    "z": 710,
+    "ry": 0,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-321a-6, zone residential"
+  },
+  {
+    "asset": "bentley_gt_platinum_2011",
+    "x": -304.6,
+    "z": 340.5,
+    "ry": 0,
+    "echelle": 0.892,
+    "note": "voiture garée (grand coupé), place park-32a-3, zone residential"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": -204.6,
+    "z": -370.5,
+    "ry": 0,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-35a-1, zone residential"
+  },
+  {
+    "asset": "pirozhok_scan_retopo",
+    "x": -121,
+    "z": -304.6,
+    "ry": -1.571,
+    "echelle": 0.025,
+    "note": "voiture garée (citadine), place park-36b-0, zone residential"
+  },
+  {
+    "asset": "mustang_288",
+    "x": -195.4,
+    "z": -234,
+    "ry": -3.142,
+    "echelle": 0.936,
+    "note": "voiture garée (coupé), place park-37b-2, zone downtown"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": -127.5,
+    "z": -204.6,
+    "ry": -1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-38b-1, zone downtown"
+  },
+  {
+    "asset": "pirozhok_scan_retopo",
+    "x": -204.6,
+    "z": -127,
+    "ry": 0,
+    "echelle": 0.025,
+    "note": "voiture garée (citadine), place park-39a-8, zone downtown"
+  },
+  {
+    "asset": "lotus_elise",
+    "x": -195.4,
+    "z": -173,
+    "ry": -3.142,
+    "echelle": 0.775,
+    "note": "voiture garée (coupé de sport), place park-39b-8, zone downtown"
+  },
+  {
+    "asset": "opel_gt_retopo",
+    "x": -204.6,
+    "z": -72.5,
+    "ry": 0,
+    "echelle": 0.152,
+    "note": "voiture garée (petit coupé), place park-41a-1, zone downtown"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": -204.6,
+    "z": -40,
+    "ry": 0,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-41a-6, zone downtown"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": -153,
+    "z": 104.6,
+    "ry": 1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-44a-4, zone downtown"
+  },
+  {
+    "asset": "bentley_gt_platinum_2011",
+    "x": -195.4,
+    "z": 127,
+    "ry": -3.142,
+    "echelle": 0.892,
+    "note": "voiture garée (grand coupé), place park-45b-8, zone downtown"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": -160,
+    "z": 195.4,
+    "ry": -1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-46b-6, zone downtown"
+  },
+  {
+    "asset": "mustang_288",
+    "x": -204.6,
+    "z": 253.5,
+    "ry": 0,
+    "echelle": 0.936,
+    "note": "voiture garée (coupé), place park-47a-5, zone residential"
+  },
+  {
+    "asset": "mustang_288",
+    "x": -140.5,
+    "z": 295.4,
+    "ry": -1.571,
+    "echelle": 0.936,
+    "note": "voiture garée (coupé), place park-48b-3, zone residential"
+  },
+  {
+    "asset": "mustang_288",
+    "x": -204.6,
+    "z": 347,
+    "ry": 0,
+    "echelle": 0.936,
+    "note": "voiture garée (coupé), place park-49a-4, zone residential"
+  },
+  {
+    "asset": "lotus_elise",
+    "x": -104.6,
+    "z": -259.5,
+    "ry": 0,
+    "echelle": 0.775,
+    "note": "voiture garée (coupé de sport), place park-54a-3, zone residential"
+  },
+  {
+    "asset": "opel_gt_retopo",
+    "x": -95.4,
+    "z": -221,
+    "ry": -3.142,
+    "echelle": 0.152,
+    "note": "voiture garée (petit coupé), place park-54b-0, zone downtown"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": -104.6,
+    "z": -33.5,
+    "ry": 0,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-58a-7, zone downtown"
+  },
+  {
+    "asset": "opel_gt_retopo",
+    "x": 68.5,
+    "z": -295.4,
+    "ry": 1.571,
+    "echelle": 0.152,
+    "note": "voiture garée (petit coupé), place park-70a-7, zone residential"
+  },
+  {
+    "asset": "pirozhok_scan_retopo",
+    "x": 53,
+    "z": -204.6,
+    "ry": -1.571,
+    "echelle": 0.025,
+    "note": "voiture garée (citadine), place park-72b-4, zone downtown"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": 42.5,
+    "z": 204.6,
+    "ry": 1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-80a-3, zone downtown"
+  },
+  {
+    "asset": "bentley_supersports_2010",
+    "x": 104.6,
+    "z": -260,
+    "ry": -3.142,
+    "echelle": 0.917,
+    "note": "voiture garée (grand coupé), place park-88b-6, zone residential"
+  },
+  {
+    "asset": "mustang_288",
+    "x": 104.6,
+    "z": -147,
+    "ry": -3.142,
+    "echelle": 0.936,
+    "note": "voiture garée (coupé), place park-90b-4, zone downtown"
+  },
+  {
+    "asset": "bentley_supersports_2010",
+    "x": 160,
+    "z": -95.4,
+    "ry": 1.571,
+    "echelle": 0.917,
+    "note": "voiture garée (grand coupé), place park-91a-6, zone downtown"
+  },
+  {
+    "asset": "mustang_288",
+    "x": 104.6,
+    "z": -29.5,
+    "ry": -3.142,
+    "echelle": 0.936,
+    "note": "voiture garée (coupé), place park-92b-1, zone downtown"
+  },
+  {
+    "asset": "volkswagen_jetta_gli_2025",
+    "x": 146.5,
+    "z": 95.4,
+    "ry": -1.571,
+    "echelle": 1.002,
+    "note": "voiture garée (berline), place park-95b-5, zone downtown"
+  },
+  {
+    "asset": "lotus_elise",
+    "x": 166.5,
+    "z": 304.6,
+    "ry": 1.571,
+    "echelle": 0.775,
+    "note": "voiture garée (coupé de sport), place park-99a-7, zone residential"
+  }
+]

@@ -11,6 +11,7 @@ import { createCityMeshes } from "./mesh.js";
 import { createSignalMeshes } from "./signals.js";
 import { createPlacementModel } from "./placement.js";
 import { planStreetDecor, buildStreetDecor } from "./decor.js";
+import { planBusShelters, buildBusShelters, SHELTER_W, SHELTER_D, SHELTER_H } from "./transit.js";
 import { deriveStreetLines, nameStreets, streetNameAt } from "./streets.js";
 
 export { DEFAULT_SEED, nightFactor } from "./layout.js";
@@ -107,10 +108,9 @@ function buildIndex(colliders) {
  * opts.patterns : false = ancien choix de motifs (4 motifs de ma génération). Par défaut ACTIVÉ (#338, 2026-12-19) : motifs de façade choisis par
  *                `pickFacades` (D5, 9 motifs, voisins < 30 m différents), mes couleurs gardées. Mesuré dans le jeu (Chromium logiciel, même vue) :
  *                +15 appels de rendu (182 → 197), +2 642 triangles, +16 textures (≈ 3,3 Mio) ; captures : src/world/city/reports/2026-12-19-patterns/
- * opts.decorate : (building, block) => copie du bâtiment habillée ; remplace le kit ; `tiers` et `id` inchangés, sinon ignorée
- * opts.patterns : true = motifs de façade choisis par `pickFacades` (D5, 9 motifs, voisins < 30 m différents) ; mes couleurs sont gardées.
- *                DÉSACTIVÉ par défaut tant qu'il n'a pas été vu en capture (+5 appels de rendu, +10 textures ≈ 3,3 Mio : mesure de Walter, #308)
+ * opts.busShelters : false = ne pas poser les abribus de Xavier aux arrêts de bus de Gaia (#166)
  * opts.decor : false = ne pas poser le mobilier de rue importé (poubelles, bornes, boîtes aux lettres, parcmètres de Damiens, #297)
+ * opts.layout : false = ne pas lire `zones/ville/layout.json` pour appliquer les entrées `remplace` (navigateur seulement, #294)
  * opts.replace : zones `[{ x, z, r }]` (m) où les bâtiments GÉNÉRÉS sont retirés pour laisser la place à des bâtiments importés
  *                (hors lieux désignés et camp ; et les PARCS dont l'emprise contient le centre de la zone) ; en jeu, passer par `game.city.replaceBuildings(...)` (voir plus bas)
  */
@@ -181,7 +181,7 @@ const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = 
   };
   let placement = null; // construit à la demande (quelques ms), pas à l'init
   const placementModel = () => (placement ??= createPlacementModel({ blocks: allBlocks, buildings, parks, props, trees, pois }));
-  const shelters = shelterSpots(buildings);
+  const shelters = shelterSpots(buildings), busSpots = []; // `busSpots` : abribus (kind 'bus_shelter'), remplis quand les arrêts de Gaia existent
   const scratch = []; // tampon interne de getBuildingAt / isInsideBuilding (pas d'allocation par appel)
   const api = {
     seed, blocks, buildings, parks, trees, props, colliders, pois, streets,
@@ -274,12 +274,14 @@ const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = 
      * Abris contre la pluie (#97, Hugo) : auvents et porches des façades, [{ x, y, z, heading, w, d, kind:'awning'|'porch', buildingId, minX, maxX, minZ, maxZ, minY }].
      * (x, z) est le centre du dessous, `y` le sol ; `heading` regarde vers la rue (avant = (sin h, cos h)) ; `minY` : dessous de l'auvent.
      */
-    getShelters: () => shelters,
+    getShelters: () => (busSpots.length ? [...shelters, ...busSpots] : shelters),
     /** Vrai si le point (x, z) est sous un auvent ou un porche (et, si `y` est donné, entre le sol et le dessous de l'auvent). */
     isSheltered(x, z, y) {
-      for (const sh of shelters) if (x >= sh.minX && x <= sh.maxX && z >= sh.minZ && z <= sh.maxZ && (y === undefined || (y <= sh.minY + 0.05 && y >= sh.y - 0.5))) return true;
+      for (const sh of busSpots.length ? [...shelters, ...busSpots] : shelters) if (x >= sh.minX && x <= sh.maxX && z >= sh.minZ && z <= sh.maxZ && (y === undefined || (y <= sh.minY + 0.05 && y >= sh.y - 0.5))) return true;
       return false;
     },
+    /** Abribus posés (#166) : { placements: [{ id, x, y, z, ry, variant, stop }], skipped: [{ stop, reason }], stats } ; vide tant que les arrêts de Gaia n'existent pas. */
+    getBusShelters: () => ({ placements: state?.shelterPlan?.placements ?? [], skipped: state?.shelterPlan?.skipped ?? [], stats: state?.shelters?.stats ?? null }),
     /** Mobilier de rue importé posé (#297) : { placements: [{ asset, x, y, z, ry, slot }], stats } ; vide tant que les modèles ne sont pas chargés. */
     getDecor: () => ({ placements: state?.decorPlan ?? [], stats: state?.decor?.stats ?? null }),
     /** Poteaux de feux posés (vide tant que le trafic n'a pas de réseau) : [{ nodeId, axis, x, y, z, heading, state }]. */
@@ -324,12 +326,46 @@ const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = 
       st.decor = built; st.decorPlan = plan.filter((p) => !built.stats.ignores.includes(p.asset));
     } catch { /* le mobilier est facultatif : la ville reste intacte */ } finally { st.decorPending = false; }
   };
+  // Bâtiments importés qui prennent la place de maisons ou de parcs générés (#294) : la ville lit elle-même le fichier de placement d'Aristide
+  // (entrées `remplace: true`) et se reconstruit UNE fois. Navigateur seulement ; pas de boucle : la reconstruction reçoit `replace` et ne relit pas.
+  const loadLayoutReplace = async () => {
+    const st = state;
+    if (!st || opts.replace !== undefined || opts.layout === false || opts.mesh === false || typeof fetch !== "function" || typeof location === "undefined") return;
+    try {
+      const get = (rel) => fetch(new URL(rel, import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const [lay, cat] = await Promise.all([get("../zones/ville/layout.json"), get("../../../assets/batiments/catalogue.json")]);
+      const entries = (Array.isArray(lay) ? lay : lay?.placements ?? lay?.entrees ?? []).filter((e) => e?.remplace);
+      if (!entries.length || state !== st) return;
+      const footprints = {};
+      for (const a of Array.isArray(cat) ? cat : cat?.assets ?? []) if (a?.taille_m) footprints[a.id] = Math.max(Number(a.taille_m.l) || 0, Number(a.taille_m.p) || 0) / 2;
+      api.replaceBuildings(entries, { footprints });
+    } catch { /* fichier absent ou illisible : la ville reste telle quelle */ }
+  };
+  Promise.resolve().then(loadLayoutReplace); // après l'affectation de `state` (sinon `state` vaut encore null ici)
+  // Abribus (#166) : posés dès que le trafic de Gaia a ses arrêts (réseau construit à la demande : on interroge une fois par demi-seconde).
+  const tryShelters = () => {
+    const st = state, stops = game.traffic?.getStops?.();
+    if (!st || st.shelters || opts.busShelters === false || opts.mesh === false || !stops?.length) return;
+    st.sheltersDone = true;
+    try {
+      const plan = planBusShelters(api, stops);
+      st.shelterPlan = plan;
+      if (!plan.placements.length) return;
+      const built = buildBusShelters(plan.placements);
+      if (game.render?.addToScene) game.render.addToScene(built.group, { castShadow: false, receiveShadow: false }); else if (game.scene?.add) game.scene.add(built.group);
+      st.shelters = built;
+      for (const p of plan.placements) {
+        const c = Math.abs(Math.cos(p.ry)), n = Math.abs(Math.sin(p.ry)), hx = (SHELTER_W / 2) * c + (SHELTER_D / 2) * n, hz = (SHELTER_W / 2) * n + (SHELTER_D / 2) * c;
+        busSpots.push({ x: p.x, y: p.y, z: p.z, heading: p.ry, w: SHELTER_W, d: SHELTER_D, kind: "bus_shelter", buildingId: null, minX: p.x - hx, maxX: p.x + hx, minZ: p.z - hz, maxZ: p.z + hz, minY: p.y + SHELTER_H - 0.1 });
+      }
+    } catch { /* facultatif */ }
+  };
   if (game.on) unsub.push(game.on("zinedine:ready", () => tryDecor()));
   game.zinedine?.ready?.then?.(() => tryDecor());
 
   pushRespawns(); // si le joueur est déjà là ; sinon dès qu'il est prêt
   if (game.on) unsub.push(game.on("core:module-ready", (d) => { if (d?.name === "player") pushRespawns(); else if (d?.name === "traffic") trySignals(); }));
-  state = { api, meshes, unsub, game, signals: null, timer: 0, trySignals, decor: null, decorPlan: null, decorPending: false };
+  state = { api, meshes, unsub, game, signals: null, timer: 0, trySignals, trySheltersFn: tryShelters, shelters: null, shelterPlan: null, sheltersDone: false, decor: null, decorPlan: null, decorPending: false };
   trySignals();
   game.city = api;
   game.emit?.("city:ready", { buildings: buildings.length, colliders: colliders.length, city: api });
@@ -343,7 +379,9 @@ export function update(dt) {
   state.timer += dt;
   if (state.timer < 0.5) return;
   state.timer = 0;
+  if (!state.shelters && !state.sheltersDone) state.trySheltersFn?.();
   const cam0 = state.game.camera?.position;
+  if (cam0 && state.shelters) state.shelters.update(cam0);
   if (cam0 && state.decor) state.decor.update(cam0);
   if (!state.signals) { state.trySignals(); return; }
   const cam = state.game.camera?.position;
@@ -356,6 +394,7 @@ export function dispose() {
   state.meshes?.dispose();
   state.signals?.dispose();
   state.decor?.dispose();
+  state.shelters?.dispose();
   if (state.game.city === state.api) state.game.city = null;
   state = null;
 }

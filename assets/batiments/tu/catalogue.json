@@ -1,0 +1,90 @@
+[
+ {
+  "id": "collectif_blanc",
+  "dossier": "assets/batiments/tu/collectif_blanc",
+  "fichier": "scene.glb",
+  "nom": "Collectif blanc à balcons bois",
+  "type": "immeuble",
+  "source": "assets/batiments/tu/generer.py",
+  "licence": "création originale (agent Tu) ; aucun contenu de GTA V",
+  "poids_mo": 0.109,
+  "triangles": 1000,
+  "triangles_moyen": 308,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 20.8,
+   "h": 15.56,
+   "p": 13.2
+  },
+  "avant": "+z",
+  "etat": "mesure"
+ },
+ {
+  "id": "collectif_beige",
+  "dossier": "assets/batiments/tu/collectif_beige",
+  "fichier": "scene.glb",
+  "nom": "Résidence beige, tuiles brunes",
+  "type": "immeuble",
+  "source": "assets/batiments/tu/generer.py",
+  "licence": "création originale (agent Tu) ; aucun contenu de GTA V",
+  "poids_mo": 0.072,
+  "triangles": 660,
+  "triangles_moyen": 240,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 17.6,
+   "h": 12.5,
+   "p": 12.7
+  },
+  "avant": "+z",
+  "etat": "mesure"
+ },
+ {
+  "id": "collectif_long",
+  "dossier": "assets/batiments/tu/collectif_long",
+  "fichier": "scene.glb",
+  "nom": "Barre de station, toit d’ardoise",
+  "type": "immeuble",
+  "source": "assets/batiments/tu/generer.py",
+  "licence": "création originale (agent Tu) ; aucun contenu de GTA V",
+  "poids_mo": 0.148,
+  "triangles": 1366,
+  "triangles_moyen": 356,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 30.4,
+   "h": 15.15,
+   "p": 14.2
+  },
+  "avant": "+z",
+  "etat": "mesure"
+ },
+ {
+  "id": "collectif_petit",
+  "dossier": "assets/batiments/tu/collectif_petit",
+  "fichier": "scene.glb",
+  "nom": "Petit collectif ocre",
+  "type": "immeuble",
+  "source": "assets/batiments/tu/generer.py",
+  "licence": "création originale (agent Tu) ; aucun contenu de GTA V",
+  "poids_mo": 0.063,
+  "triangles": 572,
+  "triangles_moyen": 228,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 14.4,
+   "h": 12.85,
+   "p": 12.2
+  },
+  "avant": "+z",
+  "etat": "mesure"
+ }
+]

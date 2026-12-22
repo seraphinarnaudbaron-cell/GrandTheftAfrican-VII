@@ -11,6 +11,8 @@ import { MAP, ZONES } from "./map.js";
 import { clamp } from "./noise.js";
 import { groundColorLinear } from "../../style/index.js";
 import { buildRealRoadGraph } from "./vercors-roads.js";
+import { createPlacementCheck } from "./vercors-placement.js";
+import { annoterLargeurs } from "./vercors-profil.js";
 
 /** Lit les données de la fenêtre : { meta, grid:Int16Array, occ, routes, bati, hydro } (Node : fichiers ; navigateur : fetch relatif à ce module). Les couches facultatives absentes valent null. */
 export async function loadVercorsData(nom = "villard-5m") {
@@ -56,7 +58,20 @@ export function createVercorsTerrain({ meta, grid, occ = null, routes = null, ba
     const e = cell / 2, nx = hf(x - e, z) - hf(x + e, z), nz = hf(x, z - e) - hf(x, z + e), l = Math.hypot(nx, 2 * e, nz);
     return { x: nx / l, y: (2 * e) / l, z: nz / l };
   };
-  const getHeightAt = bareHeight; // pas de pont pour l'instant
+  // Extensions (Soren : ponts et eau). Un module ajoute un fournisseur ; sans fournisseur, rien ne change (sol nu, pas d'eau).
+  const deckProviders = [], waterProviders = [];
+  /** Surface où l'on se tient : le tablier d'un pont si un fournisseur en donne un (fn(x, z) → hauteur ou null), sinon le sol nu. */
+  const getHeightAt = (x, z) => {
+    for (let i = 0; i < deckProviders.length; i++) { const y = deckProviders[i](x, z); if (y !== null && y !== undefined) return y; }
+    return bareHeight(x, z);
+  };
+  const getWaterLevelAt = (x, z) => {
+    for (let i = 0; i < waterProviders.length; i++) { const y = waterProviders[i](x, z); if (y !== null && y !== undefined) return y; }
+    return null;
+  };
+  let placement = null; // index de pose, construit à la première demande
+  const addProvider = (list, fn) => { list.push(fn); return () => { const i = list.indexOf(fn); if (i >= 0) list.splice(i, 1); }; };
+  if (routes) annoterLargeurs(routes); // `largeurJeu` sur chaque tronçon (#515) : lue par le graphe, le ruban et checkPlacement ; crochet pour trottoirs et marquages
   const roads = opts.roads ?? (routes ? buildRealRoadGraph(routes, getHeightAt) : NO_ROADS());
   const getNormalAt = normalFrom(getHeightAt);
   // Zones d'après l'altitude réelle et la pente (provisoire, avant l'occupation du sol de la BD TOPO) : plateau, versants rocheux, crêtes.
@@ -106,9 +121,9 @@ export function createVercorsTerrain({ meta, grid, occ = null, routes = null, ba
     map, zones: ZONES, bounds, roads, meta,
     town: { name: "Villard-de-Lans", x: 0, z: 0, y: y0, half: 0 },
     rivers: [], river: { radius: 0, points: [] }, desert: { x: 1e5, z: 1e5, radius: 0 }, lake: { x: 1e5, z: 1e5, radius: 0, level: -1e4 },
-    getHeightAt, getNormalAt, getZoneAt: zoneAt, getWaterLevelAt: () => null, isInsideMap: (x, z) => x >= -half && x <= half && z >= -half && z <= half,
-    isWater: () => false, getSpawnPoints,
-    bare: { getHeightAt, getNormalAt, getZoneAt: zoneAt },
+    getHeightAt, getNormalAt, getZoneAt: zoneAt, getWaterLevelAt, isInsideMap: (x, z) => x >= -half && x <= half && z >= -half && z <= half,
+    isWater: (x, z) => getWaterLevelAt(x, z) !== null, getSpawnPoints,
+    bare: { getHeightAt: bareHeight, getNormalAt: normalFrom(bareHeight), getZoneAt: zoneAt }, // sol nu : jamais le tablier (le maillage du sol s'en sert)
     bridges: [], isSidewalk: () => false, base: null, restrictedZones: [], isRestricted: () => null, roundabouts: [],
     getRoadGraph: () => roads, getBlocks: () => roads.blocks, getCrosswalks: () => roads.crosswalks, getZoneInfo: (x, z) => ZONES[zoneAt(x, z)],
     /** Altitude IGN réelle (m) d'une hauteur du jeu. */
@@ -128,6 +143,19 @@ export function createVercorsTerrain({ meta, grid, occ = null, routes = null, ba
     /** Données réelles de la fenêtre (repère du jeu) pour les modules qui posent routes et bâtiments : voir le JSON (`tools/vercors_couches.py`). */
     real: { routes, batiments: bati, hydro, occupation: occAt },
     attribution: "Source : IGN (RGE ALTI, BD TOPO), Licence Ouverte 2.0", // à afficher dans les crédits du jeu quand la carte est active
+    /** Points d'extension publics (Soren, `src/world/terrain/vercors-eau/`). Chaque `add…` renvoie la fonction qui retire le fournisseur.
+     *  - addDeckProvider(fn) : fn(x, z) → hauteur du tablier (m, repère du jeu) ou null hors pont ; devient `getHeightAt` (pas `bare.*`, qui reste le sol nu).
+     *  - addWaterProvider(fn) : fn(x, z) → niveau de la surface de l'eau (m) si le point est sous l'eau, sinon null ; alimente `isWater` et `getWaterLevelAt`.
+     *  Pour les ponts : pousser aussi leur description dans `terrain.bridges` (même forme que Baie-Nova, voir ma fiche) et les cours d'eau dans `terrain.rivers`. */
+    /** Contrôle de pose (#347, règle 3) : `checkPlacement(x, z, marge = 0)` → "batiment" | "route" | "eau" | null (libre). `marge` : rayon de l'objet (m).
+     *  Routes (toutes natures, ponts compris, largeur du ruban), emprises de bâtiments, cours d'eau (demi-largeur 1,5 m), eau de l'occupation du sol et des fournisseurs d'eau. */
+    checkPlacement: (x, z, marge = 0) => (placement ??= createPlacementCheck({ routes: routes ?? [], bati: bati ?? [], hydro: hydro ?? [], eau: (px, pz) => getWaterLevelAt(px, pz) !== null, occAt }))(x, z, marge),
+    /** Natures de routes à NE PAS dessiner (ensemble modifiable, ex. `terrain.hiddenRoadNatures.add("Sentier")` : Camille redessine les sentiers lissés).
+     *  Lu par `mesh.js` à la construction de chaque lot de routes : n'agit que sur les lots pas encore construits, donc à régler dès l'initialisation.
+     *  Ne touche ni au graphe routier, ni à `real.routes`, ni à `checkPlacement` : les sentiers restent des chemins réels. */
+    hiddenRoadNatures: new Set(),
+    addDeckProvider: (fn) => addProvider(deckProviders, fn),
+    addWaterProvider: (fn) => addProvider(waterProviders, fn),
     noWater: true, // pas de mer, de lac ni de ruisseau tant que l'hydrographie de la BD TOPO n'est pas branchée
   };
 }

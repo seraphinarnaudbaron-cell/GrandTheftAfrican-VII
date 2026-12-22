@@ -22,6 +22,25 @@ export function createVehicleManager(game, { types = VEHICLES, rng = Math.random
   // `model` : nom d'une variante (famille sonore ou modèle importé), choisi par qui compose le véhicule (trafic, boutique, rendu).
   // Chaîne non vide d'au plus 64 caractères, sinon null (= la valeur par défaut du type). Le gestionnaire ne l'interprète pas.
   const cleanModel = (m) => (typeof m === "string" && m.length > 0 && m.length <= 64 ? m : null);
+  /**
+   * Téléporte un véhicule (utile à /tp au volant) : position (x, z), cap facultatif, hauteur du terrain, vitesse remise à zéro,
+   * véhicule réveillé. Le rendu interpole la pose entre deux pas : on aligne aussi la pose précédente pour éviter une traînée d'une image.
+   * Rend `false` si le véhicule n'existe pas ou si les coordonnées ne sont pas des nombres finis.
+   */
+  function teleport(id, x, z, heading) {
+    const v = vehicles.get(id);
+    if (!v || !Number.isFinite(x) || !Number.isFinite(z)) return false;
+    const s = v.state;
+    s.x = x; s.z = z;
+    if (Number.isFinite(heading)) s.heading = heading;
+    if (heightAt) s.y = heightAt(x, z);
+    s.vx = 0; s.vz = 0; s.vf = 0; s.vl = 0; s.speed = 0; s.yawRate = 0; s.slip = 0; s.skidding = false; s.wheelspin = false; s.pitch = 0; s.roll = 0;
+    wake(v);
+    const prev = game.physics?.getPreviousPose?.(id);
+    if (prev) { prev.x = s.x; prev.y = s.y; prev.z = s.z; prev.heading = s.heading; }
+    return true;
+  }
+
   function setModel(id, model) {
     const v = vehicles.get(id);
     if (!v) return false;
@@ -215,7 +234,11 @@ export function createVehicleManager(game, { types = VEHICLES, rng = Math.random
   }
 
   function deserialize(data) {
-    if (!data || data.version !== SAVE_VERSION || !Array.isArray(data.vehicles)) return;
+    if (!data) return; // pas de données de véhicules dans cette sauvegarde : on garde les véhicules actuels
+    // Version inconnue ou données illisibles : on lève AVANT de retirer quoi que ce soit (les véhicules actuels restent intacts) ;
+    // le noyau rattrape l'erreur et émet `core:module-error` { phase: "deserialize" } (Issue #565, décision 0018).
+    if (data.version !== SAVE_VERSION) throw new Error(`vehicles : version de sauvegarde inconnue (${data.version}, attendue ${SAVE_VERSION})`);
+    if (!Array.isArray(data.vehicles)) throw new Error("vehicles : sauvegarde illisible (liste de véhicules absente)");
     for (const v of [...vehicles.values()]) if (v.persistent) remove(v.id); // remplace les véhicules persistants courants
     // La liste est triée du plus récemment utilisé au plus ancien : on recrée du plus ancien au plus récent pour que les
     // compteurs d'usage conservent cet ordre (sinon chaque chargement l'inverserait : Issue #153).
@@ -331,8 +354,16 @@ export function createVehicleManager(game, { types = VEHICLES, rng = Math.random
     wake(v);
   }
 
+  /** `game.skills.multiplier('drivingGrip')` (module de Paul, #554, 1 à 1,15) borné à 0,5..1,5 ; 1 si le module est absent, en panne ou renvoie n'importe quoi. */
+  function skillGripMultiplier() {
+    const f = game.skills?.multiplier;
+    if (typeof f !== "function") return 1;
+    try { const m = f.call(game.skills, "drivingGrip"); return Number.isFinite(m) ? Math.min(1.5, Math.max(0.5, m)) : 1; } catch { return 1; }
+  }
+
   function fixedUpdate(dt) {
-    const env = { heightAt, wetness: game.state.get("wetness") || 0 };
+    const env = { heightAt, wetness: game.state.get("wetness") || 0, gripMul: 1 };
+    let humanGrip = null; // multiplicateur de compétence, lu une seule fois par pas et seulement s'il y a un conducteur humain
     for (const v of vehicles.values()) {
       const s = v.state;
       emitAll(tickDamage(s, v.params, dt));
@@ -340,6 +371,7 @@ export function createVehicleManager(game, { types = VEHICLES, rng = Math.random
       setHorn(v, !!(v.driver && v.input.horn) && s.engineOn !== false);
       if (v.asleep) continue;
       const input = v.driver ? v.input : PARKED;
+      if (v.humanDriver) { if (humanGrip === null) humanGrip = skillGripMultiplier(); env.gripMul = humanGrip; } else env.gripMul = 1;
       stepModel(s, v.params, input, dt, env);
       if (v.humanDriver && v.params.drivingSkill !== false) {
         const k = v.skill;
@@ -379,9 +411,11 @@ export function createVehicleManager(game, { types = VEHICLES, rng = Math.random
   }
 
   return {
-    types, spawn, remove, get, list, nearest, box, zoneAt, seatPosition, puncture, puncturesOnSegment, setMod, vehicleOf, serialize, deserialize, setInput, setModel, enter, exit, setLights, setSiren, freePassengerSeat,
+    types, spawn, remove, get, list, nearest, box, zoneAt, seatPosition, puncture, puncturesOnSegment, setMod, vehicleOf, serialize, deserialize, setInput, setModel, teleport, enter, exit, setLights, setSiren, freePassengerSeat,
     damage, applyImpact, repair, setState, fixedUpdate,
     setGroundProvider(fn) { heightAt = fn; },
+    /** Hauteur du terrain en (x, z) selon le fournisseur de sol du jeu ; `null` s'il n'y en a pas (sol plat). */
+    groundHeight(x, z) { return heightAt ? heightAt(x, z) : null; },
     bindEvents,
   };
 }

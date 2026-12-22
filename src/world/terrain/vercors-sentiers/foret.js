@@ -45,7 +45,8 @@ function pointDansPoly(x, z, pts) {
 export function indexerVoies(routes, margeVoie = 2.2, cell = 24) {
   const cells = new Map(), key = (i, j) => i * 100003 + j;
   for (const r of routes ?? []) {
-    const hw = (r.largeur > 0 ? Math.min(r.largeur, 20) / 2 : DEMI_LARGEUR[r.nature] ?? 2.5) + margeVoie;
+    const l = r.largeurJeu ?? r.largeur; // `largeurJeu` : largeur de chaussée dessinée (Elsa, #515), quand elle existe
+    const hw = (l > 0 ? Math.min(l, 20) / 2 : DEMI_LARGEUR[r.nature] ?? 2.5) + margeVoie;
     for (let k = 0; k + 1 < r.pts.length; k++) {
       const [ax, az] = r.pts[k], [bx, bz] = r.pts[k + 1], seg = { ax, az, bx, bz, hw2: hw * hw, dx: bx - ax, dz: bz - az, l2: (bx - ax) ** 2 + (bz - az) ** 2 || 1e-9 };
       for (let i = Math.floor((Math.min(ax, bx) - hw) / cell); i <= Math.floor((Math.max(ax, bx) + hw) / cell); i++)

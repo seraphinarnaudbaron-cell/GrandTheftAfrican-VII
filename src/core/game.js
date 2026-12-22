@@ -7,6 +7,7 @@ import { ModuleRegistry } from "./registry.js";
 import { createState } from "./state.js";
 import { SimBudget } from "./budget.js";
 import { Profiler } from "./profiler.js";
+import { CommandRegistry } from "./commands.js";
 
 // Clés de game.state restaurées par load() (voir load). Le reste de l'état est la propriété des modules.
 const RESTORED_STATE_KEYS = ["activeCharacter"];
@@ -27,6 +28,10 @@ export class Game {
     this.clock = new Clock({ maxDt: opts.maxDt ?? 0.1 });
     this.state = createState(this.events);
     this.registry = new ModuleRegistry();
+    this._saveMigrator = null;
+    // Commandes de jeu (Issue #487) : désactivées par défaut, le point d'entrée les active (`opts.commands` ou `game.commands.enabled = true`).
+    this.commands = new CommandRegistry(this, { enabled: opts.commands });
+    this.commands.register("aide", { alias: ["help"], aide: "liste les commandes", usage: "/aide", executer: () => this.commands.list().map((c) => `${c.usage} : ${c.aide}`).join("\n") });
     this._now = opts.now ?? (() => (globalThis.performance ? performance.now() : Date.now()));
     this.budget = new SimBudget({ targetMs: 1000 / (opts.targetFps ?? 60), now: this._now });
     this.perf = new Profiler();
@@ -189,9 +194,24 @@ export class Game {
     return data;
   }
 
+  /**
+   * Branche une fonction `(sauvegarde) => enveloppe de version 1` que load() appelle sur toute sauvegarde dont la version
+   * n'est pas 1 (Issue #489, migration d'enveloppe confiée à src/save/). Elle doit lever une erreur si elle ne sait pas
+   * migrer. Sans migrateur, le comportement est inchangé. Le noyau n'importe rien de src/save/ : la dépendance va de
+   * src/save/ vers le noyau, pas l'inverse.
+   */
+  setSaveMigrator(fn) { this._saveMigrator = typeof fn === "function" ? fn : null; }
+
   /** Restaure un objet produit par save(). Chaque module reçoit sa part via `deserialize(données)`. */
   load(data) {
-    if (!data || typeof data !== "object" || data.version !== 1) throw new Error("load : sauvegarde invalide ou version inconnue");
+    // Issue #489 : une sauvegarde d'une autre version passe d'abord par le migrateur branché (src/save/), s'il y en a un.
+    if (data && typeof data === "object" && data.version !== 1 && this._saveMigrator) data = this._saveMigrator(data);
+    if (!data || typeof data !== "object") throw new Error("load : sauvegarde invalide");
+    if (data.version !== 1) {
+      throw new Error(Number.isFinite(data.version) && data.version > 1
+        ? `load : sauvegarde de version ${data.version}, plus récente que ce jeu (version 1) : elle n'a pas été modifiée`
+        : "load : sauvegarde invalide ou version inconnue");
+    }
     this.clock.time = Number.isFinite(data.time) ? data.time : 0;
     // On ne restaure que les clés d'état dont le noyau est propriétaire. Les autres (`inVehicle`, `mode`, `hour`...) sont
     // dérivées et appartiennent à un module : les rétablir ici ferait croire au joueur qu'il est dans une voiture

@@ -363,7 +363,7 @@ export function createTerrainBuilder(t, opts = {}) {
       const task = queue.shift();
       if (task.kind === "roads" && t.real) { // terrain réel : routes et bâtiments de la BD TOPO, par lots
         const part = (list) => list?.slice(Math.floor((task.i * list.length) / ROAD_BATCHES), Math.floor(((task.i + 1) * list.length) / ROAD_BATCHES)) ?? [];
-        const R = part(t.real.routes), B = part(t.real.batiments);
+        const R = part(t.real.routes).filter((r) => !t.hiddenRoadNatures?.has(r.nature)), B = part(t.real.batiments); // `hiddenRoadNatures` : natures non dessinées (Camille)
         if (R.length) roads.add(buildRealRoads(t, R, roadMat));
         if (B.length) vBati.add(buildRealBuildings(t, B, vBatiMat));
       }

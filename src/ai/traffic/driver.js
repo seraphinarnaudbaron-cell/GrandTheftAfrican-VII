@@ -218,10 +218,16 @@ export function pickNext(net, rng, seg, d) {
     // Pas d'épingle à cheveux (plus de ~125°) : aucun véhicule ne tient un tel virage ; seulement s'il n'y a pas d'autre sortie.
     const open = list.filter((x) => turnOf(x) <= 2.2);
     if (open.length) list = open;
+    // Pas dans un cul-de-sac de circulation (demi-tour impossible sur une chaussée étroite, voir net.isTrap) tant qu'une autre sortie existe.
+    const free = list.filter((x) => !net.isTrap(x.edgeId, x.dir));
+    if (free.length) list = free;
     // Bus et camions : pas de virage serré sur une rue étroite (ils s'y coinceraient) ; seulement tout droit, virage doux ou carrefour d'avenues.
     if (d && d.big) {
       const ok = list.filter((x) => turnOf(x) < 0.6 || Math.min(seg.edge.width, net.edges.get(x.edgeId).width) >= 12);
       if (ok.length) list = ok;
+      // Routes étroites (< 5 m, routes réelles) : ni bus ni camion tant qu'une autre sortie existe (sinon ils bloquent le croisement).
+      const wide = list.filter((x) => !net.edges.get(x.edgeId).narrow);
+      if (wide.length) list = wide;
     }
     o = rng.pick(list);
   }

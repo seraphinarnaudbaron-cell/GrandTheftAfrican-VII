@@ -100,14 +100,23 @@ export function createVehicleFx(game, opts = {}) {
   const wrecks = new Map();  // id -> secondes depuis la destruction (gardé même hors de portée : une épave ne rebrûle pas au retour)
   const stats = { marks: 0, smoke: 0, fire: 0, emitters: 0 };
 
-  function addMark(x0, z0, x1, z1, y) {
-    const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz);
-    Q.setFromAxisAngle(UP, Math.atan2(dx, dz));
-    P.set((x0 + x1) / 2, y + 0.05, (z0 + z1) / 2); S.set(0.24, 1, len + 0.06);
+  // Une trace relie deux points du sol : posée à la hauteur réelle du terrain (`ground`, sinon `y` du véhicule) et inclinée selon la
+  // pente le long du trajet, donc elle ne s'enfonce ni ne flotte sur une côte. La pente latérale est négligée (0,24 m de large).
+  const AX = new THREE.Vector3(), AY = new THREE.Vector3(), AZ = new THREE.Vector3(), BASIS = new THREE.Matrix4();
+  function addMark(x0, z0, x1, z1, y0, y1) {
+    const dx = x1 - x0, dz = z1 - z0, dy = y1 - y0, len = Math.hypot(dx, dy, dz) || 1e-6;
+    AZ.set(dx / len, dy / len, dz / len);
+    AX.crossVectors(UP, AZ);
+    if (AX.lengthSq() < 1e-8) AX.set(1, 0, 0); // trace verticale impossible en pratique, garde-fou
+    AX.normalize(); AY.crossVectors(AZ, AX);
+    Q.setFromRotationMatrix(BASIS.makeBasis(AX, AY, AZ));
+    P.set((x0 + x1) / 2 + AY.x * 0.05, (y0 + y1) / 2 + AY.y * 0.05, (z0 + z1) / 2 + AY.z * 0.05); S.set(0.24, 1, len + 0.06);
     marks.setMatrixAt(markNext, M.compose(P, Q, S));
     markNext = (markNext + 1) % MARKS_MAX; markCount = Math.min(MARKS_MAX, markCount + 1);
     marks.count = markCount; marks.instanceMatrix.needsUpdate = true;
   }
+
+  const groundY = (x, z, fallback) => game.vehicles?.groundHeight?.(x, z) ?? fallback; // hauteur du terrain si le jeu en fournit une
 
   function update(dt) {
     dt = Math.min(Math.max(dt || 0, 0), 0.1);
@@ -121,13 +130,16 @@ export function createVehicleFx(game, opts = {}) {
       const seen = new Set();
       for (const v of game.vehicles.list()) {
         const s = v.state;
+        // Horloge de l'épave : avance où que soit la caméra (sinon une épave détruite au loin brûlerait 25 s à l'arrivée du joueur).
+        let wreckT = 0;
+        if (s.destroyed) { wreckT = (wrecks.get(v.id) ?? 0) + dt; wrecks.set(v.id, wreckT); }
         if (cam && (s.x - cam.x) ** 2 + (s.z - cam.z) ** 2 > maxD2) { per.delete(v.id); continue; }
         const rolling = s.skidding || s.wheelspin;
         const burning = s.onFire && !s.destroyed, smoking = s.smoking && !s.destroyed && !s.onFire;
         if (!rolling && !burning && !smoking && !s.destroyed) { per.delete(v.id); continue; }
         seen.add(v.id);
         let e = per.get(v.id);
-        if (!e) per.set(v.id, (e = { smoke: 0, fire: 0, soot: 0, engine: 0, last: null }));
+        if (!e) per.set(v.id, (e = { smoke: 0, fire: 0, soot: 0, engine: 0, last: null, lastY: [0, 0] }));
         emitters++;
         const sz = v.params.size, sn = Math.sin(s.heading), cs = Math.cos(s.heading);
         const at = (along, side, up) => [s.x + sn * along + cs * side, s.y + up, s.z + cs * along - sn * side];
@@ -146,10 +158,10 @@ export function createVehicleFx(game, opts = {}) {
             if (e.last) {
               for (let w = 0; w < 2; w++) {
                 const d = Math.hypot(wheels[w][0] - e.last[w][0], wheels[w][2] - e.last[w][1]);
-                if (d > 4) e.last[w] = [wheels[w][0], wheels[w][2]];
-                else if (d >= 0.45) { addMark(e.last[w][0], e.last[w][1], wheels[w][0], wheels[w][2], s.y); e.last[w] = [wheels[w][0], wheels[w][2]]; }
+                if (d > 4) { e.last[w] = [wheels[w][0], wheels[w][2]]; e.lastY[w] = groundY(wheels[w][0], wheels[w][2], s.y); }
+                else if (d >= 0.45) { addMark(e.last[w][0], e.last[w][1], wheels[w][0], wheels[w][2], e.lastY[w], groundY(wheels[w][0], wheels[w][2], s.y)); e.last[w] = [wheels[w][0], wheels[w][2]]; e.lastY[w] = groundY(wheels[w][0], wheels[w][2], s.y); }
               }
-            } else e.last = wheels.map((p) => [p[0], p[2]]);
+            } else { e.last = wheels.map((p) => [p[0], p[2]]); e.lastY = wheels.map((p) => groundY(p[0], p[2], s.y)); }
           } else e.last = null;
         } else e.last = null;
 
@@ -164,8 +176,6 @@ export function createVehicleFx(game, opts = {}) {
         }
 
         // Feu : flammes additives et suie noire au-dessus du capot.
-        const wreckT = s.destroyed ? (wrecks.get(v.id) ?? 0) + dt : 0;
-        if (s.destroyed) wrecks.set(v.id, wreckT);
         if (burning || (s.destroyed && wreckT < WRECK_SMOKE_S)) {
           const flames = burning ? 42 : wreckT < WRECK_FLAMES_S ? 16 : 0;
           const soot = burning ? 16 : 11;

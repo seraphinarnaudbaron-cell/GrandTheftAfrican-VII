@@ -1,0 +1,139 @@
+{
+ "secteur": "B2",
+ "auteur": "noe",
+ "source": "claude/reports/noe/gen-hameau.mjs ; positions calculées sur les données IGN du Vercors ; y lu au chargement avec getHeightAt ; modèles créés par le projet",
+ "objets": [
+  {
+   "modele": "champ",
+   "x": -428,
+   "z": -480,
+   "rot": 0,
+   "largeur": 22,
+   "profondeur": 16
+  },
+  {
+   "modele": "champ",
+   "x": -444,
+   "z": -416,
+   "rot": 0,
+   "largeur": 22,
+   "profondeur": 16
+  },
+  {
+   "modele": "ferme",
+   "x": -429.9,
+   "z": -453.9,
+   "rot": 1.307
+  },
+  {
+   "modele": "grange",
+   "x": -443.8,
+   "z": -448.4,
+   "rot": 1.307
+  },
+  {
+   "modele": "ferme",
+   "x": -435.5,
+   "z": -434.3,
+   "rot": 1.261
+  },
+  {
+   "modele": "abri",
+   "x": -440.7,
+   "z": -460,
+   "rot": 1.307
+  },
+  {
+   "modele": "grange",
+   "x": -418.2,
+   "z": -422.5,
+   "rot": -1.881
+  },
+  {
+   "modele": "ferme",
+   "x": -422.8,
+   "z": -408.2,
+   "rot": -1.881
+  },
+  {
+   "modele": "puits",
+   "x": -433.3,
+   "z": -464.2,
+   "rot": 1.307
+  },
+  {
+   "modele": "botte_foin",
+   "x": -439.1,
+   "z": -465.7,
+   "rot": 1.307
+  },
+  {
+   "modele": "botte_foin",
+   "x": -435.4,
+   "z": -467.9,
+   "rot": 1.307
+  },
+  {
+   "modele": "botte_foin",
+   "x": -429.6,
+   "z": -466.3,
+   "rot": 1.307
+  },
+  {
+   "modele": "muret",
+   "x": -425.5,
+   "z": -443.4,
+   "x2": -439,
+   "z2": -447
+  },
+  {
+   "modele": "cloture",
+   "x": -452.2,
+   "z": -442.4,
+   "x2": -448,
+   "z2": -457.8
+  },
+  {
+   "modele": "cloture",
+   "x": -439.6,
+   "z": -439,
+   "x2": -452.2,
+   "z2": -442.4
+  },
+  {
+   "modele": "muret",
+   "x": -444.9,
+   "z": -427.9,
+   "x2": -439.4,
+   "z2": -445
+  },
+  {
+   "modele": "muret",
+   "x": -439.4,
+   "z": -445,
+   "x2": -426.1,
+   "z2": -440.7
+  },
+  {
+   "modele": "muret",
+   "x": -431.6,
+   "z": -423.6,
+   "x2": -444.9,
+   "z2": -427.9
+  },
+  {
+   "modele": "cloture",
+   "x": -414.5,
+   "z": -412.9,
+   "x2": -426.8,
+   "z2": -416.9
+  },
+  {
+   "modele": "muret",
+   "x": -426.7,
+   "z": -418.9,
+   "x2": -413.4,
+   "z2": -414.6
+  }
+ ]
+}

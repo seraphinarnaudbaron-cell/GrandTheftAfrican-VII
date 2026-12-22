@@ -1,0 +1,230 @@
+{
+ "_doc": "Manifeste des PNJ de Ra (touristes et sportifs). Régénérer : bash assets/personnages/ra/genere.sh",
+ "personnages": [
+  {
+   "n": 1,
+   "id": "pnj_ra_01",
+   "nom": "Randonneur",
+   "role": "randonneur",
+   "genre": "homme",
+   "age_ans": 38,
+   "taille_cm": 179,
+   "poids": 0.5,
+   "muscles": 0.6,
+   "ethnie": {
+    "caucasian": 1.0
+   },
+   "peau": "young_caucasian_male",
+   "cheveux": "short01",
+   "vetements": [
+    "male_casualsuit04",
+    "shoes04"
+   ],
+   "zones": [
+    "countryside",
+    "mountain"
+   ],
+   "ecart_tenue": "pas de sac à dos, de bâtons ni de chapeau (le fedora dépassait 8 textures)",
+   "graine": 9001,
+   "age_applique_ans": 38.0,
+   "taille_makehuman_cm": 180.0
+  },
+  {
+   "n": 2,
+   "id": "pnj_ra_02",
+   "nom": "Randonneuse",
+   "role": "randonneuse",
+   "genre": "femme",
+   "age_ans": 52,
+   "taille_cm": 165,
+   "poids": 0.48,
+   "muscles": 0.45,
+   "ethnie": {
+    "caucasian": 1.0
+   },
+   "peau": "middleage_caucasian_female",
+   "cheveux": "braid01",
+   "vetements": [
+    "female_casualsuit02",
+    "shoes04"
+   ],
+   "zones": [
+    "countryside",
+    "mountain"
+   ],
+   "ecart_tenue": "pas de sac à dos ni de bâtons ni de veste de montagne",
+   "graine": 9002,
+   "age_applique_ans": 52.0,
+   "taille_makehuman_cm": 166.3
+  },
+  {
+   "n": 3,
+   "id": "pnj_ra_03",
+   "nom": "Cycliste (homme)",
+   "role": "cycliste",
+   "genre": "homme",
+   "age_ans": 29,
+   "taille_cm": 176,
+   "poids": 0.32,
+   "muscles": 0.65,
+   "ethnie": {
+    "african": 1.0
+   },
+   "peau": "young_african_male",
+   "cheveux": "short02",
+   "vetements": [
+    "male_casualsuit02",
+    "shoes05"
+   ],
+   "zones": [
+    "road",
+    "countryside"
+   ],
+   "ecart_tenue": "aucune tenue de vélo ni casque ; tenue décontractée en approximation",
+   "graine": 9003,
+   "age_applique_ans": 29.0,
+   "taille_makehuman_cm": 176.1
+  },
+  {
+   "n": 4,
+   "id": "pnj_ra_04",
+   "nom": "Cycliste (femme)",
+   "role": "cycliste",
+   "genre": "femme",
+   "age_ans": 34,
+   "taille_cm": 170,
+   "poids": 0.36,
+   "muscles": 0.6,
+   "ethnie": {
+    "asian": 1.0
+   },
+   "peau": "young_asian_female",
+   "cheveux": "ponytail01",
+   "vetements": [
+    "female_sportsuit01",
+    "shoes05"
+   ],
+   "zones": [
+    "road",
+    "countryside"
+   ],
+   "ecart_tenue": "tenue de sport, sans casque",
+   "graine": 9004,
+   "age_applique_ans": 34.0,
+   "taille_makehuman_cm": 170.8
+  },
+  {
+   "n": 5,
+   "id": "pnj_ra_05",
+   "nom": "Skieur de fond",
+   "role": "skieur de fond",
+   "genre": "homme",
+   "age_ans": 61,
+   "taille_cm": 173,
+   "poids": 0.42,
+   "muscles": 0.58,
+   "ethnie": {
+    "caucasian": 1.0
+   },
+   "peau": "old_caucasian_male",
+   "cheveux": "short03",
+   "vetements": [
+    "male_casualsuit05",
+    "shoes06"
+   ],
+   "zones": [
+    "mountain",
+    "snow"
+   ],
+   "ecart_tenue": "aucune tenue de ski, ni skis ni bâtons ni bonnet",
+   "graine": 9005,
+   "age_applique_ans": 61.0,
+   "taille_makehuman_cm": 172.7
+  },
+  {
+   "n": 6,
+   "id": "pnj_ra_06",
+   "nom": "Skieuse de fond",
+   "role": "skieuse de fond",
+   "genre": "femme",
+   "age_ans": 23,
+   "taille_cm": 167,
+   "poids": 0.42,
+   "muscles": 0.55,
+   "ethnie": {
+    "caucasian": 1.0
+   },
+   "peau": "young_caucasian_female2",
+   "cheveux": "bob01",
+   "vetements": [
+    "female_sportsuit01",
+    "shoes06"
+   ],
+   "zones": [
+    "mountain",
+    "snow"
+   ],
+   "ecart_tenue": "même tenue que pnj_ra_04, teinte rouge/bleu échangée ; ni skis ni bonnet",
+   "graine": 9006,
+   "age_applique_ans": 23.0,
+   "taille_makehuman_cm": 167.0
+  },
+  {
+   "n": 7,
+   "id": "pnj_ra_07",
+   "nom": "Touriste (homme âgé)",
+   "role": "touriste",
+   "genre": "homme",
+   "age_ans": 67,
+   "taille_cm": 171,
+   "poids": 0.68,
+   "muscles": 0.35,
+   "ethnie": {
+    "asian": 1.0
+   },
+   "peau": "old_asian_male",
+   "cheveux": "short04",
+   "vetements": [
+    "male_casualsuit06",
+    "shoes02",
+    "fedora_cocked"
+   ],
+   "zones": [
+    "village",
+    "viewpoint"
+   ],
+   "ecart_tenue": "pas d'appareil photo",
+   "graine": 9007,
+   "age_applique_ans": 67.0,
+   "taille_makehuman_cm": 170.4
+  },
+  {
+   "n": 8,
+   "id": "pnj_ra_08",
+   "nom": "Touriste (femme)",
+   "role": "touriste",
+   "genre": "femme",
+   "age_ans": 42,
+   "taille_cm": 162,
+   "poids": 0.62,
+   "muscles": 0.35,
+   "ethnie": {
+    "african": 1.0
+   },
+   "peau": "middleage_african_female",
+   "cheveux": "bob02",
+   "vetements": [
+    "female_casualsuit01",
+    "shoes01"
+   ],
+   "zones": [
+    "village",
+    "viewpoint"
+   ],
+   "ecart_tenue": "pas d'appareil photo ni de sac",
+   "graine": 9008,
+   "age_applique_ans": 42.0,
+   "taille_makehuman_cm": 161.3
+  }
+ ]
+}

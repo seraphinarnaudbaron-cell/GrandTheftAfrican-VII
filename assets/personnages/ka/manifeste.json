@@ -1,0 +1,293 @@
+[
+ {
+  "id": "ka_01",
+  "graine": 287001,
+  "role": "retraité au chapeau",
+  "genre": "homme",
+  "age_demande_ans": 78,
+  "age_applique_ans": 78.0,
+  "taille_demandee_cm": 170,
+  "taille_makehuman_cm": 170.7,
+  "poids_kg_makehuman": 63.4,
+  "poids_curseur": 0.55,
+  "muscles_curseur": 0.25,
+  "ethnie": {
+   "caucasian": 1.0
+  },
+  "peau": "old_caucasian_male.mhmat",
+  "cheveux": "short04.mhclo",
+  "vetements": [
+   "male_casualsuit02.mhclo",
+   "shoes01.mhclo",
+   "fedora01.mhclo"
+  ],
+  "reglages_extra": {},
+  "visage_aleatoire": {
+   "nose/nose-width1-decr|incr": -0.021,
+   "nose/nose-base-down|up": 0.343,
+   "chin/chin-width-decr|incr": 0.022,
+   "chin/chin-prominent-decr|incr": -0.018,
+   "cheek/l-cheek-bones-decr|incr": -0.053,
+   "cheek/r-cheek-bones-decr|incr": 0.204,
+   "mouth/mouth-lowerlip-height-decr|incr": -0.166,
+   "forehead/forehead-scale-vert-decr|incr": 0.188,
+   "ears/l-ear-scale-decr|incr": -0.312,
+   "ears/r-ear-scale-decr|incr": 0.268
+  },
+  "ecart_tenue": "aucun"
+ },
+ {
+  "id": "ka_02",
+  "graine": 287002,
+  "role": "retraitée",
+  "genre": "femme",
+  "age_demande_ans": 68,
+  "age_applique_ans": 68.0,
+  "taille_demandee_cm": 160,
+  "taille_makehuman_cm": 160.9,
+  "poids_kg_makehuman": 57.0,
+  "poids_curseur": 0.66,
+  "muscles_curseur": 0.25,
+  "ethnie": {
+   "african": 1.0
+  },
+  "peau": "old_african_female.mhmat",
+  "cheveux": "ponytail01.mhclo",
+  "vetements": [
+   "female_casualsuit02.mhclo",
+   "shoes02.mhclo"
+  ],
+  "reglages_extra": {},
+  "visage_aleatoire": {
+   "nose/nose-width1-decr|incr": 0.252,
+   "nose/nose-base-down|up": 0.148,
+   "chin/chin-width-decr|incr": 0.155,
+   "chin/chin-prominent-decr|incr": 0.317,
+   "cheek/l-cheek-bones-decr|incr": 0.106,
+   "cheek/r-cheek-bones-decr|incr": 0.135,
+   "mouth/mouth-lowerlip-height-decr|incr": -0.091,
+   "forehead/forehead-scale-vert-decr|incr": 0.241,
+   "ears/l-ear-scale-decr|incr": -0.115,
+   "ears/r-ear-scale-decr|incr": 0.038
+  },
+  "ecart_tenue": "aucun"
+ },
+ {
+  "id": "ka_03",
+  "graine": 287003,
+  "role": "ouvrier de voirie",
+  "genre": "homme",
+  "age_demande_ans": 50,
+  "age_applique_ans": 50.0,
+  "taille_demandee_cm": 176,
+  "taille_makehuman_cm": 175.9,
+  "poids_kg_makehuman": 68.0,
+  "poids_curseur": 0.62,
+  "muscles_curseur": 0.7,
+  "ethnie": {
+   "asian": 1.0
+  },
+  "peau": "middleage_asian_male.mhmat",
+  "cheveux": "short01.mhclo",
+  "vetements": [
+   "male_worksuit01.mhclo",
+   "shoes04.mhclo"
+  ],
+  "reglages_extra": {},
+  "visage_aleatoire": {
+   "nose/nose-width1-decr|incr": -0.065,
+   "nose/nose-base-down|up": -0.19,
+   "chin/chin-width-decr|incr": -0.076,
+   "chin/chin-prominent-decr|incr": -0.08,
+   "cheek/l-cheek-bones-decr|incr": -0.269,
+   "cheek/r-cheek-bones-decr|incr": 0.09,
+   "mouth/mouth-lowerlip-height-decr|incr": -0.105,
+   "forehead/forehead-scale-vert-decr|incr": -0.023,
+   "ears/l-ear-scale-decr|incr": -0.113,
+   "ears/r-ear-scale-decr|incr": -0.023
+  },
+  "ecart_tenue": "pas de gilet ni de casque : male_worksuit01 teinté orange"
+ },
+ {
+  "id": "ka_04",
+  "graine": 287004,
+  "role": "ouvrière d'atelier",
+  "genre": "femme",
+  "age_demande_ans": 36,
+  "age_applique_ans": 36.0,
+  "taille_demandee_cm": 171,
+  "taille_makehuman_cm": 170.5,
+  "poids_kg_makehuman": 58.1,
+  "poids_curseur": 0.5,
+  "muscles_curseur": 0.6,
+  "ethnie": {
+   "caucasian": 1.0
+  },
+  "peau": "young_caucasian_female.mhmat",
+  "cheveux": "ponytail01.mhclo",
+  "vetements": [
+   "male_worksuit01.mhclo",
+   "shoes06.mhclo"
+  ],
+  "reglages_extra": {},
+  "visage_aleatoire": {
+   "nose/nose-width1-decr|incr": 0.001,
+   "nose/nose-base-down|up": 0.343,
+   "chin/chin-width-decr|incr": -0.34,
+   "chin/chin-prominent-decr|incr": 0.188,
+   "cheek/l-cheek-bones-decr|incr": 0.303,
+   "cheek/r-cheek-bones-decr|incr": 0.328,
+   "mouth/mouth-lowerlip-height-decr|incr": 0.22,
+   "forehead/forehead-scale-vert-decr|incr": -0.231,
+   "ears/l-ear-scale-decr|incr": -0.039,
+   "ears/r-ear-scale-decr|incr": -0.087
+  },
+  "ecart_tenue": "seule tenue de travail = coupe masculine, ajustée au corps par MakeHuman, teintée bleu"
+ },
+ {
+  "id": "ka_05",
+  "graine": 287005,
+  "role": "commerçante âgée",
+  "genre": "femme",
+  "age_demande_ans": 63,
+  "age_applique_ans": 63.0,
+  "taille_demandee_cm": 163,
+  "taille_makehuman_cm": 163.5,
+  "poids_kg_makehuman": 58.3,
+  "poids_curseur": 0.72,
+  "muscles_curseur": 0.3,
+  "ethnie": {
+   "caucasian": 1.0
+  },
+  "peau": "old_caucasian_female.mhmat",
+  "cheveux": "braid01.mhclo",
+  "vetements": [
+   "female_casualsuit01.mhclo",
+   "shoes03.mhclo"
+  ],
+  "reglages_extra": {},
+  "visage_aleatoire": {
+   "nose/nose-width1-decr|incr": -0.038,
+   "nose/nose-base-down|up": 0.094,
+   "chin/chin-width-decr|incr": 0.01,
+   "chin/chin-prominent-decr|incr": -0.251,
+   "cheek/l-cheek-bones-decr|incr": 0.32,
+   "cheek/r-cheek-bones-decr|incr": -0.189,
+   "mouth/mouth-lowerlip-height-decr|incr": 0.122,
+   "forehead/forehead-scale-vert-decr|incr": 0.13,
+   "ears/l-ear-scale-decr|incr": 0.102,
+   "ears/r-ear-scale-decr|incr": -0.248
+  },
+  "ecart_tenue": "pas de tablier : tenue décontractée teintée bordeaux"
+ },
+ {
+  "id": "ka_06",
+  "graine": 287006,
+  "role": "cuisinier",
+  "genre": "homme",
+  "age_demande_ans": 58,
+  "age_applique_ans": 58.0,
+  "taille_demandee_cm": 174,
+  "taille_makehuman_cm": 174.7,
+  "poids_kg_makehuman": 75.2,
+  "poids_curseur": 0.85,
+  "muscles_curseur": 0.4,
+  "ethnie": {
+   "african": 1.0
+  },
+  "peau": "old_african_male.mhmat",
+  "cheveux": "short02.mhclo",
+  "vetements": [
+   "male_casualsuit04.mhclo",
+   "shoes05.mhclo"
+  ],
+  "reglages_extra": {},
+  "visage_aleatoire": {
+   "nose/nose-width1-decr|incr": -0.2,
+   "nose/nose-base-down|up": -0.201,
+   "chin/chin-width-decr|incr": 0.229,
+   "chin/chin-prominent-decr|incr": -0.309,
+   "cheek/l-cheek-bones-decr|incr": -0.189,
+   "cheek/r-cheek-bones-decr|incr": -0.164,
+   "mouth/mouth-lowerlip-height-decr|incr": -0.182,
+   "forehead/forehead-scale-vert-decr|incr": 0.18,
+   "ears/l-ear-scale-decr|incr": 0.332,
+   "ears/r-ear-scale-decr|incr": 0.334
+  },
+  "ecart_tenue": "pas de veste de cuisine ni de toque : tenue teintée blanc"
+ },
+ {
+  "id": "ka_07",
+  "graine": 287007,
+  "role": "agriculteur âgé",
+  "genre": "homme",
+  "age_demande_ans": 66,
+  "age_applique_ans": 66.0,
+  "taille_demandee_cm": 178,
+  "taille_makehuman_cm": 178.0,
+  "poids_kg_makehuman": 69.1,
+  "poids_curseur": 0.58,
+  "muscles_curseur": 0.62,
+  "ethnie": {
+   "caucasian": 1.0
+  },
+  "peau": "old_caucasian_male.mhmat",
+  "cheveux": "short03.mhclo",
+  "vetements": [
+   "male_worksuit01.mhclo",
+   "shoes04.mhclo",
+   "fedora_cocked.mhclo"
+  ],
+  "reglages_extra": {},
+  "visage_aleatoire": {
+   "nose/nose-width1-decr|incr": 0.174,
+   "nose/nose-base-down|up": 0.239,
+   "chin/chin-width-decr|incr": 0.28,
+   "chin/chin-prominent-decr|incr": -0.199,
+   "cheek/l-cheek-bones-decr|incr": -0.31,
+   "cheek/r-cheek-bones-decr|incr": -0.261,
+   "mouth/mouth-lowerlip-height-decr|incr": 0.074,
+   "forehead/forehead-scale-vert-decr|incr": 0.005,
+   "ears/l-ear-scale-decr|incr": 0.034,
+   "ears/r-ear-scale-decr|incr": 0.25
+  },
+  "ecart_tenue": "salopette = male_worksuit01 teintée brun, chapeau fedora_cocked"
+ },
+ {
+  "id": "ka_08",
+  "graine": 287008,
+  "role": "maraîchère âgée",
+  "genre": "femme",
+  "age_demande_ans": 72,
+  "age_applique_ans": 72.0,
+  "taille_demandee_cm": 158,
+  "taille_makehuman_cm": 157.5,
+  "poids_kg_makehuman": 46.8,
+  "poids_curseur": 0.45,
+  "muscles_curseur": 0.35,
+  "ethnie": {
+   "asian": 1.0
+  },
+  "peau": "old_asian_female.mhmat",
+  "cheveux": "braid01.mhclo",
+  "vetements": [
+   "female_casualsuit02.mhclo",
+   "shoes06.mhclo",
+   "fedora01.mhclo"
+  ],
+  "reglages_extra": {},
+  "visage_aleatoire": {
+   "nose/nose-width1-decr|incr": -0.162,
+   "nose/nose-base-down|up": -0.227,
+   "chin/chin-width-decr|incr": 0.282,
+   "chin/chin-prominent-decr|incr": 0.076,
+   "cheek/l-cheek-bones-decr|incr": 0.255,
+   "cheek/r-cheek-bones-decr|incr": 0.338,
+   "mouth/mouth-lowerlip-height-decr|incr": -0.161,
+   "forehead/forehead-scale-vert-decr|incr": -0.21,
+   "ears/l-ear-scale-decr|incr": 0.325,
+   "ears/r-ear-scale-decr|incr": 0.215
+  },
+  "ecart_tenue": "pas de tenue agricole : décontractée teintée vert + chapeau"
+ }
+]

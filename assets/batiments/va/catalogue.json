@@ -1,0 +1,86 @@
+[
+ {
+  "id": "commerce_boulangerie",
+  "nom": "Au Pain des Cimes",
+  "fichier": "commerce_boulangerie.glb",
+  "triangles": 1560,
+  "materiaux": 6,
+  "textures": 1,
+  "poids_ko": 122.9,
+  "taille_m": {
+   "l": 6.0,
+   "h": 3.6
+  },
+  "licence": "original (généré par genere.py)"
+ },
+ {
+  "id": "commerce_bar",
+  "nom": "Bar du Col",
+  "fichier": "commerce_bar.glb",
+  "triangles": 1536,
+  "materiaux": 6,
+  "textures": 1,
+  "poids_ko": 118.2,
+  "taille_m": {
+   "l": 6.0,
+   "h": 3.6
+  },
+  "licence": "original (généré par genere.py)"
+ },
+ {
+  "id": "commerce_pharmacie",
+  "nom": "Pharmacie des Sapins",
+  "fichier": "commerce_pharmacie.glb",
+  "triangles": 624,
+  "materiaux": 6,
+  "textures": 1,
+  "poids_ko": 59.3,
+  "taille_m": {
+   "l": 6.0,
+   "h": 3.6
+  },
+  "licence": "original (généré par genere.py)"
+ },
+ {
+  "id": "commerce_epicerie",
+  "nom": "Épicerie La Combe",
+  "fichier": "commerce_epicerie.glb",
+  "triangles": 1560,
+  "materiaux": 6,
+  "textures": 1,
+  "poids_ko": 122.3,
+  "taille_m": {
+   "l": 6.0,
+   "h": 3.6
+  },
+  "licence": "original (généré par genere.py)"
+ },
+ {
+  "id": "commerce_librairie",
+  "nom": "Librairie Le Cairn",
+  "fichier": "commerce_librairie.glb",
+  "triangles": 600,
+  "materiaux": 6,
+  "textures": 1,
+  "poids_ko": 53.7,
+  "taille_m": {
+   "l": 6.0,
+   "h": 3.6
+  },
+  "licence": "original (généré par genere.py)"
+ },
+ {
+  "id": "commerce_boucherie",
+  "nom": "Boucherie des Alpages",
+  "fichier": "commerce_boucherie.glb",
+  "triangles": 1536,
+  "materiaux": 6,
+  "textures": 1,
+  "poids_ko": 122.5,
+  "taille_m": {
+   "l": 6.0,
+   "h": 3.6
+  },
+  "licence": "original (généré par genere.py)"
+ }
+]

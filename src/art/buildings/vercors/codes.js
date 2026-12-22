@@ -8,8 +8,9 @@
 // consultée le 2026-12-20) : murs 1 pierre, 2 meulière, 3 béton, 4 briques, 5 aggloméré, 6 bois, 9 autres, 0 indéterminé ;
 // toits 1 tuiles, 2 ardoises, 3 zinc-aluminium, 4 béton, 9 autres, 0 indéterminé ; un code à deux chiffres XY = matériau X (principal)
 // et Y (secondaire) quand ils diffèrent, X seul quand ils sont égaux (« 10 » = « 11 » = tuiles).
-// NON VÉRIFIÉ : que la BD TOPO de l'IGN reprenne exactement cette nomenclature (les codes observés, 10 20 30 40 90 23 13 35 56…,
-// y correspondent, mais je n'ai pas lu le descriptif IGN). C'est une hypothèse de travail, isolée dans ce fichier.
+// CONFIRMÉ (2026-12-20) : la documentation IGN de la BD TOPO (bdtopoexplorer.ign.fr/batiment ; descriptif de contenu v3) définit `materiaux_des_murs` et
+// `materiaux_de_la_toiture` comme « code issu des informations contenues dans les fichiers fonciers » : murs = dmatgm, toit = dmatto des parties
+// d'évaluation de plus grande surface. La nomenclature Cerema ci-dessus est donc la bonne. Reste NON confirmé : le rôle exact de chaque chiffre d'un code à deux chiffres.
 // Pour un code à deux chiffres, le chiffre des dizaines est pris comme matériau dominant (choix de Gaspard, non confirmé).
 
 import * as THREE from "../../../render/three.js";

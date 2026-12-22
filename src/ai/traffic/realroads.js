@@ -17,10 +17,10 @@
 //       autoroutier ou importance 1 : 30 ; 2 chaussées : 25 ; importance 2 : 22 ; importance 3 : 20 ; importance 4 : 16 ; importance 5 : 12 ;
 //       importance 6 ou inconnue : 6. Route empierrée : au plus 8. Rond-point : au plus 7.
 //       Largeur < 4 m : au plus 6 ; largeur < 5 m : au plus 9 (routes de montagne, alternat). Le moteur ralentit déjà dans les courbes et aux carrefours.
-//  6. Route à 2 chaussées : traitée comme une avenue à 4 voies, sans terre-plein modélisé (les deux sens restent côte à côte au centre).
+//  6. `narrow` : chaussée de moins de 5 m. Bus et camions (longueur > 6 m) n'y apparaissent pas et la quittent dès qu'une autre sortie existe.
+//  7. Route à 2 chaussées : traitée comme une avenue à 4 voies, sans terre-plein modélisé (les deux sens restent côte à côte au centre).
 //
-// LIMITES CONNUES : l'alternat n'est pas un vrai alternat (deux voitures peuvent se croiser lentement en débordant du bitume) ; les autobus et camions
-// ne sont pas écartés des routes étroites ; les ponts sont exclus par le graphe d'Elsa (pas de hauteur de pont dans le jeu).
+// LIMITES CONNUES : l'alternat n'est pas un vrai alternat (deux voitures peuvent se croiser lentement en débordant du bitume) ; les ponts sont exclus par le graphe d'Elsa (pas de hauteur de pont dans le jeu).
 
 /** Natures de la BD TOPO ouvertes aux voitures. */
 export const DRIVABLE = Object.freeze(["Route à 1 chaussée", "Route à 2 chaussées", "Type autoroutier", "Rond-point", "Route empierrée"]);
@@ -31,7 +31,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /**
  * @param {{nature:string, importance?:string|number, largeur?:number, voies?:number, sens?:string}} bd
- * @returns {null | {type:string, width:number, lanes:number, speed:number, oneway:0|1|-1}}
+ * @returns {null | {type:string, width:number, lanes:number, speed:number, oneway:0|1|-1, narrow:boolean}}
  */
 export function realRoadRule(bd) {
   if (!bd || !DRIVABLE.includes(bd.nature)) return null;
@@ -55,6 +55,7 @@ export function realRoadRule(bd) {
   const raw = Number(bd.largeur) > 0 ? Number(bd.largeur) : width; // l'alternat élargi à 5 m reste une route étroite
   if (raw < 4) speed = Math.min(speed, 6); else if (raw < 5) speed = Math.min(speed, 9);
 
+  const narrow = raw < 5; // chaussée trop étroite pour un bus ou un camion
   const type = divided ? "highway" : nature === "Route empierrée" ? "country" : "street";
-  return { type, width, lanes, speed, oneway };
+  return { type, width, lanes, speed, oneway, narrow };
 }

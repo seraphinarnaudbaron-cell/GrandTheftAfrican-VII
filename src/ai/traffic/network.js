@@ -37,7 +37,7 @@ export function createNetwork(graph, { rightHand = true, crosswalks = [], stops 
       if (!e.bd) continue;
       const r = realRoadRule(e.bd);
       if (!r) { restricted.add(e.id); continue; }
-      edges.set(e.id, { ...e, type: r.type, width: r.width, lanes: r.lanes, speed: r.speed, oneway: e.oneway ?? (r.oneway || undefined) });
+      edges.set(e.id, { ...e, type: r.type, width: r.width, lanes: r.lanes, speed: r.speed, narrow: r.narrow, oneway: e.oneway ?? (r.oneway || undefined) });
     }
     // Impasses courtes (≤ 300 m, jusqu'au premier carrefour) : fermées à la circulation aléatoire. Le Vercors en compte beaucoup (accès, cours) et
     // un demi-tour à leur bout, sur 4 à 5 m de chaussée, fait se chevaucher les voitures. Les longues routes en cul-de-sac restent ouvertes.
@@ -130,6 +130,30 @@ export function createNetwork(graph, { rightHand = true, crosswalks = [], stops 
   const degree = (nodeId) => nodes.get(nodeId).edges.length;
   /** Carrefour réel (3 branches ou plus) : c'est là qu'on s'arrête et qu'on se partage le passage. */
   const isJunction = (nodeId) => { const n = nodes.get(nodeId); return n.signal || n.edges.length >= 3; };
+
+  /**
+   * Piège : parcourir `edgeId` dans le sens `dir` mène (en suivant les nœuds à une seule sortie) à un cul-de-sac pour la circulation, où le seul
+   * choix serait un demi-tour. Sur une chaussée étroite la corde entre les deux voies (2 à 5 m) est plus courte que le rayon de braquage : la
+   * voiture tourne en rond (orbite, rapportée par Inès, #460). Un cul-de-sac peut aussi venir d'un sens unique qui arrive au nœud. Les conducteurs
+   * évitent les pièges tant qu'une autre sortie existe (`pickNext`) et n'apparaissent pas dedans (`trySpawn`).
+   */
+  const trapCache = new Map();
+  function isTrap(edgeId, dir) {
+    const key = edgeId * 2 + (dir > 0 ? 1 : 0);
+    let v = trapCache.get(key);
+    if (v !== undefined) return v;
+    v = false;
+    let eid = edgeId, d = dir;
+    for (let hop = 0; hop < 100; hop++) {
+      const e = edges.get(eid), node = d > 0 ? e.b : e.a;
+      const out = exits(node, eid);
+      if (out.length === 1 && out[0].edgeId === eid) { v = true; break; } // seul le demi-tour : piège
+      if (out.length !== 1) break;                                         // carrefour (ou rien) : pas un piège
+      eid = out[0].edgeId; d = out[0].dir;
+    }
+    trapCache.set(key, v);
+    return v;
+  }
 
   /** Sorties possibles d'un nœud en venant de `fromEdgeId` : [{edgeId, dir}]. Demi-tour seulement en cul-de-sac. */
   // `allowRestricted` : les itinéraires voulus (missions, taxis) peuvent entrer dans une zone interdite ; la marche aléatoire non
@@ -321,5 +345,5 @@ export function createNetwork(graph, { rightHand = true, crosswalks = [], stops 
     return best;
   }
 
-  return { parkingSpots, projectInto, pointInto, pathInto, isRestricted, allows, stops: stopList, stopsOf, crosswalksOf, nearestNode, route, nearestLane, nodes, edges, movement, pathAt, pathProject, segment, project, pointAt, nodeHalf, degree, isJunction, exits, lanesPerDir, laneWidth };
+  return { parkingSpots, projectInto, pointInto, pathInto, isRestricted, allows, stops: stopList, stopsOf, crosswalksOf, nearestNode, route, nearestLane, nodes, edges, movement, pathAt, pathProject, segment, project, pointAt, nodeHalf, degree, isJunction, exits, isTrap, lanesPerDir, laneWidth };
 }

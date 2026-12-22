@@ -32,10 +32,30 @@ export function classifyWheel(name) {
   return a && b ? a + b : null;
 }
 
-/** Cherche les roues par leur nom (la première rencontrée par position). */
+/** Roue numérotée par essieu, comme dans le pack vinish.dev (`Wheel_1_Left`, `Wheel_2_Right`, `Wheel_1_Left_3` pour un sous-maillage).
+ *  Rend { axle, side: "l" | "r" } ou null. Le volant (`Steering_Wheel_1`) n'a pas de côté : rejeté. Le sens avant/arrière dépend de tous les essieux du modèle (voir findWheels). */
+export function classifyAxleWheel(name) {
+  const m = String(name || "").toLowerCase().match(/(?:wheel|roue|tire|tyre)[^a-z0-9]*(\d+)[^a-z0-9]*(left|right|gauche|droite)/);
+  return m ? { axle: +m[1], side: /left|gauche/.test(m[2]) ? "l" : "r" } : null;
+}
+
+/** Cherche les roues par leur nom (la première rencontrée par position). Les noms par essieu n'indiquent pas l'avant :
+ *  l'essieu au plus petit numéro est l'avant, celui au plus grand numéro l'arrière (vérifié sur les 10 modèles vinish.dev : essieu 1 du côté du volant). */
 function findWheels(root) {
-  const out = {};
-  root.traverse((o) => { const k = classifyWheel(o.name); if (k && !out[k]) out[k] = o; });
+  const out = {}, axles = new Map();
+  root.traverse((o) => {
+    const k = classifyWheel(o.name);
+    if (k) { if (!out[k]) out[k] = o; return; }
+    const a = classifyAxleWheel(o.name);
+    if (a && !axles.has(`${a.axle}${a.side}`)) axles.set(`${a.axle}${a.side}`, { o, ...a });
+  });
+  const numeros = [...new Set([...axles.values()].map((w) => w.axle))].sort((x, y) => x - y);
+  if (numeros.length >= 2) {                                    // un seul essieu : impossible de savoir lequel c'est, on ne devine pas
+    for (const w of axles.values()) {
+      const k = (w.axle === numeros[0] ? "f" : w.axle === numeros[numeros.length - 1] ? "r" : "") + w.side;
+      if (k.length === 2 && !out[k]) out[k] = w.o;              // essieux intermédiaires : non classés
+    }
+  }
   return out;
 }
 

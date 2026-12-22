@@ -1,0 +1,20 @@
+{
+  "volkswagen-jetta-gli-2025/jetta.glb": "Berline très détaillée (42 553 triangles après allègement) ; plus longue de 22 % que le gabarit city_hatch ; roues non séparées.",
+  "traffic-ai-lowpoly/cubara.glb": "Modèle léger de trafic (1 446 triangles) aux roues séparées ; réduit de 18 % pour tenir dans 3,9 m ; 22 % plus bas que le gabarit.",
+  "traffic-ai-lowpoly/liga.glb": "Modèle léger de trafic (1 432 triangles) aux roues séparées ; réduit de 21 % pour tenir dans 3,9 m ; 15 % plus large et 25 % plus bas que le gabarit.",
+  "pirozhok-scan-retopo/pirozhok.glb": "Scan rétopologisé de 4 851 triangles, texture cuite ; unités arbitraires (162 unités de long), échelle fixée par length ; roues fondues dans la carrosserie.",
+  "opel-gt/opel_gt.glb": "Coupé léger (10 993 triangles) ; unités arbitraires, échelle ≈ 0,15 appliquée ; 15 % plus étroit que le gabarit (le catalogue impose 4,1 m, Dante 4,4 m) ; hauteur conforme ; une seule roue nommée.",
+  "bentley-continental-supersports/bentley_supersports.glb": "Grand coupé détaillé (33 417 triangles) ; proportions proches du gabarit sport_coupe ; une seule roue nommée.",
+  "bentley-continental-gt-platinum/bentley_platinum.glb": "Grand coupé détaillé (26 141 triangles) ; 15 % plus étroit que le gabarit (le catalogue fixe 4,1 m de long, Dante 4,4 m) ; hauteur conforme ; une seule roue nommée.",
+  "lotus-elise/lotus_elise.glb": "Coupé détaillé (48 440 triangles, le plus lourd des sport_coupe) ; une fois mis à 4,4 m il est plus haut et plus large que le gabarit ; roues non séparées.",
+  "mustang-288/mustang.glb": "Voiture de 16 145 triangles tournée de 24,8° dans son fichier (yaw mesuré par Zinedine) ; les dimensions brutes sont donc approximatives ; roues non séparées.",
+  "traffic-ai-lowpoly/citybus.glb": "Bus de ville léger (5 413 triangles), roues séparées ; 15 % plus large que le gabarit.",
+  "traffic-ai-lowpoly/bus.glb": "Bus léger (6 876 triangles), roues séparées ; beaucoup plus court que le gabarit (8,4 m contre 11,5 m), donc agrandi de 37 % et trop large et trop haut.",
+  "traffic-ai-lowpoly/post_van_low.glb": "Fourgon postal léger (3 616 triangles), roues séparées ; 10 % plus large et 14 % plus bas que le gabarit van.",
+  "traffic-ai-lowpoly/ambulance.glb": "Ambulance légère (5 629 triangles), roues séparées ; 7,3 m de long dans le fichier, réduite de 26 % pour le gabarit van.",
+  "traffic-ai-lowpoly/garbagetruck.glb": "Camion-benne léger (7 644 triangles), roues séparées ; proportions proches du gabarit truck (+9 % de largeur, −7 % de hauteur).",
+  "traffic-ai-lowpoly/rdservtruck.glb": "Camion de service léger (4 926 triangles), roues séparées ; 5,6 m dans le fichier contre 8 m attendus, donc agrandi de 43 % et trop large (+35 %).",
+  "traffic-ai-lowpoly/policesedan.glb": "Berline de police légère (5 049 triangles), roues séparées ; 27 % plus haute que le gabarit police_cruiser.",
+  "bentley-continental-gt-patrol/bentley_patrol.glb": "Grand coupé de patrouille (21 755 triangles) ; sommets déjà en mètres mais nœud à l’échelle 0,01 dans le fichier : adapt.js recalcule ×98 ; une seule roue nommée.",
+  "sisu-gtp-4x4/sisu.glb": "Blindé 4x4 de 30 060 triangles, sans texture ; dimensions très proches du gabarit armored_truck ; seulement 2 roues nommées sur 4."
+}

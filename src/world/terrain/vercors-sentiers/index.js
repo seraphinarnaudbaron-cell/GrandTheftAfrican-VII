@@ -11,12 +11,13 @@ import { makeInstancedGridLOD } from "../../../render/lod.js";
 import { buildTree } from "../../../art/props/trees.js";
 import { ROUTE_STYLE } from "../vercors-mesh.js";
 import { loadForet, placerArbres } from "./foret.js";
-import { buildSentiers, creerFiltreRoutes } from "./sentiers.js";
+import { buildSentiers, creerFiltreRoutes, NATURES } from "./sentiers.js";
 
 /** Réglages de la forêt (choix locaux, à ajuster à la mesure). */
 export const FORET = { pas: 7, cellule_m: 250, detail_m: 130, masquage_m: 950 };
 const PERIODE = 0.1; // s entre deux mises à jour du masquage
 
+const arbres = []; // troncs au format de `city.getTrees()` ({x, y, z, h, r : rayon de couronne}), pour la physique
 let game = null, group = null, sentiers = null, mats = [], filtre = null, forets = [], pret = null, etape = 0, acc = 0, accFiltre = 0, stats = vide();
 const cam = new THREE.Vector3();
 function vide() { return { actif: false, sentiers: null, foret: null, filtre: { maillages: 0, triangles_retires: 0 }, ms: {} }; }
@@ -46,6 +47,7 @@ function construireForet(g, donnees) {
     const transforms = liste.map((a) => ({ position: new THREE.Vector3(a.x, a.y, a.z), rotationY: a.ry, scale: a.s }));
     const lod = makeInstancedGridLOD([{ geometry: arbre.geometry, material: mat, maxDist: FORET.detail_m }, { geometry: lointain, material: mat, maxDist: Infinity }], transforms, { cell: FORET.cellule_m, name: `vercors-foret-${type}` });
     groupe.add(lod); forets.push({ lod, type });
+    for (const a of liste) arbres.push({ x: a.x, y: a.y, z: a.z, h: arbre.height * a.s, r: arbre.crownRadius * a.s });
   }
   g.render?.addToScene?.(groupe, { castShadow: false, receiveShadow: false });
   group = groupe;
@@ -72,10 +74,13 @@ export function init(g) {
   const t = g.terrain;
   if (!t?.real?.routes) return; // carte procédurale : rien à faire
   stats = { ...vide(), actif: true };
+  // réglage d'Elsa (demande du 2026-12-21) : les lots de routes pas encore construits ne dessinent plus sentiers, chemins et escaliers ;
+  // le filtre ci-dessous reste le secours pour les lots déjà construits et pour un terrain qui n'a pas ce réglage.
+  for (const nature of NATURES) t.hiddenRoadNatures?.add(nature);
   filtre = creerFiltreRoutes(ROUTE_STYLE);
   pret = loadForet().then((d) => { if (!d) throw new Error("data/foret.bin introuvable"); return d; });
   pret.catch((e) => { stats.erreur = String(e.message ?? e); if (typeof console !== "undefined") console.warn("[vercors-sentiers] forêt non posée :", e.message ?? e); });
-  g.vercorsSentiers = { getStats: () => stats, getGroup: () => group, getSentiers: () => sentiers, config: FORET };
+  g.vercorsSentiers = { getTrees: () => arbres, getStats: () => stats, getGroup: () => group, getSentiers: () => sentiers, config: FORET };
 }
 
 export function update(dt = 0) {
@@ -103,7 +108,9 @@ export function update(dt = 0) {
 }
 
 export function dispose() {
+  for (const nature of NATURES) game?.terrain?.hiddenRoadNatures?.delete(nature);
   filtre?.rendre();
+  arbres.length = 0;
   if (sentiers) { game?.render?.removeFromScene?.(sentiers); sentiers.geometry.dispose(); }
   if (group) { game?.render?.removeFromScene?.(group); group.traverse?.((o) => o.isMesh && o.geometry?.dispose?.()); }
   for (const m of mats) m.dispose?.();

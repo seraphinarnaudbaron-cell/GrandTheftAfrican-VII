@@ -10,8 +10,9 @@
 //     (v = 0 pour le pignon ; v = 0 et les 4 diagonales |e| − |v| = ±(hl − hw) pour la croupe) : chaque morceau est plan, sa hauteur
 //     aux sommets est exacte ;
 //  4. les murs montent jusqu'au toit : chaque arête de l'emprise est coupée aux mêmes droites, le haut du mur suit h (pignons triangulaires).
-// Hypothèse NON VÉRIFIÉE : `h` (BD TOPO « hauteur ») est lu comme la hauteur à l'égout ; le faîtage s'ajoute au-dessus. Le rendu de remplacement
-// d'Elsa lit h comme hauteur totale. À confirmer avec le descriptif IGN avant de s'y fier.
+// CONFIRMÉ (2026-12-20) : `h` (BD TOPO « hauteur ») est « mesurée entre le sol et le point haut de la gouttière » (documentation IGN,
+// bdtopoexplorer.ign.fr/batiment, point le plus bas du sol retenu) : c'est la hauteur à l'ÉGOUT, le faîtage s'ajoute au-dessus. Le rendu de
+// remplacement d'Elsa lit h comme hauteur totale : il sous-estime donc les bâtiments à toit pentu de la hauteur du comble.
 import * as THREE from "../../../render/three.js";
 import { couleurMur, couleurToit, penteToit, hex } from "./codes.js";
 

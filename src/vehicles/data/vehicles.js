@@ -1,3 +1,4 @@
+import { REGLAGES } from "../conduite/reglages.js";
 // Paramètres des véhicules (données pures, aucune logique).
 // Unités : mètres, secondes, radians. Accélérations en m/s².
 // Les valeurs sont des réglages de départ, à ajuster en jouant.
@@ -187,3 +188,41 @@ const SHAPE = {
 };
 export const PARAM_KEYS = Object.freeze(Object.keys(SHAPE));
 for (const key of Object.keys(VEHICLES)) VEHICLES[key] = { ...SHAPE, ...VEHICLES[key] };
+
+// Réglages de conduite (Liam, `conduite/reglages.js`, #569) : uniquement ces paramètres, et une valeur doit rester entre 0,25 et 4 fois l'origine.
+export const TUNABLE_KEYS = Object.freeze([
+  "maxSpeed", "accel", "reverseAccel", "maxReverse", "brake", "handbrakeBrake", "engineBrake", "drag", "rolling",
+  "grip", "handbrakeGripFactor", "maxSteerAngle", "steerSpeedRef", "steerRate", "yawResponse", "maxYawRate", "driftYawBoost", "slideDrag",
+]);
+
+/** Problèmes d'un jeu de réglages (liste de textes vide = tout est valide). Pure : ne modifie rien. */
+export function checkReglages(vehicles, reglages) {
+  const problems = [];
+  for (const [type, set] of Object.entries(reglages || {})) {
+    if (!vehicles[type]) { problems.push(`type inconnu « ${type} »`); continue; }
+    if (!set || typeof set !== "object") { problems.push(`${type} : un objet { paramètre: valeur } est attendu`); continue; }
+    for (const [k, v] of Object.entries(set)) {
+      const base = vehicles[type][k];
+      if (!TUNABLE_KEYS.includes(k)) problems.push(`${type}.${k} : paramètre non réglable`);
+      else if (!Number.isFinite(v)) problems.push(`${type}.${k} : « ${v} » n'est pas un nombre`);
+      else if (base > 0 && !(v / base >= 0.25 && v / base <= 4)) problems.push(`${type}.${k} : ${v} hors de 0,25 à 4 fois l'origine (${base})`);
+      else if (!(base > 0) && !(v >= 0 && v <= 1)) problems.push(`${type}.${k} : ${v} hors de 0 à 1 (origine ${base})`);
+    }
+  }
+  return problems;
+}
+
+/** Applique les réglages VALIDES (les autres sont ignorés) ; rend la liste des problèmes. La forme (clés, ordre) des params ne change pas. */
+export function applyReglages(vehicles, reglages) {
+  const problems = checkReglages(vehicles, reglages);
+  for (const [type, set] of Object.entries(reglages || {})) {
+    if (!vehicles[type] || !set || typeof set !== "object") continue;
+    for (const [k, v] of Object.entries(set)) {
+      const base = vehicles[type][k];
+      const ok = TUNABLE_KEYS.includes(k) && Number.isFinite(v) && (base > 0 ? v / base >= 0.25 && v / base <= 4 : v >= 0 && v <= 1);
+      if (ok) vehicles[type][k] = v;
+    }
+  }
+  return problems;
+}
+for (const p of applyReglages(VEHICLES, REGLAGES)) console.warn("[vehicles] réglage de conduite ignoré :", p);

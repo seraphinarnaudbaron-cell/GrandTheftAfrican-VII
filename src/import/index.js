@@ -59,22 +59,29 @@ export function init(game) {
   // s'en sert pour promouvoir en modèle importé un véhicule qui passe près de la caméra (#318) ; sans lui, il ne le découvrait qu'en CRÉANT un exemplaire importé.
   const externalTypes = new Set();
   const warned = new Set();
+  // Modèle demandé par son `id` (`spec.model`, ex. « jetta ») : `-` et `_` interchangeables, casse ignorée. Rend l'indice dans la liste du type, ou -1.
+  const normId = (x) => String(x == null ? "" : x).toLowerCase().replace(/[_\s]+/g, "-");
+  const modelIndex = (all, id) => (id == null || id === "" ? -1 : all.findIndex((e) => e && e.id && normId(e.id) === normId(id)));
+  /** `{ type, index, id, entry }` du modèle d'identifiant `id` (tous types confondus), ou null : sert à résoudre « /spawn jetta » sans connaître le type. */
+  const findModel = (id) => { for (const type of Object.keys(VEHICLE_MODELS)) { const all = variants(type), index = modelIndex(all, id); if (index >= 0) return { type, index, id: all[index].id, entry: all[index] }; } return null; };
+  const allModels = () => Object.keys(VEHICLE_MODELS).flatMap((type) => variants(type).filter((e) => e && e.id).map((entry, index) => ({ type, index, id: entry.id, lazy: !!entry.lazy, credit: entry.credit || null })));
   const build = (spec) => {
-    const all = variants(spec && spec.type);
+    const all = variants(spec && spec.type), pm = spec && spec.model != null ? modelIndex(all, spec.model) : -1;   // pm >= 0 : ce modèle précis, pas un tirage
     if (all.some((e) => e && e.lazy)) {   // la variante que ce véhicule tirerait : on la demande en arrière-plan ; en attendant, une variante déjà chargée ou D5
-      const sd = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0), want = (Math.imul(sd | 0, 2654435761) >>> 0) % all.length;
+      const sd = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0), want = pm >= 0 ? pm : (Math.imul(sd | 0, 2654435761) >>> 0) % all.length;
       if (all[want] && all[want].lazy) askLazy(spec.type, all[want], want);
     }
     const list = all.map((entry, i) => ({ entry, src: cache.get(`${spec.type}#${i}`) })).filter((v) => v.src);
-    if (list.length) {
+    const choix = pm >= 0 ? list.filter((v) => v.entry === all[pm]) : list;   // modèle demandé et pas encore chargé : maquette D5 en attendant, JAMAIS une autre voiture
+    if (choix.length) {
       // Variante : `game.zinedine.forceVariant[type]` (QA) sinon une fonction stable de `spec.seed` ou de la couleur de peinture.
       const seed = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0);
       const forced = game.zinedine && game.zinedine.forceVariant && game.zinedine.forceVariant[spec.type];
-      const idx = forced !== undefined && forced !== null ? forced : (Math.imul(seed | 0, 2654435761) >>> 0) % list.length;
-      const { entry, src } = list[idx % list.length];
+      const idx = pm >= 0 ? 0 : forced !== undefined && forced !== null ? forced : (Math.imul(seed | 0, 2654435761) >>> 0) % list.length;
+      const { entry, src } = choix[idx % choix.length];
       try {
         const m = adaptVehicle(src, spec, entry);
-        if (isAdapted(m)) { addLod(m, spec, entry); return m; }
+        if (isAdapted(m)) { addLod(m, spec, entry); if (entry.id) m.userData.modelId = entry.id; return m; }
       } catch (e) {   // repli sur D5, mais JAMAIS en silence (#258/#259 : un ReferenceError avalé a caché l'absence de TOUTES les voitures importées)
         if (!warned.has(spec.type)) { warned.add(spec.type); console.warn(`[zinedine] adaptation impossible pour « ${spec.type} », repli sur D5 :`, e); }
         state.erreurs = (state.erreurs || 0) + 1;
@@ -117,7 +124,7 @@ export function init(game) {
   const ready = Promise.all([repoCatalogues, ...Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => (e && e.lazy ? null : load(t, e, i))).filter(Boolean)), (ENVIRONMENT_FILE ? loadEnvironment(game, BASE + ENVIRONMENT_FILE) : Promise.resolve(false)).then((ok) => { state.env = ok; })]);
   // Brancher dès maintenant : les véhicules créés avant la fin du chargement utilisent D5, les suivants le GLB.
   if (game.render && typeof game.render.useArt === "function") game.render.useArt({ buildVehicleModel: build, externalTypes });
-  game.zinedine = { ready, state, build, catalog: VEHICLE_MODELS, forceVariant: {}, assets, externalTypes, lazyMax: 24, setLodMaquette: (on) => { LOD_MAQUETTE = !!on; }, pending: (type) => [...pending].some((k) => k.startsWith(`${type}#`)), loadLazy: () => Promise.all(lazyKeys().map(([t, e, i]) => { const k = `${t}#${i}`; return cache.has(k) ? true : (pending.add(k), load(t, e, i).then((ok) => { pending.delete(k); return ok; })); })) };   // loadLazy() : QA et tests (charge TOUTES les variantes à la demande, sans le plafond lazyMax)   // forceVariant : { type: indice } pour la QA
+  game.zinedine = { ready, assetsReady: repoCatalogues, state, build, find: findModel, models: allModels, catalog: VEHICLE_MODELS, forceVariant: {}, assets, externalTypes, lazyMax: 24, setLodMaquette: (on) => { LOD_MAQUETTE = !!on; }, pending: (type) => [...pending].some((k) => k.startsWith(`${type}#`)), loadLazy: () => Promise.all(lazyKeys().map(([t, e, i]) => { const k = `${t}#${i}`; return cache.has(k) ? true : (pending.add(k), load(t, e, i).then((ok) => { pending.delete(k); return ok; })); })) };   // loadLazy() : QA et tests (charge TOUTES les variantes à la demande, sans le plafond lazyMax)   // forceVariant : { type: indice } pour la QA
   ready.then(() => { for (const t of Object.keys(VEHICLE_MODELS)) { const l = variants(t); if (l.length && l.every((e) => e && e.lazy)) askLazy(t, l[0], 0); } });   // suv, taxi, deux-roues : aucun modèle immédiat, on charge le premier dès le démarrage
   ready.then(() => { if (typeof game.emit === "function") game.emit("zinedine:ready", { ...state }); });
   // Option de test `?showroom` (ajoutée par le chef le 2026-12-09 à la demande du propriétaire) : une fois la partie lancée,

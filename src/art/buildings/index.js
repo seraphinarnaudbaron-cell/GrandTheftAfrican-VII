@@ -15,3 +15,5 @@ export { FACADE_VARIANTS, FIDEL_PATTERNS, pickFacade, pickFacades } from "./faca
 export { groundDetailPixels, groundDetailTexture, applyGroundDetail, GROUND_KINDS, DETAIL_SIZE, GROUND_DRY, GROUND_SAND, RIPPLE, classifyGround } from "./ground-detail.js";
 export { createNearDetails, dressBuilding, windowRects3D, LAYOUTS as NEAR_LAYOUTS, OCCUPIED as NEAR_OCCUPIED, MAX_FLOORS as NEAR_MAX_FLOORS } from "./near.js";
 export { createFootprintGroup, buildFootprintArrays, describeFootprint, isGableCandidate, orientedRect, GABLE as FOOTPRINT_GABLE } from "./footprint.js";
+export { createTowerDetails, dressTower, dressTowers, towerBoxes, towerHeight, isTower, TOWER_STYLES, CROWNS as TOWER_CROWNS, MIN_FLOORS as TOWER_MIN_FLOORS } from "./towers.js";
+export { facadeSpec, facadeArrays, createFacadeMaterial, disposeFacadeArrays, FACADE_METERS, FACADE_ROWS, FACADE_NO_PATTERN } from "./vercors-facade.js";

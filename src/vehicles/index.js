@@ -1,5 +1,6 @@
 // Point d'entrée du module véhicules (Dante). Voir claude/dante.md pour l'API.
 import { createVehicleManager } from "./manager.js";
+import { registerVehicleCommands } from "./commands.js";
 import { attachDebugView } from "./debug.js";
 
 let manager = null;
@@ -7,6 +8,14 @@ let debugView = null;
 let gameRef = null;
 let fx = null;
 let fxState = 0; // 0 pas encore, 1 chargement, 2 prêt, 3 indisponible ou coupé
+let unregisterCommands = null, commandsBound = false;
+
+// Commandes /spawn et /types : si le registre `game.commands` (Ada) n'existe pas encore, on réessaie à chaque image jusqu'à son apparition.
+function bindCommands() {
+  if (commandsBound || !gameRef?.commands?.register) return;
+  commandsBound = true;
+  unregisterCommands = registerVehicleCommands(gameRef);
+}
 
 /**
  * init(game, opts)
@@ -18,10 +27,13 @@ let fxState = 0; // 0 pas encore, 1 chargement, 2 prêt, 3 indisponible ou coup�
 export function init(game, opts = {}) {
   const wanted = opts.rng ?? game.options?.vehicles?.rng;
   if (wanted !== undefined && typeof wanted !== "function") console.warn("[vehicles] option rng ignorée : ce n'est pas une fonction");
+  if (unregisterCommands) { unregisterCommands(); unregisterCommands = null; }
+  commandsBound = false;
   gameRef = game; fx = null; fxState = game.options?.vehicles?.fx === false ? 3 : 0; // `game.options.vehicles.fx = false` coupe les effets visuels
   manager = createVehicleManager(game, typeof wanted === "function" ? { rng: wanted } : {});
   manager.bindEvents();
   game.vehicles = manager; // API : game.vehicles.spawn(...), .enter(...), etc.
+  bindCommands();
   return manager;
 }
 
@@ -39,6 +51,7 @@ export function deserialize(data) {
 
 export function update(dt) {
   if (debugView) debugView.sync();
+  if (!commandsBound) bindCommands();
   if (fx) fx.update(dt);
   else if (fxState === 0 && gameRef) {
     // Effets visuels (fumée de pneus, traces, feu) : chargés à la première image où le rendu existe. Sans rendu, rien n'est importé.

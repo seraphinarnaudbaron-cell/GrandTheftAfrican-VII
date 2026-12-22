@@ -103,8 +103,11 @@ export function createTraffic(game, opts = {}) {
 
   // ---------- Création / suppression ----------
   function spawnAt(seg, s, { speedFactor = 0.8, type: forced } = {}) {
-    const type = forced ?? pickType();
+    let type = forced ?? pickType();
     if (!type) return null;
+    // Bus et camions n'apparaissent pas sur une route étroite (routes réelles) : on retire un autre véhicule.
+    if (!forced && seg.edge.narrow) for (let k = 0; k < 8 && (game.vehicles.types[type]?.size?.l ?? 0) > 6; k++) type = pickType() ?? type;
+    if ((game.vehicles.types[type]?.size?.l ?? 0) > 6 && !forced && seg.edge.narrow) return null;
     const pt = net.pointAt(seg, s);
     const id = `traffic-${nextId++}`;
     const veh = game.vehicles.spawn(type, { x: pt.x, y: pt.y, z: pt.z, heading: seg.heading, color: rng.pick(COLORS), driver: id });
@@ -167,7 +170,8 @@ export function createTraffic(game, opts = {}) {
       let r = rng() * ring.total, pick = ring.list[ring.list.length - 1];
       for (const c of ring.list) { if ((r -= c.w) <= 0) { pick = c; break; } }
       const e = pick.e;
-      const dir = e.oneway || (rng() < 0.5 ? 1 : -1);
+      let dir = e.oneway || (rng() < 0.5 ? 1 : -1);
+      if (net.isTrap(e.id, dir)) { if (!e.oneway && !net.isTrap(e.id, -dir)) dir = -dir; else continue; } // pas d'apparition dans un cul-de-sac de circulation
       const seg = net.segment(e.id, dir, rng.int(net.lanesPerDir(e)));
       const s = rng.range(5, seg.len - 5);
       const pt = net.pointAt(seg, s);

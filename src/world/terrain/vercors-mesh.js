@@ -4,6 +4,7 @@
 // c'est un REMPLAÇANT visible, en attendant que les modules de bâtiments (Fidel, Walter, Aristide) rendent ces emprises (voir `terrain.real.batiments`).
 
 import * as THREE from "../../render/three.js";
+import { largeurChaussee } from "./vercors-profil.js";
 
 const C = (hex) => new THREE.Color(hex);
 /** Largeur par défaut (m) et couleur par nature de tronçon BD TOPO (la largeur de chaussée de la BD l'emporte quand elle existe). */
@@ -13,11 +14,31 @@ export const ROUTE_STYLE = {
 };
 const DEFAUT = { w: 5, c: C(0x3b3e43) };
 
-/** Rubans de routes : un seul maillage (couleurs de sommets) pour la liste `routes`. */
+/** Jonctions : extrémités (à 1 m près) partagées par au moins deux tronçons de `terrain.real.routes`, comptées une fois par terrain (les lots de routes sont construits séparément). */
+const JONCTIONS = new WeakMap();
+const cleJ = (x, z) => `${Math.round(x)}:${Math.round(z)}`;
+function jonctions(t) {
+  const liste = t.real?.routes; if (!liste) return new Map();
+  let m = JONCTIONS.get(liste); if (m) return m;
+  m = new Map();
+  for (const r of liste) { if (r.pont) continue; for (const p of [r.pts[0], r.pts[r.pts.length - 1]]) { const k = cleJ(p[0], p[1]); m.set(k, (m.get(k) ?? 0) + 1); } }
+  JONCTIONS.set(liste, m); return m;
+}
+
+/** Rubans de routes : un seul maillage (couleurs de sommets) pour la liste `routes`. Un disque de la largeur du tronçon bouche les fentes et arrondit les angles à chaque jonction (#515). */
 export function buildRealRoads(t, routes, material) {
-  const pos = [], nor = [], col = [], idx = [];
+  const pos = [], nor = [], col = [], idx = [], jn = jonctions(t);
+  const disque = (x, z, hw, lift, c) => { // éventail de triangles tournés vers le haut, posé sur le relief
+    const n = hw >= 1.5 ? 10 : 6, k0 = pos.length / 3, y0 = t.getHeightAt(x, z) + lift, n0 = t.getNormalAt(x, z);
+    pos.push(x, y0, z); nor.push(n0.x, n0.y, n0.z); col.push(c.r, c.g, c.b);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, vx = x + Math.cos(a) * hw, vz = z + Math.sin(a) * hw, nm = t.getNormalAt(vx, vz);
+      pos.push(vx, t.getHeightAt(vx, vz) + lift, vz); nor.push(nm.x, nm.y, nm.z); col.push(c.r, c.g, c.b);
+    }
+    for (let i = 0; i < n; i++) idx.push(k0, k0 + 1 + ((i + 1) % n), k0 + 1 + i); // sens inverse de la rotation (x, z) : face visible vers +y
+  };
   for (const r of routes) {
-    const st = ROUTE_STYLE[r.nature] ?? DEFAUT, hw = (r.largeur > 0 ? Math.min(r.largeur, 20) : st.w) / 2, lift = r.nature === "Sentier" ? 0.07 : 0.05;
+    const st = ROUTE_STYLE[r.nature] ?? DEFAUT, hw = (r.largeurJeu ?? largeurChaussee(r)) / 2, lift = r.nature === "Sentier" ? 0.07 : 0.05;
     // points rééchantillonnés tous les 5 m au plus
     const P = [];
     for (let i = 0; i + 1 < r.pts.length; i++) {
@@ -37,6 +58,7 @@ export function buildRealRoads(t, routes, material) {
       }
     });
     for (let i = 0; i + 1 < P.length; i++) { const a = base + i * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, b, c, b, d, c); }
+    if (!r.pont) for (const e of [P[0], P[P.length - 1]]) if ((jn.get(cleJ(e[0], e[1])) ?? 0) >= 2) disque(e[0], e[1], hw, lift, st.c);
   }
   return finish(pos, nor, col, idx, material, "terrain-vercors-routes");
 }

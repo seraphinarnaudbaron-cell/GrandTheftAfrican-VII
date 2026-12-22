@@ -1,10 +1,10 @@
 {
- "_doc": "Manifeste de génération des personnages MakeHuman (Issue #267). Régénérer avec assets/personnages/outils/regenere-makehuman.sh. Même graine = mêmes paramètres, mêmes triangles et même poids ; les fichiers ne sont pas identiques octet pour octet. Les 15 modèles sont produits avec --reduire-os (38 os).",
+ "_doc": "Manifeste de génération des personnages MakeHuman (Issues #267, #287, #344). Régénérer avec assets/personnages/outils/regenere-makehuman.sh. Mêmes paramètres = mêmes triangles et mêmes poids ; les fichiers ne sont pas identiques octet pour octet. Paramètres arrondis à 2 décimales. Exception : pieton_00 est encore la première génération (test de Zinedine : 5 582 triangles).",
  "outils": {
   "makehuman": "makehuman-mcp (mhcore), voir tools/assets3d/setup.sh",
   "blender": "bpy 5.0.1",
-  "script_generation": "tools/assets3d/makehuman_batch.py",
-  "script_allegement": "assets/personnages/outils/optimise-personnage.py (option --reduire-os : 104 -> 38 os)"
+  "generation": "assets/personnages/outils/regenere-bas.py (corps basse résolution, mh_corps_bas.py du chef)",
+  "allegement": "assets/personnages/outils/optimise-pnj-aligne.py (copie corrigée de optimise-pnj.py du chef, #344) avec --reduire-os ; pieton_10 et pieton_11 avec --tex 256 ; échantillon loin : --budget 1500 --tex 128 --tex-peau 256"
  },
  "lots": [
   {

@@ -1,0 +1,324 @@
+[
+ {
+  "id": "pnj_01",
+  "dossier": "assets/personnages/ya/pnj_01",
+  "fichier": "pnj_01.glb",
+  "nom": "Étudiante de l'université",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 7001), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.88,
+  "triangles": 7597,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.661
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Défaut connu : de petites taches de peau peuvent percer chaussettes ou chaussures. Non essayé dans le jeu.",
+  "profil": {
+   "role": "étudiante de l'université",
+   "age_apparent": "24 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "pnj_02",
+  "dossier": "assets/personnages/ya/pnj_02",
+  "fichier": "pnj_02.glb",
+  "nom": "Joggeuse",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 7002), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.97,
+  "triangles": 7599,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.728
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Défaut connu : de petites taches de peau peuvent percer chaussettes ou chaussures. Non essayé dans le jeu.",
+  "profil": {
+   "role": "joggeuse",
+   "age_apparent": "29 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "parc",
+    "plage"
+   ]
+  }
+ },
+ {
+  "id": "pnj_03",
+  "dossier": "assets/personnages/ya/pnj_03",
+  "fichier": "pnj_03.glb",
+  "nom": "Serveuse en repos",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 7003), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 1.02,
+  "triangles": 7600,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.607
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Défaut connu : de petites taches de peau peuvent percer chaussettes ou chaussures. Non essayé dans le jeu.",
+  "profil": {
+   "role": "serveuse en repos",
+   "age_apparent": "33 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "pnj_04",
+  "dossier": "assets/personnages/ya/pnj_04",
+  "fichier": "pnj_04.glb",
+  "nom": "Architecte",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 7004), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.86,
+  "triangles": 7598,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.812
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Défaut connu : de petites taches de peau peuvent percer chaussettes ou chaussures. Non essayé dans le jeu.",
+  "profil": {
+   "role": "architecte",
+   "age_apparent": "38 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "pnj_05",
+  "dossier": "assets/personnages/ya/pnj_05",
+  "fichier": "pnj_05.glb",
+  "nom": "Commerçante du marché",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 7005), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 1.06,
+  "triangles": 7599,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.6
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Défaut connu : de petites taches de peau peuvent percer chaussettes ou chaussures. Non essayé dans le jeu.",
+  "profil": {
+   "role": "commerçante du marché",
+   "age_apparent": "45 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "vieille-ville"
+   ]
+  }
+ },
+ {
+  "id": "pnj_06",
+  "dossier": "assets/personnages/ya/pnj_06",
+  "fichier": "pnj_06.glb",
+  "nom": "Touriste",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 7006), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 1.07,
+  "triangles": 7597,
+  "maillages": 6,
+  "materiaux": 6,
+  "textures": 8,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.723
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Défaut connu : de petites taches de peau peuvent percer chaussettes ou chaussures. Non essayé dans le jeu.",
+  "profil": {
+   "role": "touriste",
+   "age_apparent": "41 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "plage",
+    "vieille-ville"
+   ]
+  }
+ },
+ {
+  "id": "pnj_07",
+  "dossier": "assets/personnages/ya/pnj_07",
+  "fichier": "pnj_07.glb",
+  "nom": "Médecin hors service",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 7007), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.96,
+  "triangles": 7597,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.706
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Défaut connu : de petites taches de peau peuvent percer chaussettes ou chaussures. Non essayé dans le jeu.",
+  "profil": {
+   "role": "médecin hors service",
+   "age_apparent": "52 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "pnj_08",
+  "dossier": "assets/personnages/ya/pnj_08",
+  "fichier": "pnj_08.glb",
+  "nom": "Entraîneuse de club",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 7008), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.98,
+  "triangles": 7599,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.825
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Défaut connu : de petites taches de peau peuvent percer chaussettes ou chaussures. Non essayé dans le jeu.",
+  "profil": {
+   "role": "entraîneuse de club",
+   "age_apparent": "36 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "parc"
+   ]
+  }
+ },
+ {
+  "id": "pnj_09",
+  "dossier": "assets/personnages/ya/pnj_09",
+  "fichier": "pnj_09.glb",
+  "nom": "Retraitée jardinière",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 7009), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 1.13,
+  "triangles": 7596,
+  "maillages": 6,
+  "materiaux": 6,
+  "textures": 9,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.599
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Défaut connu : de petites taches de peau peuvent percer chaussettes ou chaussures. Non essayé dans le jeu.",
+  "profil": {
+   "role": "retraitée jardinière",
+   "age_apparent": "68 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "village"
+   ]
+  }
+ },
+ {
+  "id": "pnj_10",
+  "dossier": "assets/personnages/ya/pnj_10",
+  "fichier": "pnj_10.glb",
+  "nom": "Libraire retraitée",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 7010), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.93,
+  "triangles": 7598,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.669
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Défaut connu : de petites taches de peau peuvent percer chaussettes ou chaussures. Non essayé dans le jeu.",
+  "profil": {
+   "role": "libraire retraitée",
+   "age_apparent": "64 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "vieille-ville"
+   ]
+  }
+ }
+]

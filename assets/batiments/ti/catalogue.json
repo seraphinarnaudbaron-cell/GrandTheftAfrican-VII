@@ -1,0 +1,192 @@
+[
+ {
+  "id": "chalet_balcon",
+  "dossier": "assets/batiments/ti",
+  "fichier": "chalet_balcon.glb",
+  "nom": "Chalet à balcon",
+  "type": "bâtiment",
+  "source": "création originale (generer.py)",
+  "licence": "création du projet",
+  "poids_mo": 0.153,
+  "triangles": 1412,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 10.8,
+   "h": 9.02,
+   "p": 10.1
+  }
+ },
+ {
+  "id": "chalet_petit",
+  "dossier": "assets/batiments/ti",
+  "fichier": "chalet_petit.glb",
+  "nom": "Petit chalet",
+  "type": "bâtiment",
+  "source": "création originale (generer.py)",
+  "licence": "création du projet",
+  "poids_mo": 0.054,
+  "triangles": 488,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 7.2,
+   "h": 5.73,
+   "p": 7.4
+  }
+ },
+ {
+  "id": "chalet_grand",
+  "dossier": "assets/batiments/ti",
+  "fichier": "chalet_grand.glb",
+  "nom": "Grand chalet",
+  "type": "bâtiment",
+  "source": "création originale (generer.py)",
+  "licence": "création du projet",
+  "poids_mo": 0.204,
+  "triangles": 1880,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 15.2,
+   "h": 11.33,
+   "p": 12.3
+  }
+ },
+ {
+  "id": "chalet_crepi",
+  "dossier": "assets/batiments/ti",
+  "fichier": "chalet_crepi.glb",
+  "nom": "Chalet à soubassement crépi",
+  "type": "bâtiment",
+  "source": "création originale (generer.py)",
+  "licence": "création du projet",
+  "poids_mo": 0.16,
+  "triangles": 1472,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 11.4,
+   "h": 11.02,
+   "p": 9.9
+  }
+ },
+ {
+  "id": "chalet_refuge",
+  "dossier": "assets/batiments/ti",
+  "fichier": "chalet_refuge.glb",
+  "nom": "Refuge en pierre",
+  "type": "bâtiment",
+  "source": "création originale (generer.py)",
+  "licence": "création du projet",
+  "poids_mo": 0.05,
+  "triangles": 452,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 8.8,
+   "h": 8.5,
+   "p": 8.2
+  }
+ },
+ {
+  "id": "ferme_vertacorienne",
+  "dossier": "assets/batiments/ti",
+  "fichier": "ferme_vertacorienne.glb",
+  "nom": "Ferme à toit raide",
+  "type": "bâtiment",
+  "source": "création originale (generer.py)",
+  "licence": "création du projet",
+  "poids_mo": 0.142,
+  "triangles": 1304,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 12.6,
+   "h": 12.21,
+   "p": 10.1
+  }
+ },
+ {
+  "id": "ferme_grange",
+  "dossier": "assets/batiments/ti",
+  "fichier": "ferme_grange.glb",
+  "nom": "Ferme avec grange",
+  "type": "bâtiment",
+  "source": "création originale (generer.py)",
+  "licence": "création du projet",
+  "poids_mo": 0.127,
+  "triangles": 1168,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 17.9,
+   "h": 9.69,
+   "p": 9.8
+  }
+ },
+ {
+  "id": "ferme_longue",
+  "dossier": "assets/batiments/ti",
+  "fichier": "ferme_longue.glb",
+  "nom": "Longue ferme basse",
+  "type": "bâtiment",
+  "source": "création originale (generer.py)",
+  "licence": "création du projet",
+  "poids_mo": 0.091,
+  "triangles": 836,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 16.8,
+   "h": 8.21,
+   "p": 9.2
+  }
+ },
+ {
+  "id": "grange_bois",
+  "dossier": "assets/batiments/ti",
+  "fichier": "grange_bois.glb",
+  "nom": "Grange habitée en bois",
+  "type": "bâtiment",
+  "source": "création originale (generer.py)",
+  "licence": "création du projet",
+  "poids_mo": 0.07,
+  "triangles": 644,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 11.6,
+   "h": 7.67,
+   "p": 12.6
+  }
+ },
+ {
+  "id": "chalet_etroit",
+  "dossier": "assets/batiments/ti",
+  "fichier": "chalet_etroit.glb",
+  "nom": "Chalet étroit à étages",
+  "type": "bâtiment",
+  "source": "création originale (generer.py)",
+  "licence": "création du projet",
+  "poids_mo": 0.159,
+  "triangles": 1460,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 8.6,
+   "h": 11.65,
+   "p": 11.0
+  }
+ }
+]

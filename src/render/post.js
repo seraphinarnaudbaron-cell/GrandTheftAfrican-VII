@@ -82,13 +82,14 @@ export function createPost(renderer, { samples = 4 } = {}) {
     enabled: true, uniforms: mat.uniforms, target,
     setSize(w, h) { const pr = renderer.getPixelRatio(); target.setSize(Math.floor(w * pr), Math.floor(h * pr)); const [a, b] = quarter(); rtA.setSize(a, b); rtB.setSize(a, b); },
     render(sceneToDraw, camera) {
-      if (!post.enabled) { renderer.setRenderTarget(null); renderer.render(sceneToDraw, camera); return; }
+      const gpu = post.gpu;   // chronomètre GPU optionnel (gputimer.js) : passes séquentielles, jamais imbriquées
+      if (!post.enabled) { renderer.setRenderTarget(null); gpu?.begin('scene'); renderer.render(sceneToDraw, camera); gpu?.end(); return; }
       renderer.setRenderTarget(target);
-      renderer.render(sceneToDraw, camera);
+      gpu?.begin('scene'); renderer.render(sceneToDraw, camera); gpu?.end();
       post.bloomPasses = 0;
-      if (mat.uniforms.uBloom.value > 0) { runBloom(); post.bloomPasses = 3; }
+      if (mat.uniforms.uBloom.value > 0) { gpu?.begin('bloom'); runBloom(); gpu?.end(); post.bloomPasses = 3; }
       renderer.setRenderTarget(null);
-      renderer.render(scene, cam);
+      gpu?.begin('final'); renderer.render(scene, cam); gpu?.end();
     },
     dispose() { target.dispose(); rtA.dispose(); rtB.dispose(); brightMat.dispose(); blurMat.dispose(); mat.dispose(); quad.geometry.dispose(); },
   };

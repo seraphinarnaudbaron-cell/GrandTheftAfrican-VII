@@ -23,9 +23,10 @@ export class EventBus {
 
   /** S'abonne pour un seul déclenchement. Renvoie une fonction de désabonnement. */
   once(name, fn) {
-    const off = this.on(name, (data) => {
+    // (...args) : un écouteur "*" reçoit (nom, données), un écouteur nommé reçoit (données) (Issue #546).
+    const off = this.on(name, (...args) => {
       off();
-      fn(data);
+      fn(...args);
     });
     return off;
   }

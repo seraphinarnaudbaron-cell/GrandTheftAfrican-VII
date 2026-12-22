@@ -43,7 +43,8 @@ export function stepModel(s, p, input, dt, env = {}) {
   const hb = !!input.handbrake;
   const ef = engineFactor(s);
   // Chaussée mouillée (env.wetness 0..1, Opale) : jusqu'à 35 % d'adhérence en moins.
-  const gf = gripFactor(s) * (1 - 0.35 * clamp(env.wetness || 0, 0, 1));
+  // `env.gripMul` : compétence de conduite du joueur (game.skills, #554) ; 1 pour tout autre conducteur.
+  const gf = gripFactor(s) * (1 - 0.35 * clamp(env.wetness || 0, 0, 1)) * (env.gripMul || 1);
   s.engineOn = ef > 0;
   if (!s.engineOn) thr = 0;
 

@@ -357,6 +357,7 @@
       },
       "moyen": {
         "fichier": "scene_moyen.glb",
+        "distance_m": 60,
         "triangles": 798,
         "poids_mo": 0.039,
         "conforme": true
@@ -372,7 +373,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 6314839
   },
   {
     "id": "old_concrete_building_pack",
@@ -560,7 +562,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 31.9
+    "memoire_textures_mo": 31.9,
+    "couleur_lointaine": 5389626
   },
   {
     "id": "old_concrete_building_1",
@@ -604,7 +607,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 8
+    "memoire_textures_mo": 8,
+    "couleur_lointaine": 10723998
   },
   {
     "id": "old_concrete_building_4",
@@ -648,7 +652,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 8
+    "memoire_textures_mo": 8,
+    "couleur_lointaine": 9803151
   },
   {
     "id": "old_concrete_building_5",
@@ -692,7 +697,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 8
+    "memoire_textures_mo": 8,
+    "couleur_lointaine": 10723998
   },
   {
     "id": "chicago_immeuble_1",
@@ -726,6 +732,7 @@
       },
       "moyen": {
         "fichier": "scene_moyen.glb",
+        "distance_m": 60,
         "triangles": 800,
         "poids_mo": 0.064,
         "conforme": true
@@ -741,7 +748,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 8
+    "memoire_textures_mo": 8,
+    "couleur_lointaine": 6905175
   },
   {
     "id": "chicago_immeuble_2",
@@ -775,6 +783,7 @@
       },
       "moyen": {
         "fichier": "scene_moyen.glb",
+        "distance_m": 60,
         "triangles": 799,
         "poids_mo": 0.061,
         "conforme": true
@@ -790,7 +799,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 8
+    "memoire_textures_mo": 8,
+    "couleur_lointaine": 6970201
   },
   {
     "id": "concrete_house_001",
@@ -824,6 +834,7 @@
       },
       "moyen": {
         "fichier": "scene_moyen.glb",
+        "distance_m": 60,
         "triangles": 799,
         "poids_mo": 0.033,
         "conforme": true
@@ -839,7 +850,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 3092011
   },
   {
     "id": "desert_house_001",
@@ -872,9 +884,9 @@
         "triangles": 723
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 723,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -888,7 +900,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 4535846
   },
   {
     "id": "concrete_house_002",
@@ -921,9 +934,9 @@
         "triangles": 793
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 793,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -937,7 +950,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 3092011
   },
   {
     "id": "desert_house_002",
@@ -970,9 +984,9 @@
         "triangles": 793
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 793,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -986,7 +1000,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 4535846
   },
   {
     "id": "concrete_house_003",
@@ -1019,9 +1034,9 @@
         "triangles": 723
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 723,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -1035,7 +1050,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 3092011
   },
   {
     "id": "desert_house_003",
@@ -1068,9 +1084,9 @@
         "triangles": 292
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 292,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -1084,7 +1100,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 4535846
   },
   {
     "id": "concrete_house_004",
@@ -1117,9 +1134,9 @@
         "triangles": 292
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 292,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -1133,7 +1150,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 3092011
   },
   {
     "id": "desert_house_004",
@@ -1166,9 +1184,9 @@
         "triangles": 208
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 208,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -1182,7 +1200,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 4535846
   },
   {
     "id": "concrete_house_005",
@@ -1215,9 +1234,9 @@
         "triangles": 208
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 208,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -1231,7 +1250,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 3092011
   },
   {
     "id": "desert_house_005",
@@ -1264,9 +1284,9 @@
         "triangles": 579
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 579,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -1280,7 +1300,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 4535846
   },
   {
     "id": "concrete_house_006",
@@ -1313,9 +1334,9 @@
         "triangles": 579
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 579,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -1329,7 +1350,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 3092011
   },
   {
     "id": "desert_house_006",
@@ -1363,6 +1385,7 @@
       },
       "moyen": {
         "fichier": "scene_moyen.glb",
+        "distance_m": 60,
         "triangles": 799,
         "poids_mo": 0.033,
         "conforme": true
@@ -1378,7 +1401,8 @@
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
     },
-    "memoire_textures_mo": 5.3
+    "memoire_textures_mo": 5.3,
+    "couleur_lointaine": 4535846
   },
   {
     "id": "forma_maison_pignon",
@@ -1421,9 +1445,9 @@
         "triangles": 548
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 548,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -1436,7 +1460,8 @@
         },
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
-    }
+    },
+    "couleur_lointaine": 10918795
   },
   {
     "id": "forma_immeuble_brique",
@@ -1487,6 +1512,7 @@
       },
       "moyen": {
         "fichier": "scene_moyen.glb",
+        "distance_m": 60,
         "triangles": 548,
         "poids_mo": 0.045,
         "conforme": true
@@ -1501,7 +1527,8 @@
         },
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
-    }
+    },
+    "couleur_lointaine": 6841190
   },
   {
     "id": "forma_villa",
@@ -1552,6 +1579,7 @@
       },
       "moyen": {
         "fichier": "scene_moyen.glb",
+        "distance_m": 60,
         "triangles": 396,
         "poids_mo": 0.03,
         "conforme": true
@@ -1566,7 +1594,8 @@
         },
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
-    }
+    },
+    "couleur_lointaine": 11775906
   },
   {
     "id": "forma_boutique",
@@ -1616,9 +1645,9 @@
         "triangles": 264
       },
       "moyen": {
-        "fichier": "scene.glb",
         "triangles": 264,
-        "remarque": "identique au niveau proche (déjà <= 800 triangles)",
+        "identique_au_proche": true,
+        "remarque": "pas de fichier : le niveau proche a déjà <= 800 triangles (sans champ « fichier », l'adaptateur ne charge pas deux fois le même modèle)",
         "conforme": true
       },
       "loin": {
@@ -1631,7 +1660,8 @@
         },
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
-    }
+    },
+    "couleur_lointaine": 9279392
   },
   {
     "id": "forma_immeuble_bureaux",
@@ -1675,6 +1705,7 @@
       },
       "moyen": {
         "fichier": "scene_moyen.glb",
+        "distance_m": 60,
         "triangles": 668,
         "poids_mo": 0.054,
         "conforme": true
@@ -1689,6 +1720,7 @@
         },
         "remarque": "construite par l'adaptateur, aucun fichier"
       }
-    }
+    },
+    "couleur_lointaine": 4744827
   }
 ]

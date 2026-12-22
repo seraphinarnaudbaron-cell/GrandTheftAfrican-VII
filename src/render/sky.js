@@ -116,7 +116,7 @@ export function createSky(scene, { shadowSize = 2048, shadowRange = 120 } = {}) 
 
   scene.fog = new THREE.Fog(0xc6d9ea, FOG_NEAR, FOG_FAR);
 
-  const state = { hour: 12, exposure: 1, overcast: 0, fogScale: 1, viewScale: 1, underwater: false, postActive: true, night: 0, shade: 0, legOn: true, smog: 0, hemiBase: 0.8, flashT: -1, flashAmp: 0, flash: 0 };
+  const state = { hour: 12, exposure: 1, overcast: 0, fogScale: 1, viewScale: 1, underwater: false, postActive: true, night: 0, shade: 0, legOn: true, smog: 0, hemiBase: 0.8, hemiCut: 0, flashT: -1, flashAmp: 0, flash: 0 };
   const HAZE = new THREE.Color(0x9c8a5a);
   const MOON = new THREE.Color(0x5b72a8), MOON_GROUND = new THREE.Color(0x232c44), FILL_MAX = 9, LEG_MAX = 3.2;   // ambiance lunaire (nuit, aube, crépuscule) et lumière d'appoint du joueur
   const WATER = new THREE.Color(0x1f6a8a);
@@ -146,7 +146,7 @@ export function createSky(scene, { shadowSize = 2048, shadowRange = 120 } = {}) 
     dome.visible = !state.underwater; stars.visible = !state.underwater;
     // Sans post-traitement (jeu lent), le relèvement des ombres n'agit pas : on le compense par l'ambiance, proportionnellement à l'obscurité (nulle en plein jour).
     const nightK = Math.min(1, Math.max(0, 1 - sunBase / 1.2));
-    state.hemiBase = s.hemiI * (state.postActive ? 1 : 1 + 2.6 * nightK); hemi.intensity = state.hemiBase + 3 * state.flash;
+    state.hemiBase = s.hemiI * (state.postActive ? 1 : 1 + 2.6 * nightK) * (1 - state.hemiCut * (1 - nightK)); hemi.intensity = state.hemiBase + 3 * state.flash;   // hemiCut : part de l'ambiance reprise par l'environnement de ciel (envmap.js), nulle la nuit
     hemi.color.copy(s.top).lerp(s.bottom, 0.4).lerp(new THREE.Color(0xffffff), 0.25);
     hemi.groundColor.copy(s.fog).multiplyScalar(0.55);
     // Plancher d'ambiance (#213) : sans soleil, l'ambiance prend une teinte lunaire lisible au lieu d'un quasi-noir.
@@ -247,5 +247,18 @@ export function createSky(scene, { shadowSize = 2048, shadowRange = 120 } = {}) 
   }
 
   setTimeOfDay(state.hour);
-  return { setTimeOfDay, setWeather, setViewScale, setUnderwater, setClouds, setPostActive, setShade, setLegActive, flash, update, fill, legFill, follow, hemi, sun, dome, stars, state };
+  // Couleurs et lumières du ciel pour les autres modules (reflet analytique d'une route mouillée, #512 ; pas de carte d'environnement).
+  // Objet RÉUTILISÉ (aucune allocation par appel) : à lire, jamais à modifier ni à garder d'une image à l'autre. Couleurs en espace de travail linéaire de Three
+  // (THREE.Color), prêtes à passer comme `vec3` à un shader ; `sunDir` est la direction VERS le soleil (ou la lune la nuit), unitaire.
+  const _colors = { zenith: new THREE.Color(), horizon: new THREE.Color(), fog: new THREE.Color(), hemiSky: new THREE.Color(), hemiGround: new THREE.Color(), sun: new THREE.Color(),
+    sunIntensity: 0, sunDir: new THREE.Vector3(0, 1, 0), hemiIntensity: 0, cover: 0, night: 0, flash: 0 };
+  function colors() {
+    const u = skyMat.uniforms;
+    _colors.zenith.copy(u.uTop.value); _colors.horizon.copy(u.uBottom.value); _colors.fog.copy(scene.fog.color);
+    _colors.hemiSky.copy(hemi.color); _colors.hemiGround.copy(hemi.groundColor); _colors.hemiIntensity = hemi.intensity;
+    _colors.sun.copy(sun.color); _colors.sunIntensity = sun.intensity; _colors.sunDir.copy(sun._dir || _colors.sunDir);
+    _colors.cover = u.uCover.value; _colors.night = state.night; _colors.flash = u.uFlash.value;
+    return _colors;
+  }
+  return { colors, setTimeOfDay, setWeather, setViewScale, setUnderwater, setClouds, setPostActive, setShade, setLegActive, flash, update, fill, legFill, follow, hemi, sun, dome, stars, state };
 }

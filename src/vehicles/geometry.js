@@ -42,9 +42,16 @@ export function seatPositionOf(state, params, seat) {
     r = (seat % 2 === 0 ? -1 : 1) * hw * 0.45; // gauche < 0, droite > 0
     if (params.seats === 1) r = 0;
   }
-  const fx = Math.sin(state.heading), fz = Math.cos(state.heading);
-  const rx = -fz, rz = fx;
-  return { x: state.x + fx * f + rx * r, y: state.y + params.size.h * 0.75, z: state.z + fz * f + rz * r };
+  // La place est un point FIXE du véhicule : on le fait tourner exactement comme le rendu fait tourner le mesh
+  // (`mesh.rotation.set(pitch, cap, roulis)` avec l'ordre `YXZ`, voir src/render/world.js : R = Ry(cap) · Rx(tangage) · Rz(roulis),
+  // autour de l'origine du véhicule, au sol). Le mesh regarde +Z et son +X est donc la GAUCHE : « vers la droite » = -X.
+  // Sans cela, une moto couchée à 0,9 rad déplace sa selle de ~0,7 m sur le côté et le pilote reste sur l'axe (Issue #488).
+  const lx = -r, ly = params.size.h * 0.75, lz = f;
+  const roll = state.roll || 0, pitch = state.pitch || 0, heading = state.heading || 0;
+  const cr = Math.cos(roll), sr = Math.sin(roll), cp = Math.cos(pitch), sp = Math.sin(pitch), ch = Math.cos(heading), sh = Math.sin(heading);
+  const x1 = lx * cr - ly * sr, y1 = lx * sr + ly * cr;      // roulis (autour de l'axe avant Z)
+  const y2 = y1 * cp - lz * sp, z2 = y1 * sp + lz * cp;       // tangage (autour de X)
+  return { x: state.x + x1 * ch + z2 * sh, y: state.y + y2, z: state.z - x1 * sh + z2 * ch }; // cap (autour de Y)
 }
 
 /**

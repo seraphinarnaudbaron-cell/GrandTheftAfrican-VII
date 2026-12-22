@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "auteur": "Rose (Claude), textes originaux écrits pour GTA-wish ; marques et lieux fictifs",
+  "stations": {
+    "neon-fm": [
+      { "id": "neon-jingle-1", "type": "jingle", "texte": "Néon FM. La ville s'allume, monte le son." },
+      { "id": "neon-annonce-1", "type": "annonce", "texte": "Ici Néon FM. Si vous roulez encore à cette heure, gardez les yeux sur la route : nous, on s'occupe du rythme." },
+      { "id": "neon-pub-1", "type": "pub", "texte": "Garage Pare-Choc & Fils : on redresse votre aile, pas vos choix de vie. Devis gratuit, café tiède offert." },
+      { "id": "neon-pub-2", "type": "pub", "texte": "Sodas Zébulon, le seul pétillant qui répond quand on l'ouvre. À consommer sans volant entre les dents." }
+    ],
+    "lofi-dock": [
+      { "id": "lofi-jingle-1", "type": "jingle", "texte": "Lo-Fi du Port. Doucement, la marée." },
+      { "id": "lofi-annonce-1", "type": "annonce", "texte": "Lo-Fi du Port. Les mouettes sont réveillées, pas nous. On continue tranquillement." },
+      { "id": "lofi-pub-1", "type": "pub", "texte": "Poissonnerie La Bouée Fendue : arrivage du matin, odeur garantie jusqu'au soir." },
+      { "id": "lofi-pub-2", "type": "pub", "texte": "Matelas Grand Calme. Essayez-le trente nuits ; si vous vous levez, c'est que vous aviez quelque chose à faire." }
+    ],
+    "basse-24": [
+      { "id": "basse-jingle-1", "type": "jingle", "texte": "Basse Vingt-Quatre. Zéro pause, que du grave." },
+      { "id": "basse-annonce-1", "type": "annonce", "texte": "Basse 24 en direct. Vos rétroviseurs tremblent ? Tout est normal." },
+      { "id": "basse-pub-1", "type": "pub", "texte": "Salle de sport Fonte Minute : soulevez, transpirez, faites semblant de revenir lundi." },
+      { "id": "basse-pub-2", "type": "pub", "texte": "Assurances Aïe : nous couvrons presque tout. Demandez-nous ce que veut dire presque." }
+    ]
+  }
+}

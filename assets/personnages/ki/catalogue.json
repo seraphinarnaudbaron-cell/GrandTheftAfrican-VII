@@ -1,0 +1,188 @@
+[
+ {
+  "id": "pnj_ki_01",
+  "dossier": "assets/personnages/ki/pnj_ki_01",
+  "fichier": "pnj_ki_01.glb",
+  "nom": "Pompier",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 1.18,
+  "triangles": 7398,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "texture_max": "vêtements 384 px, peau 512 px (réglage demandé)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "h": 1.892
+  },
+  "origine": "pieds à y = 0",
+  "avant": "+z (heuristique du validateur)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Pompier",
+   "genre": "homme",
+   "age_apparent": "~31 ans",
+   "demarche": "non animée",
+   "zones": []
+  },
+  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+ },
+ {
+  "id": "pnj_ki_02",
+  "dossier": "assets/personnages/ki/pnj_ki_02",
+  "fichier": "pnj_ki_02.glb",
+  "nom": "Pompière",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 1.27,
+  "triangles": 7397,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "texture_max": "vêtements 384 px, peau 512 px (réglage demandé)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "h": 1.668
+  },
+  "origine": "pieds à y = 0",
+  "avant": "+z (heuristique du validateur)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Pompière",
+   "genre": "femme",
+   "age_apparent": "~28 ans",
+   "demarche": "non animée",
+   "zones": []
+  },
+  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+ },
+ {
+  "id": "pnj_ki_03",
+  "dossier": "assets/personnages/ki/pnj_ki_03",
+  "fichier": "pnj_ki_03.glb",
+  "nom": "Ambulancier",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 1.22,
+  "triangles": 7400,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "texture_max": "vêtements 384 px, peau 512 px (réglage demandé)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "h": 1.771
+  },
+  "origine": "pieds à y = 0",
+  "avant": "+z (heuristique du validateur)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Ambulancier",
+   "genre": "homme",
+   "age_apparent": "~42 ans",
+   "demarche": "non animée",
+   "zones": []
+  },
+  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+ },
+ {
+  "id": "pnj_ki_04",
+  "dossier": "assets/personnages/ki/pnj_ki_04",
+  "fichier": "pnj_ki_04.glb",
+  "nom": "Ambulancière",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 1.0,
+  "triangles": 7398,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "vêtements 384 px, peau 512 px (réglage demandé)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "h": 1.604
+  },
+  "origine": "pieds à y = 0",
+  "avant": "+z (heuristique du validateur)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Ambulancière",
+   "genre": "femme",
+   "age_apparent": "~36 ans",
+   "demarche": "non animée",
+   "zones": []
+  },
+  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+ },
+ {
+  "id": "pnj_ki_05",
+  "dossier": "assets/personnages/ki/pnj_ki_05",
+  "fichier": "pnj_ki_05.glb",
+  "nom": "Médecin urgentiste",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 1.01,
+  "triangles": 7399,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "vêtements 384 px, peau 512 px (réglage demandé)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "h": 1.761
+  },
+  "origine": "pieds à y = 0",
+  "avant": "+z (heuristique du validateur)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Médecin urgentiste",
+   "genre": "homme",
+   "age_apparent": "~52 ans",
+   "demarche": "non animée",
+   "zones": []
+  },
+  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+ },
+ {
+  "id": "pnj_ki_06",
+  "dossier": "assets/personnages/ki/pnj_ki_06",
+  "fichier": "pnj_ki_06.glb",
+  "nom": "Médecin",
+  "type": "personnage",
+  "source": "généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.99,
+  "triangles": 7398,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "vêtements 384 px, peau 512 px (réglage demandé)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "h": 1.605
+  },
+  "origine": "pieds à y = 0",
+  "avant": "+z (heuristique du validateur)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Médecin",
+   "genre": "femme",
+   "age_apparent": "~45 ans",
+   "demarche": "non animée",
+   "zones": []
+  },
+  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+ }
+]

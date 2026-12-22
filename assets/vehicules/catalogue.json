@@ -1,0 +1,1782 @@
+[
+  {
+    "id": "bentley_supersports_2010",
+    "dossier": "assets/vehicules/2010_bentley_continental_supersports",
+    "en_depot": true,
+    "fichier": "scene.gltf",
+    "nom": "Bentley Continental Supersports 2010",
+    "type": "voiture",
+    "type_dante_candidat": "sport_coupe",
+    "source": "https://sketchfab.com/3d-models/2010-bentley-continental-supersports-3ca2bed784ab44298c04f43c89f4a106",
+    "licence": "CC-BY-NC-SA-4.0 (auteur à créditer ; usage non commercial)",
+    "poids_mo": 9.09,
+    "triangles": 184062,
+    "maillages": 179,
+    "materiaux": 55,
+    "textures": 14,
+    "animations": 0,
+    "taille_m": {
+      "l": 2.18,
+      "h": 1.41,
+      "p": 4.8
+    },
+    "origine": "centre en x et z ; le bas des pneus est à y = -0,19 m (à remonter de +0,19 pour poser sur le sol)",
+    "avant": "+z (déduit des étriers : avant à z ≈ +1,44, arrière à z ≈ -1,31 ; non vérifié visuellement)",
+    "etat": "mesure",
+    "alertes": [
+      "source : 184062 triangles > 12000 (garde-fou de rendu de Boris)",
+      "version de jeu : 33417 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Source trop lourde : 184 062 triangles, 179 maillages, 55 matériaux, avec habitacle détaillé. Roues : seulement 2 nœuds séparés (…lod0_wheel_rim_ = avant gauche, …lod0_wheel_rim_001 = arrière gauche, x ≈ +0,81) ; les roues droites ne sont pas des nœuds distincts (non vérifié). Pas le nommage wheel-f/wheel-r attendu par Dante : table de correspondance nécessaire. Empattement mesuré ≈ 2,75 m. Version allégée à proposer (supprimer habitacle et pièces cachées).",
+    "version_jeu": {
+      "fichier": "src/import/files/vehicules/bentley-continental-supersports/bentley_supersports.glb",
+      "preparee_par": "Zinedine (src/import, déjà sur main)",
+      "poids_mo": 1.44,
+      "triangles": 33417,
+      "materiaux": 39,
+      "textures": 14,
+      "note": "Échelle, origine, orientation (+Z) et roues (wheel-fl/fr/rl/rr) sont gérées par src/import/adapt.js (longueur cible imposée par le type de Dante, repli sur des pivots de roues estimés) : pas besoin de corriger l'échelle du fichier."
+    }
+  },
+  {
+    "id": "bentley_gt_platinum_2011",
+    "dossier": "assets/vehicules/2011_bentley_continental_gt_platinum_motorsports",
+    "en_depot": true,
+    "fichier": "scene.gltf",
+    "nom": "Bentley Continental GT Platinum Motorsports 2011",
+    "type": "voiture",
+    "type_dante_candidat": "sport_coupe",
+    "source": "https://sketchfab.com/3d-models/2011-bentley-continental-gt-platinum-motorsports-a349bdde0c474b67a963cc9c65a5d0a4",
+    "licence": "CC-BY-NC-SA-4.0 (auteur à créditer ; usage non commercial)",
+    "poids_mo": 9.07,
+    "triangles": 188070,
+    "maillages": 194,
+    "materiaux": 57,
+    "textures": 14,
+    "animations": 0,
+    "taille_m": {
+      "l": 2.12,
+      "h": 1.4,
+      "p": 4.93
+    },
+    "origine": "centre en x et z ; le bas des pneus est à y = -0,11 m",
+    "avant": "+z (déduit des étriers : avant à z ≈ +1,41, arrière à z ≈ -1,33 ; non vérifié visuellement)",
+    "etat": "mesure",
+    "alertes": [
+      "source : 188070 triangles > 12000 (garde-fou de rendu de Boris)",
+      "version de jeu : 26141 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Source trop lourde : 188 070 triangles, 194 maillages, 57 matériaux. Même structure de roues que la Supersports (2 nœuds roue_rim : …wheel_rim_ avant gauche, …wheel_rim_001 arrière gauche). Version allégée à proposer.",
+    "version_jeu": {
+      "fichier": "src/import/files/vehicules/bentley-continental-gt-platinum/bentley_platinum.glb",
+      "preparee_par": "Zinedine (src/import, déjà sur main)",
+      "poids_mo": 1.2,
+      "triangles": 26141,
+      "materiaux": 44,
+      "textures": 14,
+      "note": "Échelle, origine, orientation (+Z) et roues (wheel-fl/fr/rl/rr) sont gérées par src/import/adapt.js (longueur cible imposée par le type de Dante, repli sur des pivots de roues estimés) : pas besoin de corriger l'échelle du fichier."
+    }
+  },
+  {
+    "id": "bentley_gt_v8_patrol_2013",
+    "dossier": "assets/vehicules/2013_bentley_continental_gt_v8_-_patrol",
+    "en_depot": true,
+    "fichier": "scene.gltf",
+    "nom": "Bentley Continental GT V8 Patrol 2013",
+    "type": "voiture",
+    "type_dante_candidat": "police_cruiser",
+    "source": "https://sketchfab.com/3d-models/2013-bentley-continental-gt-v8-patrol-fccfc5c236d949179479a59dc05076b0",
+    "licence": "CC-BY-NC-SA-4.0 (auteur à créditer ; usage non commercial)",
+    "poids_mo": 12.38,
+    "triangles": 84757,
+    "maillages": 27,
+    "materiaux": 24,
+    "textures": 43,
+    "animations": 0,
+    "taille_m": {
+      "l": 2.2,
+      "h": 1.5,
+      "p": 5,
+      "note": "valeurs brutes des sommets, hors facteur 0,01 du nœud"
+    },
+    "origine": "proche du centre ; bas des pneus à y ≈ -0,2 m (données brutes, en mètres)",
+    "avant": "non vérifié (aucun repère de roue nommé)",
+    "etat": "mesure",
+    "alertes": [
+      "source : 84757 triangles > 12000 (garde-fou de rendu de Boris)",
+      "version de jeu : 21755 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "ÉCHELLE : les sommets sont déjà en mètres (2,2 × 1,5 × 5,0 m) mais le nœud FBX porte un facteur 0,01, donc chargé tel quel le modèle est 100 fois trop petit : l'échelle ×100 est absorbée par adapt.js dans le jeu. Fichier le plus lourd (12,4 Mo, dont 7,5 Mo de textures ; 43 textures, 24 matériaux). 84 757 triangles : à alléger. Candidat pour police_cruiser (feux d’alarme présents : textures copL, copProp, swat). Roues : un seul nœud pneu groupé, pas de wheel-f/wheel-r.",
+    "version_jeu": {
+      "fichier": "src/import/files/vehicules/bentley-continental-gt-patrol/bentley_patrol.glb",
+      "preparee_par": "Zinedine (src/import, déjà sur main)",
+      "poids_mo": 1.86,
+      "triangles": 21755,
+      "materiaux": 24,
+      "textures": 41,
+      "note": "Échelle, origine, orientation (+Z) et roues (wheel-fl/fr/rl/rr) sont gérées par src/import/adapt.js (longueur cible imposée par le type de Dante, repli sur des pivots de roues estimés) : pas besoin de corriger l'échelle du fichier."
+    }
+  },
+  {
+    "id": "opel_gt_retopo",
+    "dossier": "assets/vehicules/opel_gt_retopo",
+    "en_depot": true,
+    "fichier": "scene.gltf",
+    "nom": "Opel GT (retopo)",
+    "type": "voiture",
+    "type_dante_candidat": "sport_coupe (petit coupé)",
+    "source": "https://sketchfab.com/3d-models/opel-gt-retopo-badcab3c8a3d42359c8416db8a7427fe",
+    "licence": "CC-BY-NC-SA-4.0 (auteur à créditer ; usage non commercial)",
+    "poids_mo": 7.18,
+    "triangles": 11654,
+    "maillages": 29,
+    "materiaux": 4,
+    "textures": 7,
+    "animations": 1,
+    "taille_m": {
+      "l": "non mesuré (≈ 1,6 estimé)",
+      "h": "non mesuré (≈ 1,25 estimé)",
+      "p": "non mesuré (≈ 4,1 estimé)"
+    },
+    "origine": "centre en x et z ; bas des pneus à y ≈ 0",
+    "avant": "+z probable (capot à z > 0 ; non vérifié visuellement)",
+    "etat": "mesure",
+    "alertes": [
+      "version de jeu dans le garde-fou de Boris (10993 triangles)"
+    ],
+    "remarques": "ÉCHELLE : données en unités arbitraires (carrosserie 10,7 × 8,3 × 27 unités). Par comparaison avec les cotes publiques de l’Opel GT (≈ 4,1 × 1,58 × 1,22 m), l’échelle est ≈ 0,15 sur les trois axes (estimation, non mesurable dans le fichier). Le plan d’ombre de la source (groundPlane_shadow_0) fausse la boîte (18 × 8,3 × 32,7) ; il n’est plus dans la version du jeu (10,7 × 8,3 × 27,0 unités). Seul modèle léger (11 654 triangles) ; 1 animation (Take 001, 33 canaux, portes et volant ?). Roues séparées : lWheelGroup / rWheelGroup avec des nœuds wheel1 ; slick1 / slick2 (non identifiés : traces de pneus ?). Poids 7,2 Mo surtout à cause de textures PNG (le .bin ne fait que 0,6 Mo) : réduire les textures.",
+    "version_jeu": {
+      "fichier": "src/import/files/vehicules/opel-gt/opel_gt.glb",
+      "preparee_par": "Zinedine (src/import, déjà sur main)",
+      "poids_mo": 0.62,
+      "triangles": 10993,
+      "materiaux": 3,
+      "textures": 6,
+      "note": "Échelle, origine, orientation (+Z) et roues (wheel-fl/fr/rl/rr) sont gérées par src/import/adapt.js (longueur cible imposée par le type de Dante, repli sur des pivots de roues estimés) : pas besoin de corriger l'échelle du fichier."
+    }
+  },
+  {
+    "id": "blue_train_bentley",
+    "dossier": "src/import/files/vehicules/blue-train-bentley",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "Vehicle \"Blue Train\" Bentley",
+    "type": "voiture",
+    "source": "https://sketchfab.com/3d-models/vehicle-blue-train-bentley-dccbd60ca5954cc09040f0554d9212cc",
+    "licence": "SKETCHFAB Standard (https://sketchfab.com/licenses) (auteur : Anton Sereda (https://sketchfab.com/antonsereda))",
+    "poids_mo": 27.6,
+    "triangles": 74107,
+    "maillages": 12,
+    "materiaux": 8,
+    "textures": 24,
+    "animations": 1,
+    "taille_m": {
+      "l": 1.79,
+      "h": 4.7,
+      "p": 1.54,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -2.43, centre x = 0, z = 0.77 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "74107 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Voiture de luxe très détaillée : 74 107 triangles, 24 textures PNG (27,6 Mo en tout, dont des normal maps de 2 à 3 Mo) : bien au-dessus du budget de Boris. La boîte mesurée (1,79 × 4,7 × 1,54) a la hauteur la plus grande : le modèle est probablement couché ou tourné ; à vérifier."
+  },
+  {
+    "id": "dc_10_30_fedex",
+    "dossier": "src/import/files/vehicules/dc-10-30-fedex",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "DC-10-30 FedEx",
+    "type": "avion",
+    "source": "https://sketchfab.com/3d-models/dc-10-30-fedex-b71df28e7cf1464dadd04b6f0e076c77",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : mudkipz321 (https://sketchfab.com/mudkipz321))",
+    "poids_mo": 6.1,
+    "triangles": 148190,
+    "maillages": 135,
+    "materiaux": 30,
+    "textures": 13,
+    "animations": 1,
+    "taille_m": {
+      "l": 55.65,
+      "h": 23.59,
+      "p": 50.68,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -2.32, centre x = 0, z = -0.25 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "148190 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Avion cargo : 148 190 triangles, 135 maillages, envergure ≈ 56 m. Trop lourd pour être chargé tel quel ; utile seulement comme décor d’aéroport, en version allégée."
+  },
+  {
+    "id": "f22_raptor",
+    "dossier": "src/import/files/vehicules/f22-raptor",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "F22 Raptor FREE",
+    "type": "avion",
+    "source": "https://sketchfab.com/3d-models/f22-raptor-free-2a64abf0866a405c865466c7642ca689",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : NLM (https://sketchfab.com/NLM-Group))",
+    "poids_mo": 60.9,
+    "triangles": 86558,
+    "maillages": 84,
+    "materiaux": 26,
+    "textures": 57,
+    "animations": 1,
+    "taille_m": {
+      "l": 2.74,
+      "h": 0.68,
+      "p": 2.76,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -0.1, centre x = 0.36, z = -0.09 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "86558 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Avion de chasse : 86 558 triangles, 57 textures, 60,9 Mo (surtout des normal maps PNG). Taille mesurée 2,74 × 0,68 × 2,76 : unités arbitraires, échelle à fixer."
+  },
+  {
+    "id": "farm_truck_raw_scan",
+    "dossier": "src/import/files/vehicules/farm-truck-raw-scan",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "Farm Truck (Free Raw Scan)",
+    "type": "camion",
+    "source": "https://sketchfab.com/3d-models/farm-truck-free-raw-scan-1cd8895e61bd40409e70330e9807cd12",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : Renafox (https://sketchfab.com/kryik1023))",
+    "poids_mo": 36,
+    "triangles": 588884,
+    "maillages": 7,
+    "materiaux": 1,
+    "textures": 1,
+    "animations": 0,
+    "taille_m": {
+      "l": 132.89,
+      "h": 29.69,
+      "p": 28.22,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -15.32, centre x = -54.86, z = -23.77 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "588884 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Scan brut de camion de ferme : 588 884 triangles pour un seul matériau, 36,0 Mo. Taille mesurée 133 × 30 × 28 (unités arbitraires). À refaire en basse définition (rétopologie) avant tout usage."
+  },
+  {
+    "id": "industrial_train_dr14",
+    "dossier": "src/import/files/vehicules/industrial-train-dr14",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "Industrial train Dr14",
+    "type": "train",
+    "source": "https://sketchfab.com/3d-models/industrial-train-dr14-54b78d37edc248a380c5112935465dbb",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : vitefait (https://sketchfab.com/vitefait-xr))",
+    "poids_mo": 9.9,
+    "triangles": 37644,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 3,
+    "animations": 0,
+    "taille_m": {
+      "l": 1774.01,
+      "h": 2642.77,
+      "p": 7791.47,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = 981.04, centre x = -149.35, z = -140.94 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "37644 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Locomotive industrielle : 37 644 triangles, 1 maillage, 3 textures. Taille mesurée 1 774 × 2 643 × 7 791 (unités très grandes, probablement des millimètres : échelle à fixer)."
+  },
+  {
+    "id": "lotus_elise",
+    "dossier": "src/import/files/vehicules/lotus-elise",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "lotus_elise.glb",
+    "nom": "LOTUS ÉLISE",
+    "type": "voiture",
+    "source": "https://sketchfab.com/3d-models/lotus-elise-75e9045ac1af4cdbb69318108c81edfd",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : Stéphane Agullo (https://sketchfab.com/sa3d))",
+    "poids_mo": 2.4,
+    "triangles": 48440,
+    "maillages": 45,
+    "materiaux": 17,
+    "textures": 2,
+    "animations": 1,
+    "taille_m": {
+      "l": 2.88,
+      "h": 1.93,
+      "p": 5.68,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -0.01, centre x = 0, z = 0.01 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "source : 48440 triangles > 12000 (garde-fou de rendu de Boris)",
+      "version de jeu : 48440 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Voiture de sport : 48 440 triangles, 45 maillages, 17 matériaux, 2 textures, 2,4 Mo. Taille mesurée 2,88 × 1,93 × 5,68 : par rapport aux cotes publiques de la Lotus Elise (≈ 3,8 m de long), échelle ≈ 0,67 (estimation, non vérifiée). 1 animation.",
+    "version_jeu": {
+      "fichiers": [
+        "src/import/files/vehicules/lotus-elise/lotus_elise.glb"
+      ],
+      "preparee_par": "Zinedine (src/import, déjà sur main)",
+      "poids_mo": 2.38,
+      "triangles": 48440,
+      "note": "Le modèle brut n'est pas sur main (branche origin/zinédine) ; seule cette version allégée y est. Échelle, origine, avant et roues gérés par src/import/adapt.js."
+    }
+  },
+  {
+    "id": "mav_88_osprey",
+    "dossier": "src/import/files/vehicules/mav-88-osprey",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "Half-Life MAV-88 Osprey",
+    "type": "avion",
+    "source": "https://sketchfab.com/3d-models/half-life-mav-88-osprey-0e00a2d0f2db47e3b1e44165d9a67c1c",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : AlphaGarg (https://sketchfab.com/alphagarg))",
+    "poids_mo": 16.6,
+    "triangles": 23823,
+    "maillages": 3,
+    "materiaux": 3,
+    "textures": 9,
+    "animations": 3,
+    "taille_m": {
+      "l": 29.39,
+      "h": 18.13,
+      "p": 7.6,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -11.64, centre x = 0.01, z = -2.93 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "23823 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Avion à rotors basculants : 23 823 triangles, 3 maillages, 3 matériaux, 9 textures, 3 animations. Taille mesurée 29,4 × 18,1 × 7,6."
+  },
+  {
+    "id": "mi_24_hind",
+    "dossier": "src/import/files/vehicules/mi-24-hind",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "Mi-24 Hind",
+    "type": "helicoptere",
+    "source": "https://sketchfab.com/3d-models/mi-24-hind-004d68143e1a4df88e136dbc0a05f181",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : Duane's Mind (https://sketchfab.com/duanesmind))",
+    "poids_mo": 4.3,
+    "triangles": 4237,
+    "maillages": 8,
+    "materiaux": 1,
+    "textures": 1,
+    "animations": 1,
+    "taille_m": {
+      "l": 18.19,
+      "h": 5.48,
+      "p": 19.18,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -0.24, centre x = -0.27, z = 1.15 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [],
+    "remarques": "Hélicoptère d’attaque : 4 237 triangles, 8 maillages, 1 matériau, 1 texture, 4,3 Mo, 1 animation. Taille mesurée 18,2 × 5,5 × 19,2. Le plus léger de la liste des aéronefs."
+  },
+  {
+    "id": "mustang_288",
+    "dossier": "src/import/files/vehicules/mustang-288",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "mustang.glb",
+    "nom": "Mustang 288",
+    "type": "voiture",
+    "source": "https://sketchfab.com/3d-models/mustang-288-fb46371e19d84bba9c480718b0ec2af8",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : matisosanimation (https://sketchfab.com/matisosanimation))",
+    "poids_mo": 0.5,
+    "triangles": 16145,
+    "maillages": 79,
+    "materiaux": 9,
+    "textures": 1,
+    "animations": 1,
+    "taille_m": {
+      "l": 3.36,
+      "h": 1.3,
+      "p": 4.7,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = 0.49, centre x = -0.5, z = 0.11 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "source : 16145 triangles > 12000 (garde-fou de rendu de Boris)",
+      "version de jeu : 16145 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Mustang : 16 145 triangles, 79 maillages, 9 matériaux, 1 texture, 0,5 Mo, 1 animation (portes ?). Taille mesurée 3,36 × 1,3 × 4,7 : la largeur paraît trop grande pour une Mustang, probablement des portes ou un capot ouverts dans la pose du fichier ; à vérifier.",
+    "version_jeu": {
+      "fichiers": [
+        "src/import/files/vehicules/mustang-288/mustang.glb"
+      ],
+      "preparee_par": "Zinedine (src/import, déjà sur main)",
+      "poids_mo": 0.55,
+      "triangles": 16145,
+      "note": "Le modèle brut n'est pas sur main (branche origin/zinédine) ; seule cette version allégée y est. Échelle, origine, avant et roues gérés par src/import/adapt.js."
+    }
+  },
+  {
+    "id": "pirozhok_scan_retopo",
+    "dossier": "src/import/files/vehicules/pirozhok-scan-retopo",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "Pirozhok Scan Retopo (Free Scan)",
+    "type": "voiture",
+    "source": "https://sketchfab.com/3d-models/pirozhok-scan-retopo-free-scan-07bc48134b364d4f8a43d288b3a0282d",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : Renafox (https://sketchfab.com/kryik1023))",
+    "poids_mo": 59.7,
+    "triangles": 4851,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 4,
+    "animations": 0,
+    "taille_m": {
+      "l": 162.19,
+      "h": 70.39,
+      "p": 69.9,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -3.32, centre x = -0.31, z = -3.14 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "version de jeu dans le garde-fou de Boris (4851 triangles)"
+    ],
+    "remarques": "Scan rétopologisé : seulement 4 851 triangles, 1 maillage, 1 matériau, 4 textures, mais 59,7 Mo de textures. Taille mesurée 162 × 70 × 70 (unités arbitraires). Peut servir de véhicule basse définition si les textures sont réduites.",
+    "version_jeu": {
+      "fichiers": [
+        "src/import/files/vehicules/pirozhok-scan-retopo/pirozhok.glb"
+      ],
+      "preparee_par": "Zinedine (src/import, déjà sur main)",
+      "poids_mo": 0.46,
+      "triangles": 4851,
+      "note": "Le modèle brut n'est pas sur main (branche origin/zinédine) ; seule cette version allégée y est. Échelle, origine, avant et roues gérés par src/import/adapt.js."
+    }
+  },
+  {
+    "id": "sisu_gtp_4x4",
+    "dossier": "src/import/files/vehicules/sisu-gtp-4x4",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "sisu.glb",
+    "nom": "SISU GTP 4x4 Armored Vehicle",
+    "type": "vehicule_militaire",
+    "source": "https://sketchfab.com/3d-models/sisu-gtp-4x4-armored-vehicle-ed875358ba4d458d9761ada7821497b7",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : tamminen (https://sketchfab.com/tamminen))",
+    "poids_mo": 2.69,
+    "triangles": 65759,
+    "maillages": 62,
+    "materiaux": 23,
+    "textures": 0,
+    "animations": 1,
+    "taille_m": {
+      "l": 24.76,
+      "h": 2.65,
+      "p": 24.76,
+      "note": "boîte du fichier brut scene.gltf : 24,76 m en x et en z, non plausible pour un véhicule de 6,4 m ; le brut contient sans doute des éléments hors du véhicule ou une pose étendue. Non vérifié. La version de jeu mesure 6,41 × 2,64 × 2,54."
+    },
+    "origine": "non fiable (boîte du brut incohérente, voir taille_m)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "source : 65759 triangles > 12000 (garde-fou de rendu de Boris)",
+      "version de jeu : 30060 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Source (scene.gltf + scene.bin) : 65 759 triangles, 62 maillages, 23 matériaux, aucune texture, 1 animation, 2,69 Mo. La version de jeu sisu.glb (30 060 triangles, 1,05 Mo) est dans le même dossier. ERREUR CORRIGÉE le 2026-12-12 : une version précédente donnait les chiffres de sisu.glb comme s'ils étaient ceux de la source.",
+    "version_jeu": {
+      "fichiers": [
+        "src/import/files/vehicules/sisu-gtp-4x4/sisu.glb"
+      ],
+      "preparee_par": "Zinedine (src/import, déjà sur main)",
+      "poids_mo": 1.05,
+      "triangles": 30060,
+      "note": "Le modèle brut n'est pas sur main (branche origin/zinédine) ; seule cette version allégée y est. Échelle, origine, avant et roues gérés par src/import/adapt.js."
+    }
+  },
+  {
+    "id": "traffic_ai_lowpoly",
+    "dossier": "src/import/files/vehicules/traffic-ai-lowpoly",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": null,
+    "nom": "Traffic AI Vehicles (Low Poly), pack de 9 véhicules",
+    "type": "pack de véhicules de trafic",
+    "source": "https://sketchfab.com/3d-models/traffic-ai-vehicles-lowpoly-98cc8ffa8b764482aab05df93fa91edc",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : 00amza (https://sketchfab.com/00amza))",
+    "poids_mo": 4.82,
+    "triangles": 42031,
+    "taille_m": {
+      "note": "non résumée pour le pack : 9 véhicules de tailles différentes ; mesures par modèle dans TABLE-TYPES.md"
+    },
+    "etat": "mesure",
+    "alertes": [
+      "pack de 9 fichiers de 0,20 à 0,75 Mo, aucun modèle au-dessus de 7 644 triangles : dans le garde-fou de rendu de Boris"
+    ],
+    "remarques": "Pack de 9 véhicules de trafic en basse définition (auteur 00amza) : cubara et liga (citadines), policesedan, post_van_low, ambulance, garbagetruck, rdservtruck, citybus, bus. Les 9 sont déjà dans la cible de Boris (≤ 12 000 triangles ; la taille des textures n'est pas vérifiée) et ont les 4 roues nommées. ERREUR CORRIGÉE le 2026-12-12 : une version précédente de cette entrée ne décrivait que rdservtruck.glb (4 926 triangles), alors que le dossier contient 9 fichiers.",
+    "version_jeu": {
+      "fichiers": [
+        "src/import/files/vehicules/traffic-ai-lowpoly/ambulance.glb",
+        "src/import/files/vehicules/traffic-ai-lowpoly/bus.glb",
+        "src/import/files/vehicules/traffic-ai-lowpoly/citybus.glb",
+        "src/import/files/vehicules/traffic-ai-lowpoly/cubara.glb",
+        "src/import/files/vehicules/traffic-ai-lowpoly/garbagetruck.glb",
+        "src/import/files/vehicules/traffic-ai-lowpoly/liga.glb",
+        "src/import/files/vehicules/traffic-ai-lowpoly/policesedan.glb",
+        "src/import/files/vehicules/traffic-ai-lowpoly/post_van_low.glb",
+        "src/import/files/vehicules/traffic-ai-lowpoly/rdservtruck.glb"
+      ],
+      "preparee_par": "aucune préparation : les 9 fichiers de main sont identiques (même contenu) à ceux de la branche origin/zinédine",
+      "poids_mo": 4.82,
+      "triangles": 42031,
+      "note": "Déjà légers à l'origine. Échelle, origine, avant (+Z) et roues (wheel_fl/fr/rl/rr, présentes dans les 9) gérés par src/import/adapt.js."
+    },
+    "fichiers": [
+      "cubara.glb",
+      "liga.glb",
+      "citybus.glb",
+      "bus.glb",
+      "post_van_low.glb",
+      "ambulance.glb",
+      "garbagetruck.glb",
+      "rdservtruck.glb",
+      "policesedan.glb"
+    ],
+    "triangles_par_modele": {
+      "cubara": 1446,
+      "liga": 1432,
+      "citybus": 5413,
+      "bus": 6876,
+      "post_van_low": 3616,
+      "ambulance": 5629,
+      "garbagetruck": 7644,
+      "rdservtruck": 4926,
+      "policesedan": 5049
+    }
+  },
+  {
+    "id": "train_car",
+    "dossier": "src/import/files/vehicules/train-car",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "Train Car_56_MB",
+    "type": "train",
+    "source": "https://sketchfab.com/3d-models/train-car-56-mb-dde60505016d4c27bf6225de5d402a18",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : Mehdi Shahsavan (https://sketchfab.com/ahmagh2e))",
+    "poids_mo": 41.6,
+    "triangles": 229068,
+    "maillages": 38,
+    "materiaux": 9,
+    "textures": 24,
+    "animations": 1,
+    "taille_m": {
+      "l": 3.67,
+      "h": 4.75,
+      "p": 27.8,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -0.05, centre x = -0.01, z = 7.46 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "229068 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Wagon de train : 229 068 triangles, 38 maillages, 24 textures, 41,6 Mo. Taille mesurée 3,67 × 4,75 × 27,8. Trop lourd pour être chargé tel quel."
+  },
+  {
+    "id": "type_90_b_mbt",
+    "dossier": "src/import/files/vehicules/type-90-b-mbt",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "Type 90 (B) MBT",
+    "type": "char",
+    "source": "https://sketchfab.com/3d-models/type-90-b-mbt-d9ff6dd6d6474c7ca9731a05165bfd41",
+    "licence": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) (auteur : Jeyhun1985 (https://sketchfab.com/Jeyhun1985))",
+    "poids_mo": 30.8,
+    "triangles": 187296,
+    "maillages": 36,
+    "materiaux": 26,
+    "textures": 57,
+    "animations": 0,
+    "taille_m": {
+      "l": 3.62,
+      "h": 4.29,
+      "p": 10.04,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -0.01, centre x = 0, z = 1.07 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "187296 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Char de combat : 187 296 triangles, 36 maillages, 26 matériaux, 57 textures, 30,8 Mo. Taille mesurée 3,62 × 4,29 × 10,04. Trop lourd."
+  },
+  {
+    "id": "volkswagen_jetta_gli_2025",
+    "dossier": "src/import/files/vehicules/volkswagen-jetta-gli-2025",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "Volkswagen Jetta GLI (2025)",
+    "type": "voiture",
+    "source": "https://sketchfab.com/3d-models/volkswagen-jetta-gli-2025-4adbe6ffcf5246ddac95921cb39bd2bf",
+    "licence": "SKETCHFAB Standard (https://sketchfab.com/licenses) (auteur : geyges (https://sketchfab.com/geyges))",
+    "poids_mo": 23.5,
+    "triangles": 384882,
+    "maillages": 167,
+    "materiaux": 47,
+    "textures": 36,
+    "animations": 13,
+    "taille_m": {
+      "l": 2.07,
+      "h": 1.47,
+      "p": 4.76,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = 0, centre x = 0, z = 0.11 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "source : 384882 triangles > 12000 (garde-fou de rendu de Boris)",
+      "version de jeu : 42553 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Berline : 384 882 triangles, 167 maillages, 47 matériaux, 36 textures, 23,5 Mo, 13 animations. Taille mesurée 2,07 × 1,47 × 4,76 m (cohérente avec la voiture réelle, rétroviseurs compris). Très lourde : une version allégée serait nécessaire. Licence SKETCHFAB Standard : la redistribution du modèle brut n’est pas permise dans les mêmes termes que le CC-BY (voir license.txt).",
+    "version_jeu": {
+      "fichiers": [
+        "src/import/files/vehicules/volkswagen-jetta-gli-2025/jetta.glb"
+      ],
+      "preparee_par": "Zinedine (src/import, déjà sur main)",
+      "poids_mo": 1.87,
+      "triangles": 42553,
+      "note": "Le modèle brut n'est pas sur main (branche origin/zinédine) ; seule cette version allégée y est. Échelle, origine, avant et roues gérés par src/import/adapt.js."
+    }
+  },
+  {
+    "id": "sy_carola",
+    "dossier": "src/import/files/decor/sy-carola",
+    "en_depot": false,
+    "branche": "origin/zinédine",
+    "fichier": "scene.gltf",
+    "nom": "SY Carola",
+    "type": "bateau",
+    "source": "https://sketchfab.com/3d-models/sy-carola-0c121fdfa4f744f9851def9427d372c2",
+    "licence": "CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/) (auteur : Scottish Maritime Museum (https://sketchfab.com/ScottishMaritimeMuseum))",
+    "poids_mo": 90.6,
+    "triangles": 501313,
+    "maillages": 11,
+    "materiaux": 4,
+    "textures": 5,
+    "animations": 0,
+    "taille_m": {
+      "l": 7.21,
+      "h": 8.02,
+      "p": 26.7,
+      "note": "valeurs brutes mesurées dans le fichier ; unités et échelle à vérifier (voir remarques)"
+    },
+    "origine": "bas à y = -1.98, centre x = -0.95, z = 3.71 (données brutes)",
+    "avant": "non vérifié",
+    "etat": "mesure",
+    "alertes": [
+      "501313 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Yacht à vapeur. Les fichiers du modèle sont sur la branche origin/zinédine (decor/sy-carola) : scene.bin de 29,9 Mo et 5 textures de 5,8 à 30,9 Mo (90,6 Mo en tout), hors de la limite des 25 Mo de assets/. Version de jeu à créer (rétopologie et textures réduites). 501 313 triangles, 11 maillages, 4 matériaux ; 26,7 m de long mesurés (les unités semblent être des mètres)."
+  },
+  {
+    "id": "vinish_executive_sedan",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "executive-sedan.glb",
+    "nom": "executive sedan",
+    "type": "voiture",
+    "type_dante": "city_hatch",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.63,
+    "triangles": 137812,
+    "taille_m": {
+      "l": 2.16517,
+      "h": 1.49785,
+      "p": 5.00912,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.778,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "137812 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_rally_hatchback",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "rally-hatchback.glb",
+    "nom": "rally hatchback",
+    "type": "voiture",
+    "type_dante": "city_hatch",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.92,
+    "triangles": 143816,
+    "taille_m": {
+      "l": 2.09987,
+      "h": 1.52304,
+      "p": 4.33669,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.899,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "143816 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_electric_fastback",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "electric-fastback.glb",
+    "nom": "electric fastback",
+    "type": "voiture",
+    "type_dante": "city_hatch",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.47,
+    "triangles": 129600,
+    "taille_m": {
+      "l": 2.09637,
+      "h": 1.39984,
+      "p": 4.60044,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.848,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "129600 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_vintage_roadster",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "vintage-roadster.glb",
+    "nom": "vintage roadster",
+    "type": "voiture",
+    "type_dante": "city_hatch",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 1.25,
+    "triangles": 50903,
+    "taille_m": {
+      "l": 1.728,
+      "h": 1.37159,
+      "p": 4.27992,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.911,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "50903 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_woodie_wagon",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "woodie-wagon.glb",
+    "nom": "woodie wagon",
+    "type": "voiture",
+    "type_dante": "city_hatch",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 1.39,
+    "triangles": 53252,
+    "taille_m": {
+      "l": 1.78,
+      "h": 1.72,
+      "p": 4.67986,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.833,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "53252 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_hypercar",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "hypercar.glb",
+    "nom": "hypercar",
+    "type": "voiture",
+    "type_dante": "sport_coupe",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.85,
+    "triangles": 131862,
+    "taille_m": {
+      "l": 2.14517,
+      "h": 1.1122,
+      "p": 4.45553,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.987,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "131862 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_mid_engine_supercar",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "mid-engine-supercar.glb",
+    "nom": "mid engine supercar",
+    "type": "voiture",
+    "type_dante": "sport_coupe",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.82,
+    "triangles": 129311,
+    "taille_m": {
+      "l": 2.14517,
+      "h": 1.16,
+      "p": 4.45553,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.987,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "129311 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_track_day_coupe",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "track-day-coupe.glb",
+    "nom": "track day coupe",
+    "type": "voiture",
+    "type_dante": "sport_coupe",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.85,
+    "triangles": 131969,
+    "taille_m": {
+      "l": 2.14517,
+      "h": 1.3,
+      "p": 4.60664,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.954,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "131969 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_muscle_coupe",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "muscle-coupe.glb",
+    "nom": "muscle coupe",
+    "type": "voiture",
+    "type_dante": "sport_coupe",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.9,
+    "triangles": 140620,
+    "taille_m": {
+      "l": 2.10987,
+      "h": 1.36833,
+      "p": 4.86993,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.903,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "140620 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_widebody_drift_coupe",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "widebody-drift-coupe.glb",
+    "nom": "widebody drift coupe",
+    "type": "voiture",
+    "type_dante": "sport_coupe",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.69,
+    "triangles": 128990,
+    "taille_m": {
+      "l": 2.02442,
+      "h": 1.25954,
+      "p": 4.33541,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.014,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "128990 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_classic_v8_fastback",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "classic-v8-fastback.glb",
+    "nom": "classic v8 fastback",
+    "type": "voiture",
+    "type_dante": "sport_coupe",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.94,
+    "triangles": 143840,
+    "taille_m": {
+      "l": 2.10987,
+      "h": 1.36833,
+      "p": 4.86993,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.903,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "143840 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_city_bus",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "city-bus.glb",
+    "nom": "city bus",
+    "type": "bus",
+    "type_dante": "bus",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 5.13,
+    "triangles": 135654,
+    "taille_m": {
+      "l": 2.98,
+      "h": 3.19,
+      "p": 12.166,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.945,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "135654 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_double_decker_bus",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "double-decker-bus.glb",
+    "nom": "double decker bus",
+    "type": "bus",
+    "type_dante": "bus",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 5.67,
+    "triangles": 149309,
+    "taille_m": {
+      "l": 2.95,
+      "h": 4.349,
+      "p": 11.126,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.033,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "149309 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_school_bus",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "school-bus.glb",
+    "nom": "school bus",
+    "type": "bus",
+    "type_dante": "bus",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.9,
+    "triangles": 106609,
+    "taille_m": {
+      "l": 3.642,
+      "h": 3.139,
+      "p": 9.52035,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.208,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "106609 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_touring_coach",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "touring-coach.glb",
+    "nom": "touring coach",
+    "type": "bus",
+    "type_dante": "bus",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 5.86,
+    "triangles": 158212,
+    "taille_m": {
+      "l": 2.87,
+      "h": 3.76,
+      "p": 13.306,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.864,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "158212 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_panel_van",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "panel-van.glb",
+    "nom": "panel van",
+    "type": "camionnette",
+    "type_dante": "van",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.49,
+    "triangles": 117700,
+    "taille_m": {
+      "l": 2.55887,
+      "h": 2.83234,
+      "p": 5.66861,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.952,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "117700 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_high_roof_van",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "high-roof-van.glb",
+    "nom": "high roof van",
+    "type": "camionnette",
+    "type_dante": "van",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.65,
+    "triangles": 125998,
+    "taille_m": {
+      "l": 2.59903,
+      "h": 3.15471,
+      "p": 6.86861,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.786,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "125998 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_motorhome",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "motorhome.glb",
+    "nom": "motorhome",
+    "type": "camionnette",
+    "type_dante": "van",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.4,
+    "triangles": 104061,
+    "taille_m": {
+      "l": 2.60918,
+      "h": 3.024,
+      "p": 7.30727,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.739,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "104061 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_retro_camper",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "retro-camper.glb",
+    "nom": "retro camper",
+    "type": "camionnette",
+    "type_dante": "van",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 2.85,
+    "triangles": 108535,
+    "taille_m": {
+      "l": 2.22895,
+      "h": 2.68813,
+      "p": 4.724,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.144,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "108535 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_ambulance",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "ambulance.glb",
+    "nom": "ambulance",
+    "type": "camionnette",
+    "type_dante": "van",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 4.57,
+    "triangles": 112819,
+    "taille_m": {
+      "l": 2.8,
+      "h": 3.142,
+      "p": 6.49428,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.832,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "112819 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_box_truck",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "box-truck.glb",
+    "nom": "box truck",
+    "type": "camion",
+    "type_dante": "truck",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 4.11,
+    "triangles": 99670,
+    "taille_m": {
+      "l": 2.8,
+      "h": 3.305,
+      "p": 6.64628,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.203,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "99670 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_garbage_truck",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "garbage-truck.glb",
+    "nom": "garbage truck",
+    "type": "camion",
+    "type_dante": "truck",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 4.95,
+    "triangles": 125355,
+    "taille_m": {
+      "l": 3.12,
+      "h": 3.36908,
+      "p": 9.14511,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.874,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "125355 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_tanker_truck",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "tanker-truck.glb",
+    "nom": "tanker truck",
+    "type": "camion",
+    "type_dante": "truck",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 5.03,
+    "triangles": 132627,
+    "taille_m": {
+      "l": 3.12,
+      "h": 3.61764,
+      "p": 8.75902,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.913,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "132627 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_recovery_truck",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "recovery-truck.glb",
+    "nom": "recovery truck",
+    "type": "camion",
+    "type_dante": "truck",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 4.22,
+    "triangles": 105826,
+    "taille_m": {
+      "l": 2.8,
+      "h": 2.892,
+      "p": 8.04612,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.994,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "105826 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_crane_truck",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "crane-truck.glb",
+    "nom": "crane truck",
+    "type": "camion",
+    "type_dante": "truck",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 5.77,
+    "triangles": 146772,
+    "taille_m": {
+      "l": 3.12,
+      "h": 4.99425,
+      "p": 8.88816,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.9,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "146772 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_day_cab_tractor",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "day-cab-tractor.glb",
+    "nom": "day cab tractor",
+    "type": "camion",
+    "type_dante": "truck",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 5.03,
+    "triangles": 133101,
+    "taille_m": {
+      "l": 3.12,
+      "h": 3.0941,
+      "p": 6.43887,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.242,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "133101 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_container_semi",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "container-semi.glb",
+    "nom": "container semi",
+    "type": "camion",
+    "type_dante": "truck",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 7.57,
+    "triangles": 205504,
+    "taille_m": {
+      "l": 3.12,
+      "h": 3.995,
+      "p": 16.12887,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.496,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "205504 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_fire_engine",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "fire-engine.glb",
+    "nom": "fire engine",
+    "type": "camion",
+    "type_dante": "truck",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 6.04,
+    "triangles": 153827,
+    "taille_m": {
+      "l": 3.12,
+      "h": 3.19,
+      "p": 9.628,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.831,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "153827 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_ladder_truck",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "ladder-truck.glb",
+    "nom": "ladder truck",
+    "type": "camion",
+    "type_dante": "truck",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 7.11,
+    "triangles": 184260,
+    "taille_m": {
+      "l": 3.12,
+      "h": 4.72739,
+      "p": 12.07092,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.663,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "184260 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_crew_cab_pickup",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "crew-cab-pickup.glb",
+    "nom": "crew cab pickup",
+    "type": "camion",
+    "type_dante": "truck",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 4.51,
+    "triangles": 160479,
+    "taille_m": {
+      "l": 2.29452,
+      "h": 1.94266,
+      "p": 5.71772,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.399,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "160479 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_police_car",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "police-car.glb",
+    "nom": "police car",
+    "type": "voiture",
+    "type_dante": "police_cruiser",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 4.14,
+    "triangles": 153725,
+    "taille_m": {
+      "l": 2.16517,
+      "h": 1.66163,
+      "p": 5.06489,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.968,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "153725 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_luxury_suv",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "luxury-suv.glb",
+    "nom": "luxury suv",
+    "type": "voiture",
+    "type_dante": "suv",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 4.25,
+    "triangles": 157159,
+    "taille_m": {
+      "l": 2.35404,
+      "h": 1.84811,
+      "p": 4.96459,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.968,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "157159 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_rugged_suv",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "rugged-suv.glb",
+    "nom": "rugged suv",
+    "type": "voiture",
+    "type_dante": "suv",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 4.41,
+    "triangles": 162058,
+    "taille_m": {
+      "l": 2.35404,
+      "h": 2.01231,
+      "p": 5.00461,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.96,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "162058 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_vintage_taxi",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "vintage-taxi.glb",
+    "nom": "vintage taxi",
+    "type": "voiture",
+    "type_dante": "taxi",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 1.12,
+    "triangles": 50122,
+    "taille_m": {
+      "l": 1.74,
+      "h": 1.89,
+      "p": 4.3599,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.009,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "50122 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_vintage_limousine",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "vintage-limousine.glb",
+    "nom": "vintage limousine",
+    "type": "voiture",
+    "type_dante": "taxi",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 1.48,
+    "triangles": 62074,
+    "taille_m": {
+      "l": 1.78736,
+      "h": 1.78,
+      "p": 5.36448,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.821,
+    "roues_nommees": 4,
+    "etat": "mesure",
+    "alertes": [
+      "62074 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_sport_motorcycle",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "sport-motorcycle.glb",
+    "nom": "sport motorcycle",
+    "type": "moto",
+    "type_dante": "street_bike",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.44,
+    "triangles": 85525,
+    "taille_m": {
+      "l": 0.81,
+      "h": 1.166,
+      "p": 2.02,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.04,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "85525 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_chopper",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "chopper.glb",
+    "nom": "chopper",
+    "type": "moto",
+    "type_dante": "street_bike",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 2.59,
+    "triangles": 73720,
+    "taille_m": {
+      "l": 0.90771,
+      "h": 1.63334,
+      "p": 2.72934,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.769,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "73720 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_cafe_racer",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "cafe-racer.glb",
+    "nom": "cafe racer",
+    "type": "moto",
+    "type_dante": "street_bike",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 3.28,
+    "triangles": 84147,
+    "taille_m": {
+      "l": 0.94756,
+      "h": 1.11523,
+      "p": 2.0816,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.01,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "84147 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_vintage_motorcycle",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "vintage-motorcycle.glb",
+    "nom": "vintage motorcycle",
+    "type": "moto",
+    "type_dante": "street_bike",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 2.73,
+    "triangles": 71181,
+    "taille_m": {
+      "l": 0.88406,
+      "h": 1.25651,
+      "p": 2.14453,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 0.981,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "71181 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "vinish_scooter",
+    "dossier": "src/import/files/vehicules/vinish-vehicules",
+    "en_depot": true,
+    "fichier": "scooter.glb",
+    "nom": "scooter",
+    "type": "moto",
+    "type_dante": "street_bike",
+    "source": "https://vinish.dev/free-3d-models",
+    "licence": "CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev)",
+    "poids_mo": 2.2,
+    "triangles": 57365,
+    "taille_m": {
+      "l": 0.76128,
+      "h": 1.28971,
+      "p": 1.90618,
+      "note": "valeurs brutes du fichier (mètres)"
+    },
+    "echelle_appliquee": 1.099,
+    "roues_nommees": 2,
+    "etat": "mesure",
+    "alertes": [
+      "57365 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Pack de 40 modèles activés le 2026-12-17 (décision 0016), chargés à la demande (lazy). Détail des écarts au gabarit de Dante dans TABLE-TYPES.md. Orientation +Z déduite des roues ou du volant par Zinedine, à confirmer à l'écran."
+  },
+  {
+    "id": "ferrari_458",
+    "dossier": "src/import/files/vehicules/ferrari-458",
+    "en_depot": true,
+    "fichier": "ferrari_458.glb",
+    "nom": "Ferrari 458 (exemple three.js)",
+    "type": "voiture",
+    "type_dante": "sport_coupe",
+    "source": "https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/ferrari.glb",
+    "licence": "MIT (licence du dépôt three.js ; auteur : vecarz)",
+    "poids_mo": 1.6,
+    "triangles": 358788,
+    "maillages": 51,
+    "materiaux": 17,
+    "textures": 0,
+    "taille_m": {
+      "l": 2.26,
+      "h": 1.24,
+      "p": 4.53,
+      "note": "valeurs brutes du fichier"
+    },
+    "etat": "recu",
+    "alertes": [
+      "358788 triangles > 12000 (garde-fou de rendu de Boris)"
+    ],
+    "remarques": "Non activée dans le jeu : fichier compressé Draco (extension KHR_draco_mesh_compression) et le jeu n'a pas de DRACOLoader (commentaire de src/import/catalog.js). Triangles comptés dans le JSON, sans décompresser."
+  }
+]

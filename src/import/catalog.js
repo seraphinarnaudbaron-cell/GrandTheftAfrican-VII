@@ -82,6 +82,15 @@ const AJOUT_VINISH = {
 for (const [type, liste] of Object.entries(AJOUT_VINISH)) VEHICLE_MODELS[type] = [].concat(VEHICLE_MODELS[type] || [], liste);
 // --- Fin des véhicules vinish.dev ---
 
+// Identifiant STABLE par modèle (demande de Dante, #487 : `/spawn <modèle>`, sauvegarde) : nom du fichier sans extension (`jetta`, `opel_gt`, `executive-sedan`) ;
+// si deux fichiers de dossiers différents portent le même nom (`ambulance`), les deux sont préfixés par leur dossier. Unique dans tout le catalogue (test dans init.mjs).
+{
+  const base = (e) => e.file.replace(/^.*\//, "").replace(/\.glb$/i, ""), dossier = (e) => e.file.split("/").slice(-2, -1)[0] || "";
+  const tous = [].concat(...Object.values(VEHICLE_MODELS)).filter((e) => e && e.file), n = {};
+  for (const e of tous) n[base(e)] = (n[base(e)] || 0) + 1;
+  for (const e of tous) if (!e.id) e.id = n[base(e)] > 1 ? `${dossier(e)}-${base(e)}` : base(e);
+}
+
 // Catalogue des assets NON véhicules propres à `src/import/` (QA et exemples ; les catalogues des autres comptes se branchent par
 // `game.zinedine.assets.addCatalogue(kind, entries)`). Format de assets/README.md ; `chemin` = relatif à src/import/files/.
 export const ASSET_CATALOG = {
