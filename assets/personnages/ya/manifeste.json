@@ -1,6 +1,6 @@
 [
  {
-  "id": "pnj_01",
+  "id": "ya_01",
   "graine": 7001,
   "role": "étudiante de l'université",
   "age": 24,
@@ -17,7 +17,7 @@
   ]
  },
  {
-  "id": "pnj_02",
+  "id": "ya_02",
   "graine": 7002,
   "role": "joggeuse",
   "age": 29,
@@ -35,7 +35,7 @@
   ]
  },
  {
-  "id": "pnj_03",
+  "id": "ya_03",
   "graine": 7003,
   "role": "serveuse en repos",
   "age": 33,
@@ -52,7 +52,7 @@
   ]
  },
  {
-  "id": "pnj_04",
+  "id": "ya_04",
   "graine": 7004,
   "role": "architecte",
   "age": 38,
@@ -69,7 +69,7 @@
   ]
  },
  {
-  "id": "pnj_05",
+  "id": "ya_05",
   "graine": 7005,
   "role": "commerçante du marché",
   "age": 45,
@@ -86,7 +86,7 @@
   ]
  },
  {
-  "id": "pnj_06",
+  "id": "ya_06",
   "graine": 7006,
   "role": "touriste",
   "age": 41,
@@ -105,7 +105,7 @@
   ]
  },
  {
-  "id": "pnj_07",
+  "id": "ya_07",
   "graine": 7007,
   "role": "médecin hors service",
   "age": 52,
@@ -122,7 +122,7 @@
   ]
  },
  {
-  "id": "pnj_08",
+  "id": "ya_08",
   "graine": 7008,
   "role": "entraîneuse de club",
   "age": 36,
@@ -139,7 +139,7 @@
   ]
  },
  {
-  "id": "pnj_09",
+  "id": "ya_09",
   "graine": 7009,
   "role": "retraitée jardinière",
   "age": 68,
@@ -157,7 +157,7 @@
   ]
  },
  {
-  "id": "pnj_10",
+  "id": "ya_10",
   "graine": 7010,
   "role": "libraire retraitée",
   "age": 64,

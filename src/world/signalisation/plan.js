@@ -30,7 +30,7 @@ function horsChaussee(graph, x, z) {
  * @returns {{ panneaux: Array<{type:"stop"|"cedez"|"interdit"|"sensunique", x:number, z:number, angle:number, noeud:number}>,
  *             passages: Array<{x:number, z:number, ux:number, uz:number, largeur:number, longueur:number, noeud:number}>, carrefours: number }}
  */
-export function planSignalisation(graph, zone = SECTEUR_D2) {
+export function planSignalisation(graph, zone = SECTEUR_D2, batiments = []) {
   const panneaux = [], passages = [], lignes = [];
   let carrefours = 0;
   for (const node of graph.nodes) {
@@ -66,7 +66,9 @@ export function planSignalisation(graph, zone = SECTEUR_D2) {
       if (b.edge.oneway && !b.sortante) poser("interdit", b, Math.min(d + 3, b.len * 0.8), -1);
       if (b.edge.oneway && !b.entrante) poser("sensunique", b, Math.min(d + 3, b.len * 0.8), -1);
       if (b.edge.type === "street" && b.len >= demi + 7) {
-        passages.push({ x: node.x + b.ux * d, z: node.z + b.uz * d, ux: b.ux, uz: b.uz, largeur: b.edge.width, longueur: 3, noeud: node.id });
+        const px = node.x + b.ux * d, pz = node.z + b.uz * d;
+        // Carrefours proches ou branches serrées : pas deux passages l'un sur l'autre.
+        if (!passages.some((q) => Math.hypot(q.x - px, q.z - pz) < 4)) passages.push({ x: px, z: pz, ux: b.ux, uz: b.uz, largeur: b.edge.width, longueur: 3, noeud: node.id });
       }
     }
   }
@@ -93,7 +95,18 @@ export function planSignalisation(graph, zone = SECTEUR_D2) {
       if (horsChaussee(graph, x, z)) panneaux.push({ type: "vitesse", valeur: Math.round((b.edge.speed * 3.6) / 10) * 10, x, z, angle: Math.atan2(b.ux, b.uz) + Math.PI, noeud: node.id });
     }
   }
-  return { panneaux, passages, lignes, carrefours };
+  // Aucun mât dans un bâtiment (emprises BD TOPO : { pts: [[x, z], …] }).
+  const libres = panneaux.filter((p) => !batiments.some((b) => dansPolygone(p.x, p.z, b.pts)));
+  return { panneaux: libres, passages, lignes, carrefours };
+}
+
+function dansPolygone(x, z, pts) {
+  let dedansPoly = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, zi] = pts[i], [xj, zj] = pts[j];
+    if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) dedansPoly = !dedansPoly;
+  }
+  return dedansPoly;
 }
 
 /** Rectangle au sol le long de (ux, uz), de d0 à d1, entre les décalages latéraux o0 et o1 (positifs = vers (uz, -ux)). */

@@ -1,0 +1,72 @@
+[
+ {
+  "type": "batiment",
+  "modele": "chalet_grand",
+  "x": -72,
+  "z": 760,
+  "rot": 2.577
+ },
+ {
+  "type": "batiment",
+  "modele": "ferme_grange",
+  "x": -36,
+  "z": 748,
+  "rot": 3.062
+ },
+ {
+  "type": "batiment",
+  "modele": "ferme_longue",
+  "x": -30,
+  "z": 490,
+  "rot": 0.471
+ },
+ {
+  "type": "batiment",
+  "modele": "grange_bois",
+  "x": -102,
+  "z": 748,
+  "rot": 2.664
+ },
+ {
+  "type": "batiment",
+  "modele": "ferme_vertacorienne",
+  "x": -30,
+  "z": 412,
+  "rot": -3.127
+ },
+ {
+  "type": "batiment",
+  "modele": "chalet_crepi",
+  "x": -24,
+  "z": 778,
+  "rot": 2.347
+ },
+ {
+  "type": "batiment",
+  "modele": "chalet_balcon",
+  "x": -132,
+  "z": 424,
+  "rot": 3.139
+ },
+ {
+  "type": "batiment",
+  "modele": "chalet_etroit",
+  "x": -342,
+  "z": 784,
+  "rot": 1.483
+ },
+ {
+  "type": "batiment",
+  "modele": "chalet_refuge",
+  "x": -24,
+  "z": 700,
+  "rot": 0.407
+ },
+ {
+  "type": "batiment",
+  "modele": "chalet_petit",
+  "x": -180,
+  "z": 484,
+  "rot": 3.142
+ }
+]

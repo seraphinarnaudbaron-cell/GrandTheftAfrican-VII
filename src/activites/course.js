@@ -33,7 +33,7 @@ export function construireParcours(graphe, depuis, config = CONFIG) {
   };
   chercher([premier], 0);
   if (meilleur.length < 2 || meilleureLg < config.espacement) return null;
-  const points = []; let cumul = 0, prochain = config.espacement;
+  const points = [], trace = [{ x: meilleur[0].x, y: meilleur[0].y, z: meilleur[0].z }]; let cumul = 0, prochain = config.espacement;
   const total = Math.min(meilleureLg, config.longueur);
   for (let i = 1; i < meilleur.length; i++) {
     const a = meilleur[i - 1], b = meilleur[i], l = dist(a, b);
@@ -42,11 +42,11 @@ export function construireParcours(graphe, depuis, config = CONFIG) {
       points.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t });
       prochain += config.espacement;
     }
-    if (cumul + l >= total) { const t = (total - cumul) / l; points.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }); break; }
-    cumul += l;
+    if (cumul + l >= total) { const t = (total - cumul) / l; points.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }); trace.push(points[points.length - 1]); break; }
+    cumul += l; trace.push({ x: b.x, y: b.y, z: b.z });
   }
   const [a, b] = meilleur;
-  return { depart: { x: a.x, y: a.y, z: a.z, heading: Math.atan2(b.x - a.x, b.z - a.z) }, points, longueur: total };
+  return { depart: { x: a.x, y: a.y, z: a.z, heading: Math.atan2(b.x - a.x, b.z - a.z) }, points, trace, longueur: total };
 }
 
 export const medaille = (temps, longueur, config = CONFIG) => ['or', 'argent', 'bronze'].find((m) => temps <= longueur / config.vitesses[m]) || 'aucune';

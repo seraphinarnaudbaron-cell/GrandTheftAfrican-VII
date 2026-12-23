@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Créer une mission (Da)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{color-scheme:dark} body{font:14px system-ui,sans-serif;background:#1d2128;color:#e6e8eb;margin:0;padding:16px;max-width:980px}
+  input,select,textarea{background:#2a2f37;border:1px solid #444c57;color:#e6e8eb;border-radius:6px;padding:6px 8px;font:inherit}
+  textarea{width:100%;box-sizing:border-box} button{background:#3a424d;color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}
+  button.fort{background:#3a7bd5} button:disabled{opacity:.45} fieldset{border:1px solid #444c57;border-radius:8px;margin:10px 0}
+  label{display:inline-block;margin:4px 12px 4px 0} #erreurs{color:#ffb4b4} #ok{color:#9fe0a0} iframe{width:960px;max-width:100%;height:540px;border:1px solid #444c57;display:none}
+  .petit{color:#8a94a1;font-size:12px}
+</style></head><body>
+<h1>Créer une mission</h1>
+<p class="petit">Remplir le formulaire, « Essayer dans le jeu » (carte Baie-Nova), puis « Télécharger ». Le fichier téléchargé va dans <code>src/missions/outils/missions/</code> et son nom s'ajoute à <code>index.json</code>.</p>
+<label>Titre <input id="titre" size="34" placeholder="Livraison à l'atelier"></label>
+<label>Récompense ($) <input id="argent" size="6" inputmode="numeric"></label>
+<label><input id="rejouable" type="checkbox" checked> rejouable</label>
+<div id="etapes"></div>
+<button id="ajouter">+ Ajouter une étape</button>
+<p><button id="essayer" class="fort">Essayer dans le jeu</button> <button id="telecharger">Télécharger</button></p>
+<div id="erreurs"></div><div id="ok"></div>
+<iframe id="jeu" title="essai de la mission"></iframe>
+<script type="module">
+import { TYPES, BUTS, versMission } from './editeur-modele.js';
+import { verifierMission } from './verifier.js';
+import { LIEUX } from './lieux.js';
+import { MISSIONS } from '../data/index.js';
+
+const $ = (id) => document.getElementById(id);
+const pris = MISSIONS.map((m) => m.id);
+const etapes = [{ type: 'say', lignes: '' }];
+const el = (tag, props = {}, ...enfants) => { const n = Object.assign(document.createElement(tag), props); n.append(...enfants); return n; };
+const mission = () => versMission({ titre: $('titre').value, argent: $('argent').value, rejouable: $('rejouable').checked, etapes });
+
+function champ(e, cle, libelle, ctrl) {
+  ctrl.value = e[cle] ?? ''; ctrl.addEventListener('input', () => { e[cle] = ctrl.value; verifier(); });
+  return el('label', {}, `${libelle} `, ctrl);
+}
+const liste = (paires) => el('select', {}, el('option', { value: '' }, '(choisir)'), ...paires.map(([v, t]) => el('option', { value: v }, t)));
+function champs(e) {
+  const c = {
+    lignes: () => champ(e, 'lignes', 'Une réplique par ligne, « Nom : phrase »', el('textarea', { rows: 3, cols: 70 })),
+    lieu: () => champ(e, 'lieu', 'Lieu', liste(Object.entries(LIEUX).map(([k, l]) => [k, l.nom]))),
+    numero: () => champ(e, 'numero', `Exemplaire (0 à ${(LIEUX[e.lieu]?.n ?? 1) - 1})`, el('input', { size: 3 })),
+    rayon: () => champ(e, 'rayon', 'Distance acceptée (m)', el('input', { size: 4, placeholder: '10' })),
+    secondes: () => champ(e, 'secondes', 'Secondes', el('input', { size: 4 })),
+    nombre: () => champ(e, 'nombre', 'Nombre de cibles', el('input', { size: 4 })),
+    but: () => champ(e, 'but', 'But', liste(Object.entries(BUTS))),
+    etoiles: () => champ(e, 'etoiles', 'Étoiles (si « atteindre »)', el('input', { size: 3 })),
+  };
+  return TYPES[e.type].champs.map((n) => c[n]());
+}
+function dessiner() {
+  $('etapes').replaceChildren(...etapes.map((e, i) => {
+    const type = el('select', {}, ...Object.entries(TYPES).map(([v, t]) => el('option', { value: v }, t.nom)));
+    type.value = e.type; type.onchange = () => { e.type = type.value; dessiner(); };
+    const bouton = (texte, actif, fn) => el('button', { textContent: texte, disabled: !actif, onclick: () => { fn(); dessiner(); } });
+    const coche = el('input', { type: 'checkbox', checked: !!e.sauvegarde }); coche.onchange = () => { e.sauvegarde = coche.checked; verifier(); };
+    const lieu = champs(e);
+    const zone = el('div', {}, ...lieu);
+    zone.querySelector('select')?.addEventListener('change', dessiner);
+    return el('fieldset', {}, el('legend', {}, `Étape ${i + 1}`), el('label', {}, 'Action ', type),
+      champ(e, 'texte', 'Consigne affichée', el('input', { size: 40, placeholder: TYPES[e.type].nom })), zone,
+      champ(e, 'duree', 'Temps limite (s, facultatif)', el('input', { size: 5 })), el('label', {}, coche, ' point de reprise'),
+      bouton('↑', i > 0, () => etapes.splice(i - 1, 0, ...etapes.splice(i, 1))),
+      bouton('↓', i < etapes.length - 1, () => etapes.splice(i + 1, 0, ...etapes.splice(i, 1))),
+      bouton('Supprimer', etapes.length > 1, () => etapes.splice(i, 1)));
+  }));
+  verifier();
+}
+function verifier() {
+  const m = mission(); const erreurs = verifierMission(m, { pris, connus: [...pris, m.id] });
+  $('erreurs').replaceChildren(...erreurs.map((t) => el('div', {}, `• ${t}`)));
+  $('ok').textContent = erreurs.length ? '' : `Mission « ${m.id} » prête.`;
+  $('essayer').disabled = $('telecharger').disabled = erreurs.length > 0;
+  return erreurs.length === 0;
+}
+$('titre').oninput = $('argent').oninput = $('rejouable').onchange = verifier;
+$('ajouter').onclick = () => { etapes.push({ type: 'goto' }); dessiner(); };
+$('telecharger').onclick = () => {
+  const m = mission(); const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(m, null, 2) + '\n'], { type: 'application/json' })), download: `${m.id}.json` });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+let essai = 0;
+$('essayer').onclick = () => {
+  if (!verifier()) return;
+  const def = mission(); const numero = ++essai; const f = $('jeu');
+  f.style.display = 'block'; f.src = `../../../index.html?carte=baie-nova&essai=${numero}`;
+  $('ok').textContent = 'Chargement du jeu… puis cliquer sur « Jouer » dans le cadre.';
+  let ecoute = null; let pret = false;
+  const t = setInterval(() => {
+    if (numero !== essai) { clearInterval(t); return; }
+    const w = f.contentWindow; const g = w?.__game;
+    if (!g?.running || !w.location.search.includes(`essai=${numero}`)) return;
+    if (ecoute !== g) { ecoute = g; g.on('menu:ready', () => { pret = true; }); }
+    if (!pret || g.paused || !g.missions) return;
+    clearInterval(t);
+    g.missions.register(def);
+    $('ok').textContent = g.missions.start(def.id) ? `Mission « ${def.title} » lancée.` : 'Le jeu refuse de lancer la mission (une autre mission est peut-être en cours).';
+  }, 500);
+};
+window.__editeur = { etapes, dessiner, mission };   // pour les tests
+dessiner();
+</script></body></html>

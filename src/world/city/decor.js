@@ -60,6 +60,15 @@ export function planStreetDecor(city, { seed = city.seed ?? 0, rules = DECOR_RUL
   return kept.sort((a, b) => a.slot.localeCompare(b.slot) || a.asset.localeCompare(b.asset));
 }
 
+/** Retire du plan les objets qui toucheraient un abribus (`shelters` : placements de `planBusShelters`, 4,2 × 1,8 m ; marge de 0,4 m). */
+export function avoidShelters(plan, shelters, { w = 4.2, d = 1.8, margin = 0.4 } = {}) {
+  if (!shelters?.length) return plan;
+  return plan.filter((p) => !shelters.some((s) => {
+    const dx = p.x - s.x, dz = p.z - s.z, c = Math.cos(s.ry), n = Math.sin(s.ry);
+    return Math.abs(dx * c - dz * n) <= w / 2 + margin && Math.abs(dx * n + dz * c) <= d / 2 + margin; // repère local de l'abribus
+  }));
+}
+
 /**
  * Pose les placements : chaque exemplaire est « cuit » dans une géométrie statique par cellule de `cell` m, en COULEURS DE SOMMET
  * (la couleur unie de chaque matériau des modèles de Damiens), avec UN seul matériau : un appel de rendu par cellule visible,

@@ -181,6 +181,10 @@ export const SOUNDS = {
     tone(ctx, out, t, { f0: 220, f1: 100, dur: 0.08, peak: 0.25 });
     return noiseBurst(ctx, out, n, t, { dur: 0.1, type: "bandpass", f0: 2200, f1: 800, q: 0.8, peak: 0.3 });
   },
+  impactWood(ctx, out, n, t) { // balle ou coup dans un tronc : « toc » grave et court, puis éclat d'écorce (#340)
+    tone(ctx, out, t, { type: "triangle", f0: 330, f1: 150, dur: 0.09, peak: 0.35 });
+    return noiseBurst(ctx, out, n, t, { dur: 0.07, type: "bandpass", f0: 1100, f1: 500, q: 1.4, peak: 0.35 });
+  },
   // Oiseau : 2 à 4 notes courtes qui glissent (jour, campagne et banlieue). `pitch` varie l'espèce.
   bird(ctx, out, n, t, { pitch = 1 } = {}) {
     let tt = t;

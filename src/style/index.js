@@ -18,6 +18,7 @@ export { HAZE_KEYS, hazeAt, WEAR, wearOf, weathered } from "./atmosphere.js";
 export { groundColorLinear, groundColorHex, valueNoise } from "./ground-colors.js";
 export { vercorsGroundColorLinear, vercorsGroundColorHex } from "./ground-vercors.js";
 export { vercorsBuildingColors, MIN_ROOF_CONTRAST } from "./vercors-buildings.js";
+export { wetRoad } from "./wet-road.js";
 export { HUD_BACKDROPS, HUD_MIN, HUD_PAIRS, worstCaseContrast } from "./hud.js";
 export { generateFacade, generateGrime, registerStyleTextures, STYLE_TEXTURE_KINDS } from "./textures.js";
 

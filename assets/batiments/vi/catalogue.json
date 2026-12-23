@@ -1,0 +1,90 @@
+[
+  {
+    "id": "mairie",
+    "dossier": "assets/batiments/vi",
+    "fichier": "mairie.glb",
+    "nom": "Mairie de village",
+    "type": "bâtiment",
+    "source": "écrit par code (generer.mjs, compte vi)",
+    "licence": "original du projet",
+    "poids_mo": 0.12,
+    "triangles": 1148,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 0,
+    "taille_m": {
+      "l": 17.2,
+      "h": 13.4,
+      "p": 12
+    },
+    "origine": "centre de l'emprise nominale, au sol",
+    "avant": "+z",
+    "etat": "mesure"
+  },
+  {
+    "id": "ecole",
+    "dossier": "assets/batiments/vi",
+    "fichier": "ecole.glb",
+    "nom": "École de village",
+    "type": "bâtiment",
+    "source": "écrit par code (generer.mjs, compte vi)",
+    "licence": "original du projet",
+    "poids_mo": 0.09,
+    "triangles": 826,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 0,
+    "taille_m": {
+      "l": 27.4,
+      "h": 7.58,
+      "p": 11.8
+    },
+    "origine": "centre de l'emprise nominale, au sol",
+    "avant": "+z",
+    "etat": "mesure"
+  },
+  {
+    "id": "eglise",
+    "dossier": "assets/batiments/vi",
+    "fichier": "eglise.glb",
+    "nom": "Église à clocher",
+    "type": "bâtiment",
+    "source": "écrit par code (generer.mjs, compte vi)",
+    "licence": "original du projet",
+    "poids_mo": 0.06,
+    "triangles": 580,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 0,
+    "taille_m": {
+      "l": 13.2,
+      "h": 26.4,
+      "p": 25.85
+    },
+    "origine": "centre de l'emprise nominale, au sol",
+    "avant": "+z",
+    "etat": "mesure"
+  },
+  {
+    "id": "salle_des_fetes",
+    "dossier": "assets/batiments/vi",
+    "fichier": "salle_des_fetes.glb",
+    "nom": "Salle des fêtes",
+    "type": "bâtiment",
+    "source": "écrit par code (generer.mjs, compte vi)",
+    "licence": "original du projet",
+    "poids_mo": 0.05,
+    "triangles": 454,
+    "maillages": 1,
+    "materiaux": 1,
+    "textures": 0,
+    "taille_m": {
+      "l": 21.8,
+      "h": 7.78,
+      "p": 17.3
+    },
+    "origine": "centre de l'emprise nominale, au sol",
+    "avant": "+z",
+    "etat": "mesure"
+  }
+]

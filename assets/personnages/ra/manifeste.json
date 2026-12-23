@@ -24,7 +24,7 @@
     "countryside",
     "mountain"
    ],
-   "ecart_tenue": "pas de sac à dos, de bâtons ni de chapeau (le fedora dépassait 8 textures)",
+   "ecart_tenue": "tenue teintée ; sac à dos et bâtons ajoutés (formes simples)",
    "graine": 9001,
    "age_applique_ans": 38.0,
    "taille_makehuman_cm": 180.0
@@ -52,7 +52,7 @@
     "countryside",
     "mountain"
    ],
-   "ecart_tenue": "pas de sac à dos ni de bâtons ni de veste de montagne",
+   "ecart_tenue": "tenue teintée ; sac à dos et bâtons ajoutés (formes simples) ; pas de veste de montagne",
    "graine": 9002,
    "age_applique_ans": 52.0,
    "taille_makehuman_cm": 166.3
@@ -80,7 +80,7 @@
     "road",
     "countryside"
    ],
-   "ecart_tenue": "aucune tenue de vélo ni casque ; tenue décontractée en approximation",
+   "ecart_tenue": "pas de tenue de vélo (tenue teintée) ; casque ajouté (forme simple) ; pas de vélo",
    "graine": 9003,
    "age_applique_ans": 29.0,
    "taille_makehuman_cm": 176.1
@@ -108,7 +108,7 @@
     "road",
     "countryside"
    ],
-   "ecart_tenue": "tenue de sport, sans casque",
+   "ecart_tenue": "tenue de sport teintée ; casque ajouté (forme simple) ; pas de vélo",
    "graine": 9004,
    "age_applique_ans": 34.0,
    "taille_makehuman_cm": 170.8
@@ -136,7 +136,7 @@
     "mountain",
     "snow"
    ],
-   "ecart_tenue": "aucune tenue de ski, ni skis ni bâtons ni bonnet",
+   "ecart_tenue": "pas de tenue de ski ; bonnet et bâtons ajoutés ; pas de skis",
    "graine": 9005,
    "age_applique_ans": 61.0,
    "taille_makehuman_cm": 172.7
@@ -157,14 +157,14 @@
    "peau": "young_caucasian_female2",
    "cheveux": "bob01",
    "vetements": [
-    "female_sportsuit01",
+    "female_casualsuit01",
     "shoes06"
    ],
    "zones": [
     "mountain",
     "snow"
    ],
-   "ecart_tenue": "même tenue que pnj_ra_04, teinte rouge/bleu échangée ; ni skis ni bonnet",
+   "ecart_tenue": "tenue décontractée teintée, bonnet et bâtons ajoutés ; pas de skis",
    "graine": 9006,
    "age_applique_ans": 23.0,
    "taille_makehuman_cm": 167.0
@@ -193,7 +193,7 @@
     "village",
     "viewpoint"
    ],
-   "ecart_tenue": "pas d'appareil photo",
+   "ecart_tenue": "appareil photo ajouté (forme simple)",
    "graine": 9007,
    "age_applique_ans": 67.0,
    "taille_makehuman_cm": 170.4
@@ -221,7 +221,7 @@
     "village",
     "viewpoint"
    ],
-   "ecart_tenue": "pas d'appareil photo ni de sac",
+   "ecart_tenue": "sac à dos et appareil photo ajoutés (formes simples)",
    "graine": 9008,
    "age_applique_ans": 42.0,
    "taille_makehuman_cm": 161.3

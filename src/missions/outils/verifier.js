@@ -2,6 +2,7 @@
 // Les règles du moteur viennent de validateMission (Mona, ../engine.js) ; on ajoute ce que le moteur ignore en silence :
 // champs inconnus (fautes de frappe), prérequis inexistants, identifiant déjà pris.
 import { validateMission } from '../engine.js';
+import { LIEUX } from './lieux.js';
 
 // Clés lues par engine.js (en-tête « Format d'une mission ») et conditions.js.
 const MISSION = ['id', 'title', 'trigger', 'requires', 'repeatable', 'timeLimit', 'fail', 'medals', 'reward', 'clearWanted', 'steps', 'category', 'lockCharacterSwitch', 'stats'];
@@ -31,6 +32,11 @@ function inconnus(obj, connus, ou, out) {
 function objectif(o, ou, out) {
   if (!o || typeof o !== 'object' || !OBJECTIF[o.type]) return;   // déjà signalé par le moteur
   inconnus(o, ['type', ...OBJECTIF[o.type]], ou, out);
+  if (o.poi) {
+    const l = Object.hasOwn(LIEUX, o.poi.kind) ? LIEUX[o.poi.kind] : null; const i = o.poi.index ?? 0;
+    if (!l) out.push(`${ou} : lieu inconnu « ${o.poi.kind} » (connus : ${Object.keys(LIEUX).join(', ')})`);
+    else if (!Number.isInteger(i) || i < 0 || i >= l.n) out.push(`${ou} : ${l.nom} n'existe qu'en ${l.n} exemplaire(s) : numéro de 0 à ${l.n - 1}`);
+  }
   if (Array.isArray(o.of)) o.of.forEach((c, i) => objectif(c, `${ou} > ${o.type}[${i}]`, out));
 }
 

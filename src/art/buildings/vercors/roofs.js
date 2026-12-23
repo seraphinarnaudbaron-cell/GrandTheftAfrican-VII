@@ -61,6 +61,21 @@ export function choisirToit(b, r, aire) {
   return { forme, pente };
 }
 
+export const DEBORD = 0.35; // débord de toit en mètres (choix de Gaspard, non mesuré)
+
+/** Emprise élargie de `d` mètres (onglet borné). `null` si le résultat est douteux (aire incohérente) : le toit reste alors au nu des murs. */
+export function elargir(pts, d) {
+  const n = pts.length, sgn = aireSignee(pts) >= 0 ? 1 : -1, out = [];
+  const normale = (p, q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(sgn * (q[1] - p[1])) / l, (-sgn * (q[0] - p[0])) / l]; };
+  for (let i = 0; i < n; i++) {
+    const a = normale(pts[(i + n - 1) % n], pts[i]), b = normale(pts[i], pts[(i + 1) % n]), k = d / Math.max(0.5, 1 + a[0] * b[0] + a[1] * b[1]);
+    out.push([pts[i][0] + (a[0] + b[0]) * k, pts[i][1] + (a[1] + b[1]) * k]);
+  }
+  const A = Math.abs(aireSignee(pts)), B = Math.abs(aireSignee(out));
+  let per = 0; for (let i = 0; i < n; i++) per += Math.hypot(pts[(i + 1) % n][0] - pts[i][0], pts[(i + 1) % n][1] - pts[i][1]);
+  return B > A && B < A + per * d * 1.6 + 4 * d * d ? out : null;
+}
+
 // --- découpe de polygones convexes par une droite g = nx·e + nv·v − off = 0 -------------------------------------------------------
 function decouper(poly, nx, nv, off) {
   const pos = [], neg = [], n = poly.length;
@@ -99,7 +114,7 @@ export function ajouterBatiment(T, t, b) {
   for (const [x, z] of pts) { const y = t.getHeightAt(x, z); if (y < yMin) yMin = y; if (y > yMax) yMax = y; }
   const egout = b.h > 0 ? Math.min(b.h, 40) : (b.etages > 0 ? 2.8 * b.etages + 0.5 : 5.5); // hauteur à l'égout (hypothèse, voir l'en-tête)
   const yEgout = yMax + egout, yBas = yMin - 0.6;
-  const mur = couleurMur(b), toit = couleurToit(b), v = 0.94 + 0.12 * hash(pts[0][0], pts[0][1]);
+  const mur = couleurMur(b), toit = couleurToit(b, hash(pts[0][1] + 7, pts[0][0])), v = 0.94 + 0.12 * hash(pts[0][0], pts[0][1]);
   const cm = mur.map((c) => c * v), ct = toit.map((c) => c * v);
   const loc = (x, z) => [(x - r.cx) * r.ux + (z - r.cz) * r.uz, -(x - r.cx) * r.uz + (z - r.cz) * r.ux]; // (e, v)
   const mon = (e, vv) => [r.cx + e * r.ux - vv * r.uz, r.cz + e * r.uz + vv * r.ux];                     // inverse
@@ -117,9 +132,17 @@ export function ajouterBatiment(T, t, b) {
     for (let i = 0; i < 3; i++) { T.pos.push(P[i][0], P[i][1], P[i][2]); T.col.push(K[i][0], K[i][1], K[i][2]); }
   };
   // --- toit : triangulation de l'emprise puis découpe par les droites ---
-  const contour = pts.map((p) => new THREE.Vector2(p[0], p[1]));
+  const large = choix.forme === "plat" ? null : elargir(pts, DEBORD), bord = large || pts;
+  // hauteur du toit SANS plancher à 0 : au-delà des murs, le pan continue à descendre
+  const HT = (e, vv) => { if (choix.forme === "plat") return 0; const w = r.hw - Math.abs(vv); return s * (choix.forme === "pignon" ? w : Math.min(w, r.hl - Math.abs(e))); };
+  if (large) { // sous-face du débord (entre le mur et la rive), tournée vers le bas
+    const sous = ct.map((k) => k * 0.6);
+    const P = (p) => { const [e, vv] = loc(p[0], p[1]); return [p[0], yEgout + HT(e, vv) - 0.02, p[1]]; };
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; tri(P(pts[i]), P(pts[j]), P(large[j]), [0, -1, 0], sous, sous, sous); tri(P(pts[i]), P(large[j]), P(large[i]), [0, -1, 0], sous, sous, sous); }
+  }
+  const contour = bord.map((p) => new THREE.Vector2(p[0], p[1]));
   const tr = THREE.ShapeUtils.triangulateShape(contour, []);
-  let morceaux = tr.map((f) => f.map((i) => loc(pts[i][0], pts[i][1])));
+  let morceaux = tr.map((f) => f.map((i) => loc(bord[i][0], bord[i][1])));
   for (const [nx, nv, off] of D) {
     const suite = [];
     for (const m of morceaux) { const [p, q] = decouper(m, nx, nv, off); if (p && q) suite.push(p, q); else suite.push(m); }
@@ -127,7 +150,7 @@ export function ajouterBatiment(T, t, b) {
   }
   for (const m of morceaux) {
     if (aireLoc(m) < 1e-5) continue;
-    const V = m.map(([e, vv]) => { const [x, z] = mon(e, vv); return [x, yEgout + H(e, vv), z]; });
+    const V = m.map(([e, vv]) => { const [x, z] = mon(e, vv); return [x, yEgout + HT(e, vv), z]; });
     for (let i = 1; i + 1 < V.length; i++) tri(V[0], V[i], V[i + 1], [0, 1, 0], ct, ct, ct);
   }
   // --- murs : arêtes coupées aux droites de découpe, haut du mur = toit ---

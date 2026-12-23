@@ -22,7 +22,8 @@ export const BALLISTICS = {
 };
 
 export const LIMITS = {
-  maxBullets: 64,      // balles en vol en même temps ; au-delà, `fire` refuse (compteur `dropped`)
+  maxBullets: 64,      // balles en vol en même temps ; au-delà, `fire` refuse (`projectiles:dropped`)
+  reservedForPlayer: 16, // places que les tireurs autres que le joueur ne peuvent pas occuper (PNJ : 48 au plus)
   maxAge: 8,           // durée de vol maximale (s), filet de sécurité en plus de la portée
   killBelowY: -200,    // une balle qui tombe sous cette altitude est retirée (hors du monde)
 };

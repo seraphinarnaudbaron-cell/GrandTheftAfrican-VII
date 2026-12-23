@@ -46,9 +46,11 @@ export function couleurMur(b) {
 
 /** Couleur du toit (RVB 0-1) : tuiles terre cuite, ardoises sombres, zinc gris clair, béton gris ; sinon brun neutre. */
 const COULEUR_TOIT = { 1: 0xa5522f, 2: 0x4d5159, 3: 0x929aa0, 4: 0x9c9b96, 9: 0x7b6a5c };
-export function couleurToit(b) {
+export function couleurToit(b, t = 0) {
   const m = dominant(b.toit);
-  return hex(COULEUR_TOIT[m] ?? 0x7b6a5c);
+  if (COULEUR_TOIT[m] && m !== 9) return hex(COULEUR_TOIT[m]);
+  // Sans code exploitable (0, 9, absent) : variation INVENTÉE pour le rendu (tuile brune, ardoise, brun), tirée de façon déterministe.
+  return hex(t < 0.5 ? 0x8a4a34 : t < 0.8 ? 0x55575e : 0x7b6a5c);
 }
 
 /**

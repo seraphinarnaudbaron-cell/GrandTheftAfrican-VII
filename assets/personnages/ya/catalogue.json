@@ -1,8 +1,8 @@
 [
  {
-  "id": "pnj_01",
-  "dossier": "assets/personnages/ya/pnj_01",
-  "fichier": "pnj_01.glb",
+  "id": "ya_01",
+  "dossier": "assets/personnages/ya/ya_01",
+  "fichier": "ya_01.glb",
   "nom": "Étudiante de l'université",
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7001), corps basse résolution female1605, allégé avec optimise-pnj.py",
@@ -32,9 +32,9 @@
   }
  },
  {
-  "id": "pnj_02",
-  "dossier": "assets/personnages/ya/pnj_02",
-  "fichier": "pnj_02.glb",
+  "id": "ya_02",
+  "dossier": "assets/personnages/ya/ya_02",
+  "fichier": "ya_02.glb",
   "nom": "Joggeuse",
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7002), corps basse résolution female1605, allégé avec optimise-pnj.py",
@@ -65,9 +65,9 @@
   }
  },
  {
-  "id": "pnj_03",
-  "dossier": "assets/personnages/ya/pnj_03",
-  "fichier": "pnj_03.glb",
+  "id": "ya_03",
+  "dossier": "assets/personnages/ya/ya_03",
+  "fichier": "ya_03.glb",
   "nom": "Serveuse en repos",
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7003), corps basse résolution female1605, allégé avec optimise-pnj.py",
@@ -97,9 +97,9 @@
   }
  },
  {
-  "id": "pnj_04",
-  "dossier": "assets/personnages/ya/pnj_04",
-  "fichier": "pnj_04.glb",
+  "id": "ya_04",
+  "dossier": "assets/personnages/ya/ya_04",
+  "fichier": "ya_04.glb",
   "nom": "Architecte",
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7004), corps basse résolution female1605, allégé avec optimise-pnj.py",
@@ -129,9 +129,9 @@
   }
  },
  {
-  "id": "pnj_05",
-  "dossier": "assets/personnages/ya/pnj_05",
-  "fichier": "pnj_05.glb",
+  "id": "ya_05",
+  "dossier": "assets/personnages/ya/ya_05",
+  "fichier": "ya_05.glb",
   "nom": "Commerçante du marché",
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7005), corps basse résolution female1605, allégé avec optimise-pnj.py",
@@ -161,9 +161,9 @@
   }
  },
  {
-  "id": "pnj_06",
-  "dossier": "assets/personnages/ya/pnj_06",
-  "fichier": "pnj_06.glb",
+  "id": "ya_06",
+  "dossier": "assets/personnages/ya/ya_06",
+  "fichier": "ya_06.glb",
   "nom": "Touriste",
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7006), corps basse résolution female1605, allégé avec optimise-pnj.py",
@@ -194,9 +194,9 @@
   }
  },
  {
-  "id": "pnj_07",
-  "dossier": "assets/personnages/ya/pnj_07",
-  "fichier": "pnj_07.glb",
+  "id": "ya_07",
+  "dossier": "assets/personnages/ya/ya_07",
+  "fichier": "ya_07.glb",
   "nom": "Médecin hors service",
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7007), corps basse résolution female1605, allégé avec optimise-pnj.py",
@@ -226,9 +226,9 @@
   }
  },
  {
-  "id": "pnj_08",
-  "dossier": "assets/personnages/ya/pnj_08",
-  "fichier": "pnj_08.glb",
+  "id": "ya_08",
+  "dossier": "assets/personnages/ya/ya_08",
+  "fichier": "ya_08.glb",
   "nom": "Entraîneuse de club",
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7008), corps basse résolution female1605, allégé avec optimise-pnj.py",
@@ -258,9 +258,9 @@
   }
  },
  {
-  "id": "pnj_09",
-  "dossier": "assets/personnages/ya/pnj_09",
-  "fichier": "pnj_09.glb",
+  "id": "ya_09",
+  "dossier": "assets/personnages/ya/ya_09",
+  "fichier": "ya_09.glb",
   "nom": "Retraitée jardinière",
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7009), corps basse résolution female1605, allégé avec optimise-pnj.py",
@@ -290,9 +290,9 @@
   }
  },
  {
-  "id": "pnj_10",
-  "dossier": "assets/personnages/ya/pnj_10",
-  "fichier": "pnj_10.glb",
+  "id": "ya_10",
+  "dossier": "assets/personnages/ya/ya_10",
+  "fichier": "ya_10.glb",
   "nom": "Libraire retraitée",
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7010), corps basse résolution female1605, allégé avec optimise-pnj.py",

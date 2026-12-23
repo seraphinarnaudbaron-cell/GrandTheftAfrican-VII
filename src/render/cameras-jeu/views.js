@@ -1,0 +1,27 @@
+// Choix de la vue (logique pure, sans DOM) : à pied `follow` / `first`, en voiture `car` / `cockpit`.
+// Le choix est mémorisé séparément à pied et en voiture.
+
+export function createViewState() {
+  return { footFirst: false, carCockpit: false };
+}
+
+export const inCar = (mode) => mode === 'car' || mode === 'cockpit';
+
+/** Bascule la vue du contexte courant ; renvoie le mode à appliquer (null en caméra libre). */
+export function toggleView(state, mode) {
+  if (mode === 'free') return null;
+  if (inCar(mode)) { state.carCockpit = !state.carCockpit; return state.carCockpit ? 'cockpit' : 'car'; }
+  state.footFirst = !state.footFirst;
+  if (state.footFirst) return 'first';
+  return mode === 'aim' ? 'aim' : 'follow';
+}
+
+/**
+ * Mode à remettre après un événement qui a changé la vue (visée, montée, descente), ou null s'il n'y a rien à faire.
+ * `driving` : le joueur est dans un véhicule (les événements de visée ne le disent pas).
+ */
+export function preferredMode(state, mode, driving) {
+  if (mode === 'free') return null;
+  const want = driving ? (state.carCockpit ? 'cockpit' : 'car') : (state.footFirst ? 'first' : null);
+  return want && want !== mode ? want : null;
+}

@@ -35,6 +35,8 @@ export function engineFactor(s) {
   return s.health.engine >= 300 ? 1 : 0.35 + (0.65 * s.health.engine) / 300;
 }
 
+const HANDBRAKE_YAW_DECAY = 1.5; // 1/s : vitesse à laquelle la rotation s'éteint en glissade au frein à main (plus petit = tête-à-queue plus long)
+
 /** Avance le véhicule d'un pas fixe dt. input : {throttle, brake, steer, handbrake}. */
 export function stepModel(s, p, input, dt, env = {}) {
   let thr = clamp(input.throttle || 0, 0, 1);
@@ -61,7 +63,15 @@ export function stepModel(s, p, input, dt, env = {}) {
   // Le virage ne peut pas demander plus d'accélération latérale que le grip (sinon survirage pur).
   const yawCap = Math.min(p.maxYawRate, (1.05 * p.grip * gf * G) / Math.max(Math.abs(vf), 3)) * (1 + (hb ? p.driftYawBoost : 0));
   target = clamp(target, -yawCap, yawCap);
-  s.yawRate += (target - s.yawRate) * Math.min(1, dt * p.yawResponse);
+  // Inertie de lacet au frein à main (#578) : `target` est proportionnel à la vitesse vers l'AVANT, que le frein à main annule alors que la
+  // voiture glisse encore de travers ; sans ceci, la rotation s'éteint et le cap se fige à ~80°. En pleine glissade, si la direction ne
+  // ferait que ralentir la rotation, celle-ci ne décroît que lentement (le volant peut toujours l'accentuer). Voitures et camions seulement.
+  let response = p.yawResponse;
+  if (hb && p.type !== "moto" && p.type !== "bicycle") {
+    const speed = Math.hypot(s.vx, s.vz), side = Math.abs(-s.vx * Math.cos(s.heading) + s.vz * Math.sin(s.heading));
+    if (speed > 3 && side > 0.35 * speed && (target * s.yawRate <= 0 || Math.abs(target) < Math.abs(s.yawRate))) response = HANDBRAKE_YAW_DECAY;
+  }
+  s.yawRate += (target - s.yawRate) * Math.min(1, dt * response);
   s.heading += s.yawRate * dt;
 
   // Vitesses dans le repère du véhicule (avec le nouveau cap).

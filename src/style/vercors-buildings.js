@@ -33,12 +33,17 @@ function hash01(ix, iz, salt) {
   return (h >>> 0) / 4294967296;
 }
 
-// murs : code -> famille ; 1 pierre, 2 meulière (pierre), 3 béton, 4 briques, 5 aggloméré (crépi), 6 bois, 9 autres (crépi)
-const WALL_BY_CODE = { 1: "stone", 2: "stone", 3: "concrete", 4: "brick", 5: "render", 6: "wood", 9: "render" };
+// murs : code -> [famille, poids] ; 1 pierre, 2 meulière (pierre), 3 béton, 4 briques, 5 aggloméré (crépi), 6 bois, 9 autres (crépi)
+// Le code dit la STRUCTURE, pas la finition : sur les 10 photos Street View du propriétaire, les maisons sont presque toutes crépies (blanc, crème) et la
+// pierre n'apparaît guère qu'en soubassement. Pierre et béton sont donc le plus souvent crépis (poids estimés à l'œil, pas comptés).
+const WALL_BY_CODE = {
+  1: [["render", 75], ["stone", 25]], 2: [["render", 75], ["stone", 25]], 3: [["render", 80], ["concrete", 20]],
+  4: [["brick", 100]], 5: [["render", 100]], 6: [["wood", 100]], 9: [["render", 100]],
+};
 // sans code : d'après l'usage, avec des poids [famille, poids] (somme 100) ; le résidentiel est surtout crépi, avec des chalets et des murs de pierre
 const WALL_BY_USAGE = {
-  "Résidentiel": [["render", 62], ["wood", 16], ["stone", 14], ["concrete", 8]],
-  "Indifférencié": [["render", 60], ["wood", 14], ["stone", 14], ["concrete", 12]],
+  "Résidentiel": [["render", 74], ["wood", 16], ["stone", 7], ["concrete", 3]],
+  "Indifférencié": [["render", 72], ["wood", 16], ["stone", 7], ["concrete", 5]],
   Annexe: [["wood", 40], ["render", 28], ["stone", 20], ["concrete", 12]],
   "Commercial et services": [["render", 50], ["concrete", 36], ["stone", 14]],
   Agricole: [["barn", 80], ["stone", 20]],
@@ -76,11 +81,11 @@ function pickRoof(rf, wall, r) {
 export function vercorsBuildingColors(b) {
   const p = b.pts && b.pts[0] ? b.pts[0] : [0, 0], ix = Math.round(p[0] * 10), iz = Math.round(p[1] * 10);
   const mur = dominant(b.murs), toit = dominant(b.toit);
-  const family = WALL_BY_CODE[mur] ?? weighted(WALL_BY_USAGE[b.usage] ?? WALL_DEFAULT, hash01(ix, iz, 101));
+  const family = weighted(WALL_BY_CODE[mur] ?? WALL_BY_USAGE[b.usage] ?? WALL_DEFAULT, hash01(ix, iz, 101));
   const walls = VB.walls[family];
   const wall = walls[Math.floor(hash01(ix, iz, 211) * walls.length) % walls.length];
-  // toit : tuiles connues = terre cuite ou tuile vieillie (moitié-moitié) ; code connu = sa famille ; absent = tirage pondéré ; annexes plus souvent en tôle
-  let rf = toit === 1 ? (hash01(ix, iz, 307) < 0.5 ? "tile" : "tileBrown") : ROOF_BY_CODE[toit] ?? weighted(ROOF_UNKNOWN, hash01(ix, iz, 401));
+  // toit : tuiles connues = surtout tuile vieillie (les photos ne montrent presque pas de toit orange) ; code connu = sa famille ; absent = tirage pondéré ; annexes plus souvent en tôle
+  let rf = toit === 1 ? (hash01(ix, iz, 307) < 0.2 ? "tile" : "tileBrown") : ROOF_BY_CODE[toit] ?? weighted(ROOF_UNKNOWN, hash01(ix, iz, 401));
   if ((toit === 0 || toit === 9) && b.usage === "Annexe" && hash01(ix, iz, 503) < 0.35) rf = "steel";
   return { wall, roof: pickRoof(rf, wall, hash01(ix, iz, 601)), family };
 }

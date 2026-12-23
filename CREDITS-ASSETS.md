@@ -7,7 +7,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Agent d'entretien / balayeur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
 - Agent de sécurité privé : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
 - Agriculteur âgé : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287007), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
-- Agricultrice : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7002, profil écrit à la main dans profils.json), corps basse résolution officiel female1605, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
+- Agricultrice : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7002, profil écrit à la main dans profils.json), corps basse résolution officiel female1605, allégé avec Blender (assets/personnages/outils/optimise-pnj-aligne.py de Colin, copie corrigée de celui du chef, #344)
 - Ambulancier : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json
 - Ambulancière : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json
 - Ancien du trottoir : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 8104, profils.json), allégé avec Blender (optimise-pnj.py)
@@ -19,7 +19,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Asphalte usé (Poly Haven asphalt_04) : CC0 1.0 : Poly Haven https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_diff_1k.jpg (copie zuujis-cc0), CC0 1.0
 - Au Pain des Cimes : original (généré par genere.py)
 - Avocate élégante : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1003), allégé avec Blender (optimise_pnj.py)
-- Baigneuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7003, profil écrit à la main dans profils.json), corps basse résolution officiel female1605, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
+- Baigneuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7003, profil écrit à la main dans profils.json), corps basse résolution officiel female1605, allégé avec Blender (assets/personnages/outils/optimise-pnj-aligne.py de Colin, copie corrigée de celui du chef, #344)
 - Banc public à lattes (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Banc public à lattes : licence non renseignée : création originale (Forma, source.forma)
 - Bar du Col : original (généré par genere.py)
@@ -52,6 +52,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Château d'eau à réservoir (allégé) : licence non renseignée : https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219
 - Chênes : 17 arbres en LOD2 et billboard (allégé) : licence non renseignée : https://sketchfab.com/3d-models/oak-trees-pack-17var-lods-seasons-gameready-a5e4e64f9f1d4089bdcc6170a9333393
 - Collectif blanc à balcons bois : création originale (agent Tu) ; aucun contenu de GTA V : assets/batiments/tu/generer.py
+- Collectif étroit à trois niveaux : création originale (agent Tu) ; aucun contenu de GTA V : assets/batiments/tu/generer.py
 - Commerçant de marché : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1004), allégé avec Blender (optimise_pnj.py)
 - Commerçante du marché : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7005), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Commerçante âgée : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287005), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
@@ -100,6 +101,8 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Librairie Le Cairn : original (généré par genere.py)
 - Livreur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
 - Longue ferme basse : création du projet : création originale (generer.py)
+- Mairie de village : original du projet : écrit par code (generer.mjs, compte vi)
+- Maison à deux logements : création originale (agent Tu) ; aucun contenu de GTA V : assets/batiments/tu/generer.py
 - Maison à pignon (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/maison_pignon.forma
 - Maraîchère âgée : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287008), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
 - Musicien de rue : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
@@ -156,7 +159,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Protagoniste MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_00), corps basse résolution, allégé avec optimise-pnj-aligne.py
 - Protagoniste MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_01), corps basse résolution, allégé avec optimise-pnj-aligne.py
 - Protagoniste MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_02), corps basse résolution, allégé avec optimise-pnj-aligne.py
-- Pêcheur : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7001, profil écrit à la main dans profils.json), corps basse résolution officiel male1591, allégé avec Blender (assets/personnages/outils/optimise-pnj.py du chef)
+- Pêcheur : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7001, profil écrit à la main dans profils.json), corps basse résolution officiel male1591, allégé avec Blender (assets/personnages/outils/optimise-pnj-aligne.py de Colin, copie corrigée de celui du chef, #344)
 - Quarry - fictional long-range air-to-air missile : CC-BY-NC-4.0 (crédit : hannes.thurnherr ; usage non commercial) : https://sketchfab.com/3d-models/quarry-fictional-long-range-air-to-air-missile-8f67bdbb994f41859f0ba00e658ae257
 - RPG7 : CC-BY-4.0 (crédit : m7md_3bdh) : https://sketchfab.com/3d-models/rpg7-ba38024def3449eda57261d43ecab7db
 - Randonneur : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9001), allégé avec Blender (pnj/lya/optimise_pnj.py)
@@ -169,6 +172,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Résidence beige, tuiles brunes : création originale (agent Tu) ; aucun contenu de GTA V : assets/batiments/tu/generer.py
 - S.W.A.T Operator Cop - Game Ready [ANIMATED] : CC-BY-4.0 (crédit : Sihgames) : https://sketchfab.com/3d-models/swat-operator-cop-game-ready-animated-1b30188ed90449fea1777bb17637f54c
 - Sable : CC0 1.0 (wwwriks, copie du texte dans license.txt) : wwwriks/wrad-textures (seamless/sand1.png), CC0 1.0
+- Salle des fêtes : original du projet : écrit par code (generer.mjs, compte vi)
 - Sapins : 9 arbres en LOD2, version de masse et billboard (allégé) : licence non renseignée : https://sketchfab.com/3d-models/realistic-fir-trees-pack-lods-gameready-f58e8b6d733e4b0586e5b7db847b89e7
 - Serveur : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), voir manifeste.json
 - Serveuse en repos : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7003), corps basse résolution female1605, allégé avec optimise-pnj.py
@@ -225,5 +229,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - vintage taxi : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - widebody drift coupe : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - woodie wagon : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- École de village : original du projet : écrit par code (generer.mjs, compte vi)
+- Église à clocher : original du projet : écrit par code (generer.mjs, compte vi)
 - Épicerie La Combe : original (généré par genere.py)
 - Étudiante de l'université : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7001), corps basse résolution female1605, allégé avec optimise-pnj.py

@@ -86,5 +86,49 @@
   },
   "avant": "+z",
   "etat": "mesure"
+ },
+ {
+  "id": "collectif_maison",
+  "dossier": "assets/batiments/tu/collectif_maison",
+  "fichier": "scene.glb",
+  "nom": "Maison à deux logements",
+  "type": "immeuble",
+  "source": "assets/batiments/tu/generer.py",
+  "licence": "création originale (agent Tu) ; aucun contenu de GTA V",
+  "poids_mo": 0.037,
+  "triangles": 332,
+  "triangles_moyen": 172,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 10.8,
+   "h": 9.35,
+   "p": 10.2
+  },
+  "avant": "+z",
+  "etat": "mesure"
+ },
+ {
+  "id": "collectif_etroit",
+  "dossier": "assets/batiments/tu/collectif_etroit",
+  "fichier": "scene.glb",
+  "nom": "Collectif étroit à trois niveaux",
+  "type": "immeuble",
+  "source": "assets/batiments/tu/generer.py",
+  "licence": "création originale (agent Tu) ; aucun contenu de GTA V",
+  "poids_mo": 0.061,
+  "triangles": 560,
+  "triangles_moyen": 228,
+  "maillages": 1,
+  "materiaux": 1,
+  "textures": 0,
+  "taille_m": {
+   "l": 13.2,
+   "h": 11.88,
+   "p": 10.0
+  },
+  "avant": "+z",
+  "etat": "mesure"
  }
 ]

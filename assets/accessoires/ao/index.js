@@ -2,7 +2,7 @@
 // Objets rigides, aucune déformation, aucun calcul par image : l'os anime l'objet. Ne modifie aucun module d'un autre propriétaire ;
 // écoute `player:model` (src/characters) et `ped:model` / `ped:model:drop` (src/ai/pedestrians).
 // API `game.accessoires` : liste, attacher(objet, id, teinte), retirer(objet, id?), equiperJoueur(ids), joueur, nombre.
-// Adresse : ?accessoires=casquette,sac_a_dos équipe le joueur ; ?accessoires=non coupe le module.
+// Le joueur porte le sac à dos par défaut. Adresse : ?accessoires=casquette,sac_a_dos choisit sa tenue (vide = rien) ; ?accessoires=non coupe le module.
 import * as THREE from "../../../src/render/three.js";
 import { ACCESSOIRES, construire } from "./formes.js";
 import { mesurer, maillages } from "./mesures.js";
@@ -67,7 +67,7 @@ export function init(game) {
   portes.clear(); geometries.clear();
   const param = typeof location !== "undefined" ? new URLSearchParams(location.search).get("accessoires") : null;
   if (param === "non") return;
-  let joueur = null, voulu = (param || "").split(",").filter((x) => ACCESSOIRES[x]);
+  let joueur = null, voulu = (param === null ? "sac_a_dos" : param).split(",").filter((x) => ACCESSOIRES[x]);   // par défaut : le sac à dos ; ?accessoires= (vide) : rien
   const habiller = () => { if (!joueur) return; retirer(joueur); for (const id of voulu) attacher(joueur, id); };
   const api = {
     liste: Object.keys(ACCESSOIRES), attacher, retirer,

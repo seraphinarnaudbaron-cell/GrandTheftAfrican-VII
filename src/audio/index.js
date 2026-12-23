@@ -21,7 +21,7 @@ export const CONFIG = {
 const SOUND_GAIN = {
   footstep: 3, jump: 6, land: 2.5, hit: 3, crash: 3.5, tireBurst: 2.5, glass: 3, explosion: 1.5, splash: 3, stroke: 5, door: 3,
   gunPistol: 2.4, gunSmg: 2.1, gunRifle: 2.2, gunSniper: 2.3, gunShotgun: 2.1, rpgLaunch: 2, meleeSwing: 3,
-  reload: 1.2, dryFire: 3, impactBody: 2.5, impactMetal: 3.2, impactHard: 3, thunder: 3, bird: 0.3, specialOn: 1.5, specialOff: 1.5, pedShout: 3, pedGrunt: 3.2, copShout: 3,
+  reload: 1.2, dryFire: 3, impactBody: 2.5, impactMetal: 3.2, impactHard: 3, impactWood: 3, thunder: 3, bird: 0.3, specialOn: 1.5, specialOff: 1.5, pedShout: 3, pedGrunt: 3.2, copShout: 3,
 };
 
 const BUSES = ["master", "sfx", "ambience", "radio"];

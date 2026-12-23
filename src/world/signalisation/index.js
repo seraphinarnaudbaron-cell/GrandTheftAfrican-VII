@@ -49,7 +49,7 @@ export function init(g) {
   game = g;
   const t = g.terrain;
   if (!t?.real || !t.getRoadGraph) return;
-  const plan = planSignalisation(t.getRoadGraph());
+  const plan = planSignalisation(t.getRoadGraph(), SECTEUR_D2, t.real.batiments || []);
   group = new THREE.Group(); group.name = "signalisation-group";
   const h = (x, z) => t.getHeightAt(x, z);
   const metal = () => new THREE.MeshStandardMaterial({ color: 0x8a8f96, roughness: 0.6, metalness: 0.4 });

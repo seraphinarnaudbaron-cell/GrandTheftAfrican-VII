@@ -1,0 +1,10 @@
+diff --git a/src/modules.js b/src/modules.js
+index cfd3cce..004dfe0 100644
+--- a/src/modules.js
++++ b/src/modules.js
+@@ -34,4 +34,5 @@ export const MODULES = [
+   { name: "zones",       path: "./world/zones/index.js",         opts: { deps: ["render", "terrain"] } },
+   { name: "vercors-batiments", path: "./art/buildings/vercors/index.js", opts: { deps: ["render", "terrain"] } },
++  { name: "vercors-vitrines", path: "./art/buildings/vercors-shops.js", opts: { deps: ["render", "terrain"] } },
+   { name: "vercors-sentiers", path: "./world/terrain/vercors-sentiers/index.js", opts: { deps: ["render", "terrain"] } },
+   { name: "projectiles", path: "./combat/projectiles/index.js", opts: { deps: ["combat"] } },

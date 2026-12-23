@@ -132,6 +132,9 @@ export function buildBicycle(shape, spec) {
   ];
   const lampHead = blob(0, 0.86 * h, Math.min(headTop[2] + 0.06 * wb, l / 2 - 0.02 * l), 0.04 * w, 0.03 * h, 0.02 * l, WHITE, 6, 4);
   const lampTail = blob(0, 0.6 * h, -Math.min(0.5 * wb + 0.02, l / 2 - 0.015 * l), 0.03 * w, 0.025 * h, 0.012 * l, WHITE, 6, 4);
+  // pattes de fixation des deux lampes : sans elles, le feu arrière flottait au-dessus de la roue (vu en jeu le 2026-12-21)
+  other.push(tube(seatTop, [0, 0.6 * h, -Math.min(0.5 * wb + 0.02, l / 2 - 0.015 * l)], tr * 0.4, dark),
+    tube(headTop, [0, 0.86 * h, Math.min(headTop[2] + 0.06 * wb, l / 2 - 0.02 * l)], tr * 0.4, dark));
   g.add(bikeWheel('wheel-f', zf, r, ww, c.rim, c.spokes, c.rPhase * Math.PI), bikeWheel('wheel-r', zr, r, ww, c.rim, c.spokes, c.rPhase * Math.PI));
   return finish(c, { type: spec.type, seed: spec.seed, paintParts, otherParts: other, lampHead, lampTail });
 }

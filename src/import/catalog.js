@@ -109,6 +109,6 @@ export const ASSET_CATALOG = {
 // ou plus simplement ajouter la ligne pointeur au catalogue principal. Lus seulement si le catalogue principal n'est pas vide (version publiée :
 // catalogue vide, donc aucune requête et aucun 404, #286).
 export const SOUS_CATALOGUES = {
-  personnage: ["pnj/cleo2/catalogue.json", "pnj/nael/catalogue.json", "pnj/solal/catalogue.json", "pnj/tao/catalogue.json", "pnj/yuna/catalogue.json", "pnj/zia/catalogue.json"],
+  personnage: ["pnj/cleo2/catalogue.json", "pnj/nael/catalogue.json", "pnj/solal/catalogue.json", "pnj/tao/catalogue.json", "pnj/yuna/catalogue.json", "pnj/zia/catalogue.json", "ra/catalogue.json"],   // ra : 8 PNJ (#557), fichiers sur claude/ra : requête 404 tolérée tant que la branche n'est pas fusionnée
 };
 

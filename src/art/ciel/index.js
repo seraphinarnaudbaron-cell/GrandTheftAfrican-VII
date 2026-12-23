@@ -41,7 +41,7 @@ export function init(game) {
   points.onBeforeRender = (renderer, scene, camera) => {   // suit la caméra et le ciel à chaque image, même en pause
     mat.uniforms.uRatio.value = renderer.getPixelRatio();
     const couvert = ciel.state.overcast;
-    mat.uniforms.uNuit.value = ciel.stars.material.opacity * (1 - 0.9 * couvert);
+    mat.uniforms.uNuit.value = ciel.stars.material.opacity * Math.max(0, 1 - 1.3 * couvert);   // ciel très couvert : presque plus d’étoiles
   };
   ciel.stars.parent.add(points);
   ciel.stars.material.visible = false;   // sky.js ne réécrit jamais ce champ ; son opacité reste calculée

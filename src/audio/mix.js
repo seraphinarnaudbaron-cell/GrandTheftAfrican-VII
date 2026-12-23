@@ -155,8 +155,8 @@ const WEAPON_SOUND = {
 };
 export const weaponSound = (weaponId) => WEAPON_SOUND[weaponId] || "gunPistol";
 
-// Son d'un impact selon `weapon:hit.kind` (ped, vehicle, building, terrain). `player` et inconnus : null.
-export const impactSound = (kind) => ({ ped: "impactBody", vehicle: "impactMetal", building: "impactHard", terrain: "impactHard" })[kind] || null;
+// Son d'un impact selon `weapon:hit.kind` (ped, vehicle, building, terrain, tree). `player` et inconnus : null.
+export const impactSound = (kind) => ({ ped: "impactBody", vehicle: "impactMetal", building: "impactHard", terrain: "impactHard", tree: "impactWood" })[kind] || null;
 
 // Tonnerre : l'éclair est vu tout de suite, le son arrive à ~343 m/s. `strength` va de 0,5 à 1 chez Opale (confirmé :
 // plus fort = plus proche, pas de `distance` dans l'événement). On étale 0,5..1 sur 3 800 m..300 m ; `distance` (m)

@@ -69,8 +69,18 @@ export function buildRealRoadGraph(routes, heightAt) {
     const t = Math.max(0, Math.min(1, ((x - e.ax) * e.dirX + (z - e.az) * e.dirZ) / e.length)), px = e.ax + e.dirX * e.length * t, pz = e.az + e.dirZ * e.length * t;
     return { t, x: px, y: e.ay + (e.by - e.ay) * t, z: pz, distance: Math.hypot(x - px, z - pz) };
   };
+  // Impasses de sens unique (#536) : nœuds où l'on peut ARRIVER par une arête sans qu'aucune AUTRE arête permette d'en repartir légalement (`oneway` = a vers b).
+  // L'orientation vient de `sens_de_circulation` de la BD TOPO (« Sens direct » = ordre de numérisation) : c'est la donnée, pas une erreur du graphe, mais elle
+  // peut être inversée à la source ; un routeur doit éviter d'entrer dans ces arêtes sauf pour s'y rendre. Format : [{ node, arrivals: [id d'arêtes] }].
+  const canLeave = (e, n) => !e.oneway || e.a === n, canEnter = (e, n) => !e.oneway || e.b === n;
+  const traps = [];
+  for (const n of nodes) {
+    if (n.edges.length < 2) continue;
+    const es = n.edges.map((id) => edges[id]), arrivals = es.filter((e) => canEnter(e, n.id) && !es.some((o) => o !== e && canLeave(o, n.id))).map((e) => e.id);
+    if (arrivals.length) traps.push({ node: n.id, arrivals });
+  }
   return {
-    nodes, edges, blocks: [], crosswalks: [], roundabouts: [], real: true,
+    nodes, edges, traps, blocks: [], crosswalks: [], roundabouts: [], real: true,
     getNode: (id) => nodes[id], getEdge: (id) => edges[id],
     neighbors: (id) => nodes[id].edges.map((eid) => { const e = edges[eid]; return { node: nodes[e.a === id ? e.b : e.a], edge: e }; }),
     nearestNode(x, z, filter) { let best = null, bd = Infinity; for (const n of nodes) { if (filter && !filter(n)) continue; const d = (n.x - x) ** 2 + (n.z - z) ** 2; if (d < bd) { bd = d; best = n; } } return best; },

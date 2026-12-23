@@ -1,0 +1,44 @@
+[
+ {
+  "type": "batiment",
+  "modele": "commerce_boulangerie",
+  "x": -33.16,
+  "z": -653.91,
+  "rot": -2.3168
+ },
+ {
+  "type": "batiment",
+  "modele": "commerce_bar",
+  "x": -44.68,
+  "z": -652.9,
+  "rot": 1.3182
+ },
+ {
+  "type": "batiment",
+  "modele": "commerce_pharmacie",
+  "x": -28.46,
+  "z": -661.81,
+  "rot": -2.3168
+ },
+ {
+  "type": "batiment",
+  "modele": "commerce_epicerie",
+  "x": -23.11,
+  "z": -671.31,
+  "rot": -2.3097
+ },
+ {
+  "type": "batiment",
+  "modele": "commerce_librairie",
+  "x": -46.26,
+  "z": -673.37,
+  "rot": -2.5497
+ },
+ {
+  "type": "batiment",
+  "modele": "commerce_boucherie",
+  "x": -26.74,
+  "z": -648.19,
+  "rot": 0.8413
+ }
+]

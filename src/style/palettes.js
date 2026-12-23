@@ -75,7 +75,19 @@ export const VERCORS_BUILDINGS = {
     steel: [0x6f7a73, 0x7a7e80, 0x5f6b66], // bac acier gris-vert
   },
   // Toit sans code de matériau (55 % des bâtiments) : famille tirée au sort selon ces poids (somme 100).
-  unknownRoofWeights: { tileBrown: 38, tile: 20, slate: 20, steel: 12, zinc: 10 },
+  unknownRoofWeights: { tileBrown: 38, slate: 34, zinc: 12, steel: 10, tile: 6 }, // d'après les photos : gris ardoise et brun dominent (estimé à l'œil)
+};
+
+// Chaussée mouillée (#512, étape 1) : lue par `wetRoad` (wet-road.js). Reflet de ciel plus faible que la référence Strada (0,31 + 0,36 F) pour que
+// les véhicules restent détachés de la chaussée. Valeurs de départ, à juger à l'écran : aucune capture faite.
+export const WET_ROAD = {
+  dryRoughness: 0.92, // celle de `roadMat` aujourd'hui : à sec, rien ne change
+  wetRoughness: 0.38,
+  puddleRoughness: 0.08,
+  maxPuddleCoverage: 0.3, // part de la chaussée en flaques sous pluie établie
+  skyMix: { base: 0.03, fresnel: 0.3 },
+  puddleMix: { base: 0.22, fresnel: 0.33 },
+  maxSkyMix: 0.6,
 };
 
 // ── Quartiers : 60 % murs, 30 % secondaire, 10 % accent (règle indicative) ──────────────────────

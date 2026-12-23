@@ -22,7 +22,7 @@ export function init(g) {
   lots = Array.from({ length: LOTS }, (_, i) => liste.slice(Math.floor((i * liste.length) / LOTS), Math.floor(((i + 1) * liste.length) / LOTS)));
   stats = { ...vide(), actif: true, lots: LOTS };
   if (t.mesh?.buildings) { masque = t.mesh.buildings; masque.visible = false; }
-  g.vercorsBatiments = { getStats: () => stats, getGroup: () => group };
+  g.vercorsBatiments = { getStats: () => stats, getGroup: () => group, getColliders };
 }
 
 /** Construit un lot par image jusqu'à la fin. */
@@ -46,3 +46,14 @@ export function dispose() {
 export const getStats = () => stats;
 export const getGroup = () => group;
 export default { init, update, dispose, getStats, getGroup };
+
+// --- Collisions (demande de Cléo) : exposées, pas encore LUES par la physique (à brancher par Nils). ---
+import { collidersVercors } from "./colliders.js";
+let boites = null, boitesDe = null;
+/** Même tableau à chaque appel (la physique indexe par instance), construit à la première demande. */
+export function getColliders() {
+  const liste = game?.terrain?.real?.batiments;
+  if (!liste) return [];
+  if (boitesDe !== liste) { boitesDe = liste; boites = collidersVercors(game.terrain, liste); }
+  return boites;
+}

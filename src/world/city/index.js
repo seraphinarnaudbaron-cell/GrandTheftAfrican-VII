@@ -10,7 +10,7 @@ import { fallbackBlocks } from "./blocks.js";
 import { createCityMeshes } from "./mesh.js";
 import { createSignalMeshes } from "./signals.js";
 import { createPlacementModel } from "./placement.js";
-import { planStreetDecor, buildStreetDecor } from "./decor.js";
+import { planStreetDecor, buildStreetDecor, avoidShelters } from "./decor.js";
 import { planBusShelters, buildBusShelters, SHELTER_W, SHELTER_D, SHELTER_H } from "./transit.js";
 import { deriveStreetLines, nameStreets, streetNameAt } from "./streets.js";
 
@@ -316,7 +316,8 @@ const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = 
     st.decorPending = true;
     try {
       const have = new Set(assets.catalogue("decor").map((e) => e.id));
-      const plan = planStreetDecor(api).filter((p) => have.has(p.asset));
+      const stops = opts.busShelters === false ? null : game.traffic?.getStops?.(); // les abribus sont déterministes : on les évite même s'ils ne sont pas encore posés
+      const plan = avoidShelters(planStreetDecor(api).filter((p) => have.has(p.asset)), stops?.length ? planBusShelters(api, stops).placements : []);
       await Promise.all([...new Set(plan.map((p) => p.asset))].map((id) => assets.ensure("decor", id)));
       if (state !== st) return; // la ville a été reconstruite entre-temps
       const built = buildStreetDecor(plan, assets);

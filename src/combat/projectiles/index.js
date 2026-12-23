@@ -30,8 +30,12 @@ export function createProjectiles(game, opts = {}) {
     const w = defOf(weaponId), b = table[weaponId];
     if (!w || !b || w.kind !== "hitscan") return [];
     const ids = [];
+    // Le joueur : "player" ou le personnage actif (même règle que le combat d'Iris).
+    const isPlayer = shooterId === "player" || (!!shooterId && shooterId === game.state?.get?.("activeCharacter"));
+    const cap = limits.maxBullets - (isPlayer ? 0 : limits.reservedForPlayer);
+    let refused = 0;
     for (let i = 0; i < (w.pellets || 1); i++) {
-      if (bullets.length >= limits.maxBullets) { stats.dropped++; continue; }
+      if (bullets.length >= cap) { stats.dropped++; refused++; continue; }
       const d = spreadDirection(normalize(direction), (w.spread || 0) * (aiming ? 0.5 : 1) * spreadMul, rng);
       const bullet = {
         id: nextId++, weaponId, shooterId, ignoreVehicleId,
@@ -43,12 +47,13 @@ export function createProjectiles(game, opts = {}) {
       ids.push(bullet.id);
       emit("projectiles:spawn", { id: bullet.id, weaponId, characterId: shooterId, position: { ...origin }, direction: d, speed: b.speed });
     }
+    if (refused) emit("projectiles:dropped", { weaponId, characterId: shooterId, count: refused });
     return ids;
   }
 
   function remove(b) { const k = bullets.indexOf(b); if (k >= 0) bullets.splice(k, 1); }
 
-  function impact(b, hit) {
+  function impact(b, hit, dt, len) {
     const distance = b.travelled + hit.distance;                  // depuis la bouche : sert à l'atténuation d'Iris
     const dir = normalize({ x: b.vx, y: b.vy, z: b.vz });
     const full = { ...hit, distance, dir };
@@ -57,7 +62,7 @@ export function createProjectiles(game, opts = {}) {
     stats.impacts++;
     emit("projectiles:impact", {
       id: b.id, weaponId: b.weaponId, characterId: b.shooterId, kind: hit.kind, targetId: hit.id ?? null,
-      point: hit.point, distance, flightTime: b.age + hit.distance / Math.max(1e-6, Math.hypot(b.vx, b.vy, b.vz)),
+      point: hit.point, distance, flightTime: b.age - dt + dt * (hit.distance / len),   // b.age compte déjà ce pas : on n'en garde que la part parcourue
       headshot: !!hit.headshot, damageApplied: !!res, damage: res?.damage ?? 0, killed: !!res?.killed,
     });
     remove(b);
@@ -78,7 +83,7 @@ export function createProjectiles(game, opts = {}) {
       const dx = b.x - x0, dy = b.y - y0, dz = b.z - z0, len = Math.hypot(dx, dy, dz);
       if (len > 1e-9 && game.combat?.castRay) {
         const hit = game.combat.castRay({ x: x0, y: y0, z: z0 }, { x: dx / len, y: dy / len, z: dz / len }, len, { shooterId: b.shooterId, ignoreVehicleId: b.ignoreVehicleId });
-        if (hit && hit.distance <= len + 1e-6) { impact(b, hit); continue; }
+        if (hit && hit.distance <= len + 1e-6) { impact(b, hit, dt, len); continue; }
       }
       b.travelled += len;
       if (b.travelled >= b.range) expire(b, "range");
