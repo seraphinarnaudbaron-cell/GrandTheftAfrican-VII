@@ -526,7 +526,7 @@ export function createCityMeshes(buildings, props, parks = [], grounds = []) {
   poles.name = "city-lamp-poles"; heads.name = "city-lamp-heads"; signs.name = "city-signs"; benches.name = "city-benches";
 
   // Arbres (instances avec échelle, rotation et teinte variables) et balises rouges des antennes.
-  const trees = [...parks.flatMap((p) => p.trees), ...buildings.flatMap((b) => b.garden ?? [])]; // parcs + jardins des villas
+  const trees = [...parks.flatMap((p) => p.trees), ...buildings.flatMap((b) => b.garden ?? [])].filter((t) => t.species !== "palm"); // parcs + jardins des villas (les palmiers sont dessinés par palms.js)
   const treeMesh = new THREE.InstancedMesh(treeGeometry(), propMat, Math.max(1, trees.length));
   const dummy = new THREE.Object3D(), tint = new THREE.Color();
   trees.forEach((t, i) => {

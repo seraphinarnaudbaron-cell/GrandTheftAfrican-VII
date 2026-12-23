@@ -37,6 +37,7 @@ export const CONFIG = {
     // Quartier de la ville d'origine de chacun (api `game.city.getBuildings()` de Fidel) : réglage de départ
     homeQuarters: { michael: "heights", franklin: "modest", trevor: "village" },
     homeClearance: 1.4, // m devant la porte de la maison choisie
+    homeRadius: 900, // carte réelle : distance maximale au départ, pour rester loin du bord (fenêtre de 2,4 km)
     // Compétences de départ hors endurance et capacité pulmonaire (0 pour tous). MECANIQUES §3 : Michael plus fort
     // en tir, Franklin en conduite, Trevor en pilotage. Réglages de départ, pas des mesures du jeu original.
     skills: {

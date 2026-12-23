@@ -1,6 +1,7 @@
 // Conducteur PNJ : suit une voie (poursuite pure), règle sa vitesse avec un modèle IDM
 // (voiture devant, ligne d'arrêt rouge ou partagée, virages) et produit des entrées pour game.vehicles.setInput.
 // Fonctions pures autant que possible : tout l'état est dans l'objet `d` et le contexte `ctx`.
+import { needsKTurn, startKTurn, stepKTurn } from "./kturn.js";
 import { wrapPi } from "./network.js";
 
 export const IDM = { aMax: 2.2, b: 3.5, s0: 2.5, T: 1.3 };
@@ -310,6 +311,15 @@ export function drive(ctx, d, self) {
   // On change de voie à la fin du segment, ou plus tôt dès qu'on a dépassé le milieu de la courbe d'un virage
   // (sinon, après un virage à gauche, la projection sur l'ancienne voie n'atteindrait jamais sa fin).
   let s = net.projectInto(d.seg, self.x, self.z, _pd).s;
+  // Cul-de-sac : demi-tour en plusieurs manœuvres (kturn.js). La conduite normale reprend une fois le cap retourné.
+  if (!d.kturn && needsKTurn(net, d, s, leg, v)) { releaseNode(ctx, d); d.lc = null; d.shift = 0; d.shiftTarget = 0; startKTurn(d, self); if (ctx.onKTurn) ctx.onKTurn(d); }
+  if (d.kturn) {
+    const cmd = d.cmd || (d.cmd = { throttle: 0, brake: 0, steer: 0, handbrake: false, horn: false });
+    const done = stepKTurn(d.kturn, self, ctx.others, dt, cmd, d.seg.edge.width / 2 + 1.5);
+    d.stuck = 0; d.blocked = 0; d.turnAcc = 0; d.why = "demi-tour"; d.lastHeading = self.heading;
+    if (done) { d.kturn = null; d.seg = d.next; d.next = pickNext(net, ctx.rng, d.seg, d); }
+    return cmd;
+  }
   for (let guard = 0; guard < 2; guard++) {
     let advance = d.seg.len - s < 1.0;
     if (!advance) {

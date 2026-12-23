@@ -40,30 +40,42 @@ export function planBusShelters(city, stops) {
   return { placements, skipped };
 }
 
-/** Géométrie fusionnée par cellule de `cell` m, un matériau en couleurs de sommet : un appel de rendu par cellule visible. */
-export function buildBusShelters(placements, { cell = 150, maxDistance = 220 } = {}) {
-  const group = new THREE.Group(); group.name = "city-bus-shelters";
-  const models = [];
-  for (let v = 0; v < SHELTER_VARIANTS; v++) { const m = buildBusShelter(v); models.push({ geometry: m.geometry, triangles: m.triangles ?? 0 }); }
+/**
+ * Fusion par cellule de `cell` m de géométries en couleurs de sommet (abribus, palmiers) : un matériau, un appel de rendu par cellule visible.
+ * `items` : `[{ x, y, z, ry, variant }]` ; `models[variant]` : `{ geometry (non indexée : position, normal, color), triangles }`.
+ */
+export function bakeByCell(items, models, { name, cell = 150, maxDistance = 220 } = {}) {
+  const group = new THREE.Group(); group.name = name;
   const buckets = new Map();
-  for (const p of placements) { const k = `${Math.floor(p.x / cell)}:${Math.floor(p.z / cell)}`; (buckets.get(k) ?? buckets.set(k, []).get(k)).push(p); }
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), meshes = [], stats = { shelters: placements.length, triangles: 0, drawCalls: 0 };
+  for (const p of items) { const k = `${Math.floor(p.x / cell)}:${Math.floor(p.z / cell)}`; (buckets.get(k) ?? buckets.set(k, []).get(k)).push(p); }
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), meshes = [], stats = { instances: items.length, triangles: 0, drawCalls: 0 };
   const rot = new THREE.Matrix4(), tr = new THREE.Matrix4();
   for (const [key, list] of buckets) {
     const pos = [], nor = [], col = [];
     for (const p of list) {
       const mdl = models[p.variant]; rot.makeRotationY(p.ry); tr.makeTranslation(p.x, p.y, p.z);
       const g = mdl.geometry.clone().applyMatrix4(tr.clone().multiply(rot));
-      pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); col.push(...g.attributes.color.array);
-      stats.triangles += mdl.triangles; g.dispose();
+      for (const v of g.attributes.position.array) pos.push(v);
+      for (const v of g.attributes.normal.array) nor.push(v);
+      for (const v of g.attributes.color.array) col.push(v);
+      stats.triangles += mdl.triangles ?? g.attributes.position.count / 3; g.dispose();
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
     geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); geo.computeBoundingSphere();
-    const mesh = new THREE.Mesh(geo, mat); mesh.name = `city-bus-shelters:${key}`; mesh.castShadow = false; mesh.receiveShadow = false;
+    const mesh = new THREE.Mesh(geo, mat); mesh.name = `${name}:${key}`; mesh.castShadow = false; mesh.receiveShadow = false;
     group.add(mesh); meshes.push(mesh);
   }
   stats.drawCalls = meshes.length;
   const update = (cam) => { for (const m of meshes) { const bs = m.geometry.boundingSphere; if (bs) m.visible = Math.hypot(bs.center.x - cam.x, bs.center.z - cam.z) - bs.radius <= maxDistance; } };
   return { group, update, stats, dispose() { group.parent?.remove(group); for (const m of meshes) m.geometry.dispose(); mat.dispose(); for (const m of models) m.geometry.dispose?.(); } };
+}
+
+/** Abribus fusionnés (voir `bakeByCell`). */
+export function buildBusShelters(placements, opts = {}) {
+  const models = [];
+  for (let v = 0; v < SHELTER_VARIANTS; v++) models.push(buildBusShelter(v));
+  const b = bakeByCell(placements, models, { name: "city-bus-shelters", ...opts });
+  b.stats.shelters = placements.length;
+  return b;
 }

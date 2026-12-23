@@ -5,7 +5,9 @@
 // Chargé à la demande par index.js (import dynamique) : un jeu ou un test sans rendu n'importe jamais Three.js d'ici.
 import * as THREE from "../render/three.js";
 
-const SMOKE_MAX = 360, FIRE_MAX = 160, MARKS_MAX = 400;
+const SMOKE_MAX = 360, FIRE_MAX = 160, MARKS_MAX = 400, SPRAY_MAX = 300;
+// Chaussée mouillée (`game.state.wetness`, #512) : gerbes d'eau au-delà de ces seuils ; moins de fumée de pneus, plus de traces de gomme.
+const SPRAY_MIN_WET = 0.15, SPRAY_MIN_SPEED = 6, SPRAY_MAX_DIST = 55, NO_MARK_WET = 0.4;
 const WRECK_FLAMES_S = 25, WRECK_SMOKE_S = 90; // une épave brûle 25 s puis fume 90 s, puis plus rien (coût borné)
 
 const VERT = `
@@ -88,17 +90,19 @@ export function createVehicleFx(game, opts = {}) {
   let enabled = opts.enabled !== false;
 
   const smoke = createCloud(SMOKE_MAX, false), fire = createCloud(FIRE_MAX, true);
+  const spray = createCloud(SPRAY_MAX, false); // tampon à part : la pluie ne doit pas chasser la suie et la fumée
+  spray.points.visible = false;              // aucun appel de dessin de plus par temps sec
   const markGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
   const markMat = new THREE.MeshBasicMaterial({ color: 0x141414, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const marks = new THREE.InstancedMesh(markGeo, markMat, MARKS_MAX);
   marks.frustumCulled = false; marks.count = 0; marks.renderOrder = 1;
   let markNext = 0, markCount = 0;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
-  for (const o of [marks, smoke.points, fire.points]) addToScene(o, { castShadow: false, receiveShadow: false });
+  for (const o of [marks, smoke.points, fire.points, spray.points]) addToScene(o, { castShadow: false, receiveShadow: false });
 
   const per = new Map();     // id -> { smoke, fire, soot, engine (reliquats d'émission), last: [[x,z],[x,z]] | null }
   const wrecks = new Map();  // id -> secondes depuis la destruction (gardé même hors de portée : une épave ne rebrûle pas au retour)
-  const stats = { marks: 0, smoke: 0, fire: 0, emitters: 0 };
+  const stats = { marks: 0, smoke: 0, fire: 0, spray: 0, emitters: 0 };
 
   // Une trace relie deux points du sol : posée à la hauteur réelle du terrain (`ground`, sinon `y` du véhicule) et inclinée selon la
   // pente le long du trajet, donc elle ne s'enfonce ni ne flotte sur une côte. La pente latérale est négligée (0,24 m de large).
@@ -123,7 +127,8 @@ export function createVehicleFx(game, opts = {}) {
     const cam = render.camera?.position;
     const h = render.renderer?.domElement?.height || 720, fov = render.camera?.fov || 62;
     const scale = h / (2 * Math.tan((fov * Math.PI) / 360));
-    smoke.mat.uniforms.uScale.value = scale; fire.mat.uniforms.uScale.value = scale;
+    smoke.mat.uniforms.uScale.value = scale; fire.mat.uniforms.uScale.value = scale; spray.mat.uniforms.uScale.value = scale;
+    const wet = Math.min(1, Math.max(0, game.state?.get?.("wetness") || 0));
     let emitters = 0;
 
     if (enabled && game.vehicles) {
@@ -133,13 +138,15 @@ export function createVehicleFx(game, opts = {}) {
         // Horloge de l'épave : avance où que soit la caméra (sinon une épave détruite au loin brûlerait 25 s à l'arrivée du joueur).
         let wreckT = 0;
         if (s.destroyed) { wreckT = (wrecks.get(v.id) ?? 0) + dt; wrecks.set(v.id, wreckT); }
-        if (cam && (s.x - cam.x) ** 2 + (s.z - cam.z) ** 2 > maxD2) { per.delete(v.id); continue; }
+        const d2 = cam ? (s.x - cam.x) ** 2 + (s.z - cam.z) ** 2 : 0;
+        if (cam && d2 > maxD2) { per.delete(v.id); continue; }
         const rolling = s.skidding || s.wheelspin;
         const burning = s.onFire && !s.destroyed, smoking = s.smoking && !s.destroyed && !s.onFire;
-        if (!rolling && !burning && !smoking && !s.destroyed) { per.delete(v.id); continue; }
+        const spraying = wet > SPRAY_MIN_WET && s.speed > SPRAY_MIN_SPEED && !s.destroyed && d2 < SPRAY_MAX_DIST ** 2;
+        if (!rolling && !burning && !smoking && !s.destroyed && !spraying) { per.delete(v.id); continue; }
         seen.add(v.id);
         let e = per.get(v.id);
-        if (!e) per.set(v.id, (e = { smoke: 0, fire: 0, soot: 0, engine: 0, last: null, lastY: [0, 0] }));
+        if (!e) per.set(v.id, (e = { smoke: 0, fire: 0, soot: 0, engine: 0, spray: 0, last: null, lastY: [0, 0] }));
         emitters++;
         const sz = v.params.size, sn = Math.sin(s.heading), cs = Math.cos(s.heading);
         const at = (along, side, up) => [s.x + sn * along + cs * side, s.y + up, s.z + cs * along - sn * side];
@@ -147,13 +154,13 @@ export function createVehicleFx(game, opts = {}) {
         // Pneus : fumée blanche et traces aux roues arrière.
         if (rolling && (s.speed > 2 || s.wheelspin)) {
           const k = Math.min(1, 0.4 + s.speed / 20);
-          e.smoke += 24 * k * 2 * dt;
+          e.smoke += 24 * k * 2 * (1 - 0.84 * wet) * dt; // sur l'eau, les pneus fument très peu
           while (e.smoke >= 1) {
             e.smoke -= 1;
             const [x, y, z] = at(-sz.l * 0.32, (rng() < 0.5 ? -1 : 1) * sz.w * 0.42, 0.15);
             emit(smoke, x, y, z, s.vx * 0.25 + (rng() - 0.5) * 0.8, 0.5 + rng() * 0.5, s.vz * 0.25 + (rng() - 0.5) * 0.8, 1.2 + rng() * 0.9, 0.9, 3.2 + rng(), 0.5, 0.88, 0.88, 0.87);
           }
-          if (s.speed > 2) {
+          if (s.speed > 2 && wet < NO_MARK_WET) {
             const wheels = [at(-sz.l * 0.32, -sz.w * 0.42, 0), at(-sz.l * 0.32, sz.w * 0.42, 0)];
             if (e.last) {
               for (let w = 0; w < 2; w++) {
@@ -164,6 +171,17 @@ export function createVehicleFx(game, opts = {}) {
             } else { e.last = wheels.map((p) => [p[0], p[2]]); e.lastY = wheels.map((p) => groundY(p[0], p[2], s.y)); }
           } else e.last = null;
         } else e.last = null;
+
+        // Pluie : brume d'eau projetée en arrière par les roues arrière, plus forte avec la vitesse et l'humidité.
+        if (spraying) {
+          e.spray += 110 * wet * Math.min(1, 0.35 + (s.speed - SPRAY_MIN_SPEED) / 20) * dt;
+          const back = s.vf >= 0 ? 1 : -1; // en marche arrière, l'eau part vers l'avant du véhicule
+          while (e.spray >= 1) {
+            e.spray -= 1;
+            const [x, y, z] = at(-back * sz.l * 0.34, (rng() < 0.5 ? -1 : 1) * sz.w * 0.42, 0.12);
+            emit(spray, x, y, z, s.vx * 0.55 + (rng() - 0.5) * 1.4, 1 + rng() * 1.6, s.vz * 0.55 + (rng() - 0.5) * 1.4, 0.55 + rng() * 0.45, 0.55, 2.4 + rng() * 1.0, 0.55 * wet, 0.82, 0.86, 0.92);
+          }
+        }
 
         // Moteur abîmé : fumée sombre qui monte du capot.
         if (smoking) {
@@ -198,15 +216,17 @@ export function createVehicleFx(game, opts = {}) {
 
     stepCloud(smoke, dt, 0.9, 0.15);
     stepCloud(fire, dt, 1.4, 0.5);
-    stats.marks = markCount; stats.smoke = smoke.live; stats.fire = fire.live; stats.emitters = emitters;
+    stepCloud(spray, dt, 2.2, -5); // l'eau retombe
+    spray.points.visible = spray.live > 0;
+    stats.marks = markCount; stats.smoke = smoke.live; stats.fire = fire.live; stats.spray = spray.live; stats.emitters = emitters;
   }
 
   function dispose() {
-    for (const o of [marks, smoke.points, fire.points]) removeFromScene?.(o);
-    for (const g of [markGeo, smoke.geo, fire.geo]) g.dispose();
-    for (const m of [markMat, smoke.mat, fire.mat]) m.dispose();
+    for (const o of [marks, smoke.points, fire.points, spray.points]) removeFromScene?.(o);
+    for (const g of [markGeo, smoke.geo, fire.geo, spray.geo]) g.dispose();
+    for (const m of [markMat, smoke.mat, fire.mat, spray.mat]) m.dispose();
     marks.dispose?.(); per.clear(); wrecks.clear();
   }
 
-  return { update, dispose, stats, setEnabled(on) { enabled = !!on; }, objects: { marks, smoke: smoke.points, fire: fire.points } };
+  return { update, dispose, stats, setEnabled(on) { enabled = !!on; }, objects: { marks, smoke: smoke.points, fire: fire.points, spray: spray.points } };
 }

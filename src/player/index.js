@@ -15,6 +15,7 @@ import {
   createRoster, readRecord, writeRecord, exportRoster, importRoster, isCharacter, nextCharacter,
   canonicalSkill, gainExtraSkill, pickHome, EXTRA_SKILLS,
 } from "./characters.js";
+import { choisirLieux } from "./switch/lieux.js";
 import * as spc from "./special.js";
 
 export { CONFIG };
@@ -580,6 +581,10 @@ function characterHome(id) {
   const city = game && game.city;
   const free = (x, z) => !waterAt(x, z);
   let h = pickHome(city, C.homeQuarters[id], { clearance: C.homeClearance, skip: sameQuarterBefore, isFree: free });
+  if (!h) { // carte réelle : pas de ville ni de quartiers, on prend les emprises (module d'Anna, #448)
+    const bati = game && game.terrain && game.terrain.real && game.terrain.real.batiments;
+    if (Array.isArray(bati)) h = choisirLieux(bati, roster.ids, spawnPoint(), { marge: C.homeClearance, libre: free, rayonMax: C.homeRadius })[id];
+  }
   if (!h) {
     const base = spawnPoint();
     h = { x: base.x, z: base.z, heading: 0 };

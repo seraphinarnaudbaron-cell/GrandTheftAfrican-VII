@@ -5,7 +5,7 @@
 import * as THREE from "../../render/three.js";
 import { mulberry32, hashSeed, pick } from "./rng.js";
 import { facadeSpec } from "./vercors-facade.js";
-import { inPolygon, roadSegments, isShop } from "./vercors-shops.js";
+import { inPolygon, roadSegments, isShop, drain } from "./vercors-shops.js";
 
 export const MIN_HEIGHT = 7;       // m à l'égout : au moins un étage sous le toit
 export const MIN_EDGE = 8;         // m : pas de balcon sur un petit mur
@@ -72,19 +72,27 @@ export function balconiesFor(b, { groundAt, segments = [], close = [] }) {
   return boxes.length ? { style, boxes, floors } : none;
 }
 
-/** `{ buildings, groundAt, routes }` → `{ group, stats(), dispose() }`. Statique. */
-export function createVercorsBalconies({ buildings, groundAt, routes = [] }) {
+/** Calcul des boîtes, étalable : générateur qui renvoie { all, equipped }. */
+export function* balconySteps({ buildings, groundAt, routes = [] }) {
   const segments = roadSegments(routes);
   const bb = buildings.map((o) => { let a = Infinity, c = Infinity, d = -Infinity, e = -Infinity; for (const [x, z] of o.pts ?? []) { a = Math.min(a, x); c = Math.min(c, z); d = Math.max(d, x); e = Math.max(e, z); } return [a, c, d, e]; });
   const cell = 40, grid = new Map(), cells = ([a, c, d, e], f) => { for (let i = Math.floor((a - 3) / cell); i <= Math.floor((d + 3) / cell); i++) for (let j = Math.floor((c - 3) / cell); j <= Math.floor((e + 3) / cell); j++) f(i + "," + j); };
   buildings.forEach((o, k) => { if (o.pts?.length >= 3) cells(bb[k], (key) => { if (!grid.has(key)) grid.set(key, []); grid.get(key).push(o); }); });
   const all = []; let equipped = 0;
-  buildings.forEach((b, k) => {
-    if (!USAGES.has(b.usage) || !(Number(b.h) >= MIN_HEIGHT)) return;
+  for (let k = 0; k < buildings.length; k++) {
+    const b = buildings[k];
+    if (!USAGES.has(b.usage) || !(Number(b.h) >= MIN_HEIGHT)) continue;
+    yield;                                                   // une étape par bâtiment candidat
     const close = new Set(); cells(bb[k], (key) => { for (const o of grid.get(key) ?? []) if (o !== b) close.add(o); });
     const r = balconiesFor(b, { groundAt, segments, close: [...close] });
     if (r.boxes.length) { equipped++; all.push(...r.boxes); }
-  });
+  }
+  return { all, equipped };
+}
+
+/** `{ buildings, groundAt, routes }` (ou `{ computed }`, résultat de `balconySteps`) → `{ group, stats(), dispose() }`. Statique. */
+export function createVercorsBalconies({ buildings, groundAt, routes = [], computed }) {
+  const { all, equipped } = computed ?? drain(balconySteps({ buildings, groundAt, routes }));
   const group = new THREE.Group(); group.name = "vercors-balcons";
   const geo = new THREE.BoxGeometry(1, 1, 1), mat = new THREE.MeshStandardMaterial({ roughness: 0.85 }), mesh = new THREE.InstancedMesh(geo, mat, Math.max(1, all.length)), o = new THREE.Object3D(), col = new THREE.Color();
   all.forEach((e, i) => { o.position.set(e.cx, e.cy, e.cz); o.rotation.set(0, e.yaw, 0); o.scale.set(e.sx, e.sy, e.sz); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix); mesh.setColorAt(i, col.setRGB(...e.color)); });

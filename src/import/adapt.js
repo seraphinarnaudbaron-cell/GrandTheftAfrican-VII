@@ -25,8 +25,10 @@ export function classifyWheel(name) {
   const c = n.replace(/[^a-z]/g, "");                                        // lettres seules : « wheel_fl.001 » -> « wheelfl »
   const fr = c.match(/(avg|avd|arg|ard)$/);                                  // français : avant/arrière gauche/droite
   if (fr) return { avg: "fl", avd: "fr", arg: "rl", ard: "rr" }[fr[1]];
-  let a = /front|avant|fwd/.test(c) ? "f" : /rear|back|arriere/.test(c) ? "r" : null;
+  let a = /front|avant|fwd/.test(c) ? "f" : /rear|back|arriere|drive/.test(c) ? "r" : null;   // `drive` : essieu moteur d'un autocar (arrière)
   let b = /left|gauche/.test(c) ? "l" : /right|droite/.test(c) ? "r" : null;
+  const seul = n.match(/(?:^|[^a-z])([lr])(?=$|[^a-z])/);                       // « Wheel_Front_L » : côté en lettre isolée
+  if (!b && seul) b = seul[1];
   const ab = c.match(/(f|r)(l|r)$/);                                         // abréviation collée en fin de nom : ...fl, ...fr, ...rl, ...rr
   if (ab) { a = a || ab[1]; b = b || ab[2]; }
   return a && b ? a + b : null;

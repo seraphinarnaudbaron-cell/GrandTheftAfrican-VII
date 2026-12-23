@@ -44,7 +44,7 @@ export function createTraffic(game, opts = {}) {
   const offs = [];
   const sigState = new Map();
   const sirens = new Set();
-  const stats = { spawned: 0, removed: 0, stuckRemoved: 0, carjacked: 0, panicked: 0, orbits: 0, orbitRemoved: 0, laneChanges: 0 };
+  const stats = { spawned: 0, removed: 0, stuckRemoved: 0, carjacked: 0, panicked: 0, orbits: 0, orbitRemoved: 0, kturns: 0, laneChanges: 0 };
   let net = null, signals = null, edgeList = [];
   let manualFocus = null, playerRef = null, visibleTest = null;
   let controlTick = 0, ctrlAcc = 0, popAcc = 0, sigAcc = 0, nextId = 1, desired = 0;
@@ -171,7 +171,7 @@ export function createTraffic(game, opts = {}) {
       for (const c of ring.list) { if ((r -= c.w) <= 0) { pick = c; break; } }
       const e = pick.e;
       let dir = e.oneway || (rng() < 0.5 ? 1 : -1);
-      if (net.isTrap(e.id, dir)) { if (!e.oneway && !net.isTrap(e.id, -dir)) dir = -dir; else continue; } // pas d'apparition dans un cul-de-sac de circulation
+      if (net.isTrap(e.id, dir)) { if (e.oneway) continue; if (!net.isTrap(e.id, -dir)) dir = -dir; } // on n'apparaît pas en route vers un cul-de-sac, sauf s'il n'y a que ça
       const seg = net.segment(e.id, dir, rng.int(net.lanesPerDir(e)));
       const s = rng.range(5, seg.len - 5);
       const pt = net.pointAt(seg, s);
@@ -201,6 +201,7 @@ export function createTraffic(game, opts = {}) {
     audible: (x, z) => (x - fcx) ** 2 + (z - fcz) ** 2 < 90 * 90,
     onHonk: (d) => game.emit("traffic:honk", { vehicleId: d.vehicleId }),
     onOrbit: () => { stats.orbits++; },
+    onKTurn: () => { stats.kturns++; },
     laneChanged: () => { stats.laneChanges++; },
     onStop: (d, st, what) => game.emit(`traffic:stop-${what}`, { vehicleId: d.vehicleId, stopId: st.id, kind: d.kind, x: st.x, z: st.z }),
     onArrive: (d, dest) => game.emit("traffic:arrived", { vehicleId: d.vehicleId, x: dest.x, z: dest.z }),

@@ -5,7 +5,7 @@
 import * as THREE from "../../render/three.js";
 import { mulberry32, hashSeed, pick } from "./rng.js";
 import { lightingFactor } from "./vercors-facade.js";
-import { createVercorsBalconies } from "./vercors-balconies.js"; // chargés par le même module : une seule ligne dans src/modules.js
+import { createVercorsBalconies, balconySteps } from "./vercors-balconies.js"; // chargés par le même module : une seule ligne dans src/modules.js
 
 // Noms génériques inventés (aucune marque).
 export const SHOP_NAMES = ["BOULANGERIE", "PHARMACIE", "TABAC PRESSE", "FROMAGERIE", "BOUCHERIE", "RESTAURANT", "CRÊPERIE", "LOCATION DE SKIS", "SOUVENIRS", "COIFFURE", "ÉPICERIE", "LE CAFÉ"];
@@ -95,9 +95,11 @@ export function shopfrontFor(b, { groundAt, segments = [], others = [] }) {
 }
 
 /** Toutes les devantures (liste d'emprises). */
-export function shopfronts(buildings, { groundAt, routes = [] }) {
+export function* shopfrontsSteps(buildings, { groundAt, routes = [] }) {
   const segments = roadSegments(routes), out = [];
   for (const b of buildings) {
+    if (!isShop(b)) continue;
+    yield;                                                   // une étape par commerce
     const s = shopfrontFor(b, { groundAt, segments, others: buildings });
     if (!s) continue;
     // Pas deux fois le même nom à moins de 60 m : on avance dans la liste à partir du nom tiré (déterministe).
@@ -108,6 +110,10 @@ export function shopfronts(buildings, { groundAt, routes = [] }) {
   }
   return out;
 }
+/** Version d'un trait (tests, outils). */
+export function shopfronts(buildings, ctx) { return drain(shopfrontsSteps(buildings, ctx)); }
+/** Épuise un générateur et renvoie sa valeur de retour. */
+export function drain(gen) { let r = gen.next(); while (!r.done) r = gen.next(); return r.value; }
 
 // Atlas des enseignes : une case par (nom, couleur). Sans `document` (Node), pas de texture.
 function signAtlas(signs) {
@@ -125,8 +131,7 @@ function signAtlas(signs) {
 }
 
 /** `{ buildings, groundAt, routes }` → `{ group, fronts, setNight(k), stats(), dispose() }`. Statique : rien à appeler à chaque image. */
-export function createVercorsShops({ buildings, groundAt, routes = [] }) {
-  const fronts = shopfronts(buildings, { groundAt, routes });
+export function createVercorsShops({ buildings, groundAt, routes = [], fronts = shopfronts(buildings, { groundAt, routes }) }) {
   const group = new THREE.Group(); group.name = "vercors-vitrines";
   const geos = [], mats = [];
   const instanced = (name, boxes, mat) => {
@@ -161,24 +166,46 @@ export function createVercorsShops({ buildings, groundAt, routes = [] }) {
 }
 
 // --- Contrat de module du jeu ---
-let layer = null, balcons = null, unsub = [], hours = 12, overcast = 0;
+export const BUDGET_MS = 4;    // budget de construction par image fluide
+export const MAX_BUDGET_MS = 40; // plafond quand le jeu rame
+/** Budget de l'image : un quart de l'intervalle depuis la précédente, borné. À 60 images/s : 4 ms ; à 5 images/s : 40 ms (sinon les balcons mettraient des minutes). */
+export const frameBudget = (intervalMs) => Math.min(MAX_BUDGET_MS, Math.max(BUDGET_MS, (Number(intervalMs) || 0) / 4));
+let last = 0;
+let layer = null, balcons = null, job = null, unsub = [], hours = 12, overcast = 0;
+const relight = () => layer?.setNight(lightingFactor(hours, overcast));
+
+/** Construction étalée : devantures, puis balcons. Chaque `yield` rend la main à l'image suivante si le budget est épuisé. */
+function* build(g, t, list) {
+  const groundAt = (x, z) => t.getHeightAt(x, z), routes = t.real.routes ?? [];
+  const fronts = yield* shopfrontsSteps(list, { groundAt, routes });
+  layer = createVercorsShops({ buildings: list, groundAt, routes, fronts });
+  g.render?.addToScene?.(layer.group, { castShadow: false, receiveShadow: true });
+  relight();
+  yield;
+  const computed = yield* balconySteps({ buildings: list, groundAt, routes });
+  balcons = createVercorsBalconies({ computed });
+  g.render?.addToScene?.(balcons.group, { castShadow: false, receiveShadow: true });
+}
 export function init(g) {
   const t = g.terrain, list = t?.real?.batiments;
   if (!list?.length) return; // carte procédurale : rien à faire
-  layer = createVercorsShops({ buildings: list, groundAt: (x, z) => t.getHeightAt(x, z), routes: t.real.routes ?? [] });
-  g.render?.addToScene?.(layer.group, { castShadow: false, receiveShadow: true });
-  balcons = createVercorsBalconies({ buildings: list, groundAt: (x, z) => t.getHeightAt(x, z), routes: t.real.routes ?? [] });
-  g.render?.addToScene?.(balcons.group, { castShadow: false, receiveShadow: true });
-  g.vercorsVitrines = { getStats: () => layer?.stats(), getGroup: () => layer?.group, getBalconies: () => balcons };
-  const relight = () => layer?.setNight(lightingFactor(hours, overcast));
+  job = build(g, t, list); last = 0;
+  g.vercorsVitrines = { ready: () => !job && !!balcons, getStats: () => layer?.stats(), getGroup: () => layer?.group, getBalconies: () => balcons };
   if (g.on) {
     unsub.push(g.on("time:update", (d) => { if (typeof d?.hours === "number") { hours = d.hours; relight(); } }));
     unsub.push(g.on("weather:update", (d) => { if (typeof d?.overcast === "number") { overcast = d.overcast; relight(); } }));
   }
 }
+export function update() {
+  if (!job) return;
+  const t0 = performance.now(), budget = frameBudget(last ? t0 - last : 0);
+  last = t0;
+  do { if (job.next().done) { job = null; return; } } while (performance.now() - t0 < budget);
+}
 export function dispose() {
+  job = null;
   for (const u of unsub) u?.(); unsub = [];
   layer?.group.parent?.remove(layer.group); layer?.dispose(); layer = null;
   balcons?.group.parent?.remove(balcons.group); balcons?.dispose(); balcons = null;
 }
-export default { init, dispose };
+export default { init, update, dispose };

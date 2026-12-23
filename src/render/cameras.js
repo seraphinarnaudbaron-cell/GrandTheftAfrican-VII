@@ -173,7 +173,10 @@ export function createCameraRig(camera, { sensitivity = 0.0022 } = {}) {
       camera.position.z += (Math.random() - 0.5) * a;
     }
 
-    camera.lookAt(_look);
+    // En véhicule, la vue suit le cap/tangage de la caméra (souris, recentrage) et ne « vise » pas la position exacte du véhicule :
+    // la position étant lissée, chaque à-coup du véhicule faisait tourner toute la vue (tremblements, #525).
+    if (rig.mode === 'car') camera.lookAt(_dir.copy(_fwd).multiplyScalar(cp).setY(-sp).add(camera.position));
+    else camera.lookAt(_look);
 
     // FOV : un peu plus large à grande vitesse en voiture.
     const speedFov = rig.mode === 'car' ? Math.min(14, Math.max(0, rig.speed - 12) * 0.35) : 0;

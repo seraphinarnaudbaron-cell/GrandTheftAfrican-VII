@@ -12,6 +12,7 @@ import { createSignalMeshes } from "./signals.js";
 import { createPlacementModel } from "./placement.js";
 import { planStreetDecor, buildStreetDecor, avoidShelters } from "./decor.js";
 import { planBusShelters, buildBusShelters, SHELTER_W, SHELTER_D, SHELTER_H } from "./transit.js";
+import { markPalms, buildPalms } from "./palms.js";
 import { deriveStreetLines, nameStreets, streetNameAt } from "./streets.js";
 
 export { DEFAULT_SEED, nightFactor } from "./layout.js";
@@ -108,6 +109,7 @@ function buildIndex(colliders) {
  * opts.patterns : false = ancien choix de motifs (4 motifs de ma génération). Par défaut ACTIVÉ (#338, 2026-12-19) : motifs de façade choisis par
  *                `pickFacades` (D5, 9 motifs, voisins < 30 m différents), mes couleurs gardées. Mesuré dans le jeu (Chromium logiciel, même vue) :
  *                +15 appels de rendu (182 → 197), +2 642 triangles, +16 textures (≈ 3,3 Mio) ; captures : src/world/city/reports/2026-12-19-patterns/
+ * opts.palms : false = garder les arbres partout (par défaut, les parcs proches de la mer ont des palmiers, #166)
  * opts.busShelters : false = ne pas poser les abribus de Xavier aux arrêts de bus de Gaia (#166)
  * opts.decor : false = ne pas poser le mobilier de rue importé (poubelles, bornes, boîtes aux lettres, parcmètres de Damiens, #297)
  * opts.layout : false = ne pas lire `zones/ville/layout.json` pour appliquer les entrées `remplace` (navigateur seulement, #294)
@@ -152,6 +154,8 @@ const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = 
   let index = buildIndex(colliders);
 
   let meshes = null;
+  // Palmiers (#166) : marqués AVANT le maillage des arbres, dessinés à part ; sans `terrain.isWater` (tests), aucun.
+  const palms = opts.palms === false ? [] : markPalms(parks, game.terrain?.isWater);
   if (opts.mesh !== false) {
     meshes = createCityMeshes(buildings, props, parks, grounds);
     if (game.render?.addToScene) {
@@ -163,6 +167,11 @@ const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = 
     } else if (game.scene?.add) {
       game.scene.add(meshes.group);
     }
+  }
+  let palmMeshes = null;
+  if (opts.mesh !== false && palms.length) {
+    palmMeshes = buildPalms(palms);
+    if (game.render?.addToScene) game.render.addToScene(palmMeshes.group, { castShadow: false, receiveShadow: false }); else if (game.scene?.add) game.scene.add(palmMeshes.group);
   }
 
   const unsub = [];
@@ -366,7 +375,7 @@ const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = 
 
   pushRespawns(); // si le joueur est déjà là ; sinon dès qu'il est prêt
   if (game.on) unsub.push(game.on("core:module-ready", (d) => { if (d?.name === "player") pushRespawns(); else if (d?.name === "traffic") trySignals(); }));
-  state = { api, meshes, unsub, game, signals: null, timer: 0, trySignals, trySheltersFn: tryShelters, shelters: null, shelterPlan: null, sheltersDone: false, decor: null, decorPlan: null, decorPending: false };
+  state = { api, palmMeshes, meshes, unsub, game, signals: null, timer: 0, trySignals, trySheltersFn: tryShelters, shelters: null, shelterPlan: null, sheltersDone: false, decor: null, decorPlan: null, decorPending: false };
   trySignals();
   game.city = api;
   game.emit?.("city:ready", { buildings: buildings.length, colliders: colliders.length, city: api });
@@ -383,6 +392,7 @@ export function update(dt) {
   if (!state.shelters && !state.sheltersDone) state.trySheltersFn?.();
   const cam0 = state.game.camera?.position;
   if (cam0 && state.shelters) state.shelters.update(cam0);
+  if (cam0 && state.palmMeshes) state.palmMeshes.update(cam0);
   if (cam0 && state.decor) state.decor.update(cam0);
   if (!state.signals) { state.trySignals(); return; }
   const cam = state.game.camera?.position;
@@ -396,6 +406,7 @@ export function dispose() {
   state.signals?.dispose();
   state.decor?.dispose();
   state.shelters?.dispose();
+  state.palmMeshes?.dispose();
   if (state.game.city === state.api) state.game.city = null;
   state = null;
 }

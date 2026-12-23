@@ -135,7 +135,8 @@ export function createNetwork(graph, { rightHand = true, crosswalks = [], stops 
    * Piège : parcourir `edgeId` dans le sens `dir` mène (en suivant les nœuds à une seule sortie) à un cul-de-sac pour la circulation, où le seul
    * choix serait un demi-tour. Sur une chaussée étroite la corde entre les deux voies (2 à 5 m) est plus courte que le rayon de braquage : la
    * voiture tourne en rond (orbite, rapportée par Inès, #460). Un cul-de-sac peut aussi venir d'un sens unique qui arrive au nœud. Les conducteurs
-   * évitent les pièges tant qu'une autre sortie existe (`pickNext`) et n'apparaissent pas dedans (`trySpawn`).
+   * évitent les pièges tant qu’une autre sortie existe (`pickNext`) et ne roulent pas vers eux à l’apparition ; s’ils y vont quand même, demi-tour en
+   * plusieurs manœuvres (kturn.js).
    */
   const trapCache = new Map();
   function isTrap(edgeId, dir) {
