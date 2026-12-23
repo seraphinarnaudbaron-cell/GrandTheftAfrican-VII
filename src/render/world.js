@@ -322,7 +322,7 @@ export function createWorldView(game, render) {
     const v = game.vehicles && game.vehicles.get && game.vehicles.get(id);
     if (!v || meshes.has(id)) return;
     if (allowExternal === null) allowExternal = distToCamera(v) <= external.near && countExternal() < external.max;
-    const spec = { size: v.params.size, color: paintFor(v.id, v.color, v.type), type: v.type || '', kind: v.params.type, seed: Math.imul(id | 0, 2654435761) >>> 0 };
+    const spec = { size: v.params.size, color: paintFor(v.id, v.color, v.type), type: v.type || '', model: v.model, kind: v.params.type, seed: Math.imul(id | 0, 2654435761) >>> 0 };
     // Constructeurs essayés dans l'ordre : D5 (useArt / src/art/vehicles), puis game.assets.buildVehicleModel (Sacha), puis notre maillage.
     // Un constructeur qui renvoie null (type non géré), un modèle invalide ou une exception passe au suivant. Niveau 'simple' : notre maillage seul.
     let mesh = null;

@@ -5,10 +5,9 @@
 // `tools/vercors_fenetre.py` (le jeu ne lit ni GeoTIFF ni GPKG). Source : IGN, Licence Ouverte 2.0.
 //
 // Repère : origine = nœud central de la fenêtre (Villard-de-Lans), x = Est, z = SUD, y = altitude réelle - meta.offsetY (le point le plus bas
-// de la fenêtre est à 2 m ; `realAltitude(y)` redonne l'altitude IGN). Fenêtre de 2 400 m = le monde du jeu (`MAP.size`).
+// de la fenêtre est à 2 m ; `realAltitude(y)` redonne l'altitude IGN). Fenêtre de 2 400 m = le monde du jeu (`map.size`).
 
-import { MAP, ZONES } from "./map.js";
-import { clamp } from "./noise.js";
+import { ZONES, clamp } from "./commun.js";
 import { groundColorLinear } from "../../style/index.js";
 import { buildRealRoadGraph } from "./vercors-roads.js";
 import { createPlacementCheck } from "./vercors-placement.js";
@@ -44,7 +43,7 @@ const NO_ROADS = () => ({ nodes: [], edges: [], blocks: [], crosswalks: [], roun
  */
 export function createVercorsTerrain({ meta, grid, occ = null, routes = null, bati = null, hydro = null }, opts = {}) {
   const n = meta.colonnes, cell = meta.pas, half = meta.tailleM / 2, offset = meta.offsetY;
-  const map = { ...MAP, name: `Vercors — ${meta.nom}`, size: meta.tailleM, half, seaLevel: -1000, cellSize: cell };
+  const map = { name: `Vercors — ${meta.nom}`, size: meta.tailleM, half, seaLevel: -1000, cellSize: cell, seed: 1337, chunkSize: 200 }; // seed, chunkSize : lus par le maillage et le sol (sans eux, sol blanc) ; pas d'import de map.js (#486)
   // Hauteur (m) au nœud (i, j) : i = colonne (Est), j = ligne (Sud, donc z croissant).
   const node = (i, j) => grid[clamp(j, 0, n - 1) * n + clamp(i, 0, n - 1)] / 10 - offset;
   /** Relief : interpolation bilinéaire sur la grille de 5 m (hors fenêtre : bord prolongé). */

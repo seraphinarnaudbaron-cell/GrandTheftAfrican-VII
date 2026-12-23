@@ -68,11 +68,12 @@ export function init(game) {
   const build = (spec) => {
     const all = variants(spec && spec.type), pm = spec && spec.model != null ? modelIndex(all, spec.model) : -1;   // pm >= 0 : ce modèle précis, pas un tirage
     if (all.some((e) => e && e.lazy)) {   // la variante que ce véhicule tirerait : on la demande en arrière-plan ; en attendant, une variante déjà chargée ou D5
-      const sd = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0), want = pm >= 0 ? pm : (Math.imul(sd | 0, 2654435761) >>> 0) % all.length;
+      const sd = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0), want = pm >= 0 ? pm : (Math.imul(sd | 0, 2654435761) >>> 0) % (all.filter((e) => e && !e.horsTirage).length || all.length);   // les entrées `horsTirage` sont en fin de liste
       if (all[want] && all[want].lazy) askLazy(spec.type, all[want], want);
     }
     const list = all.map((entry, i) => ({ entry, src: cache.get(`${spec.type}#${i}`) })).filter((v) => v.src);
-    const choix = pm >= 0 ? list.filter((v) => v.entry === all[pm]) : list;   // modèle demandé et pas encore chargé : maquette D5 en attendant, JAMAIS une autre voiture
+    const impose = game.zinedine && game.zinedine.forceVariant && game.zinedine.forceVariant[spec && spec.type];
+    const choix = pm >= 0 ? list.filter((v) => v.entry === all[pm]) : impose !== undefined && impose !== null ? list : list.filter((v) => !v.entry.horsTirage);   // modèle demandé et pas encore chargé : maquette D5 en attendant, JAMAIS une autre voiture
     if (choix.length) {
       // Variante : `game.zinedine.forceVariant[type]` (QA) sinon une fonction stable de `spec.seed` ou de la couleur de peinture.
       const seed = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0);

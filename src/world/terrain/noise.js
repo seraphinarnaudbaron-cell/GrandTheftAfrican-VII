@@ -12,7 +12,8 @@ export function mulberry32(seed) {
   };
 }
 
-export const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+import { clamp } from "./commun.js";
+export { clamp }; // défini dans `commun.js` (partagé avec le Vercors)
 export const lerp = (a, b, t) => a + (b - a) * t;
 export function smoothstep(e0, e1, x) {
   const t = clamp((x - e0) / (e1 - e0), 0, 1);

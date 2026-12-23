@@ -5,6 +5,7 @@
 import * as THREE from "../../render/three.js";
 import { mulberry32, hashSeed, pick } from "./rng.js";
 import { lightingFactor } from "./vercors-facade.js";
+import { createVercorsBalconies } from "./vercors-balconies.js"; // chargés par le même module : une seule ligne dans src/modules.js
 
 // Noms génériques inventés (aucune marque).
 export const SHOP_NAMES = ["BOULANGERIE", "PHARMACIE", "TABAC PRESSE", "FROMAGERIE", "BOUCHERIE", "RESTAURANT", "CRÊPERIE", "LOCATION DE SKIS", "SOUVENIRS", "COIFFURE", "ÉPICERIE", "LE CAFÉ"];
@@ -160,13 +161,15 @@ export function createVercorsShops({ buildings, groundAt, routes = [] }) {
 }
 
 // --- Contrat de module du jeu ---
-let layer = null, unsub = [], hours = 12, overcast = 0;
+let layer = null, balcons = null, unsub = [], hours = 12, overcast = 0;
 export function init(g) {
   const t = g.terrain, list = t?.real?.batiments;
   if (!list?.length) return; // carte procédurale : rien à faire
   layer = createVercorsShops({ buildings: list, groundAt: (x, z) => t.getHeightAt(x, z), routes: t.real.routes ?? [] });
   g.render?.addToScene?.(layer.group, { castShadow: false, receiveShadow: true });
-  g.vercorsVitrines = { getStats: () => layer?.stats(), getGroup: () => layer?.group };
+  balcons = createVercorsBalconies({ buildings: list, groundAt: (x, z) => t.getHeightAt(x, z), routes: t.real.routes ?? [] });
+  g.render?.addToScene?.(balcons.group, { castShadow: false, receiveShadow: true });
+  g.vercorsVitrines = { getStats: () => layer?.stats(), getGroup: () => layer?.group, getBalconies: () => balcons };
   const relight = () => layer?.setNight(lightingFactor(hours, overcast));
   if (g.on) {
     unsub.push(g.on("time:update", (d) => { if (typeof d?.hours === "number") { hours = d.hours; relight(); } }));
@@ -176,5 +179,6 @@ export function init(g) {
 export function dispose() {
   for (const u of unsub) u?.(); unsub = [];
   layer?.group.parent?.remove(layer.group); layer?.dispose(); layer = null;
+  balcons?.group.parent?.remove(balcons.group); balcons?.dispose(); balcons = null;
 }
 export default { init, dispose };

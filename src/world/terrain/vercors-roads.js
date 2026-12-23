@@ -3,7 +3,7 @@
 // Seules les routes carrossables y entrent (goudron, empierrée, rond-point) : les chemins, sentiers et escaliers restent dans `terrain.real.routes`
 // (visibles dans le maillage, utilisables à pied), jamais pour les voitures. Les tracés sont simplifiés (2 m) puis découpés en arêtes de 4 à 60 m.
 
-import { ROAD_TYPES } from "./map.js";
+import { ROAD_TYPES } from "./commun.js";
 import { largeurChaussee } from "./vercors-profil.js";
 
 /** Nature BD TOPO -> type de route du jeu (ROAD_TYPES) pour les routes carrossables. */

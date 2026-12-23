@@ -31,15 +31,21 @@ function heliMesh() {
   return g;
 }
 
-function stripMesh(len = 9) {
+// Hauteur de pose au-dessus du terrain : les routes du Vercors sont dessinées à +0,05 m (sentiers +0,07 m, world/terrain/vercors-mesh.js) ;
+// à +0,02 m la base de la herse était confondue avec la chaussée (#492).
+export const STRIP_LIFT = 0.07;
+// `yAt(z)` = relief sous la herse au point local z, relatif au milieu : la herse épouse la pente au lieu de s'enfoncer d'un côté et flotter de l'autre.
+function stripMesh(len = 9, yAt = () => 0) {
   const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.04, len), new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.8 }));
+  const baseGeo = new THREE.BoxGeometry(0.5, 0.04, len, 1, 1, Math.max(1, Math.ceil(len)));   // un tronçon par mètre
+  const bp = baseGeo.attributes.position; for (let i = 0; i < bp.count; i++) bp.setY(i, bp.getY(i) + yAt(bp.getZ(i)));
+  const base = new THREE.Mesh(baseGeo, new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: 0.8 }));
   base.position.y = 0.03; g.add(base);
   const spikes = []; const n = Math.round(len / 0.45);
   const pos = [], idx = []; let b = 0;
   for (let i = 0; i < n; i++) {                                              // pointes : petites pyramides fusionnées en un seul maillage
     const z = -len / 2 + 0.3 + i * ((len - 0.6) / (n - 1));
-    pos.push(-0.06, 0.05, z - 0.06, 0.06, 0.05, z - 0.06, 0.06, 0.05, z + 0.06, -0.06, 0.05, z + 0.06, 0, 0.2, z);
+    const y = yAt(z); pos.push(-0.06, y + 0.05, z - 0.06, 0.06, y + 0.05, z - 0.06, 0.06, y + 0.05, z + 0.06, -0.06, y + 0.05, z + 0.06, 0, y + 0.2, z);
     idx.push(b, b + 1, b + 4, b + 1, b + 2, b + 4, b + 2, b + 3, b + 4, b + 3, b, b + 4); b += 5;
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
@@ -83,9 +89,9 @@ export function createPoliceView(game, render) {
   const addStrip = (id, a, b) => {
     if (strips.has(id) || !a || !b) return;
     const len = Math.hypot(b.x - a.x, b.z - a.z) || 9;
-    const m = stripMesh(len); m.name = 'police-strip-' + id;
-    const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2;
-    m.position.set(mx, groundY(mx, mz, 0) + 0.02, mz); m.rotation.y = Math.atan2(b.x - a.x, b.z - a.z);
+    const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2, rot = Math.atan2(b.x - a.x, b.z - a.z), midY = groundY(mx, mz, 0);
+    const m = stripMesh(len, (z) => groundY(mx + Math.sin(rot) * z, mz + Math.cos(rot) * z, midY) - midY); m.name = 'police-strip-' + id;
+    m.position.set(mx, midY + STRIP_LIFT, mz); m.rotation.y = rot;
     scene.add(m); strips.set(id, m);
   };
   const removeStrip = (id) => { const m = strips.get(id); if (!m) return; scene.remove(m); m.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); strips.delete(id); };

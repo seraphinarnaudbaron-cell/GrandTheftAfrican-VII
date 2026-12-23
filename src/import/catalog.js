@@ -82,6 +82,14 @@ const AJOUT_VINISH = {
 for (const [type, liste] of Object.entries(AJOUT_VINISH)) VEHICLE_MODELS[type] = [].concat(VEHICLE_MODELS[type] || [], liste);
 // --- Fin des véhicules vinish.dev ---
 
+// --- SUV, 4x4 et pick-up de montagne du compte sa (#574) : originaux, matériau `paint`, chargés à la demande. Le jeu n'a pas de type « pickup » : tous en `suv`.
+// Les variantes neige et boue sont `horsTirage` : jamais tirées au hasard, seulement demandées par `spec.model` (ex. « suv-alpin-neige »).
+{
+  const noms = ["suv-alpin", "suv-compact", "suv-long", "4x4-court", "4x4-expedition", "4x4-refuge", "pickup-simple", "pickup-double", "pickup-ferme", "pickup-forestier"];
+  const sa = (n, extra) => ({ file: `../../../assets/vehicules/sa/${n}.glb`, yaw: 0, lazy: true, credit: "original GTA-wish (compte sa)", ...extra });
+  VEHICLE_MODELS.suv = [].concat(VEHICLE_MODELS.suv || [], noms.map((n) => sa(n)), noms.flatMap((n) => [sa(`${n}-neige`, { horsTirage: true }), sa(`${n}-boue`, { horsTirage: true })]));
+}
+
 // Identifiant STABLE par modèle (demande de Dante, #487 : `/spawn <modèle>`, sauvegarde) : nom du fichier sans extension (`jetta`, `opel_gt`, `executive-sedan`) ;
 // si deux fichiers de dossiers différents portent le même nom (`ambulance`), les deux sont préfixés par leur dossier. Unique dans tout le catalogue (test dans init.mjs).
 {
@@ -109,6 +117,6 @@ export const ASSET_CATALOG = {
 // ou plus simplement ajouter la ligne pointeur au catalogue principal. Lus seulement si le catalogue principal n'est pas vide (version publiée :
 // catalogue vide, donc aucune requête et aucun 404, #286).
 export const SOUS_CATALOGUES = {
-  personnage: ["pnj/cleo2/catalogue.json", "pnj/nael/catalogue.json", "pnj/solal/catalogue.json", "pnj/tao/catalogue.json", "pnj/yuna/catalogue.json", "pnj/zia/catalogue.json", "ra/catalogue.json"],   // ra : 8 PNJ (#557), fichiers sur claude/ra : requête 404 tolérée tant que la branche n'est pas fusionnée
+  personnage: ["pnj/cleo2/catalogue.json", "pnj/nael/catalogue.json", "pnj/solal/catalogue.json", "pnj/tao/catalogue.json", "pnj/yuna/catalogue.json", "pnj/zia/catalogue.json", "ra/catalogue.json", "ki/catalogue.json", "ri/catalogue.json"],   // ra : 8 PNJ (#557), fichiers sur claude/ra : requête 404 tolérée tant que la branche n'est pas fusionnée
 };
 
