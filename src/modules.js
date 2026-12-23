@@ -40,6 +40,8 @@ export const MODULES = [
   { name: "zones",       path: "./world/zones/index.js",         opts: { deps: ["render", "terrain"] } },
   { name: "hameau-b2",   path: "./world/zones/vercors-secteurs/B2/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-batiments", path: "./art/buildings/vercors/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "lieux",       path: "./world/lieux/index.js",        opts: { deps: ["terrain", "player"] } },
+  { name: "survol",      path: "./tools/survol.js",             opts: { deps: ["render", "terrain", "player", "lieux"] } },
   { name: "accessoires", path: "../assets/vehicules/su/module.js", opts: { deps: ["vehicles", "render"] } },
   { name: "vercors-sentiers", path: "./world/terrain/vercors-sentiers/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-e6-clotures", path: "./world/zones/vercors-secteurs/E6/index.js", opts: { deps: ["render", "terrain"] } },

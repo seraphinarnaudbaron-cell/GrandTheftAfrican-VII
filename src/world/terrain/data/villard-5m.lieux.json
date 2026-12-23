@@ -1,0 +1,542 @@
+{
+"source":"IGN BD TOPO toponymie, Licence Ouverte 2.0",
+"repere":"x Est, z Sud, m, origine = centre Villard-de-Lans",
+"lieux":[
+{
+"n":"Villard-de-Lans",
+"t":"bourg",
+"r":450,
+"x":-5.2,
+"z":47.6,
+"nat":"Chef-lieu"
+},
+{
+"n":"La Bourne",
+"t":"quartier",
+"r":170,
+"x":-80.1,
+"z":-646.1,
+"nat":"Quartier"
+},
+{
+"n":"La Conterie Sud",
+"t":"quartier",
+"r":170,
+"x":187.6,
+"z":-918.8,
+"nat":"Quartier"
+},
+{
+"n":"La Molière",
+"t":"quartier",
+"r":170,
+"x":-25.7,
+"z":-682.3,
+"nat":"Quartier"
+},
+{
+"n":"Les Bernards",
+"t":"quartier",
+"r":170,
+"x":775.8,
+"z":1.2,
+"nat":"Quartier"
+},
+{
+"n":"Les Cochettes",
+"t":"quartier",
+"r":170,
+"x":1099.2,
+"z":382.7,
+"nat":"Quartier"
+},
+{
+"n":"Les Gémeaux",
+"t":"quartier",
+"r":170,
+"x":311.0,
+"z":-50.6,
+"nat":"Quartier"
+},
+{
+"n":"Les Pierres",
+"t":"quartier",
+"r":170,
+"x":663.6,
+"z":614.7,
+"nat":"Quartier"
+},
+{
+"n":"Les Vières",
+"t":"quartier",
+"r":170,
+"x":727.6,
+"z":-324.9,
+"nat":"Quartier"
+},
+{
+"n":"Prénatier",
+"t":"quartier",
+"r":170,
+"x":-426.6,
+"z":-169.0,
+"nat":"Quartier"
+},
+{
+"n":"Aux Roybons",
+"t":"hameau",
+"r":110,
+"x":-204.8,
+"z":503.7,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Bréduire",
+"t":"hameau",
+"r":110,
+"x":-937.9,
+"z":-196.3,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Charpichon",
+"t":"hameau",
+"r":110,
+"x":-1077.6,
+"z":-451.3,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Font Noire",
+"t":"hameau",
+"r":110,
+"x":228.1,
+"z":-999.8,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Galizon",
+"t":"hameau",
+"r":110,
+"x":169.9,
+"z":-299.7,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"L'Adret",
+"t":"hameau",
+"r":110,
+"x":350.4,
+"z":303.6,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"L'Essarton",
+"t":"hameau",
+"r":110,
+"x":-438.7,
+"z":579.2,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"L'Essarton",
+"t":"hameau",
+"r":110,
+"x":-402.5,
+"z":490.1,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"L'Échaufaire",
+"t":"hameau",
+"r":110,
+"x":793.5,
+"z":470.6,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"La Colline des Bains",
+"t":"hameau",
+"r":110,
+"x":-142.7,
+"z":566.3,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"La Conterie",
+"t":"hameau",
+"r":110,
+"x":67.2,
+"z":-431.5,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"La Molière",
+"t":"hameau",
+"r":110,
+"x":-159.6,
+"z":-555.3,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"La Poussinière",
+"t":"hameau",
+"r":110,
+"x":140.6,
+"z":-260.0,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"La Tancanière",
+"t":"hameau",
+"r":110,
+"x":-684.4,
+"z":-46.3,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Le Mas des Bernards",
+"t":"hameau",
+"r":110,
+"x":567.7,
+"z":-105.4,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Les Bains",
+"t":"hameau",
+"r":110,
+"x":-152.9,
+"z":420.9,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Les Blachons",
+"t":"hameau",
+"r":110,
+"x":726.4,
+"z":745.1,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Les Gauchets",
+"t":"hameau",
+"r":110,
+"x":379.7,
+"z":635.2,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Les Jeandiats",
+"t":"hameau",
+"r":110,
+"x":531.1,
+"z":340.8,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Les Ravix",
+"t":"hameau",
+"r":110,
+"x":-1058.0,
+"z":-171.4,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Les Sagnes et Fichetaires",
+"t":"hameau",
+"r":110,
+"x":-36.4,
+"z":-316.9,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Payonère",
+"t":"hameau",
+"r":110,
+"x":195.5,
+"z":-1191.5,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Tintaine",
+"t":"hameau",
+"r":110,
+"x":588.3,
+"z":1012.7,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Villard-de-Lans",
+"t":"hameau",
+"r":110,
+"x":541.3,
+"z":527.1,
+"nat":"Lieu-dit habité"
+},
+{
+"n":"Combe Pourouze",
+"t":"lieu",
+"r":150,
+"x":388.4,
+"z":-494.6,
+"nat":"Vallée"
+},
+{
+"n":"Plateau de Payonnère",
+"t":"lieu",
+"r":150,
+"x":856.9,
+"z":-1071.1,
+"nat":"Plaine"
+},
+{
+"n":"Roche Pointue",
+"t":"lieu",
+"r":120,
+"x":-782.9,
+"z":-331.3,
+"nat":"Pic"
+},
+{
+"n":"Val Molière",
+"t":"lieu",
+"r":150,
+"x":-184.4,
+"z":-682.4,
+"nat":"Vallée"
+},
+{
+"n":"Carrefour Bréduire",
+"t":"poi",
+"r":40,
+"x":-424.6,
+"z":-269.8,
+"nat":"Carrefour"
+},
+{
+"n":"Cc du Massif du Vercors",
+"t":"poi",
+"r":45,
+"x":165.3,
+"z":79.1,
+"nat":"Siège d'EPCI"
+},
+{
+"n":"Fichetere",
+"t":"poi",
+"r":45,
+"x":83.0,
+"z":-242.3,
+"nat":"Parking"
+},
+{
+"n":"Fontaine Aymard",
+"t":"poi",
+"r":40,
+"x":1118.8,
+"z":886.0,
+"nat":"Source captée"
+},
+{
+"n":"Gendarmerie de Villard-de-Lans",
+"t":"poi",
+"r":45,
+"x":-270.6,
+"z":-109.9,
+"nat":"Gendarmerie"
+},
+{
+"n":"L'Oursière",
+"t":"poi",
+"r":70,
+"x":474.7,
+"z":-712.3,
+"nat":"Camping"
+},
+{
+"n":"La Tanière Enchantée",
+"t":"poi",
+"r":45,
+"x":-414.2,
+"z":-154.9,
+"nat":"Musée"
+},
+{
+"n":"Lycée Climatique et Sportif Jean Prévost",
+"t":"poi",
+"r":60,
+"x":279.3,
+"z":913.3,
+"nat":"Lycée"
+},
+{
+"n":"Mairie de Villard-de-Lans",
+"t":"poi",
+"r":45,
+"x":-5.2,
+"z":47.6,
+"nat":"Mairie"
+},
+{
+"n":"Office Municipal de Tourisme de Villard de Lans",
+"t":"poi",
+"r":45,
+"x":-94.4,
+"z":4.8,
+"nat":"Office de tourisme"
+},
+{
+"n":"Office de Tourisme de Villard Delans",
+"t":"poi",
+"r":45,
+"x":-94.4,
+"z":4.8,
+"nat":"Office de tourisme"
+},
+{
+"n":"Parking Croix Margot",
+"t":"poi",
+"r":45,
+"x":184.2,
+"z":21.4,
+"nat":"Parking"
+},
+{
+"n":"Parking des Laiches",
+"t":"poi",
+"r":45,
+"x":211.5,
+"z":73.3,
+"nat":"Parking"
+},
+{
+"n":"Parking des Tennis",
+"t":"poi",
+"r":45,
+"x":-193.8,
+"z":382.0,
+"nat":"Parking"
+},
+{
+"n":"Parking des Violettes",
+"t":"poi",
+"r":45,
+"x":309.5,
+"z":491.9,
+"nat":"Parking"
+},
+{
+"n":"Parking la Poussignière",
+"t":"poi",
+"r":45,
+"x":237.1,
+"z":-17.7,
+"nat":"Parking"
+},
+{
+"n":"Parking les Bessonets",
+"t":"poi",
+"r":45,
+"x":119.2,
+"z":50.4,
+"nat":"Parking"
+},
+{
+"n":"Parking les Gauchets",
+"t":"poi",
+"r":45,
+"x":316.1,
+"z":546.8,
+"nat":"Parking"
+},
+{
+"n":"Place Mure Ravaud",
+"t":"poi",
+"r":45,
+"x":-29.3,
+"z":-121.7,
+"nat":"Espace public"
+},
+{
+"n":"Place Pierre Chabert",
+"t":"poi",
+"r":45,
+"x":-7.8,
+"z":14.0,
+"nat":"Espace public"
+},
+{
+"n":"Place de la Liberation",
+"t":"poi",
+"r":45,
+"x":-73.5,
+"z":50.6,
+"nat":"Espace public"
+},
+{
+"n":"Place de la Libération",
+"t":"poi",
+"r":45,
+"x":-73.5,
+"z":50.6,
+"nat":"Espace public"
+},
+{
+"n":"Place des Martyrs",
+"t":"poi",
+"r":45,
+"x":-158.8,
+"z":146.2,
+"nat":"Espace public"
+},
+{
+"n":"Placette des Écureuils",
+"t":"poi",
+"r":45,
+"x":660.9,
+"z":-260.7,
+"nat":"Espace public"
+},
+{
+"n":"Poste de Villard-de-Lans",
+"t":"poi",
+"r":40,
+"x":-31.9,
+"z":10.8,
+"nat":"Poste"
+},
+{
+"n":"Scialet de Peuil Tanquin",
+"t":"poi",
+"r":40,
+"x":-957.8,
+"z":726.6,
+"nat":"Grotte"
+},
+{
+"n":"Siège de la Communauté de Communes du Massif du Vercors",
+"t":"poi",
+"r":45,
+"x":165.3,
+"z":79.1,
+"nat":"Siège d'EPCI"
+},
+{
+"n":"École Maternelle les Laiches",
+"t":"poi",
+"r":55,
+"x":289.6,
+"z":61.2,
+"nat":"Enseignement primaire"
+},
+{
+"n":"École Élémentaire les Laiches",
+"t":"poi",
+"r":55,
+"x":276.9,
+"z":119.2,
+"nat":"Enseignement primaire"
+}
+]
+}
