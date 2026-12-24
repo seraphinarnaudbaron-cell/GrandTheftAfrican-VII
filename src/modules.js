@@ -71,10 +71,7 @@ export const MODULES = [
   { name: "navigation",  path: "./ai/navigation/index.js",       opts: { deps: ["render", "terrain"] } },
   { name: "cinematiques", path: "./cinematiques/index.js",       opts: { deps: ["render", "player"] } },
   { name: "cameras-jeu", path: "./render/cameras-jeu/index.js",  opts: { deps: ["render"], pausable: false } },
-<<<<<<< HEAD
   { name: "details",     path: "./world/details/index.js",       opts: { deps: ["render", "terrain"] } },   // Er : calques réels du Vercors
-=======
   { name: "heists",      path: "./heists/index.js",              opts: { deps: ["missions"] } },
   { name: "vehicule-collisions", path: "./physics/vehicule-collisions/index.js", opts: { deps: ["render", "vehicles"] } },
->>>>>>> integ54
 ];
