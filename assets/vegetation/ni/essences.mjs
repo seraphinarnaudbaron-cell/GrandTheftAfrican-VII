@@ -11,9 +11,9 @@ export const SANTES = ['sain', 'affaibli', 'mort'];
 
 function alea(graine) { let a = graine >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-export function creerArbre(essence, { taille = 'adulte', sante = 'sain', lod = 0, graine = 1 } = {}) {
+export function creerArbre(essence, { taille = 'adulte', sante = 'sain', lod = 0, graine = 1, saison = 'ete' } = {}) {
   const E = ESSENCES[essence];
-  if (!E || !TAILLES[taille] || !SANTES.includes(sante)) throw new Error(`variante inconnue : ${essence}/${taille}/${sante}`);
+  if (!E || !TAILLES[taille] || !SANTES.includes(sante) || !['ete', 'automne'].includes(saison)) throw new Error(`variante inconnue : ${essence}/${taille}/${sante}`);
   const R = alea(graine); const pos = []; const col = [];
   const H = E.h * TAILLES[taille] * (0.92 + R() * 0.16);
   const cotes = lod ? 4 : 7;
@@ -33,6 +33,8 @@ export function creerArbre(essence, { taille = 'adulte', sante = 'sain', lod = 0
   const mort = sante === 'mort';
   const bois = mort ? [0.46, 0.43, 0.39] : E.tronc;
   const vert = sante === 'affaibli' ? [E.feuille[0] * 2.6, E.feuille[1] * 1.15, E.feuille[2] * 0.7] : E.feuille;
+  // Automne : seul le hêtre (caduc) change de teinte ; les résineux restent verts. Teinte choisie à l'œil.
+  const feuillage = saison === 'automne' && essence === 'hetre' && !mort ? [0.66, 0.34, 0.08] : vert;
   const maigre = sante === 'affaibli' ? 0.7 : 1;
   const rt = H * (essence === 'hetre' ? 0.034 : essence === 'pin' ? 0.025 : 0.022);
   fut(rt, mort ? rt * 0.2 : rt * 0.35, 0, H * (mort ? 0.92 : essence === 'pin' ? 0.82 : essence === 'hetre' ? 0.6 : 0.9), bois);
@@ -51,7 +53,7 @@ export function creerArbre(essence, { taille = 'adulte', sante = 'sain', lod = 0
       const rx = H * (pin ? 0.14 : 0.2) * (0.75 + R() * 0.45) * maigre * (lod ? 1.2 : 1);
       const ry = rx * (pin ? 0.45 : 0.85);
       const y = i ? H * (pin ? 0.68 : 0.48) + R() * H * (pin ? 0.24 : 0.34) : H - ry;
-      touffe(Math.cos(a) * d, Math.min(y, H - ry), Math.sin(a) * d, rx, ry, vert, 0.85 + R() * 0.3);
+      touffe(Math.cos(a) * d, Math.min(y, H - ry), Math.sin(a) * d, rx, ry, feuillage, 0.85 + R() * 0.3);
     }
   }
   return { positions: new Float32Array(pos), couleurs: new Float32Array(col), triangles: pos.length / 9, hauteur: H };

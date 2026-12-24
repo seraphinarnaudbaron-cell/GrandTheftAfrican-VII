@@ -1,6 +1,7 @@
-// Caméras de jeu (Nina) : touche B = changer de vue. Ne modifie pas le rendu : passe par render.setCameraMode.
+// Caméras de jeu (Nina) : touche B = changer de vue ; effet d'écran pendant le ralenti. Passe par l'API publique du rendu.
 // Enregistré APRÈS render (deps) : ses écouteurs passent après les siens et rétablissent la vue choisie.
 import { createViewState, toggleView, preferredMode } from './views.js';
+import { createSlowmo } from './ralenti.js';
 import { isPlayerVehicleEvent } from '../index.js';
 
 export const VIEW_KEY = 'KeyB';
@@ -22,6 +23,15 @@ export function init(game, { target = globalThis.window } = {}) {
   offs.push(game.on('vehicle:enter', (d) => { if (isPlayerVehicleEvent(game, d)) { driving = true; restore(); } }));
   offs.push(game.on('vehicle:exit', (d) => { if (isPlayerVehicleEvent(game, d)) { driving = false; restore(); } }));
   offs.push(game.on('player:aim', restore));
+
+  const slowmo = createSlowmo(
+    () => { const u = game.render?.post?.uniforms; return u ? { saturation: u.uSaturation.value, vignette: u.uVignette.value } : null; },
+    (fx) => game.render.setScreenEffects(fx),
+  );
+  offs.push(game.on('special:changed', (d) => slowmo.special(d?.active)));
+  offs.push(game.on('core:timescale', (d) => { if (d) slowmo.scale(d.target); }));
+  offs.push(game.on('player:underwater', (d) => slowmo.underwater(d?.underwater)));
+  offs.push(() => slowmo.dispose());
 
   const onKey = (e) => {
     if (e.code !== VIEW_KEY || e.repeat || e.ctrlKey || e.altKey || e.metaKey || game.paused) return;

@@ -7,8 +7,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.75,
-  "triangles": 5438,
+  "poids_mo": 0.77,
+  "triangles": 6452,
   "maillages": 5,
   "materiaux": 5,
   "textures": 6,
@@ -40,8 +40,8 @@
      "materiau": "male_casualsuit05",
      "decalage_degres": 150
     },
-    "poids_mo": 0.75,
-    "triangles": 5438,
+    "poids_mo": 0.78,
+    "triangles": 6452,
     "os": 38,
     "etat": "mesure"
    }
@@ -56,7 +56,7 @@
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
   "poids_mo": 0.92,
-  "triangles": 5233,
+  "triangles": 5810,
   "maillages": 5,
   "materiaux": 5,
   "textures": 7,
@@ -89,7 +89,7 @@
      "decalage_degres": 140
     },
     "poids_mo": 0.91,
-    "triangles": 5233,
+    "triangles": 5810,
     "os": 38,
     "etat": "mesure"
    }
@@ -104,7 +104,7 @@
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
   "poids_mo": 0.81,
-  "triangles": 6836,
+  "triangles": 7341,
   "maillages": 5,
   "materiaux": 5,
   "textures": 5,
@@ -140,7 +140,7 @@
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
   "poids_mo": 0.9,
-  "triangles": 6058,
+  "triangles": 6749,
   "maillages": 5,
   "materiaux": 5,
   "textures": 7,
@@ -173,7 +173,7 @@
      "decalage_degres": 160
     },
     "poids_mo": 0.9,
-    "triangles": 6058,
+    "triangles": 6749,
     "os": 38,
     "etat": "mesure"
    }
@@ -187,8 +187,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.81,
-  "triangles": 5839,
+  "poids_mo": 0.84,
+  "triangles": 6971,
   "maillages": 5,
   "materiaux": 5,
   "textures": 6,
@@ -221,8 +221,8 @@
      "materiau": "female_casualsuit02",
      "decalage_degres": 130
     },
-    "poids_mo": 0.81,
-    "triangles": 5839,
+    "poids_mo": 0.84,
+    "triangles": 6971,
     "os": 38,
     "etat": "mesure"
    }

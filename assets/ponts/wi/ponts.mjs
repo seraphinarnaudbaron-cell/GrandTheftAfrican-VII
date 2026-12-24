@@ -50,7 +50,35 @@ export function creerPont(type, opts = {}) {
       for (const bout of bords) b('boisSombre', bout * (L / 2 - 0.2), -0.2 - H / 2, s * (W / 2 - 0.15), 0.2, H, 0.2);
     }
   }
-  return { type, longueur: L, largeur: W, hauteur: H, boites };
+  const pente = o.pente ?? 0;   // hauteur(extrémité +X) - hauteur(extrémité -X), en mètres ; y = 0 reste au milieu du tablier
+  if (!Number.isFinite(pente) || Math.abs(pente) > L / 4) throw new Error('pente : au plus un quart de la longueur');
+  if (pente) incliner(boites, pente, L);
+  return { type, longueur: L, largeur: W, hauteur: H, pente, boites };
+}
+
+// Cisaille le pont le long de X. Les pièces allongées en X pivotent ; les appuis et poteaux restent verticaux, et les appuis
+// (bas sous -0,7 m) sont rallongés vers le bas pour toucher encore le fond du côté le plus haut.
+function incliner(boites, pente, L) {
+  for (const bo of boites) {
+    const [x, y] = bo.c; const [lx, ly] = bo.t; const dy = (pente * x) / L;
+    if (bo.rz || lx > Math.max(ly, 1.2)) {   // tablier, parapets, lisses, claveaux
+      const dx = Math.cos(bo.rz) * lx; const h = Math.sin(bo.rz) * lx + (pente * dx) / L;
+      bo.rz = Math.atan2(h, dx); bo.t = [Math.hypot(dx, h), ly, bo.t[2]]; bo.c = [x, y + dy, bo.c[2]];
+    } else if (y - ly / 2 < -0.7) {
+      const haut = y + ly / 2 + dy; const bas = y - ly / 2 - Math.abs(pente) / 2;
+      bo.c = [x, (haut + bas) / 2, bo.c[2]]; bo.t = [lx, haut - bas, bo.t[2]];
+    } else bo.c = [x, y + dy, bo.c[2]];
+  }
+}
+
+/** Volumes de collision dans le repère local (tablier + deux garde-corps), même format que `boites`. À brancher par la physique. */
+export function collisions(pont) {
+  const { longueur: L, largeur: W, pente = 0, type } = pont; const rz = Math.atan2(pente, L); const l = Math.hypot(L, pente);
+  const hautGarde = type === 'routier' ? 0.8 : type === 'pierre' ? 0.92 : 1.09;
+  const zGarde = type === 'pierre' ? W / 2 + 0.15 : type === 'routier' ? W / 2 + 0.15 : W / 2 + 0.05;
+  const epais = type === 'pierre' ? 0.3 : 0.1;
+  return [{ role: 'tablier', c: [0, -0.15, 0], t: [l, 0.3, W], rz },
+    ...[-1, 1].map((s) => ({ role: 'garde-corps', c: [0, hautGarde / 2, s * zGarde], t: [l, hautGarde, epais], rz }))];
 }
 
 /** Objet Three.js : un InstancedMesh par matériau (au plus 3 appels de dessin par pont). THREE est fourni par l'appelant. */

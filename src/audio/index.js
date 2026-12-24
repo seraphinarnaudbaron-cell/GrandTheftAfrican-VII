@@ -5,6 +5,7 @@
 import { relative, headingFromForward, selectVoices, engineParams, strideFor, surfaceFor, ambienceSpec, weaponSound, impactSound, engineProfile, quarterAmbience, thunderFor, critters, ambienceTrim, slowmoRate, outputCutoff } from "./mix.js";
 import { STATIONS, stationById } from "./music.js";
 import { createRadio } from "./radio.js";
+import { createAnnouncer } from "./annonces.js";
 import { createNoiseBuffer, createEngineVoice, createAmbienceLayer, createCricketLayer, SOUNDS } from "./synth.js";
 
 export const CONFIG = {
@@ -37,7 +38,7 @@ const newState = () => ({
   amb: { name: null, layer: null }, zoneTimer: 0,
   stepAcc: 0, foot: 0, swimming: false, swimTimer: 0, gestureHandler: null,
   shouts: [], special: {}, rate: 1, underwater: false, pending: [], hours: 12, crickets: null, cricketIdle: 0, lastCricket: -1, birdTimer: 2, lastTrim: 1,
-  radio: null, radioId: STATIONS[0].id, radioOn: true,
+  radio: null, announcer: null, radioId: STATIONS[0].id, radioOn: true,
 });
 
 // ---------- contexte et bus ----------
@@ -235,11 +236,20 @@ function updateCritters(dt) {
 
 // ---------- radio ----------
 // Elle joue quand le joueur est dans un véhicule et que la radio n'est pas éteinte.
-function updateRadio() {
+function createRadioAnnouncer() {
+  const a = createAnnouncer({ synth: globalThis.speechSynthesis || null, Utterance: globalThis.SpeechSynthesisUtterance || null,
+    emit: (name, data) => G.emit(name, data), duck: (d) => S.radio && S.radio.duck(d) });
+  if (typeof fetch === "function") fetch(new URL("../../assets/audio/radio/rose/annonces.json", import.meta.url))
+    .then((r) => (r.ok ? r.json() : null)).then((d) => a.setData(d)).catch(() => { /* sans annonces, la radio marche */ });
+  return a;
+}
+function updateRadio(dt) {
   if (!S.radio) { S.radio = createRadio(S.ctx, S.nodes.radio, S.noise); S.radio.setRate(S.rate); }
   S.radio.setStation(S.radioOn ? stationById(S.radioId) : null);
   S.radio.setActive(!!G.state.get("inVehicle"));
   S.radio.update();
+  if (!S.announcer) S.announcer = createRadioAnnouncer();
+  S.announcer.update(dt, { station: S.radioOn ? S.radioId : null, playing: S.radio.playing, volume: S.muted ? 0 : S.volumes.master * S.volumes.radio });
 }
 
 // Cycle : stations dans l'ordre, puis « radio éteinte », puis la première. dir = +1 / -1.
@@ -316,6 +326,7 @@ export function init(game) {
   on("radio:next", () => cycleRadio(1));
   on("radio:prev", () => cycleRadio(-1));
   on("radio:off", () => setRadio(null));
+  on("core:pause", () => S.announcer?.stop()); // la voix de synthèse ne s'arrête pas avec le jeu
   on("radio:set", (e) => setRadio(e.station));
 
   // Joueur (Cleo). player:splash { speed, position } et player:swim { swimming } sont émis sur main.
@@ -407,7 +418,7 @@ export function update(dt) {
   updateFootsteps(L, dt);
   updateAmbience(L, dt);
   updateCritters(dt);
-  updateRadio();
+  updateRadio(dt);
   if (S.swimming) {
     S.swimTimer -= dt;
     if (S.swimTimer <= 0) { S.swimTimer = CONFIG.swimStroke; playSound("stroke"); }

@@ -3,15 +3,19 @@
 // sur leur pourtour (débord d'environ 0,2 m au plus). Fonctions pures.
 import { EMPRISES, assise } from "./modeles.js";
 
-const HAUTEUR = { ferme: 5, grange: 3.8, abri: 2.4, puits: 0.8, botte_foin: 1.4, muret: 0.85, cloture: 1.1 };
+const HAUTEUR = { ferme: 5, grange: 3.8, abri: 2.4, puits: 0.8, botte_foin: 1.4, muret: 0.85, cloture: 1.1, haie: 1.4 };
 
 export function boites(objets, sol) {
   const out = [];
   const ajoute = (cx, cz, hx, hz, minY, maxY) => out.push({ id: out.length, minX: cx - hx, maxX: cx + hx, minY, maxY, minZ: cz - hz, maxZ: cz + hz });
   for (const o of objets) {
+    if (o.modele === "arbre" || o.modele === "fruitier") {   // tronc seul
+      const y = sol(o.x, o.z), r = o.modele === "arbre" ? 0.28 : 0.18;
+      ajoute(o.x, o.z, r, r, y - 0.3, y + 3); continue;
+    }
     const h = HAUTEUR[o.modele]; if (h === undefined) continue;   // champs : on marche dessus
     if (o.x2 !== undefined) {
-      const L = Math.hypot(o.x2 - o.x, o.z2 - o.z), n = Math.ceil(L / 0.5), r = o.modele === "muret" ? 0.27 : 0.15;
+      const L = Math.hypot(o.x2 - o.x, o.z2 - o.z), n = Math.ceil(L / 0.5), r = o.modele === "muret" ? 0.27 : o.modele === "haie" ? 0.9 : 0.15;
       for (let i = 0; i < n; i++) {
         const u0 = i / n, u1 = (i + 1) / n, ax = o.x + (o.x2 - o.x) * u0, az = o.z + (o.z2 - o.z) * u0, bx = o.x + (o.x2 - o.x) * u1, bz = o.z + (o.z2 - o.z) * u1;
         const y0 = Math.min(sol(ax, az), sol(bx, bz)), y1 = Math.max(sol(ax, az), sol(bx, bz));

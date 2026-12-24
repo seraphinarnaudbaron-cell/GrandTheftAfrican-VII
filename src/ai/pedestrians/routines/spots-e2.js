@@ -1,0 +1,2 @@
+// Généré depuis claude/reports/eden/emplacements-e2.json (genere-e2.mjs). Carte Vercors, secteur E2.
+export const SPOTS_E2 = [{"kind":"bench","x":411.8,"z":-695.9,"yaw":-3.13},{"kind":"chat","x":545.2,"z":-687.7,"yaw":2.67},{"kind":"wait","x":577.1,"z":-657.7,"yaw":1.42},{"kind":"bench","x":613.9,"z":-676.3,"yaw":-3.01},{"kind":"chat","x":500.1,"z":-721,"yaw":-1.77},{"kind":"wait","x":432.2,"z":-735.8,"yaw":-1.46},{"kind":"bench","x":714.4,"z":-401.4,"yaw":-1.26},{"kind":"chat","x":693,"z":-458.4,"yaw":-1.28},{"kind":"wait","x":541.2,"z":-459.8,"yaw":-0.1}];

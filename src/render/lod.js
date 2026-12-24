@@ -168,7 +168,7 @@ export function estimateDrawCalls(object, { level = 0 } = {}) {
 // aucune mesure GPU n'existe (#69, #246). Les valeurs sont un partage des plafonds collectifs
 // « dans le champ » (bâtiments 60 + végétation 40 + décor instancié 20 = 120 appels ; véhicules et
 // personnages sont régis à part, décision 0007) entre les secteurs qu'une vue peut contenir à la fois :
-// la caméra a far = 600 m, un coin de 4 secteurs de 400 m est le pire cas (2 urbains + 1 rural + 1 sauvage
+// la vue porte à 2200 m (brouillard 1400 m) : le partage SUPPOSE le détail coupé au-delà de 400 m (createDistanceCuller / LOD), soit ~4 secteurs détaillés au pire (2 urbains + 1 rural + 1 sauvage
 // = 120 appels). Triangles : même partage de ~200 000 (réf. : lot D d'arbres de Ben, +75 000 au plus ;
 // 13 maillages de bâtiments d'Aristide, +26 000). Détail et justification : src/render/docs/budget-secteurs.md.
 // Les valeurs comptent TOUT le secteur visible en même temps (pire cas), sans ombres portées.

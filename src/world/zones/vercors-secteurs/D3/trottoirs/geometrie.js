@@ -5,7 +5,8 @@
 export const SECTEURS = { D3: { x0: 0, x1: 400, z0: -400, z1: 0 } };
 export const REGLAGES = { largeur: 1.4, jeu: 0.05, dessus: 0.1, pied: 0.04, pas: 1.5 };
 const GOUDRON = new Set(['Route à 1 chaussée', 'Route à 2 chaussées']);
-export const demiLargeur = (r) => (r.largeur > 0 ? Math.min(r.largeur, 20) : 5) / 2;   // même plafond que terrain/vercors-mesh.js
+// Largeur de chaussée : `largeurJeu`, posée par le terrain d'Elsa (#515, terrain/vercors-profil.js) ; la même que le ruban dessiné.
+export const demiLargeur = (r) => (r.largeurJeu ?? (r.largeur > 0 ? Math.min(r.largeur, 20) : 5)) / 2;
 
 const distSeg = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz; const t = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l2)) : 0; return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz); };
 export const dansPoly = (x, z, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < ((p[j][0] - p[i][0]) * (z - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
@@ -35,7 +36,7 @@ export function construireTrottoirs({ routes, batiments = [], hauteur, zone = SE
   const R = reglages;
   const voisines = routes.filter((r) => proche(r.pts, zone, 30));
   const bati = batiments.filter((b) => proche(b.pts, zone, 30));
-  const rues = voisines.filter((r) => GOUDRON.has(r.nature) && !r.pont);
+  const rues = voisines.filter((r) => GOUDRON.has(r.nature) && !r.pont && r.urbain !== 0);   // pas de trottoir hors agglomération
   const positions = [], bandes = []; let ecartees = 0, longueur = 0;
   const dedans = ([x, z]) => x >= zone.x0 && x <= zone.x1 && z >= zone.z0 && z <= zone.z1;
   const libre = ([x, z]) => ecartRoute(x, z, voisines) >= R.jeu - 0.02 && !bati.some((b) => dansPoly(x, z, b.pts));

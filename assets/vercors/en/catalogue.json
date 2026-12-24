@@ -1,0 +1,254 @@
+[
+ {
+  "id": "epicea",
+  "origine": "géométrie de Ni (LOD0, LOD1), LOD2 par En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "epicea_lod0.glb",
+    "triangles": 190,
+    "octets": 21392,
+    "hauteur": 14.69
+   },
+   {
+    "lod": 1,
+    "fichier": "epicea_lod1.glb",
+    "triangles": 38,
+    "octets": 4972,
+    "hauteur": 14.69
+   },
+   {
+    "lod": 2,
+    "fichier": "epicea_lod2.glb",
+    "triangles": 8,
+    "octets": 1724,
+    "hauteur": 14.69
+   }
+  ]
+ },
+ {
+  "id": "sapin",
+  "origine": "géométrie de Ni (LOD0, LOD1), LOD2 par En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "sapin_lod0.glb",
+    "triangles": 168,
+    "octets": 19012,
+    "hauteur": 16.33
+   },
+   {
+    "lod": 1,
+    "fichier": "sapin_lod1.glb",
+    "triangles": 38,
+    "octets": 4972,
+    "hauteur": 16.33
+   },
+   {
+    "lod": 2,
+    "fichier": "sapin_lod2.glb",
+    "triangles": 8,
+    "octets": 1724,
+    "hauteur": 16.33
+   }
+  ]
+ },
+ {
+  "id": "hetre",
+  "origine": "géométrie de Ni (LOD0, LOD1), LOD2 par En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "hetre_lod0.glb",
+    "triangles": 210,
+    "octets": 23548,
+    "hauteur": 13.06
+   },
+   {
+    "lod": 1,
+    "fichier": "hetre_lod1.glb",
+    "triangles": 56,
+    "octets": 6916,
+    "hauteur": 13.06
+   },
+   {
+    "lod": 2,
+    "fichier": "hetre_lod2.glb",
+    "triangles": 8,
+    "octets": 1720,
+    "hauteur": 13.06
+   }
+  ]
+ },
+ {
+  "id": "pin",
+  "origine": "géométrie de Ni (LOD0, LOD1), LOD2 par En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "pin_lod0.glb",
+    "triangles": 154,
+    "octets": 17504,
+    "hauteur": 12.24
+   },
+   {
+    "lod": 1,
+    "fichier": "pin_lod1.glb",
+    "triangles": 56,
+    "octets": 6916,
+    "hauteur": 12.24
+   },
+   {
+    "lod": 2,
+    "fichier": "pin_lod2.glb",
+    "triangles": 8,
+    "octets": 1724,
+    "hauteur": 12.24
+   }
+  ]
+ },
+ {
+  "id": "frene",
+  "origine": "En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "frene_lod0.glb",
+    "triangles": 230,
+    "octets": 25708,
+    "hauteur": 16.9
+   },
+   {
+    "lod": 1,
+    "fichier": "frene_lod1.glb",
+    "triangles": 30,
+    "octets": 4104,
+    "hauteur": 16.9
+   },
+   {
+    "lod": 2,
+    "fichier": "frene_lod2.glb",
+    "triangles": 8,
+    "octets": 1720,
+    "hauteur": 16.9
+   }
+  ]
+ },
+ {
+  "id": "bouleau",
+  "origine": "En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "bouleau_lod0.glb",
+    "triangles": 206,
+    "octets": 23120,
+    "hauteur": 13.4
+   },
+   {
+    "lod": 1,
+    "fichier": "bouleau_lod1.glb",
+    "triangles": 30,
+    "octets": 4108,
+    "hauteur": 13.4
+   },
+   {
+    "lod": 2,
+    "fichier": "bouleau_lod2.glb",
+    "triangles": 8,
+    "octets": 1724,
+    "hauteur": 13.4
+   }
+  ]
+ },
+ {
+  "id": "pommier",
+  "origine": "En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "pommier_lod0.glb",
+    "triangles": 182,
+    "octets": 20512,
+    "hauteur": 5
+   },
+   {
+    "lod": 1,
+    "fichier": "pommier_lod1.glb",
+    "triangles": 30,
+    "octets": 4088,
+    "hauteur": 5
+   },
+   {
+    "lod": 2,
+    "fichier": "pommier_lod2.glb",
+    "triangles": 8,
+    "octets": 1708,
+    "hauteur": 5
+   }
+  ]
+ },
+ {
+  "id": "haie",
+  "origine": "En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "haie_lod0.glb",
+    "triangles": 240,
+    "octets": 26812,
+    "hauteur": 1.65
+   },
+   {
+    "lod": 1,
+    "fichier": "haie_lod1.glb",
+    "triangles": 16,
+    "octets": 2612,
+    "hauteur": 1.65
+   },
+   {
+    "lod": 2,
+    "fichier": "haie_lod2.glb",
+    "triangles": 8,
+    "octets": 1724,
+    "hauteur": 1.65
+   }
+  ]
+ },
+ {
+  "id": "buisson",
+  "origine": "En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "buisson_lod0.glb",
+    "triangles": 168,
+    "octets": 19016,
+    "hauteur": 1.3
+   },
+   {
+    "lod": 1,
+    "fichier": "buisson_lod1.glb",
+    "triangles": 24,
+    "octets": 3456,
+    "hauteur": 1.3
+   },
+   {
+    "lod": 2,
+    "fichier": "buisson_lod2.glb",
+    "triangles": 8,
+    "octets": 1724,
+    "hauteur": 1.3
+   }
+  ]
+ }
+]

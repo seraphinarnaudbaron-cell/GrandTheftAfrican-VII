@@ -3,6 +3,7 @@
   "id": "livraison-atelier",
   "title": "Livraison à l'atelier",
   "repeatable": true,
+  "depart": { "kind": "barber", "index": 0 },
   "reward": { "money": 100 },
   "steps": [
     { "id": "consigne", "text": "Écoute la consigne",

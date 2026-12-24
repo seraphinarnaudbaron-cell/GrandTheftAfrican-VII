@@ -2,7 +2,7 @@
 // Boue en bas de caisse, bord irrégulier déterministe (graine). Aucun asset externe.
 import { Vector3, Matrix4, Box3, Float32BufferAttribute } from '../../../src/render/vendor/three.module.min.js';
 
-export function appliquerSalete(racine, { niveau = 0.6, graine = 1, couleur = [0.16, 0.11, 0.07] } = {}) {
+export function appliquerSalete(racine, { niveau = 0.6, graine = 1, couleur = [0.055, 0.035, 0.022] } = {}) {
   const peinture = racine.userData && racine.userData.paint;
   if (!peinture || niveau <= 0) return 0;
   racine.updateWorldMatrix(true, true);

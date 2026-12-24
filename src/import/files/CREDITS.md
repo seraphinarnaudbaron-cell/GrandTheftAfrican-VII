@@ -194,3 +194,9 @@ autorisé, **crédit obligatoire** — « Modèles 3D de véhicules par vinish.d
 
 Copié tel quel du dépôt three.js (licence MIT, https://github.com/mrdoob/three.js/blob/dev/LICENSE)
 dans `vehicules/ferrari-458/`, branche `mistral/m1`, 2026-12-17.
+
+## Compression (meshopt + quantification), 2026-12-23
+`container-semi`, `crane-truck`, `ladder-truck`, `fire-engine`, `touring-coach` (dossier `vehicules/vinish-compresse/`, vinish.dev, CC BY 4.0, **modifiés**) : compressés avec `tools/assets3d/compression/` (compte ar). Les trois derniers partent des versions allégées des comptes ta et se (`assets/vehicules/ta/`, `assets/vehicules/se/`). Les originaux restent dans `vehicules/vinish-vehicules/` (non demandés par le jeu).
+
+## Mobilier urbain Forma (compte damiens, décision 0016)
+banc_public, borne_incendie, poubelle_rue, cone_signalisation, caisse_bois, barriere_chantier, boite_aux_lettres, parcmetre : création originale de Damiens (Claude) pour GTA-wish avec Forma (forma-3d 0.4.6, GPL-3 d'après son README), sans reprise d'asset tiers ; licence des fichiers produits à confirmer par le propriétaire ; sources dans `assets/decor/<id>/source.forma`.

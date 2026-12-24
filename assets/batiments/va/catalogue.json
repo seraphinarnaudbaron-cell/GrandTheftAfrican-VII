@@ -3,10 +3,10 @@
   "id": "commerce_boulangerie",
   "nom": "Au Pain des Cimes",
   "fichier": "commerce_boulangerie.glb",
-  "triangles": 1560,
+  "triangles": 1740,
   "materiaux": 6,
   "textures": 1,
-  "poids_ko": 122.9,
+  "poids_ko": 135.3,
   "taille_m": {
    "l": 6.0,
    "h": 3.6
@@ -17,10 +17,10 @@
   "id": "commerce_bar",
   "nom": "Bar du Col",
   "fichier": "commerce_bar.glb",
-  "triangles": 1536,
+  "triangles": 2172,
   "materiaux": 6,
   "textures": 1,
-  "poids_ko": 118.2,
+  "poids_ko": 161.8,
   "taille_m": {
    "l": 6.0,
    "h": 3.6
@@ -31,10 +31,10 @@
   "id": "commerce_pharmacie",
   "nom": "Pharmacie des Sapins",
   "fichier": "commerce_pharmacie.glb",
-  "triangles": 624,
+  "triangles": 636,
   "materiaux": 6,
   "textures": 1,
-  "poids_ko": 59.3,
+  "poids_ko": 60.2,
   "taille_m": {
    "l": 6.0,
    "h": 3.6
@@ -45,10 +45,10 @@
   "id": "commerce_epicerie",
   "nom": "Épicerie La Combe",
   "fichier": "commerce_epicerie.glb",
-  "triangles": 1560,
+  "triangles": 2388,
   "materiaux": 6,
   "textures": 1,
-  "poids_ko": 122.3,
+  "poids_ko": 179.0,
   "taille_m": {
    "l": 6.0,
    "h": 3.6
@@ -59,10 +59,10 @@
   "id": "commerce_librairie",
   "nom": "Librairie Le Cairn",
   "fichier": "commerce_librairie.glb",
-  "triangles": 600,
+  "triangles": 1428,
   "materiaux": 6,
   "textures": 1,
-  "poids_ko": 53.7,
+  "poids_ko": 110.4,
   "taille_m": {
    "l": 6.0,
    "h": 3.6
@@ -73,10 +73,10 @@
   "id": "commerce_boucherie",
   "nom": "Boucherie des Alpages",
   "fichier": "commerce_boucherie.glb",
-  "triangles": 1536,
+  "triangles": 1860,
   "materiaux": 6,
   "textures": 1,
-  "poids_ko": 122.5,
+  "poids_ko": 144.7,
   "taille_m": {
    "l": 6.0,
    "h": 3.6

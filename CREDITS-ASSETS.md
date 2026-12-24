@@ -18,6 +18,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Asphalte propre (Poly Haven clean_asphalt) : CC0 1.0 : Poly Haven https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clean_asphalt/clean_asphalt_diff_1k.jpg (copie zuujis-cc0), CC0 1.0
 - Asphalte usé (Poly Haven asphalt_04) : CC0 1.0 : Poly Haven https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_04/asphalt_04_diff_1k.jpg (copie zuujis-cc0), CC0 1.0
 - Au Pain des Cimes : original (généré par genere.py)
+- Avocat : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 8004), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Avocate élégante : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1003), allégé avec Blender (optimise_pnj.py)
 - Baigneuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 7003, profil écrit à la main dans profils.json), corps basse résolution officiel female1605, allégé avec Blender (assets/personnages/outils/optimise-pnj-aligne.py de Colin, copie corrigée de celui du chef, #344)
 - Banc public à lattes (instanciable) : licence non renseignée : création originale (Forma, source.forma)
@@ -32,6 +33,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Borne à incendie (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Borne à incendie : licence non renseignée : création originale (Forma, source.forma)
 - Boucherie des Alpages : original (généré par genere.py)
+- Boulanger : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 8002), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Boutique de quartier (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/boutique.forma
 - Boîte aux lettres de rue (instanciable) : licence non renseignée : création originale (Forma, source.forma)
 - Boîte aux lettres de rue : licence non renseignée : création originale (Forma, source.forma)
@@ -79,10 +81,12 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Docker : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2008), allégé avec Blender (optimise_pnj.py)
 - Employée de bureau : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 1002), allégé avec Blender (optimise_pnj.py)
 - Entraîneuse de club : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7008), corps basse résolution female1605, allégé avec optimise-pnj.py
+- Facteur retraité : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 8009), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Ferme avec grange : création du projet : création originale (generer.py)
 - Ferme à toit raide : création du projet : création originale (generer.py)
 - Ferrari 458 (exemple three.js) : MIT (licence du dépôt three.js ; auteur : vecarz) : https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/ferrari.glb
 - G36 Semi Automatic germany : CC-BY-4.0 (crédit : RC-3106) : https://sketchfab.com/3d-models/g36-semi-automatic-germany-00a66524a99244b28207c8e41bbff3af
+- Garagiste : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 8005), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Grand arbre feuillu isolé (allégé) : licence non renseignée : https://sketchfab.com/3d-models/tree-gn-40da979cb23f492583ec89c4196cff4e
 - Grand chalet : création du projet : création originale (generer.py)
 - Grange habitée en bois : création du projet : création originale (generer.py)
@@ -96,6 +100,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Immeuble béton 5 (extrait du pack allégé) : CC-BY-4.0 (auteur Frid.blend à créditer) : https://sketchfab.com/3d-models/old-concrete-building-pack-lowpoly-4387dbb08a37418e8c07c992a5a9500a
 - Immeuble béton 5, niveau de détail moyen (~750 triangles) : CC-BY-4.0 (auteur Frid.blend à créditer) : dérivé de assets/batiments/old_concrete_building_5 (Alain), pack de Frid.blend sur Sketchfab
 - Immeuble de brique (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/immeuble_brique.forma
+- Informaticien : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 8003), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Joggeuse : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7002), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Libraire retraitée : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7010), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Librairie Le Cairn : original (généré par genere.py)
@@ -105,6 +110,8 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Maison à deux logements : création originale (agent Tu) ; aucun contenu de GTA V : assets/batiments/tu/generer.py
 - Maison à pignon (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/maison_pignon.forma
 - Maraîchère âgée : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287008), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
+- Maître-nageur au repos : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 8008), corps basse résolution female1605, allégé avec optimise-pnj.py
+- Musicien : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 8006), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Musicien de rue : CC0 (créations MakeHuman) : généré par script : MakeHuman (mhcore) + Blender (bpy), CC0
 - Mécanicien : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 2007), allégé avec Blender (optimise_pnj.py)
 - Médecin : CC0 (créations MakeHuman) : généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json
@@ -156,6 +163,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Poubelle de rue : licence non renseignée : création originale (Forma, source.forma)
 - Poubelle métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/trash-metal-4mb-6c3491c2128d40ae9621cf382b9ab045
 - Poutre ou colonne métallique (allégée) : licence non renseignée : https://sketchfab.com/3d-models/building-building-beam-metal-column-bfdf517d850842f9a904e2a70d62de5b
+- Professeur à la retraite : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 8010), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Protagoniste MakeHuman 00 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_00), corps basse résolution, allégé avec optimise-pnj-aligne.py
 - Protagoniste MakeHuman 01 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_01), corps basse résolution, allégé avec optimise-pnj-aligne.py
 - Protagoniste MakeHuman 02 : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 202, perso_02), corps basse résolution, allégé avec optimise-pnj-aligne.py
@@ -165,6 +173,7 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Randonneur : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9001), allégé avec Blender (pnj/lya/optimise_pnj.py)
 - Randonneuse : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 9002), allégé avec Blender (pnj/lya/optimise_pnj.py)
 - Refuge en pierre : création du projet : création originale (generer.py)
+- Restaurateur : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 8007), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Retraité au chapeau : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287001), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
 - Retraitée : CC0 (créations MakeHuman, d'après la décision 0015) : MakeHuman généré par script (graine 287002), allégé avec Blender (assets/personnages/pnj/lya/optimise_pnj.py)
 - Retraitée jardinière : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7009), corps basse résolution female1605, allégé avec optimise-pnj.py
@@ -190,6 +199,10 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - Villa avec garage (Forma) : création originale d'Alain, générée avec Forma (GPL-3.0-or-later, la sortie du logiciel n'est pas couverte par sa licence) ; aucun contenu de GTA V : assets/batiments/forma/villa.forma
 - Water Tower Water Tanker_14_MB (Mehdi Shahsavan) : non indiquée dans CREDITS.md : https://sketchfab.com/3d-models/water-tower-water-tanker-14-mb-69811beb5b2d4c31901b3c99e1fcf219
 - ambulance : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- banc_bois : Création originale du projet, générée par code
+- barriere_ville : Création originale du projet, générée par code
+- borne : Création originale du projet, générée par code
+- borne_pierre : Création originale du projet, générée par code
 - box truck : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - cafe racer : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - chopper : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
@@ -207,12 +220,20 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - high roof van : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - hypercar : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - ladder truck : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- lampadaire_lanterne : Création originale du projet, générée par code
 - luxury suv : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - mid engine supercar : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - motorhome : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - muscle coupe : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - panel van : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- panneau_30 : Création originale du projet, générée par code
+- panneau_cedez : Création originale du projet, générée par code
+- panneau_parking : Création originale du projet, générée par code
+- panneau_sens_interdit : Création originale du projet, générée par code
+- panneau_stop : Création originale du projet, générée par code
 - police car : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
+- poteau_bois : Création originale du projet, générée par code
+- poubelle_ville : Création originale du projet, générée par code
 - rally hatchback : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - recovery truck : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
 - retro camper : CC-BY-4.0 (crédit « Modèles 3D de véhicules par vinish.dev ») ; d'après la présentation du site sur Product Hunt, modèles originaux produits par le code de son auteur, sans auteur tiers (source secondaire, non vérifiée sur vinish.dev) : https://vinish.dev/free-3d-models
@@ -232,4 +253,5 @@ Généré depuis les catalogues du dépôt. Les crédits des modèles de `src/im
 - École de village : original du projet : écrit par code (generer.mjs, compte vi)
 - Église à clocher : original du projet : écrit par code (generer.mjs, compte vi)
 - Épicerie La Combe : original (généré par genere.py)
+- Étudiant en géologie : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 8001), corps basse résolution female1605, allégé avec optimise-pnj.py
 - Étudiante de l'université : CC0 (créations MakeHuman, décision 0015) : MakeHuman généré par script (graine 7001), corps basse résolution female1605, allégé avec optimise-pnj.py

@@ -1,7 +1,7 @@
 // Module « trottoirs » (Mia) : sur la carte réelle du Vercors, dessine les trottoirs du secteur D3 (géométrie : geometrie.js).
 // Un seul maillage (1 appel de dessin). Visuel seulement : pas de collision, `isSidewalk` du terrain n'est pas modifié.
 // Ne fait rien hors carte réelle.
-import * as THREE from '../../../render/three.js';
+import * as THREE from '../../../../../render/three.js';
 import { construireTrottoirs } from './geometrie.js';
 
 let mesh = null, stats = { actif: false };

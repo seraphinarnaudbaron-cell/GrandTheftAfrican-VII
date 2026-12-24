@@ -80,7 +80,7 @@ export function createBridges(routes, cours, bareHeight, opts = {}) {
       const along = (br.cum[s] + (br.cum[s + 1] - br.cum[s]) * q.t) / br.length; // 0 à la berge a, 1 à la berge b
       bd = q.d; best = br.deckA + (br.deckB - br.deckA) * along;
     }
-    return best;
+    return best === null ? null : Math.max(best, bareHeight(x, z)); // là où la berge bombe au-dessus de la droite, on roule sur le sol
   }
 
   /** Vrai si (x, z) est sur la chaussée d'un pont ou à moins de `margin` m (défaut 1,2 m) de son bord : sert à abaisser l'eau sous le tablier. */

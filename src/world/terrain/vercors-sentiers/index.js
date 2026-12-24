@@ -1,26 +1,25 @@
 // Module « vercors-sentiers » (Camille, mission P2 « sentiers et forêts ») : sur la carte réelle du Vercors (`?carte=vercors`, terrain.real), pose
-//   1. les sentiers, chemins et escaliers de la BD TOPO en rubans lissés à bords adoucis (sentiers.js), à la place de ceux de `vercors-mesh.js` ;
+//   1. les sentiers, chemins et escaliers de la BD TOPO en rubans lissés à bords adoucis (sentiers.js), à la place de ceux de `vercors-mesh.js`
+//      (masqués par le réglage `terrain.hiddenRoadNatures` d'Elsa) ;
 //   2. les FORÊTS : arbres instanciés (feuillus et conifères de Xavier, `src/art/props/trees.js`) sur les zones boisées de la BD TOPO, avec leur type
 //      réel (foret.js, données `data/foret.bin`), en deux niveaux de détail (modèle détaillé de près, cône ou boule de loin) et masquage par distance.
-// Ne fait rien hors carte réelle. N'écrit dans aucun fichier d'un autre propriétaire ; il filtre à l'exécution les triangles de sentiers du maillage de
-// routes d'Elsa (réversible, `dispose()` les rétablit). Budget d'appels de dessin : 1 pour les sentiers ; la forêt = 1 appel par cellule visible et par type
+// Ne fait rien hors carte réelle. N'écrit dans aucun fichier d'un autre propriétaire. Budget d'appels de dessin : 1 pour les sentiers ; la forêt = 1 appel par cellule visible et par type
 // (voir `getStats().foret`), à mesurer dans le vrai jeu.
 // Source des données : IGN, BD TOPO, Licence Ouverte 2.0 (déjà créditée avec la carte).
 import * as THREE from "../../../render/three.js";
 import { makeInstancedGridLOD } from "../../../render/lod.js";
 import { buildTree } from "../../../art/props/trees.js";
-import { ROUTE_STYLE } from "../vercors-mesh.js";
 import { loadForet, placerArbres } from "./foret.js";
-import { buildSentiers, creerFiltreRoutes, NATURES } from "./sentiers.js";
+import { buildSentiers, NATURES } from "./sentiers.js";
 
 /** Réglages de la forêt (choix locaux, à ajuster à la mesure). */
 export const FORET = { pas: 7, cellule_m: 250, detail_m: 130, masquage_m: 950 };
 const PERIODE = 0.1; // s entre deux mises à jour du masquage
 
 const arbres = []; // troncs au format de `city.getTrees()` ({x, y, z, h, r : rayon de couronne}), pour la physique
-let game = null, group = null, sentiers = null, mats = [], filtre = null, forets = [], pret = null, etape = 0, acc = 0, accFiltre = 0, stats = vide();
+let game = null, group = null, sentiers = null, mats = [], forets = [], pret = null, etape = 0, acc = 0, stats = vide();
 const cam = new THREE.Vector3();
-function vide() { return { actif: false, sentiers: null, foret: null, filtre: { maillages: 0, triangles_retires: 0 }, ms: {} }; }
+function vide() { return { actif: false, sentiers: null, foret: null, ms: {} }; }
 const maintenant = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
 
 /** Géométrie lointaine très simple (≈ 10 à 20 triangles), à teinte moyenne de l'arbre détaillé. */
@@ -74,10 +73,8 @@ export function init(g) {
   const t = g.terrain;
   if (!t?.real?.routes) return; // carte procédurale : rien à faire
   stats = { ...vide(), actif: true };
-  // réglage d'Elsa (demande du 2026-12-21) : les lots de routes pas encore construits ne dessinent plus sentiers, chemins et escaliers ;
-  // le filtre ci-dessous reste le secours pour les lots déjà construits et pour un terrain qui n'a pas ce réglage.
+  // réglage d'Elsa : `vercors-mesh.js` ne dessine plus ces natures (à poser ici, avant la construction des lots de routes)
   for (const nature of NATURES) t.hiddenRoadNatures?.add(nature);
-  filtre = creerFiltreRoutes(ROUTE_STYLE);
   pret = loadForet().then((d) => { if (!d) throw new Error("data/foret.bin introuvable"); return d; });
   pret.catch((e) => { stats.erreur = String(e.message ?? e); if (typeof console !== "undefined") console.warn("[vercors-sentiers] forêt non posée :", e.message ?? e); });
   g.vercorsSentiers = { getTrees: () => arbres, getStats: () => stats, getGroup: () => group, getSentiers: () => sentiers, config: FORET };
@@ -85,19 +82,13 @@ export function init(g) {
 
 export function update(dt = 0) {
   if (!stats.actif) return;
-  accFiltre += dt;
-  // 1. sentiers (une fois, dès que le terrain existe) ; le filtre des routes d'Elsa tourne tant que ses lots arrivent (construits par morceaux)
+  // 1. sentiers (une fois, dès que le terrain existe)
   if (etape === 0) {
     etape = 1;
     const t0 = maintenant(), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); mats.push(mat);
     const { mesh, stats: s } = buildSentiers(game.terrain, game.terrain.real.routes, mat);
     if (mesh) { sentiers = mesh; game.render?.addToScene?.(mesh, { castShadow: false, receiveShadow: true }); }
     stats.sentiers = s; stats.ms.sentiers = Math.round(maintenant() - t0);
-  }
-  if (filtre && (accFiltre > 0.5 || etape === 1)) {
-    accFiltre = 0;
-    const roads = game.terrain.mesh?.roads;
-    if (roads) for (const m of roads.children) { const r = filtre.filtrer(m); if (r) { stats.filtre.triangles_retires += r; stats.filtre.maillages = filtre.nb; } }
   }
   // 2. forêt : une fois les données lues (frame suivante, pour étaler le coût)
   if (etape === 1 && pret) {
@@ -109,13 +100,12 @@ export function update(dt = 0) {
 
 export function dispose() {
   for (const nature of NATURES) game?.terrain?.hiddenRoadNatures?.delete(nature);
-  filtre?.rendre();
   arbres.length = 0;
   if (sentiers) { game?.render?.removeFromScene?.(sentiers); sentiers.geometry.dispose(); }
   if (group) { game?.render?.removeFromScene?.(group); group.traverse?.((o) => o.isMesh && o.geometry?.dispose?.()); }
   for (const m of mats) m.dispose?.();
   if (game?.vercorsSentiers) delete game.vercorsSentiers;
-  game = null; group = null; sentiers = null; mats = []; filtre = null; forets = []; pret = null; etape = 0; acc = 0; accFiltre = 0; stats = vide();
+  game = null; group = null; sentiers = null; mats = []; forets = []; pret = null; etape = 0; acc = 0; stats = vide();
 }
 
 export const getStats = () => stats;

@@ -33,13 +33,14 @@ function objectif(e) {
   if (e.type === 'wanted') Object.assign(o, propre({ goal: e.but || undefined, stars: nombre(e.etoiles) }));
   return o;
 }
-/** etat = { titre, argent, rejouable, etapes: [{ type, texte, duree, sauvegarde, …champs }] } */
+/** etat = { titre, argent, rejouable, depart, departNumero, etapes: [{ type, texte, duree, sauvegarde, …champs }] } */
 export function versMission(etat) {
   const argent = nombre(etat.argent);
   return propre({
     id: identifiant(etat.titre ?? ''),
     title: String(etat.titre ?? '').trim(),
     repeatable: etat.rejouable ? true : undefined,
+    depart: etat.depart ? { kind: etat.depart, index: nombre(etat.departNumero) ?? 0 } : undefined,
     reward: argent === undefined ? undefined : { money: argent },
     steps: (etat.etapes ?? []).map((e, i) => propre({
       id: `etape-${i + 1}`, text: String(e.texte ?? '').trim() || TYPES[e.type]?.nom, objective: objectif(e),

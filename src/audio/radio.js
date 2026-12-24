@@ -10,6 +10,7 @@ export function createRadio(ctx, out, noise) {
   let station = null; // station choisie (même si la radio ne joue pas)
   let active = false; // le joueur est-il dans un véhicule ?
   let chain = null;   // { gain } de la station en cours de lecture
+  let ducked = false; // annonce en cours : musique en retrait
   let step = 0, next = 0, rate = 1; // rate < 1 : ralenti (musique plus lente et plus grave, comme une bande qui ralentit)
 
   function makeChain() {
@@ -17,7 +18,7 @@ export function createRadio(ctx, out, noise) {
     const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 90;   // haut-parleur de voiture :
     const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 7500;  // pas de grave ni d'aigu extrêmes
     gain.connect(hp); hp.connect(lp); lp.connect(out);
-    gain.gain.setTargetAtTime(0.6, ctx.currentTime, 0.12);
+    gain.gain.setTargetAtTime(ducked ? 0.15 : 0.6, ctx.currentTime, 0.12);
     return { gain };
   }
   function drop() {
@@ -69,6 +70,12 @@ export function createRadio(ctx, out, noise) {
       if (st === station) return;
       station = st;
       start(active); // bruit de changement de fréquence seulement si ça jouait
+    },
+    duck(d) {
+      d = !!d;
+      if (d === ducked) return;
+      ducked = d;
+      if (chain) chain.gain.gain.setTargetAtTime(ducked ? 0.15 : 0.6, ctx.currentTime, 0.2);
     },
     setRate(r) { rate = Math.max(0.3, Math.min(1, r)); },
     setActive(a) {

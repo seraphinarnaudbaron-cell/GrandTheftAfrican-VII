@@ -1,8 +1,8 @@
-// Module « accessoires » (Ao, d5-art) : accessoires et objets tenus fixés sur les OS des personnages MakeHuman (joueur et PNJ).
+// Module « accessoires-tenus » (Ao, d5-art) : accessoires et objets tenus fixés sur les OS des personnages MakeHuman (joueur et PNJ).
 // Objets rigides, aucune déformation, aucun calcul par image : l'os anime l'objet. Ne modifie aucun module d'un autre propriétaire ;
 // écoute `player:model` (src/characters) et `ped:model` / `ped:model:drop` (src/ai/pedestrians).
-// API `game.accessoires` : liste, attacher(objet, id, teinte), retirer(objet, id?), equiperJoueur(ids), joueur, nombre.
-// Le joueur porte le sac à dos par défaut. Adresse : ?accessoires=casquette,sac_a_dos choisit sa tenue (vide = rien) ; ?accessoires=non coupe le module.
+// API `game.accessoiresTenus` : liste, attacher(objet, id, teinte), retirer(objet, id?), equiperJoueur(ids), joueur, nombre.
+// Le joueur porte le sac à dos par défaut. Adresse : ?tenus=casquette,sac_a_dos choisit sa tenue (vide = rien) ; ?tenus=non coupe le module.
 import * as THREE from "../../../src/render/three.js";
 import { ACCESSOIRES, construire } from "./formes.js";
 import { mesurer, maillages } from "./mesures.js";
@@ -65,9 +65,9 @@ export function tenuePieton(id) {
 
 export function init(game) {
   portes.clear(); geometries.clear();
-  const param = typeof location !== "undefined" ? new URLSearchParams(location.search).get("accessoires") : null;
+  const param = typeof location !== "undefined" ? new URLSearchParams(location.search).get("tenus") : null;
   if (param === "non") return;
-  let joueur = null, voulu = (param === null ? "sac_a_dos" : param).split(",").filter((x) => ACCESSOIRES[x]);   // par défaut : le sac à dos ; ?accessoires= (vide) : rien
+  let joueur = null, voulu = (param === null ? "sac_a_dos" : param).split(",").filter((x) => ACCESSOIRES[x]);   // par défaut : le sac à dos ; ?tenus= (vide) : rien
   const habiller = () => { if (!joueur) return; retirer(joueur); for (const id of voulu) attacher(joueur, id); };
   const api = {
     liste: Object.keys(ACCESSOIRES), attacher, retirer,
@@ -75,7 +75,7 @@ export function init(game) {
     get joueur() { return joueur; },
     get nombre() { let n = 0; for (const p of portes.values()) n += p.size; return n; },
   };
-  game.accessoires = api;
+  game.accessoiresTenus = api;
   game.on("player:model", (d) => {
     const scene = game.render && game.render.scene;
     joueur = (scene && d && scene.children.find((o) => o.userData && o.userData.kind === "personnage" && o.userData.id === d.id && o.userData.external)) || null;

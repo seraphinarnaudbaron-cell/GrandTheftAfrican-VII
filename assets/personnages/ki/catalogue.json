@@ -7,16 +7,16 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 1.18,
-  "triangles": 7398,
-  "maillages": 5,
-  "materiaux": 5,
+  "poids_mo": 1.2,
+  "triangles": 7814,
+  "maillages": 6,
+  "materiaux": 6,
   "textures": 7,
   "texture_max": "vêtements 384 px, peau 512 px (réglage demandé)",
   "animations": [],
   "os": 38,
   "taille_m": {
-   "h": 1.892
+   "h": 1.93
   },
   "origine": "pieds à y = 0",
   "avant": "+z (heuristique du validateur)",
@@ -28,7 +28,7 @@
    "demarche": "non animée",
    "zones": []
   },
-  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+  "remarques": "Tenue originale sans croix, logo ni texte. Casque original (casque.py). Pas de matériel ni d'animation."
  },
  {
   "id": "pnj_ki_02",
@@ -38,16 +38,16 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), tenue repeinte par peindre_uniforme.py ; voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 1.27,
-  "triangles": 7397,
-  "maillages": 5,
-  "materiaux": 5,
+  "poids_mo": 1.29,
+  "triangles": 7813,
+  "maillages": 6,
+  "materiaux": 6,
   "textures": 7,
   "texture_max": "vêtements 384 px, peau 512 px (réglage demandé)",
   "animations": [],
   "os": 38,
   "taille_m": {
-   "h": 1.668
+   "h": 1.716
   },
   "origine": "pieds à y = 0",
   "avant": "+z (heuristique du validateur)",
@@ -59,7 +59,7 @@
    "demarche": "non animée",
    "zones": []
   },
-  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+  "remarques": "Tenue originale sans croix, logo ni texte. Casque original (casque.py). Pas de matériel ni d'animation."
  },
  {
   "id": "pnj_ki_03",
@@ -90,7 +90,7 @@
    "demarche": "non animée",
    "zones": []
   },
-  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+  "remarques": "Tenue originale sans croix, logo ni texte. Pas de matériel ni d'animation."
  },
  {
   "id": "pnj_ki_04",
@@ -121,7 +121,7 @@
    "demarche": "non animée",
    "zones": []
   },
-  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+  "remarques": "Tenue originale sans croix, logo ni texte. Pas de matériel ni d'animation."
  },
  {
   "id": "pnj_ki_05",
@@ -152,7 +152,7 @@
    "demarche": "non animée",
    "zones": []
   },
-  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+  "remarques": "Tenue originale sans croix, logo ni texte. Pas de matériel ni d'animation."
  },
  {
   "id": "pnj_ki_06",
@@ -183,6 +183,6 @@
    "demarche": "non animée",
    "zones": []
   },
-  "remarques": "Tenue originale sans croix, logo ni texte. Pas de casque ni de matériel. Animation et intégration au jeu non faites."
+  "remarques": "Tenue originale sans croix, logo ni texte. Pas de matériel ni d'animation."
  }
 ]

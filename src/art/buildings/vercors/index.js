@@ -7,16 +7,22 @@
 // Ombres : castShadow = false (le remplacement en portait ; le plafond d'ombres de Boris est de 60 appels à moins de 60 m, voir D2).
 import * as THREE from "../../../render/three.js";
 import { buildVercorsBuildings } from "./roofs.js";
+import { createFacadeMaterial, disposeFacadeArrays, lightingFactor } from "../vercors-facade.js"; // façades et facteur de nuit (Walter, #516) : aucune dépendance à la ville de Baie-Nova
 
 export const LOTS = 12;
-let game = null, group = null, mat = null, lots = [], stats = vide(), masque = null;
+let game = null, group = null, mat = null, lots = [], stats = vide(), masque = null, unsub = [], hoursNow = 12, overcastNow = 0;
 function vide() { return { actif: false, lots: 0, lotsFaits: 0, batiments: 0, triangles: 0, pignon: 0, croupe: 0, plat: 0, cheminees: 0, ms: 0 }; }
 
 export function init(g) {
   game = g;
   const t = g.terrain, liste = t?.real?.batiments;
   if (!liste?.length) return; // carte procédurale : rien à faire
-  mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
+  mat = createFacadeMaterial(); // couleurs de sommets conservées + motif de façade sur les murs (Walter, #516) ; 1 matériau, mêmes appels de rendu
+  const relight = () => mat?.userData.setNight(lightingFactor(hoursNow, overcastNow));
+  if (g.on) {
+    unsub.push(g.on("time:update", (d) => { if (d && typeof d.hours === "number") { hoursNow = d.hours; relight(); } }));
+    unsub.push(g.on("weather:update", (d) => { if (d && typeof d.overcast === "number") { overcastNow = d.overcast; relight(); } }));
+  }
   group = new THREE.Group(); group.name = "vercors-batiments-group";
   g.render?.addToScene?.(group, { castShadow: false, receiveShadow: true });
   lots = Array.from({ length: LOTS }, (_, i) => liste.slice(Math.floor((i * liste.length) / LOTS), Math.floor(((i + 1) * liste.length) / LOTS)));
@@ -37,7 +43,8 @@ export function update() {
 
 export function dispose() {
   if (group) { game?.render?.removeFromScene?.(group); group.traverse?.((o) => o.isMesh && o.geometry?.dispose?.()); }
-  mat?.dispose?.();
+  for (const u of unsub) u?.(); unsub = [];
+  mat?.dispose?.(); disposeFacadeArrays();
   if (masque) masque.visible = true;
   if (game?.vercorsBatiments) delete game.vercorsBatiments;
   group = null; mat = null; lots = []; masque = null; game = null; stats = vide();

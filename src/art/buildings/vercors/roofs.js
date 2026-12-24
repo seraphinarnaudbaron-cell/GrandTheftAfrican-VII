@@ -14,7 +14,9 @@
 // bdtopoexplorer.ign.fr/batiment, point le plus bas du sol retenu) : c'est la hauteur à l'ÉGOUT, le faîtage s'ajoute au-dessus. Le rendu de
 // remplacement d'Elsa lit h comme hauteur totale : il sous-estime donc les bâtiments à toit pentu de la hauteur du comble.
 import * as THREE from "../../../render/three.js";
-import { couleurMur, couleurToit, penteToit, hex } from "./codes.js";
+import { penteToit, hex } from "./codes.js";
+import { vercorsBuildingColors } from "../../../style/index.js"; // palette d'Urus (sRGB), convertie par `hex`
+import { facadeSpec, FACADE_METERS, FACADE_ROWS, FACADE_NO_PATTERN } from "../vercors-facade.js"; // façades (Walter, #516) : motif par emprise, UV des murs
 
 const EPS = 1e-6;
 const COULEUR_CHEMINEE = hex(0x807268);
@@ -107,6 +109,7 @@ function hauteurLocale(forme, s, hl, hw, e, v) {
  */
 export function ajouterBatiment(T, t, b) {
   const pts = b.pts; if (!pts || pts.length < 3) return null;
+  if (!T.uv) { T.uv = []; T.pat = []; } // attributs de façade (Walter, #516) ; absents si l'appelant ne les a pas créés
   const n = pts.length, sgn = aireSignee(pts) >= 0 ? 1 : -1, aire = Math.abs(aireSignee(pts));
   const r = rectangleOriente(pts); if (!r) return null;
   const choix = choisirToit(b, r, aire);
@@ -114,7 +117,7 @@ export function ajouterBatiment(T, t, b) {
   for (const [x, z] of pts) { const y = t.getHeightAt(x, z); if (y < yMin) yMin = y; if (y > yMax) yMax = y; }
   const egout = b.h > 0 ? Math.min(b.h, 40) : (b.etages > 0 ? 2.8 * b.etages + 0.5 : 5.5); // hauteur à l'égout (hypothèse, voir l'en-tête)
   const yEgout = yMax + egout, yBas = yMin - 0.6;
-  const mur = couleurMur(b), toit = couleurToit(b, hash(pts[0][1] + 7, pts[0][0])), v = 0.94 + 0.12 * hash(pts[0][0], pts[0][1]);
+  const teintes = vercorsBuildingColors(b), mur = hex(teintes.wall), toit = hex(teintes.roof), v = 0.94 + 0.12 * hash(pts[0][0], pts[0][1]);
   const cm = mur.map((c) => c * v), ct = toit.map((c) => c * v);
   const loc = (x, z) => [(x - r.cx) * r.ux + (z - r.cz) * r.uz, -(x - r.cx) * r.uz + (z - r.cz) * r.ux]; // (e, v)
   const mon = (e, vv) => [r.cx + e * r.ux - vv * r.uz, r.cz + e * r.uz + vv * r.ux];                     // inverse
@@ -124,12 +127,12 @@ export function ajouterBatiment(T, t, b) {
   const H = (e, vv) => hauteurLocale(choix.forme, s, r.hl, r.hw, e, vv);
   const D = choix.forme === "plat" ? [] : droites(choix.forme, r.hl, r.hw);
   const tris0 = T.pos.length / 9;
-  const tri = (A, B, C, want, c0, c1, c2) => { // A,B,C = [x,y,z] ; oriente la face vers `want`
+  const tri = (A, B, C, want, c0, c1, c2, uvs, pat = FACADE_NO_PATTERN) => { // A,B,C = [x,y,z] ; oriente la face vers `want` ; uvs = [uvA, uvB, uvC] pour un mur
     const ax = B[0] - A[0], ay = B[1] - A[1], az = B[2] - A[2], bx = C[0] - A[0], by = C[1] - A[1], bz = C[2] - A[2];
     const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
     if (nx * want[0] + ny * want[1] + nz * want[2] === 0 && nx === 0 && ny === 0 && nz === 0) return; // dégénéré
-    const flip = nx * want[0] + ny * want[1] + nz * want[2] < 0, P = flip ? [A, C, B] : [A, B, C], K = flip ? [c0, c2, c1] : [c0, c1, c2];
-    for (let i = 0; i < 3; i++) { T.pos.push(P[i][0], P[i][1], P[i][2]); T.col.push(K[i][0], K[i][1], K[i][2]); }
+    const flip = nx * want[0] + ny * want[1] + nz * want[2] < 0, P = flip ? [A, C, B] : [A, B, C], K = flip ? [c0, c2, c1] : [c0, c1, c2], Q = uvs ? (flip ? [uvs[0], uvs[2], uvs[1]] : uvs) : null;
+    for (let i = 0; i < 3; i++) { T.pos.push(P[i][0], P[i][1], P[i][2]); T.col.push(K[i][0], K[i][1], K[i][2]); T.uv.push(Q ? Q[i][0] : 0, Q ? Q[i][1] : 0); T.pat.push(Q ? pat : FACADE_NO_PATTERN); }
   };
   // --- toit : triangulation de l'emprise puis découpe par les droites ---
   const large = choix.forme === "plat" ? null : elargir(pts, DEBORD), bord = large || pts;
@@ -154,6 +157,8 @@ export function ajouterBatiment(T, t, b) {
     for (let i = 1; i + 1 < V.length; i++) tri(V[0], V[i], V[i + 1], [0, 1, 0], ct, ct, ct);
   }
   // --- murs : arêtes coupées aux droites de découpe, haut du mur = toit ---
+  const fac = facadeSpec(b), vDen = FACADE_ROWS * fac.floorH, per = []; // façade : U = périmètre cumulé / 32 m, V = (y − sol bas) / (8 étages)
+  { let acc = 0; for (let i = 0; i < n; i++) { per[i] = acc; acc += Math.hypot(pts[(i + 1) % n][0] - pts[i][0], pts[(i + 1) % n][1] - pts[i][1]); } }
   for (let i = 0; i < n; i++) {
     const [x, z] = pts[i], [x2, z2] = pts[(i + 1) % n], dx = x2 - x, dz = z2 - z, l = Math.hypot(dx, dz); if (l < 1e-6) continue;
     const ox = (sgn * dz) / l, oz = (-sgn * dx) / l, A = loc(x, z), B = loc(x2, z2), ts = [0, 1];
@@ -165,7 +170,8 @@ export function ajouterBatiment(T, t, b) {
       const p0 = [x + dx * t0, z + dz * t0], p1 = [x + dx * t1, z + dz * t1], h0 = H(e0, v0), h1 = H(e1, v1);
       const a = [p0[0], yBas, p0[1]], bb = [p1[0], yBas, p1[1]], c = [p1[0], yEgout + h1, p1[1]], d = [p0[0], yEgout + h0, p0[1]];
       const basC = cm.map((k) => k * 0.88), W = [ox, 0, oz];
-      tri(a, bb, c, W, basC, basC, cm); tri(a, c, d, W, basC, cm, cm);
+      const uA = (per[i] + l * t0) / FACADE_METERS, uB = (per[i] + l * t1) / FACADE_METERS, vB = (yBas - yMin) / vDen, vC = (c[1] - yMin) / vDen, vD = (d[1] - yMin) / vDen;
+      tri(a, bb, c, W, basC, basC, cm, [[uA, vB], [uB, vB], [uB, vC]], fac.pat); tri(a, c, d, W, basC, cm, cm, [[uA, vB], [uB, vC], [uA, vD]], fac.pat);
     }
   }
   // --- cheminée : sur le faîtage des toits à pans des logements assez grands ---
@@ -193,7 +199,7 @@ export function ajouterBatiment(T, t, b) {
  * @returns {{ mesh: THREE.Mesh, stats: { batiments, triangles, pignon, croupe, plat, cheminees } }}
  */
 export function buildVercorsBuildings(t, bati, material, name = "vercors-batiments") {
-  const T = { pos: [], col: [] }, stats = { batiments: 0, triangles: 0, pignon: 0, croupe: 0, plat: 0, cheminees: 0 };
+  const T = { pos: [], col: [], uv: [], pat: [] }, stats = { batiments: 0, triangles: 0, pignon: 0, croupe: 0, plat: 0, cheminees: 0 };
   for (const b of bati) {
     const r = ajouterBatiment(T, t, b); if (!r) continue;
     stats.batiments++; stats[r.forme]++; if (r.cheminee) stats.cheminees++;
@@ -202,6 +208,7 @@ export function buildVercorsBuildings(t, bati, material, name = "vercors-batimen
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(T.pos, 3));
   g.setAttribute("color", new THREE.Float32BufferAttribute(T.col, 3));
+  g.setAttribute("facadeUv", new THREE.Float32BufferAttribute(T.uv, 2)); g.setAttribute("facadePat", new THREE.Float32BufferAttribute(T.pat, 1)); // Walter, #516
   g.computeVertexNormals(); // non indexé : une normale par face (ombrage plat, voulu pour des toits à pans)
   g.computeBoundingSphere();
   const mesh = new THREE.Mesh(g, material); mesh.name = name;

@@ -22,11 +22,12 @@ function drawDebug(p) {
   const at = (x, z, lift) => new THREE.Vector3(x, game.terrain.getHeightAt(x, z) + lift, z);
   const lots = { true: [], false: [] };
   for (let x = Math.round(p.x) - R; x <= p.x + R; x += 2)
-    for (let z = Math.round(p.z) - R; z <= p.z + R; z += 2) lots[game.navigation.isWalkable(x, z)].push(at(x, z, 0.25));
+    for (let z = Math.round(p.z) - R; z <= p.z + R; z += 2) lots[game.navigation.isWalkable(x, z)].push(at(x, z, 0.8));
   stats.praticables = lots.true.length; stats.bloques = lots.false.length;
   const m = new THREE.Matrix4();
   for (const [ok, color] of [["true", 0x22dd55], ["false", 0xee3333]]) {
-    const mesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color }), lots[ok].length);
+    const mesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color, depthTest: false }), lots[ok].length);
+    mesh.renderOrder = 999; mesh.frustumCulled = false;
     lots[ok].forEach((v, i) => mesh.setMatrixAt(i, m.setPosition(v)));
     group.add(mesh);
   }

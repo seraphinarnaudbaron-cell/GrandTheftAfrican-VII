@@ -2,7 +2,7 @@
 // Les distances, temps de médaille et primes sont DE MA CONCEPTION : MECANIQUES §13 ne donne aucun chiffre.
 export const CONFIG = {
   longueur: 900, espacement: 150, rayonDepart: 8, rayonPoint: 12, arretMax: 1.5, attenteDepart: 1.5,
-  decompte: 3, horsVoitureMax: 10, rearmement: 25,
+  decompte: 3, horsVoitureMax: 10, rearmement: 25, rayonIndice: 30,
   vitesses: { or: 18, argent: 14, bronze: 10, limite: 5 },   // m/s de moyenne
   primes: { or: 1000, argent: 600, bronze: 300, aucune: 100 },
 };

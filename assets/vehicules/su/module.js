@@ -22,6 +22,13 @@ export function init(game) {
   if (game.on) game.on('vehicle:remove', (d) => d && detacher(d.vehicleId));
 }
 
+// Les modèles importés n'ont pas la hauteur théorique du type : on mesure le maillage affiché (sans jamais dépasser la valeur du type)
+function hauteurReelle(mesh, defaut) {
+  mesh.updateWorldMatrix(true, true);
+  const haut = new THREE.Box3().setFromObject(mesh).max.y - mesh.position.y;
+  return Number.isFinite(haut) && haut > 0.5 ? Math.min(haut, defaut) : defaut;
+}
+
 function poserDemo() {
   const p = jeu.player && jeu.player.position; if (!p || !jeu.terrain || !jeu.terrain.ready) return;
   demo = false;
@@ -36,7 +43,7 @@ export function lateUpdate() {
     const tracte = TRACTES[e.type];
     const parent = tracte ? jeu.render.scene : m;
     // le rendu peut remplacer le maillage (modèle importé) et libérer ses enfants : on reconstruit alors l'accessoire
-    if (!e.objet || e.objet.parent !== parent) { if (e.objet) liberer(e.objet); e.objet = creer(e.type, THREE, e.size); parent.add(e.objet); }
+    if (!e.objet || e.objet.parent !== parent) { if (e.objet) liberer(e.objet); e.objet = creer(e.type, THREE, e.type === 'galerie' ? { ...e.size, h: hauteurReelle(m, e.size.h) } : e.size); parent.add(e.objet); }
     e.objet.visible = m.visible;
     if (!tracte) continue;
     const v = { x: m.position.x, z: m.position.z, heading: m.rotation.y };

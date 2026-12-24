@@ -14,6 +14,8 @@
 <label>Titre <input id="titre" size="34" placeholder="Livraison à l'atelier"></label>
 <label>Récompense ($) <input id="argent" size="6" inputmode="numeric"></label>
 <label><input id="rejouable" type="checkbox" checked> rejouable</label>
+<br><label>Départ sur la carte <select id="depart"><option value="">aucun (lancée par la console)</option></select></label>
+<label>Exemplaire <input id="departNumero" size="3" placeholder="0"></label>
 <div id="etapes"></div>
 <button id="ajouter">+ Ajouter une étape</button>
 <p><button id="essayer" class="fort">Essayer dans le jeu</button> <button id="telecharger">Télécharger</button></p>
@@ -29,7 +31,7 @@ const $ = (id) => document.getElementById(id);
 const pris = MISSIONS.map((m) => m.id);
 const etapes = [{ type: 'say', lignes: '' }];
 const el = (tag, props = {}, ...enfants) => { const n = Object.assign(document.createElement(tag), props); n.append(...enfants); return n; };
-const mission = () => versMission({ titre: $('titre').value, argent: $('argent').value, rejouable: $('rejouable').checked, etapes });
+const mission = () => versMission({ titre: $('titre').value, argent: $('argent').value, rejouable: $('rejouable').checked, depart: $('depart').value, departNumero: $('departNumero').value, etapes });
 
 function champ(e, cle, libelle, ctrl) {
   ctrl.value = e[cle] ?? ''; ctrl.addEventListener('input', () => { e[cle] = ctrl.value; verifier(); });
@@ -74,7 +76,8 @@ function verifier() {
   $('essayer').disabled = $('telecharger').disabled = erreurs.length > 0;
   return erreurs.length === 0;
 }
-$('titre').oninput = $('argent').oninput = $('rejouable').onchange = verifier;
+$('depart').append(...Object.entries(LIEUX).map(([k, l]) => el('option', { value: k }, l.nom)));
+$('titre').oninput = $('argent').oninput = $('departNumero').oninput = $('rejouable').onchange = $('depart').onchange = verifier;
 $('ajouter').onclick = () => { etapes.push({ type: 'goto' }); dessiner(); };
 $('telecharger').onclick = () => {
   const m = mission(); const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(m, null, 2) + '\n'], { type: 'application/json' })), download: `${m.id}.json` });

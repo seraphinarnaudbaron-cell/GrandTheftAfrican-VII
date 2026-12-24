@@ -33,9 +33,20 @@ export const TYPE_FAMILY = {
   van: "utilitaire", truck: "camion", bus: "bus", armored_truck: "blinde", street_bike: "moto", bicycle: "moto",
 };
 
-// Famille d'un véhicule : un éventuel `v.model` (modèle importé exposé par Dante/Boris) prime, ex. "luxe" pour une Bentley.
+// `v.model` (Dante) est un identifiant de fichier (`jetta`, `bentley_platinum`, `executive-sedan`…) ou, plus rarement, un nom de famille.
+// Seuls les modèles dont le son doit différer de celui de leur type sont listés ; les autres gardent la famille du type.
+export const MODEL_FAMILY = {
+  bentley_supersports: "luxe", bentley_platinum: "luxe", vintage_limousine: "luxe", executive_sedan: "berline",
+  rally_hatchback: "sportive", vintage_roadster: "sportive",
+};
+
+// Famille d'un véhicule : le modèle prime sur le type (ex. "luxe" pour une Bentley). Tirets et soulignés sont équivalents.
 export function familyOf(v) {
-  if (v.model && ENGINE_PROFILES[v.model]) return v.model;
+  if (typeof v.model === "string") {
+    const id = v.model.toLowerCase().replaceAll("-", "_");
+    if (Object.hasOwn(ENGINE_PROFILES, id)) return id;
+    if (Object.hasOwn(MODEL_FAMILY, id)) return MODEL_FAMILY[id];
+  }
   return TYPE_FAMILY[v.type] || (v.params && v.params.type === "moto" ? "moto" : "citadine");
 }
 export const engineProfile = (v) => ENGINE_PROFILES[familyOf(v)];

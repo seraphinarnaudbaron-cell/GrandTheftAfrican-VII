@@ -1,0 +1,325 @@
+[
+ {
+  "id": "yu_01",
+  "dossier": "assets/personnages/yu/yu_01",
+  "fichier": "yu_01.glb",
+  "nom": "Étudiant en géologie",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 8001), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.78,
+  "triangles": 7599,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.8
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Tenue recolorée sur yu_09 et yu_10. Défauts visibles : voir claude/reports/yu/. Non essayé dans le jeu.",
+  "profil": {
+   "role": "étudiant en géologie",
+   "age_apparent": "22 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "yu_02",
+  "dossier": "assets/personnages/yu/yu_02",
+  "fichier": "yu_02.glb",
+  "nom": "Boulanger",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 8002), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.99,
+  "triangles": 7598,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.711
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Tenue recolorée sur yu_09 et yu_10. Défauts visibles : voir claude/reports/yu/. Non essayé dans le jeu.",
+  "profil": {
+   "role": "boulanger",
+   "age_apparent": "34 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "vieille-ville"
+   ]
+  }
+ },
+ {
+  "id": "yu_03",
+  "dossier": "assets/personnages/yu/yu_03",
+  "fichier": "yu_03.glb",
+  "nom": "Informaticien",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 8003), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.91,
+  "triangles": 7596,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.866
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Tenue recolorée sur yu_09 et yu_10. Défauts visibles : voir claude/reports/yu/. Non essayé dans le jeu.",
+  "profil": {
+   "role": "informaticien",
+   "age_apparent": "29 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "yu_04",
+  "dossier": "assets/personnages/yu/yu_04",
+  "fichier": "yu_04.glb",
+  "nom": "Avocat",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 8004), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.75,
+  "triangles": 7600,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 5,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.828
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Tenue recolorée sur yu_09 et yu_10. Défauts visibles : voir claude/reports/yu/. Non essayé dans le jeu.",
+  "profil": {
+   "role": "avocat",
+   "age_apparent": "47 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "yu_05",
+  "dossier": "assets/personnages/yu/yu_05",
+  "fichier": "yu_05.glb",
+  "nom": "Garagiste",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 8005), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.8,
+  "triangles": 6610,
+  "maillages": 4,
+  "materiaux": 4,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.701
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Tenue recolorée sur yu_09 et yu_10. Défauts visibles : voir claude/reports/yu/. Non essayé dans le jeu.",
+  "profil": {
+   "role": "garagiste",
+   "age_apparent": "41 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "village"
+   ]
+  }
+ },
+ {
+  "id": "yu_06",
+  "dossier": "assets/personnages/yu/yu_06",
+  "fichier": "yu_06.glb",
+  "nom": "Musicien",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 8006), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 1.05,
+  "triangles": 7597,
+  "maillages": 6,
+  "materiaux": 6,
+  "textures": 8,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.935
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Tenue recolorée sur yu_09 et yu_10. Défauts visibles : voir claude/reports/yu/. Non essayé dans le jeu.",
+  "profil": {
+   "role": "musicien",
+   "age_apparent": "38 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "vieille-ville",
+    "plage"
+   ]
+  }
+ },
+ {
+  "id": "yu_07",
+  "dossier": "assets/personnages/yu/yu_07",
+  "fichier": "yu_07.glb",
+  "nom": "Restaurateur",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 8007), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.83,
+  "triangles": 7598,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.706
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Tenue recolorée sur yu_09 et yu_10. Défauts visibles : voir claude/reports/yu/. Non essayé dans le jeu.",
+  "profil": {
+   "role": "restaurateur",
+   "age_apparent": "55 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  }
+ },
+ {
+  "id": "yu_08",
+  "dossier": "assets/personnages/yu/yu_08",
+  "fichier": "yu_08.glb",
+  "nom": "Maître-nageur au repos",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 8008), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.88,
+  "triangles": 7599,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.953
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Tenue recolorée sur yu_09 et yu_10. Défauts visibles : voir claude/reports/yu/. Non essayé dans le jeu.",
+  "profil": {
+   "role": "maître-nageur au repos",
+   "age_apparent": "26 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "plage",
+    "parc"
+   ]
+  }
+ },
+ {
+  "id": "yu_09",
+  "dossier": "assets/personnages/yu/yu_09",
+  "fichier": "yu_09.glb",
+  "nom": "Facteur retraité",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 8009), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 1,
+  "triangles": 7600,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.781
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Tenue recolorée sur yu_09 et yu_10. Défauts visibles : voir claude/reports/yu/. Non essayé dans le jeu.",
+  "profil": {
+   "role": "facteur retraité",
+   "age_apparent": "66 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "village",
+    "parc"
+   ]
+  }
+ },
+ {
+  "id": "yu_10",
+  "dossier": "assets/personnages/yu/yu_10",
+  "fichier": "yu_10.glb",
+  "nom": "Professeur à la retraite",
+  "type": "pnj",
+  "source": "MakeHuman généré par script (graine 8010), corps basse résolution female1605, allégé avec optimise-pnj.py",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.99,
+  "triangles": 7599,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "os": 38,
+  "texture_max": "512 (peau), 256 (autres)",
+  "animations": [],
+  "taille_m": {
+   "h": 1.633
+  },
+  "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
+  "avant": "+z (heuristique de valide-pnj.mjs)",
+  "etat": "mesure",
+  "remarques": "Adulte. Aucune animation embarquée. Tenue recolorée sur yu_09 et yu_10. Défauts visibles : voir claude/reports/yu/. Non essayé dans le jeu.",
+  "profil": {
+   "role": "professeur à la retraite",
+   "age_apparent": "72 ans",
+   "demarche": "normale (intention, non animée)",
+   "zones": [
+    "vieille-ville"
+   ]
+  }
+ }
+]

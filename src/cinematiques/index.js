@@ -67,9 +67,9 @@ export function init(g) {
 }
 
 export function update(dt) {
-  // Démarrage automatique (?cine=) seulement quand l'écran de chargement a disparu : sinon le début de la scène est joué derrière lui.
+  // Démarrage automatique (?cine=) seulement quand l'écran de chargement a disparu et le menu est fermé : sinon la scène commence derrière eux.
   const chargement = typeof document !== 'undefined' && document.querySelector('.gwm-loading');
-  if (auto && !(chargement && !chargement.hidden) && game.player?.position && play(auto)) auto = null;
+  if (auto && !(chargement && !chargement.hidden) && !game.menu?.isOpen && game.player?.position && play(auto)) auto = null;
   if (!cours) return;
   const a = typeof navigator !== 'undefined' && [...(navigator.getGamepads?.() || [])].some((m) => m?.buttons?.[0]?.pressed);
   if (a && !padAvant) { fin(true); return; }

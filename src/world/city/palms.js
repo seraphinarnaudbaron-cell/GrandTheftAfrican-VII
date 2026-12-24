@@ -5,7 +5,8 @@ import { bakeByCell } from "./transit.js";
 
 export const PALM_CAP = 70;          // exemplaires au plus (≈ 180 triangles chacun : ≤ 14 000)
 export const PALM_COAST = 450;       // m : distance à l'eau au-delà de laquelle un parc garde ses arbres
-export const PALM_VARIANTS = 6;
+export const PALM_SEEDS = [31, 35, 15, 6, 23, 9]; // graines choisies par Xavier : 156 à 180 triangles, hauteurs de 6 à 10 m
+export const PALM_VARIANTS = PALM_SEEDS.length;
 
 /** Distance (m, pas de 25) du point à l'eau la plus proche dans 8 directions ; Infinity au-delà de `max`. */
 export function waterDistance(isWater, x, z, max = PALM_COAST) {
@@ -32,7 +33,7 @@ export function markPalms(parks, isWater, { cap = PALM_CAP } = {}) {
 
 export function buildPalms(palms) {
   const models = [];
-  for (let v = 0; v < PALM_VARIANTS; v++) models.push(buildPalm(v));
+  for (const seed of PALM_SEEDS) models.push(buildPalm(seed));
   const items = palms.map((t, i) => ({ x: t.x, y: t.y, z: t.z, ry: (i * 2.39996) % (Math.PI * 2), variant: i % PALM_VARIANTS }));
   return bakeByCell(items, models, { name: "city-palms", maxDistance: 500 });
 }

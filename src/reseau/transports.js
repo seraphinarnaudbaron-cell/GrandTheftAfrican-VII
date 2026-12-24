@@ -12,9 +12,10 @@ export function transportLocal(salon) {
 }
 
 /** Pair à pair par Internet (WebRTC, Trystero 0.27.0, MIT) ; mise en relation par des relais publics Nostr. */
-export async function transportTrystero(salon) {
+/** `relais` (facultatif, essais) : liste d'adresses de relais à la place des relais publics. */
+export async function transportTrystero(salon, relais) {
   const { joinRoom } = await import('./vendor/trystero.min.js');
-  const salle = joinRoom({ appId: 'adamaroua/GTA-wish', password: salon, maxUsers: 2 }, salon);
+  const salle = joinRoom({ appId: 'adamaroua/GTA-wish', password: salon, maxUsers: 2, ...(relais ? { relayConfig: { urls: relais } } : {}) }, salon);
   const action = salle.makeAction('etat');
   return {
     envoyer: (m) => { action.send(m).catch(() => {}); },

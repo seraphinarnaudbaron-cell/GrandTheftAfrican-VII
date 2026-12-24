@@ -2,8 +2,9 @@
 // On lit l'opacité (nuit), la couverture nuageuse et la visibilité (sous l'eau) calculées par render.
 import * as THREE from '../../render/three.js';
 import { genererEtoiles } from './etoiles.js';
+import { creerNuagesHauts } from './nuages.js';
 
-let ciel = null, points = null, temps = 0;
+let ciel = null, points = null, nuages = null, temps = 0;
 
 export function init(game) {
   const render = game.render;
@@ -43,13 +44,17 @@ export function init(game) {
     const couvert = ciel.state.overcast;
     mat.uniforms.uNuit.value = ciel.stars.material.opacity * Math.max(0, 1 - 1.3 * couvert);   // ciel très couvert : presque plus d’étoiles
   };
-  ciel.stars.parent.add(points);
+  nuages = creerNuagesHauts(ciel);
+  ciel.stars.parent.add(points, nuages);
   ciel.stars.material.visible = false;   // sky.js ne réécrit jamais ce champ ; son opacité reste calculée
 }
 
 export function update(dt) {
   if (!points) return;
   temps += dt;
+  nuages.position.copy(ciel.dome.position);
+  // Coupés comme ceux de render sous l'eau et sur une machine lente (uCloudQ = 0).
+  nuages.visible = ciel.dome.visible && ciel.dome.material.uniforms.uCloudQ.value > 0.5;
   points.material.uniforms.uTemps.value = temps;
   points.position.copy(ciel.stars.position);
   points.visible = ciel.stars.visible && ciel.stars.material.opacity > 0.01;

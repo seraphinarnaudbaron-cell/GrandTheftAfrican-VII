@@ -6,7 +6,7 @@ import { CONFIG, construireParcours, creerCourse } from './course.js';
 
 const ID = 'activite:course-de-rue';
 const TITRE = 'Course de rue';
-let game = null, parcours = null, course = null, voiture = null, anneaux = null, meilleur = null, echec = false, offs = [];
+let game = null, parcours = null, course = null, voiture = null, anneaux = null, meilleur = null, echec = false, indice = false, offs = [];
 
 export function init(g) {
   dispose(); game = g;
@@ -19,7 +19,7 @@ export function init(g) {
 export function dispose() {
   for (const off of offs) off();
   offs = []; if (anneaux && game) for (const a of Object.values(anneaux)) game.render.removeFromScene(a);
-  anneaux = parcours = course = voiture = null; echec = false;
+  anneaux = parcours = course = voiture = null; echec = indice = false;
 }
 
 function anneau(couleur, rayon) {
@@ -74,13 +74,23 @@ function recommencer() {
   game.emit('mission:retry', { id: ID, step: 0 });
 }
 
+/** Indication près du départ. Jamais quand la course n'est pas réarmée : un objectif effacerait l'écran d'arrivée ou d'échec. */
+function indiquer(voulu) {
+  if (voulu === indice) return;
+  indice = voulu;
+  const d = parcours.depart;
+  if (voulu) game.emit('mission:objective', { id: ID, text: 'Course de rue : au volant, arrête-toi dans le cercle vert', target: { x: d.x, z: d.z, radius: CONFIG.rayonDepart } });
+  else if (course.etat === 'attente') game.emit('mission:aborted', { id: ID });
+}
+
 export function update(dt) {
   if (!game || !(dt > 0)) return;
   if (!course) { preparer(); return; }
-  if (course.etat === 'attente' && bloque()) { course.arret = 0; return; }
+  if (course.etat === 'attente' && bloque()) { course.arret = 0; indiquer(false); return; }
   const id = game.vehicles.vehicleOf('player'); const v = id === null || id === undefined ? null : game.vehicles.get(id);
   const s = v ? { x: v.state.x, z: v.state.z, vitesse: Math.hypot(v.state.vx, v.state.vz), auVolant: true } : { x: game.player.position.x, z: game.player.position.z, vitesse: 0, auVolant: false };
   for (const e of course.avancer(dt, s)) traiter(e);
+  indiquer(course.etat === 'attente' && course.arme && Math.hypot(s.x - parcours.depart.x, s.z - parcours.depart.z) < CONFIG.rayonIndice);
 }
 
 export function etat() { return course ? { etat: course.etat, point: course.point, temps: course.temps, meilleur, parcours, voitureId: voiture && voiture.id } : null; }

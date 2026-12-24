@@ -52,6 +52,9 @@ export function stepKTurn(k, self, others, dt, cmd, room) {
     if (k.wait > 1.5 && !obstructed(others, self, -dir)) { k.phase = dir > 0 ? "rev" : "fwd"; k.px = self.x; k.pz = self.z; }
     cmd.handbrake = true; return false;
   }
+  // Obstacle du décor (mur, arbre, talus : inconnu du trafic) : on pousse sans avancer, donc on repart dans l'autre sens.
+  k.still = speed < 0.2 ? (k.still ?? 0) + dt : 0;
+  if (k.still > 1.5) { k.still = 0; k.phase = dir > 0 ? "rev" : "fwd"; k.px = self.x; k.pz = self.z; return false; }
   cmd.steer = -dir;
   if (dir > 0) { if (speed < 2.5 || self.vf < 0) cmd.throttle = 0.5; }
   else if (self.vf > -2.2) cmd.brake = 0.9; // hors bitume, un recul trop faible cale

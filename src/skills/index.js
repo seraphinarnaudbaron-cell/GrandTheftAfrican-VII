@@ -20,19 +20,32 @@ export function createSkillsModule({ doc = typeof document !== "undefined" ? doc
     box.textContent = text; box.hidden = false; hideIn = 3;
   }
 
+  const activeId = () => game?.state?.get?.("activeCharacter") ?? null;
+  // `player.skills` renvoie une copie à chaque appel : les modules qui lisent un effet à chaque pas de physique
+  // (véhicules, #554) reçoivent les valeurs en cache, rafraîchies par update().
+  function cached() {
+    const id = activeId();
+    if (!before || id !== who) { const now = read(); if (!now) return null; who = id; before = { ...now }; }
+    return before;
+  }
+
   const api = {
     effects: EFFECTS,
     values: () => ({ ...(read() || {}) }),
-    multiplier: (effect) => multiplier(effect, read()),
+    multiplier: (effect) => multiplier(effect, cached()),
   };
 
   return {
-    init(g) { game = g; g.skills = api; },
+    init(g) {
+      game = g; g.skills = api;
+      // sauvegarde chargée : ses valeurs ne sont pas des gains, on repart d'elles sans les annoncer
+      g.on?.("menu:loaded", () => { before = null; wait = 0; });
+    },
     update(dt) {
       if (hideIn > 0) { hideIn -= dt; if (hideIn <= 0 && box) box.hidden = true; }
       wait -= dt; if (wait > 0) return; wait = CHECK_EVERY;
       const now = read(); if (!now) return;
-      const id = game.state?.get?.("activeCharacter") ?? null;
+      const id = activeId();
       // changement de personnage : on repart de ses valeurs, sans annoncer l'écart entre deux personnages
       if (before && id === who) {
         const ups = levelUps(before, now);

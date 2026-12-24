@@ -5,7 +5,7 @@ import { validateMission } from '../engine.js';
 import { LIEUX } from './lieux.js';
 
 // Clés lues par engine.js (en-tête « Format d'une mission ») et conditions.js.
-const MISSION = ['id', 'title', 'trigger', 'requires', 'repeatable', 'timeLimit', 'fail', 'medals', 'reward', 'clearWanted', 'steps', 'category', 'lockCharacterSwitch', 'stats'];
+const MISSION = ['id', 'title', 'trigger', 'requires', 'repeatable', 'timeLimit', 'fail', 'medals', 'reward', 'clearWanted', 'steps', 'category', 'lockCharacterSwitch', 'stats', 'depart'];   // « depart » est lu par ce dossier, pas par le moteur
 const ETAPE = ['id', 'text', 'objective', 'timeLimit', 'checkpoint', 'fail', 'emit', 'cutscene'];
 const OBJECTIF = {
   goto: ['x', 'z', 'radius', 'poi'], wait: ['seconds'], event: ['name', 'match'], inVehicle: ['id'], notInVehicle: [],
@@ -29,14 +29,15 @@ function inconnus(obj, connus, ou, out) {
     out.push(`${ou} : champ inconnu « ${k} »${proche ? ` (vouliez-vous « ${proche} » ?)` : ''}`);
   }
 }
+function verifierLieu(poi, ou, out) {
+  const l = Object.hasOwn(LIEUX, poi.kind) ? LIEUX[poi.kind] : null; const i = poi.index ?? 0;
+  if (!l) out.push(`${ou} : lieu inconnu « ${poi.kind} » (connus : ${Object.keys(LIEUX).join(', ')})`);
+  else if (!Number.isInteger(i) || i < 0 || i >= l.n) out.push(`${ou} : ${l.nom} n'existe qu'en ${l.n} exemplaire(s) : numéro de 0 à ${l.n - 1}`);
+}
 function objectif(o, ou, out) {
   if (!o || typeof o !== 'object' || !OBJECTIF[o.type]) return;   // déjà signalé par le moteur
   inconnus(o, ['type', ...OBJECTIF[o.type]], ou, out);
-  if (o.poi) {
-    const l = Object.hasOwn(LIEUX, o.poi.kind) ? LIEUX[o.poi.kind] : null; const i = o.poi.index ?? 0;
-    if (!l) out.push(`${ou} : lieu inconnu « ${o.poi.kind} » (connus : ${Object.keys(LIEUX).join(', ')})`);
-    else if (!Number.isInteger(i) || i < 0 || i >= l.n) out.push(`${ou} : ${l.nom} n'existe qu'en ${l.n} exemplaire(s) : numéro de 0 à ${l.n - 1}`);
-  }
+  if (o.poi) verifierLieu(o.poi, ou, out);
   if (Array.isArray(o.of)) o.of.forEach((c, i) => objectif(c, `${ou} > ${o.type}[${i}]`, out));
 }
 
@@ -51,6 +52,16 @@ export function verifierMission(def, { pris = [], connus = null } = {}) {
     inconnus(s, ETAPE, `étape ${i + 1}`, out);
     objectif(s.objective, `étape ${i + 1}, objectif`, out);
   });
+  if (def.depart !== undefined) {
+    const d = def.depart;
+    if (!d || typeof d !== 'object') out.push('depart doit être un objet, ex. { "kind": "barber" }');
+    else {
+      inconnus(d, ['kind', 'index', 'radius'], 'depart', out);
+      verifierLieu(d, 'depart', out);
+      if (d.radius !== undefined && !(d.radius > 0)) out.push('depart : radius doit être positif');
+    }
+    if (def.trigger) out.push('choisir « depart » ou « trigger », pas les deux');
+  }
   if (pris.includes(def.id)) out.push(`l'identifiant « ${def.id} » est déjà utilisé par une autre mission`);
   if (def.requires !== undefined && !Array.isArray(def.requires)) out.push('requires doit être une liste, ex. ["au-volant"]');
   else if (connus) for (const r of def.requires ?? []) if (!connus.includes(r)) out.push(`prérequis inconnu « ${r} » : la mission ne se débloquerait jamais`);

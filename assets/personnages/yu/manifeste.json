@@ -1,0 +1,177 @@
+[
+ {
+  "id": "yu_01",
+  "graine": 8001,
+  "role": "étudiant en géologie",
+  "age": 22,
+  "zones": [
+   "downtown"
+  ],
+  "taille_cm": 176,
+  "ethnie": "caucasian",
+  "peau": "young_caucasian_male",
+  "cheveux": "short02",
+  "vetements": [
+   "male_casualsuit01",
+   "shoes05"
+  ]
+ },
+ {
+  "id": "yu_02",
+  "graine": 8002,
+  "role": "boulanger",
+  "age": 34,
+  "zones": [
+   "vieille-ville"
+  ],
+  "taille_cm": 171,
+  "ethnie": "african",
+  "peau": "young_african_male",
+  "cheveux": "short04",
+  "vetements": [
+   "male_casualsuit02",
+   "shoes01"
+  ]
+ },
+ {
+  "id": "yu_03",
+  "graine": 8003,
+  "role": "informaticien",
+  "age": 29,
+  "zones": [
+   "downtown"
+  ],
+  "taille_cm": 183,
+  "ethnie": "asian",
+  "peau": "young_asian_male",
+  "cheveux": "short01",
+  "vetements": [
+   "male_casualsuit04",
+   "shoes02"
+  ]
+ },
+ {
+  "id": "yu_04",
+  "graine": 8004,
+  "role": "avocat",
+  "age": 47,
+  "zones": [
+   "downtown"
+  ],
+  "taille_cm": 180,
+  "ethnie": "caucasian",
+  "peau": "middleage_caucasian_male",
+  "cheveux": "short03",
+  "vetements": [
+   "male_elegantsuit01",
+   "shoes03"
+  ]
+ },
+ {
+  "id": "yu_05",
+  "graine": 8005,
+  "role": "garagiste",
+  "age": 41,
+  "zones": [
+   "village"
+  ],
+  "taille_cm": 169,
+  "ethnie": "caucasian",
+  "peau": "young_caucasian_male2",
+  "cheveux": null,
+  "vetements": [
+   "male_worksuit01",
+   "shoes04"
+  ]
+ },
+ {
+  "id": "yu_06",
+  "graine": 8006,
+  "role": "musicien",
+  "age": 38,
+  "zones": [
+   "vieille-ville",
+   "plage"
+  ],
+  "taille_cm": 188,
+  "ethnie": "african",
+  "peau": "middleage_african_male",
+  "cheveux": "afro01",
+  "vetements": [
+   "male_casualsuit03",
+   "shoes06",
+   "fedora_cocked"
+  ]
+ },
+ {
+  "id": "yu_07",
+  "graine": 8007,
+  "role": "restaurateur",
+  "age": 55,
+  "zones": [
+   "downtown"
+  ],
+  "taille_cm": 166,
+  "ethnie": "asian",
+  "peau": "middleage_asian_male",
+  "cheveux": "short02",
+  "vetements": [
+   "male_casualsuit05",
+   "shoes03"
+  ]
+ },
+ {
+  "id": "yu_08",
+  "graine": 8008,
+  "role": "maître-nageur au repos",
+  "age": 26,
+  "zones": [
+   "plage",
+   "parc"
+  ],
+  "taille_cm": 192,
+  "ethnie": "caucasian",
+  "peau": "young_caucasian_male",
+  "cheveux": "ponytail01",
+  "vetements": [
+   "male_casualsuit06",
+   "shoes05"
+  ]
+ },
+ {
+  "id": "yu_09",
+  "graine": 8009,
+  "role": "facteur retraité",
+  "age": 66,
+  "zones": [
+   "village",
+   "parc"
+  ],
+  "taille_cm": 174,
+  "ethnie": "caucasian",
+  "peau": "old_caucasian_male",
+  "cheveux": null,
+  "vetements": [
+   "male_casualsuit04",
+   "shoes02",
+   "fedora01"
+  ]
+ },
+ {
+  "id": "yu_10",
+  "graine": 8010,
+  "role": "professeur à la retraite",
+  "age": 72,
+  "zones": [
+   "vieille-ville"
+  ],
+  "taille_cm": 162,
+  "ethnie": "african",
+  "peau": "old_african_male",
+  "cheveux": "short01",
+  "vetements": [
+   "male_casualsuit01",
+   "shoes01"
+  ]
+ }
+]

@@ -1,6 +1,8 @@
 // Intérieur type « boutique » (épicerie de village), Zoé, #447. Original : aucune ressource extérieure, aucun élément de GTA V.
 // Repère local en mètres : origine au centre du sol, x = largeur, z = profondeur (la porte est côté z+), y = hauteur.
 // Données pures (boîtes [nom, x, y du BAS, z, largeur, hauteur, profondeur, couleur]) + construction en UN InstancedMesh.
+export const NOM = 'interieur-boutique';
+export const BUTS = { comptoir: [2.3, -0.4], fond: [-2.4, -1.8], frigo: [-2.7, 1.4] };
 export const PIECE = { largeur: 8, profondeur: 6, hauteur: 3 };
 export const PORTE = { x: 2.2, largeur: 1.2, hauteur: 2.2 };
 const MUR = 0xe8dcc4, BOIS = 0x8a5a34, CLAIR = 0xc79a63, SOL = 0x9a6a50, METAL = 0x4a5058;
@@ -40,10 +42,3 @@ b('plafonnier-g', -2, 2.92, -0.3, 1.2, 0.05, 0.25, 0xfff3d0);
 b('plafonnier-d', 2, 2.92, -0.3, 1.2, 0.05, 0.25, 0xfff3d0);
 export const BOITES = B;
 
-/** Construit le groupe three.js (THREE fourni par l'appelant : src/render/three.js). Sans plafond, pour pouvoir regarder dedans. */
-export function construire(THREE) {
-  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial(), BOITES.length);
-  const m = new THREE.Matrix4(), col = new THREE.Color();
-  BOITES.forEach((q, i) => { m.makeScale(q.l, q.h, q.p).setPosition(q.x, q.y + q.h / 2, q.z); mesh.setMatrixAt(i, m); mesh.setColorAt(i, col.setHex(q.c)); });
-  const g = new THREE.Group(); g.name = 'interieur-boutique'; g.add(mesh); return g;
-}

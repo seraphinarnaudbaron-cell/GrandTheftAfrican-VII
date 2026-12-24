@@ -101,11 +101,16 @@ for (const [type, liste] of Object.entries(AJOUT_VINISH)) VEHICLE_MODELS[type] =
 
 // Versions allégées de modèles vinish.dev par les comptes se (#586) et ta (#591) : même `id`, mêmes roues et dimensions (comparées avec mon adaptateur), moins de triangles. CC BY 4.0, MODIFIÉ : voir leur CREDITS/README.
 {
-  const leger = { motorhome: "se/motorhome-leger", "double-decker-bus": "se/double-decker-bus-leger", "school-bus": "se/school-bus-leger", "touring-coach": "se/touring-coach-leger", "retro-camper": "se/retro-camper-leger",
-    "vinish-vehicules-ambulance": "ta/ambulance_leger", ambulance: "ta/ambulance_leger", "fire-engine": "ta/fire-engine_leger", "ladder-truck": "ta/ladder-truck_leger" };
+  const leger = { motorhome: "se/motorhome-leger", "double-decker-bus": "se/double-decker-bus-leger", "school-bus": "se/school-bus-leger", "retro-camper": "se/retro-camper-leger",
+    "vinish-vehicules-ambulance": "ta/ambulance_leger", ambulance: "ta/ambulance_leger" };
   for (const e of [].concat(...Object.values(VEHICLE_MODELS)))
     if (e && leger[e.id] && /vinish-vehicules\//.test(e.file)) { e.file = `../../../assets/vehicules/${leger[e.id]}.glb`; e.credit = `${e.credit} — version allégée (modifiée)`; }
 }
+
+// Versions compressées (meshopt + quantification, outil du compte ar) : mêmes roues, triangles et dimensions, ~3 fois plus légères. Les trois dernières partent des versions allégées ta / se.
+// Dossier à part : le registre des licences vérifie la taille des originaux, qui restent en place.
+for (const e of [].concat(...Object.values(VEHICLE_MODELS)))
+  if (e && ["container-semi", "crane-truck", "ladder-truck", "fire-engine", "touring-coach"].includes(e.id)) { e.file = `vehicules/vinish-compresse/${e.id}.glb`; if (!/modifié/.test(e.credit)) e.credit = `${e.credit} — compressé (modifié)`; }
 
 // Catalogue des assets NON véhicules propres à `src/import/` (QA et exemples ; les catalogues des autres comptes se branchent par
 // `game.zinedine.assets.addCatalogue(kind, entries)`). Format de assets/README.md ; `chemin` = relatif à src/import/files/.

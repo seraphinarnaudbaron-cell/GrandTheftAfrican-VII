@@ -20,7 +20,7 @@ export function init(g) {
   g.reseau = { actif: true, get pair() { return pair; }, get distant() { return affiche; } };
   desabonner = g.on('player:visible', (d) => { aPied = !!(d && d.visible); });
   bandeau = document.createElement('div');
-  bandeau.style.cssText = 'position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:50;background:#000a;color:#fff;font:12px system-ui;padding:4px 10px;border-radius:6px;pointer-events:none';
+  bandeau.style.cssText = 'position:fixed;top:64px;right:8px;max-width:200px;z-index:50;background:#000a;color:#fff;font:12px system-ui;padding:4px 10px;border-radius:6px;pointer-events:none';
   document.body.appendChild(bandeau);
   annoncer('Partie à deux : en attente. L’autre joueur pourra voir ton adresse IP.');
   const local = new URLSearchParams(location.search).get('reseau') === 'local';

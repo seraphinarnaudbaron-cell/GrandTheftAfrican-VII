@@ -76,28 +76,3 @@ export function buildSentiers(t, routes, material) {
   st.triangles = idx.length / 3; st.longueur_m = Math.round(st.longueur_m);
   return { mesh, stats: st };
 }
-
-/**
- * Retire du maillage de routes d'Elsa (`terrain.mesh.roads`, `vercors-mesh.js`) les triangles des sentiers, chemins et escaliers (reconnus à la teinte
- * de leurs sommets : ROUTE_STYLE), pour ne pas les dessiner deux fois. Réversible : `rendre()` remet l'index d'origine. N'écrit rien dans les fichiers
- * d'Elsa ; même principe que le masquage des bâtiments par vercors-batiments (Gaspard).
- */
-export function creerFiltreRoutes(ROUTE_STYLE) {
-  const teintes = NATURES.map((nat) => ROUTE_STYLE[nat]?.c).filter(Boolean);
-  const mine = (r, g, b) => teintes.some((c) => Math.abs(c.r - r) < 1e-4 && Math.abs(c.g - g) < 1e-4 && Math.abs(c.b - b) < 1e-4);
-  const faits = new Map();
-  return {
-    /** Filtre un maillage une seule fois ; renvoie le nombre de triangles retirés (0 si déjà fait). */
-    filtrer(mesh) {
-      if (!mesh?.isMesh || faits.has(mesh) || !mesh.geometry?.index || !mesh.geometry.attributes.color) return 0;
-      const g = mesh.geometry, I = g.index.array, C = g.attributes.color, keep = [];
-      for (let i = 0; i < I.length; i += 3) { const v = I[i]; if (!mine(C.getX(v), C.getY(v), C.getZ(v))) keep.push(I[i], I[i + 1], I[i + 2]); }
-      const retires = (I.length - keep.length) / 3;
-      faits.set(mesh, g.index);
-      g.setIndex(new THREE.BufferAttribute(new (I.constructor)(keep), 1)); // attribut, pas tableau typé brut : BufferGeometry.setIndex ne convertit que les Array
-      return retires;
-    },
-    rendre() { for (const [mesh, index] of faits) mesh.geometry.setIndex(index); faits.clear(); },
-    get nb() { return faits.size; },
-  };
-}

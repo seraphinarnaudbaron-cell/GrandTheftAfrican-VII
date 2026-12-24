@@ -1,6 +1,11 @@
 // Module « missions-outils » (Da, Issue #423) : charge les missions écrites en JSON (dossier missions/), sans code.
 // Ajouter une mission = créer un fichier .json et l'inscrire dans missions/index.json.
 import { verifierMission } from './verifier.js';
+import { creerDeparts } from './departs.js';
+
+const departs = creerDeparts();
+const reperes = new Map();   // id -> maillage au sol
+let jeu = null;
 
 const DOSSIER = new URL('./missions/', import.meta.url);
 
@@ -27,13 +32,41 @@ export async function charger(game, lire = lireJson) {
       if (erreurs.length) { bilan.refusees.push({ fichier, erreurs }); continue; }
       game.missions.register(def);
       bilan.chargees.push(def.id);
+      if (def.depart) {
+        const lieu = game.city?.getPOIs(def.depart.kind)?.[def.depart.index ?? 0];
+        if (lieu) departs.ajouter(def.id, lieu.x, lieu.z, def.depart.radius);
+        else console.warn(`[missions-outils] ${fichier} : lieu de départ absent de cette carte, pas de repère`);
+      }
     } catch (e) { bilan.refusees.push({ fichier, erreurs: [e.message] }); }
   }
   for (const r of bilan.refusees) console.warn(`[missions-outils] ${r.fichier} refusée :\n- ${r.erreurs.join('\n- ')}`);
   return bilan;
 }
 
+/** Cercle jaune au sol à chaque départ ; créé seulement dans le navigateur (Three.js). */
+async function dessiner(game) {
+  if (!game.render?.addToScene || !departs.liste.size) return;
+  const THREE = await import('../../render/three.js');
+  for (const [id, d] of departs.liste) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(d.radius, d.radius, 0.5, 32, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xffd23c, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+    m.name = `mission-depart-${id}`; m.position.set(d.x, 0, d.z); m.visible = false;
+    game.render.addToScene(m, { castShadow: false, receiveShadow: false });
+    reperes.set(id, m);
+  }
+}
+
 export function init(game) {
+  jeu = game;
   if (!game.missions) { console.warn('[missions-outils] module missions absent : rien à charger'); return undefined; }
-  return charger(game).then((b) => { game.missionsOutils = b; });
+  return charger(game).then(async (b) => { game.missionsOutils = { ...b, departs: departs.liste }; await dessiner(game); });
+}
+
+export function update() {
+  const pos = jeu?.player?.position;
+  if (!pos || !departs.liste.size) return;
+  const occupe = !!jeu.missions.current();
+  const dispo = new Set(jeu.missions.list().filter((m) => m.available).map((m) => m.id));   // available tient compte de repeatable et requires
+  for (const [id, m] of reperes) { m.visible = !occupe && dispo.has(id); m.position.y = pos.y + 0.25; }
+  departs.maj(pos, { occupe, dispo: (id) => dispo.has(id), lancer: (id) => jeu.missions.start(id) });
 }

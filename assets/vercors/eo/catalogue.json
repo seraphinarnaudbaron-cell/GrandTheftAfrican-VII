@@ -1,0 +1,158 @@
+[
+  {
+    "id": "panneau_stop",
+    "fichier": "panneau_stop.glb",
+    "triangles": 128,
+    "octets": 14728,
+    "taille_m": {
+      "l": 0.74,
+      "h": 2.67,
+      "p": 0.08
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "panneau_cedez",
+    "fichier": "panneau_cedez.glb",
+    "triangles": 33,
+    "octets": 4464,
+    "taille_m": {
+      "l": 0.87,
+      "h": 2.55,
+      "p": 0.07
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "panneau_sens_interdit",
+    "fichier": "panneau_sens_interdit.glb",
+    "triangles": 108,
+    "octets": 12576,
+    "taille_m": {
+      "l": 0.7,
+      "h": 2.65,
+      "p": 0.08
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "panneau_30",
+    "fichier": "panneau_30.glb",
+    "triangles": 142,
+    "octets": 16236,
+    "taille_m": {
+      "l": 0.7,
+      "h": 2.65,
+      "p": 0.08
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "panneau_parking",
+    "fichier": "panneau_parking.glb",
+    "triangles": 56,
+    "octets": 6952,
+    "taille_m": {
+      "l": 0.65,
+      "h": 2.63,
+      "p": 0.08
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "lampadaire_lanterne",
+    "fichier": "lampadaire_lanterne.glb",
+    "triangles": 112,
+    "octets": 13004,
+    "taille_m": {
+      "l": 0.54,
+      "h": 4.07,
+      "p": 0.47
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "banc_bois",
+    "fichier": "banc_bois.glb",
+    "triangles": 108,
+    "octets": 12564,
+    "taille_m": {
+      "l": 1.8,
+      "h": 0.87,
+      "p": 0.48
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "borne",
+    "fichier": "borne.glb",
+    "triangles": 64,
+    "octets": 7792,
+    "taille_m": {
+      "l": 0.16,
+      "h": 1,
+      "p": 0.16
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "barriere_ville",
+    "fichier": "barriere_ville.glb",
+    "triangles": 204,
+    "octets": 22892,
+    "taille_m": {
+      "l": 1.5,
+      "h": 1,
+      "p": 0.05
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "poubelle_ville",
+    "fichier": "poubelle_ville.glb",
+    "triangles": 80,
+    "octets": 9544,
+    "taille_m": {
+      "l": 0.56,
+      "h": 0.86,
+      "p": 0.53
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "poteau_bois",
+    "fichier": "poteau_bois.glb",
+    "triangles": 44,
+    "octets": 5636,
+    "taille_m": {
+      "l": 0.9,
+      "h": 8,
+      "p": 0.3
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  },
+  {
+    "id": "borne_pierre",
+    "fichier": "borne_pierre.glb",
+    "triangles": 44,
+    "octets": 5656,
+    "taille_m": {
+      "l": 0.3,
+      "h": 0.67,
+      "p": 0.28
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées"
+  }
+]

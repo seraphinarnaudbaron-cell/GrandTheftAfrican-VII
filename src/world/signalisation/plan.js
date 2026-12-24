@@ -77,7 +77,7 @@ export function planSignalisation(graph, zone = SECTEUR_D2, batiments = []) {
   // Ligne centrale pointillée (3 m peints, 4 m vides) sur les chaussées à double sens assez larges, hors abords des carrefours.
   for (const e of graph.edges) {
     const a = graph.nodes[e.a], c = graph.nodes[e.b];
-    if (e.oneway || e.width < 6 || !(dedans(a, zone) || dedans(c, zone))) continue;
+    if (e.oneway || e.width < 5 || e.bd?.voies === 1 || (e.bd?.voies !== 2 && e.width < 6) || !(dedans(a, zone) || dedans(c, zone))) continue;
     const l = Math.hypot(c.x - a.x, c.z - a.z), ux = (c.x - a.x) / l, uz = (c.z - a.z) / l;
     const marge = (n) => (n.edges.length >= 3 ? Math.max(...n.edges.map((i) => graph.edges[i].width)) / 2 + 6 : 0);
     for (let d = marge(a) + 1; d + 3 <= l - marge(c); d += 7) lignes.push(rectangle(a.x, a.z, ux, uz, d, d + 3, -0.07, 0.07));

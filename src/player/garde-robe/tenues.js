@@ -13,6 +13,9 @@ export const TENUES = [
   { id: "nuit",    nom: "Nuit",            teintes: { vetements: 0x3a4466, chaussures: 0x222222, cheveux: 0xffffff } },
   { id: "rouge",   nom: "Sortie rouge",    teintes: { vetements: 0xd0403a, chaussures: 0x5a3a2a, cheveux: 0xffffff } },
   { id: "foret",   nom: "Randonnée",       teintes: { vetements: 0x6f8f4a, chaussures: 0x6a4a30, cheveux: 0xffffff } },
+  // Tenues débloquées par un article de la boutique « clothes-store » (catalogue de Quentin, src/economy/data/shops.js).
+  { id: "veste",   nom: "Veste cuir",      achat: "jacket-basic",   teintes: { vetements: 0x8a5a34, chaussures: 0x3a2a20, cheveux: 0xffffff } },
+  { id: "baskets", nom: "Baskets bleues",  achat: "sneakers-basic", teintes: { vetements: 0xffffff, chaussures: 0x2f6fe0, cheveux: 0xffffff } },
 ];
 
 export const trouver = (id) => TENUES.find((t) => t.id === id) || null;
@@ -23,10 +26,19 @@ export function partieDe(nom) {
   return null;
 }
 
-/** Tenue suivante dans la liste (boucle). */
-export function suivante(id) {
-  const i = TENUES.findIndex((t) => t.id === id);
-  return TENUES[(i + 1) % TENUES.length].id;
+export const BOUTIQUE = "clothes-store";
+
+/** Tenue débloquée par l'achat d'un article (ou null). */
+export const tenueAchetee = (itemId) => TENUES.find((t) => t.achat && t.achat === itemId) || null;
+
+/** Vrai si la tenue est gratuite ou si son article est possédé. */
+export const disponible = (t, possede) => !!t && (!t.achat || !!possede(t.achat));
+
+/** Tenue disponible suivante (boucle). */
+export function suivante(id, possede = () => false) {
+  const n = TENUES.length, i = TENUES.findIndex((t) => t.id === id);
+  for (let k = 1; k <= n; k++) { const t = TENUES[(i + k + n) % n]; if (disponible(t, possede)) return t.id; }
+  return "origine";
 }
 
 /** Assainit une sauvegarde : ne garde que { personnage: idDeTenueConnu }. */

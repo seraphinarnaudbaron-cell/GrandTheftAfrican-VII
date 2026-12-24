@@ -4,7 +4,7 @@
 import * as THREE from "../../../../render/three.js";
 
 export const EMPRISES = { ferme: [12, 8], grange: [10, 7], abri: [5, 4], puits: [2, 2], botte_foin: [1.6, 1.6] };
-const C = { crepi: 0xd9ceb6, pierre: 0x8d877b, pierre2: 0x9d968a, bois: 0x6e4f34, bois2: 0x805d3d, toit: 0x4a4f57, tuile: 0x7d4a38, volet: 0x4f6b4a, porte: 0x4a3322, vitre: 0x26333f, foin: 0xc9a94f, eau: 0x2a3b44, terre: 0x7a5f40, ble: 0xb89d4c, piquet: 0x5d4630 };
+const C = { crepi: 0xd9ceb6, pierre: 0x8d877b, pierre2: 0x9d968a, bois: 0x6e4f34, bois2: 0x805d3d, toit: 0x4a4f57, tuile: 0x7d4a38, volet: 0x4f6b4a, porte: 0x4a3322, vitre: 0x26333f, foin: 0xc9a94f, eau: 0x2a3b44, terre: 0x7a5f40, ble: 0xb89d4c, piquet: 0x5d4630, tronc: 0x5a4230, feuille: 0x4d7a35, feuille2: 0x628c3c, haie: 0x3f6330, haie2: 0x4a7036, pomme: 0x7f9a3f };
 
 /** Accumulateur de triangles non indexés avec couleur par sommet. */
 export function tampon() { return { pos: [], col: [] }; }
@@ -75,7 +75,30 @@ function champ(t, o, sol) {
   for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) quad(t, v(i, j), v(i, j + 1), v(i + 1, j + 1), v(i + 1, j), i % 2 ? C.terre : C.ble);
 }
 
+/** Houppier : octaèdre aplati, 8 triangles. */
+function houppier(t, x, y, z, r, ry, c, tourne) {
+  const eq = [0, 1, 2, 3].map((i) => { const a = tourne + (i * Math.PI) / 2; return [x + Math.cos(a) * r, y, z - Math.sin(a) * r]; });
+  for (let i = 0; i < 4; i++) { const a = eq[i], b = eq[(i + 1) % 4]; tri(t, a, b, [x, y + ry, z], c); tri(t, b, a, [x, y - ry, z], c); }
+}
+/** Feuillu (grand) ou fruitier (petit, verger). Tronc + deux houppiers croisés. */
+function arbre(t, o, sol) {
+  const petit = o.modele === "fruitier", e = o.echelle || 1, h = sol(o.x, o.z), P = monde(o);
+  const tr = petit ? 0.14 : 0.24, ht = (petit ? 1.4 : 2.6) * e, r = (petit ? 1.3 : 2.3) * e;
+  boite(t, P, -tr, tr, h - 0.3, h + ht, -tr, tr, C.tronc);
+  houppier(t, o.x, h + ht + r * 0.6, o.z, r, r * 0.95, petit ? C.pomme : C.feuille, o.rot || 0);
+  houppier(t, o.x, h + ht + r * 1.0, o.z, r * 0.8, r * 0.85, petit ? C.feuille2 : C.feuille2, (o.rot || 0) + Math.PI / 4);
+}
+/** Haie : touffes chevauchantes de (x, z) à (x2, z2), qui suivent le terrain. */
+function haie(t, o, sol) {
+  const L = Math.hypot(o.x2 - o.x, o.z2 - o.z), n = Math.max(2, Math.ceil(L / 0.9) + 1);
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1), x = o.x + (o.x2 - o.x) * u, z = o.z + (o.z2 - o.z) * u;
+    houppier(t, x, sol(x, z) + 0.6, z, 0.8 + (i % 3) * 0.07, 0.85 + (i % 2) * 0.12, i % 2 ? C.haie : C.haie2, i * 0.7);
+  }
+}
+
 export const MODELES = {
+  arbre, fruitier: arbre, haie,
   ferme: (t, o, sol) => batiment(t, o, sol, { mur: C.crepi, couvre: C.toit, hMur: 5, hToit: 3.6, fenetres: 2 }),
   grange: (t, o, sol) => batiment(t, o, sol, { mur: C.bois, couvre: C.tuile, hMur: 3.8, hToit: 3, fenetres: 0 }),
   abri: (t, o, sol) => batiment(t, o, sol, { mur: C.bois2, couvre: C.toit, hMur: 2.4, hToit: 1.4, fenetres: 0 }),
@@ -90,7 +113,7 @@ export function construire(objets, sol) {
   const t = tampon(), stats = { poses: 0, ecartes: 0, parModele: {}, triangles: 0 };
   for (const o of Array.isArray(objets) ? objets : []) {
     const ok = o && MODELES[o.modele] && Number.isFinite(o.x) && Number.isFinite(o.z)
-      && (!["cloture", "muret"].includes(o.modele) || (Number.isFinite(o.x2) && Number.isFinite(o.z2) && Math.hypot(o.x2 - o.x, o.z2 - o.z) > 0.5))
+      && (!["cloture", "muret", "haie"].includes(o.modele) || (Number.isFinite(o.x2) && Number.isFinite(o.z2) && Math.hypot(o.x2 - o.x, o.z2 - o.z) > 0.5))
       && (o.modele !== "champ" || (o.largeur > 0 && o.profondeur > 0));
     if (!ok) { stats.ecartes++; continue; }
     MODELES[o.modele](t, o, sol); stats.poses++; stats.parModele[o.modele] = (stats.parModele[o.modele] || 0) + 1;
