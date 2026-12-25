@@ -46,8 +46,8 @@ export function init(game) {
   const lazyKeys = () => Object.keys(VEHICLE_MODELS).flatMap((t) => variants(t).map((e, i) => [t, e, i]).filter(([, e]) => e && e.lazy));
   const askLazy = (type, entry, i) => {
     const key = `${type}#${i}`;
-    if (cache.has(key) || pending.has(key) || lazyStarted >= game.zinedine.lazyMax) return;
-    pending.add(key); lazyStarted++; load(type, entry, i).then(() => pending.delete(key));
+    if (cache.has(key) || pending.has(key) || (!entry.horsPlafond && lazyStarted >= game.zinedine.lazyMax)) return;   // `horsPlafond` : modèle de quelques dizaines de ko, ne compte pas dans le plafond mémoire
+    pending.add(key); if (!entry.horsPlafond) lazyStarted++; load(type, entry, i).then(() => pending.delete(key));
   };
   const load = (type, entry, i) => new Promise((res) => {
     const key = `${type}#${i}`;
@@ -68,7 +68,7 @@ export function init(game) {
   const build = (spec) => {
     const all = variants(spec && spec.type), pm = spec && spec.model != null ? modelIndex(all, spec.model) : -1;   // pm >= 0 : ce modèle précis, pas un tirage
     if (all.some((e) => e && e.lazy)) {   // la variante que ce véhicule tirerait : on la demande en arrière-plan ; en attendant, une variante déjà chargée ou D5
-      const sd = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0), want = pm >= 0 ? pm : (Math.imul(sd | 0, 2654435761) >>> 0) % (all.filter((e) => e && !e.horsTirage).length || all.length);   // les entrées `horsTirage` sont en fin de liste
+      const sd = spec.seed !== undefined ? spec.seed : (typeof spec.color === "number" ? spec.color : 0), tirables = all.map((e, i) => i).filter((i) => all[i] && !all[i].horsTirage), want = pm >= 0 ? pm : tirables[(Math.imul(sd | 0, 2654435761) >>> 0) % (tirables.length || 1)];
       if (all[want] && all[want].lazy) askLazy(spec.type, all[want], want);
     }
     const list = all.map((entry, i) => ({ entry, src: cache.get(`${spec.type}#${i}`) })).filter((v) => v.src);
@@ -82,7 +82,7 @@ export function init(game) {
       const { entry, src } = choix[idx % choix.length];
       try {
         const m = adaptVehicle(src, spec, entry);
-        if (isAdapted(m)) { addLod(m, spec, entry); if (entry.id) m.userData.modelId = entry.id; return m; }
+        if (isAdapted(m)) { addLod(m, spec, entry); if (entry.id) m.userData.modelId = entry.id; m.userData.paintable = !!m.userData.paint; return m; }   // false : aucun matériau de carrosserie séparé, une peinture serait sans effet (#633)
       } catch (e) {   // repli sur D5, mais JAMAIS en silence (#258/#259 : un ReferenceError avalé a caché l'absence de TOUTES les voitures importées)
         if (!warned.has(spec.type)) { warned.add(spec.type); console.warn(`[zinedine] adaptation impossible pour « ${spec.type} », repli sur D5 :`, e); }
         state.erreurs = (state.erreurs || 0) + 1;

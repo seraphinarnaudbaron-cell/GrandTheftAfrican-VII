@@ -33,19 +33,30 @@ export function placer(terrain, p, long, prof) {
   return null;
 }
 
-function voiture(couleur) {
-  const b = (w, h, d) => new THREE.BoxGeometry(w, h, d), roue = () => new THREE.CylinderGeometry(0.32, 0.32, 0.2, 8).rotateZ(Math.PI / 2);
-  return fusionner([[b(1.8, 0.6, 4.2), couleur, 0, 0.65, 0], [b(1.65, 0.55, 2.2), 0x2b3440, 0, 1.22, -0.2], [b(1.7, 0.06, 2.0), couleur, 0, 1.52, -0.2],
-    ...[[-0.85, 1.35], [0.85, 1.35], [-0.85, -1.35], [0.85, -1.35]].map(([x, z]) => [roue(), 0x151515, x, 0.32, z])]);
-}
-function busBlanc() {
-  const b = (w, h, d) => new THREE.BoxGeometry(w, h, d), roue = () => new THREE.CylinderGeometry(0.5, 0.5, 0.3, 8).rotateZ(Math.PI / 2);
-  return fusionner([[b(2.5, 2.4, 11), 0xf1f1ee, 0, 1.75, 0], [b(2.54, 0.8, 9.6), 0x27313d, 0, 2.2, 0],
-    ...[[-1.15, 3.8], [1.15, 3.8], [-1.15, -3.5], [1.15, -3.5]].map(([x, z]) => [roue(), 0x151515, x, 0.5, z])]);
+// Véhicules garés (Chef_main, demande du propriétaire : « c'est quoi ces véhicules cubiques ?! ») : les vrais modèles du jeu
+// (game.zinedine.build), et non plus des boîtes. Le modèle détaillé arrive parfois après le premier affichage : on réessaie.
+const TAILLES = { city_hatch: { l: 3.9, w: 1.7, h: 1.5 }, sport_coupe: { l: 4.4, w: 1.9, h: 1.3 }, suv: { l: 4.8, w: 2, h: 1.9 }, van: { l: 5.4, w: 2, h: 2.3 }, bus: { l: 11.5, w: 2.55, h: 3.2 } };
+let garees = new Map(), attente = 0, essais = 0;
+function poserVehicules() {
+  let manque = 0;
+  (stats.vehicules || []).forEach((v, i) => {
+    if (garees.get(i)?.userData.external) return;
+    const size = { ...TAILLES[v.type], ...(game.vehicles?.types?.[v.type]?.size || {}) };
+    let m = null;
+    try { m = game.zinedine?.build({ type: v.type, kind: v.type === "bus" ? "bus" : "car", size, color: v.color, seed: 7919 * (i + 1), model: null }); } catch (e) { console.warn("[vercors-infra] véhicule garé :", e.message); }
+    if (m && (m.userData.external || !garees.has(i))) {
+      garees.get(i)?.removeFromParent();
+      m.position.set(v.x, v.y, v.z); m.rotation.set(0, v.heading, 0); m.name = `vercors-infra-vehicule-${i}`;
+      game.render.addToScene(m, { castShadow: true, receiveShadow: false });
+      garees.set(i, m);
+    }
+    if (!garees.get(i)?.userData.external) manque++;
+  });
+  return manque;
 }
 
 export function construire(terrain) {
-  const morceaux = [], s = { poses: 0, ecartes: 0, emprises: {} };
+  const morceaux = [], s = { poses: 0, ecartes: 0, emprises: {}, vehicules: [] };
   const h = terrain.getHeightAt;
   // Copie une géométrie locale (x le long de la route, z vers le large) dans le monde, chaque sommet posé sur le terrain sous le centre de l'objet.
   const poser = (objet, rep, a, b, rot = 0, drape = false) => {
@@ -60,11 +71,17 @@ export function construire(terrain) {
     morceaux.push(g); s.poses++;
   };
 
+  // Emplacement d'un véhicule : en travers des places (cap vers le large) ou le long de la route (bus).
+  const garer = (rep, a, b, leLong, type, color) => {
+    const c = rep.at(a, b), o = rep.at(0, 0), q = leLong ? rep.at(1, 0) : rep.at(0, 1);
+    s.vehicules.push({ type, color, x: c.x, y: h(c.x, c.z), z: c.z, heading: Math.atan2(q.x - o.x, q.z - o.z) }); s.poses++;
+  };
+
   const park = placer(terrain, P1, 25, 11.5);
   if (park) {
     for (const a of [-6.25, 6.25]) poser(buildDalleBitume(12.5, 12), park, a, 6, 0, true);
     poser(buildMarquagePlaces(10), park, 0, 9, 0, true);
-    for (let i = 0; i < 10; i++) if (i !== 3 && i !== 8) poser(voiture([0xb8bcc2, 0x23252a, 0xf2f2f2, 0x8e2b25, 0x2e4d7a][i % 5]), park, -11.25 + 2.5 * i, 9);
+    for (let i = 0; i < 10; i++) if (i !== 3 && i !== 8) garer(park, -11.25 + 2.5 * i, 9, false, ["city_hatch", "sport_coupe", "suv", "city_hatch", "van"][i % 5], [0xb8bcc2, 0x23252a, 0xf2f2f2, 0x8e2b25, 0x2e4d7a][i % 5]);
     for (let a = -12; a <= 12; a += 3) poser(buildPoteletBois(), park, a, 0.3);
     for (const a of [-12.5, 12.5]) for (let b = 1.5; b <= 6; b += 1.5) poser(buildPoteauRougeBlanc(), park, a, b);
     poser(buildBorneCovoiturage(), park, -11.5, 1.5);
@@ -75,8 +92,8 @@ export function construire(terrain) {
   if (gare) {
     for (const a of [-7.5, 7.5]) poser(buildDalleBitume(15, 9), gare, a, 4.5, 0, true);
     poser(fusionner([[new THREE.BoxGeometry(24, 0.18, 2), 0xb9b6ae, 0, 0.09, 0]]), gare, 0, 7.5); // quai
-    poser(busBlanc(), gare, -6, 4.6, Math.PI / 2);
-    poser(busBlanc(), gare, 7, 4.6, Math.PI / 2);
+    garer(gare, -6, 4.6, true, "bus", 0xf1f1ee);
+    garer(gare, 7, 4.6, true, "bus", 0xf1f1ee);
     for (const a of [-7, 5]) poser(fusionner([[new THREE.BoxGeometry(3, 0.08, 1.4), 0x3a4046, 0, 2.4, 0], [new THREE.BoxGeometry(3, 2.2, 0.06), 0x8fb3c4, 0, 1.2, 0.65]]), gare, a, 7.7);
     s.emprises.gare = [gare.at(-15, 0), gare.at(15, 0), gare.at(15, 9), gare.at(-15, 9)];
   } else s.ecartes++;
@@ -101,9 +118,18 @@ export function init(g) {
   mesh = new THREE.Mesh(r.geometry, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
   mesh.name = "vercors-infra";
   g.render.addToScene(mesh, { castShadow: true, receiveShadow: false });
+  garees = new Map(); attente = 0; essais = 0;
 }
-export function update() {}
+export function update(dt = 0) {
+  if (!game?.zinedine || essais > 30 || !stats.vehicules?.length) return;
+  attente -= dt;
+  if (attente > 0) return;
+  attente = 2; essais++;
+  if (!poserVehicules()) essais = 99;
+}
 export function dispose() {
+  for (const m of garees.values()) m.removeFromParent();
+  garees.clear();
   if (mesh) { mesh.removeFromParent(); mesh.geometry.dispose(); mesh.material.dispose(); mesh = null; }
   if (game) delete game.vercorsInfra;
 }

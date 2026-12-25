@@ -86,7 +86,7 @@ for (const [type, liste] of Object.entries(AJOUT_VINISH)) VEHICLE_MODELS[type] =
 // Les variantes neige et boue sont `horsTirage` : jamais tirées au hasard, seulement demandées par `spec.model` (ex. « suv-alpin-neige »).
 {
   const noms = ["suv-alpin", "suv-compact", "suv-long", "4x4-court", "4x4-expedition", "4x4-refuge", "pickup-simple", "pickup-double", "pickup-ferme", "pickup-forestier"];
-  const sa = (n, extra) => ({ file: `../../../assets/vehicules/sa/${n}.glb`, yaw: 0, lazy: true, credit: "original GTA-wish (compte sa)", ...extra });
+  const sa = (n, extra) => ({ file: `../../../assets/vehicules/sa/${n}.glb`, yaw: 0, lazy: true, horsPlafond: true, credit: "original GTA-wish (compte sa)", ...extra });
   VEHICLE_MODELS.suv = [].concat(VEHICLE_MODELS.suv || [], noms.map((n) => sa(n)), noms.flatMap((n) => [sa(`${n}-neige`, { horsTirage: true }), sa(`${n}-boue`, { horsTirage: true })]));
 }
 
@@ -130,6 +130,21 @@ export const ASSET_CATALOG = {
 // ou plus simplement ajouter la ligne pointeur au catalogue principal. Lus seulement si le catalogue principal n'est pas vide (version publiée :
 // catalogue vide, donc aucune requête et aucun 404, #286).
 export const SOUS_CATALOGUES = {
-  personnage: ["pnj/cleo2/catalogue.json", "pnj/nael/catalogue.json", "pnj/solal/catalogue.json", "pnj/tao/catalogue.json", "pnj/yuna/catalogue.json", "pnj/zia/catalogue.json", "ra/catalogue.json", "ki/catalogue.json", "ri/catalogue.json"],   // ra : 8 PNJ (#557), fichiers sur claude/ra : requête 404 tolérée tant que la branche n'est pas fusionnée
+  personnage: ["ya/catalogue.json", "pnj/cleo2/catalogue.json", "pnj/nael/catalogue.json", "pnj/solal/catalogue.json", "pnj/tao/catalogue.json", "pnj/yuna/catalogue.json", "pnj/zia/catalogue.json", "ra/catalogue.json", "ki/catalogue.json", "ri/catalogue.json", "ka/catalogue.json", "mae/catalogue.json"],   // ra : 8 PNJ (#557), fichiers sur claude/ra : requête 404 tolérée tant que la branche n'est pas fusionnée
 };
 
+
+// Échelles (#521, demande du propriétaire) : sans `length`, un modèle prend la longueur de son TYPE (camion = 8 m, qu'il soit pick-up ou semi).
+// Longueurs propres, en mètres, d'après des cotes réelles approximatives. La boîte de collision reste celle du type (vehicles.js), pas celle du modèle.
+{
+  const LONGUEURS = {
+    "crew-cab-pickup": 5.9, "box-truck": 7.2, "day-cab-tractor": 6.5, "crane-truck": 7.2, "ladder-truck": 9, "container-semi": 13.6,
+    bus: 10, "school-bus": 10, motorhome: 6.2, "retro-camper": 4.7, lotus_elise: 3.8, "4x4-court": 4.1, "suv-compact": 4.3, "4x4-refuge": 4.5,
+  };
+  for (const e of [].concat(...Object.values(VEHICLE_MODELS))) {
+    if (!e) continue;
+    const base = String(e.id).replace(/-(neige|boue)$/, "");
+    if (LONGUEURS[base]) e.length = LONGUEURS[base];
+    if (e.id === "container-semi") e.horsTirage = true;   // 13,6 m pour une boîte de collision de 8 m : jamais tiré au hasard, seulement par `spec.model`
+  }
+}

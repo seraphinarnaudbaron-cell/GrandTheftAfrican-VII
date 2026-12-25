@@ -6,7 +6,21 @@ import { applyEnv, dielectrique } from "./env.js";
 
 import { exactBox, YAW } from "./box.js";
 
-export function adaptDecor(src, spec = {}, entry = {}) {
+// Paquets (`fir_trees`, `oak_trees` : plusieurs arbres par fichier) : `spec.noeud` ou `entry.noeud` = nom d'UN groupe à construire seul.
+// L'échelle reste celle du paquet entier (taille_m décrit le paquet), pour que les arbres gardent leurs tailles relatives. Nom introuvable : null (repli).
+function extraire(src, noeud) {
+  src.updateMatrixWorld(true);
+  const n = src.getObjectByName(noeud);
+  if (!n) return null;
+  const part = n.clone(true), g = new THREE.Group();
+  n.matrixWorld.decompose(part.position, part.quaternion, part.scale);   // la copie perd ses parents : on lui rend sa pose dans le fichier
+  g.add(part);
+  return g;
+}
+
+export function adaptDecor(source, spec = {}, entry = {}) {
+  const noeud = spec.noeud || entry.noeud, src = noeud ? extraire(source, noeud) : source;
+  if (!src) return null;
   const model = src.clone(true);                    // géométries et matériaux PARTAGÉS avec le fichier chargé (instanciation, mémoire)
   const pivot = new THREE.Group(); pivot.add(model);
   pivot.rotation.y = (YAW[entry.avant] || 0) + (entry.yaw || 0);
@@ -15,8 +29,9 @@ export function adaptDecor(src, spec = {}, entry = {}) {
   const yaw = pivot.rotation.y, b = exactBox(src, yaw, pivot), s0 = b.getSize(new THREE.Vector3());
   if (!(s0.y > 0)) return null;
   const hMesure = entry.taille_m && entry.taille_m.h;           // la hauteur mesurée du catalogue fait foi pour l'échelle
+  const hFichier = noeud ? exactBox(source, yaw, source).getSize(new THREE.Vector3()).y : s0.y;
   // `instancier` : jamais l'échelle du placement dans l'objet (elle va dans les matrices d'instance, côté rendu) : on la garde à part.
-  const echelleSpec = spec.echelle || 1, k = ((hMesure ? hMesure / s0.y : 1) * (entry.echelle || 1)) * (entry.instancier ? 1 : echelleSpec);
+  const echelleSpec = spec.echelle || 1, k = ((hMesure ? hMesure / hFichier : 1) * (entry.echelle || 1)) * (entry.instancier ? 1 : echelleSpec);
   pivot.scale.setScalar(k);
   const c = b.getCenter(new THREE.Vector3()).multiplyScalar(k), s = s0.clone().multiplyScalar(k);
   pivot.position.set(-c.x, -b.min.y * k, -c.z);                // posé au sol, centré sur l'emprise
@@ -29,7 +44,7 @@ export function adaptDecor(src, spec = {}, entry = {}) {
     size: { w: s.x, h: s.y, l: s.z },
     collider: entry.collision || { type: "boite", w: s.x, h: s.y, l: s.z },
     fragilite: entry.fragilite || "fixe", poids_kg: entry.poids_kg_estime, instancier: !!entry.instancier, echelleDemandee: echelleSpec,
-    instanceKey: `decor:${entry.id}`,
+    instanceKey: noeud ? `decor:${entry.id}:${noeud}` : `decor:${entry.id}`,
     ombres: !entry.instancier && entry.ombre !== false,       // politique d'ombres voulue : à passer à render.addToScene(obj, { castShadow: obj.userData.ombres })
   };
   return root;

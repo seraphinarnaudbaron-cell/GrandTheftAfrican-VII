@@ -8,7 +8,7 @@
    "vetements":["male_worksuit01.mhclo","shoes05.mhclo"],"cheveux":"ponytail01.mhclo","peau":"middleage_caucasian_female.mhmat",
    "profil":{"role":"agricultrice","age_apparent":45,"demarche":"posée, pas régulier (non animée : aucune animation)","zones":["countryside"]}},
   {"id":"pnj_30","n":3,"graine":7003,"nom":"Baigneuse","genre":0.05,"age":0.54,"poids":0.40,"muscles":0.30,"taille":0.50,
-   "vetements":["female_casualsuit02.mhclo"],"cheveux":"bob02.mhclo","peau":"young_asian_female.mhmat",
+   "vetements":["female_casualsuit02.mhclo", "shoes06.mhclo"],"cheveux":"bob02.mhclo","peau":"young_asian_female.mhmat",
    "profil":{"role":"baigneuse ou touriste en tenue d'été","age_apparent":30,"demarche":"détendue (non animée : aucune animation)","zones":["beach","downtown"]}}
  ]
 }

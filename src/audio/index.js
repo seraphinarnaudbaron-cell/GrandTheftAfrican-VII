@@ -6,6 +6,7 @@ import { relative, headingFromForward, selectVoices, engineParams, strideFor, su
 import { STATIONS, stationById } from "./music.js";
 import { createRadio } from "./radio.js";
 import { createAnnouncer } from "./annonces.js";
+import { createRain } from "./pluie.js";
 import { createNoiseBuffer, createEngineVoice, createAmbienceLayer, createCricketLayer, SOUNDS } from "./synth.js";
 
 export const CONFIG = {
@@ -38,7 +39,7 @@ const newState = () => ({
   amb: { name: null, layer: null }, zoneTimer: 0,
   stepAcc: 0, foot: 0, swimming: false, swimTimer: 0, gestureHandler: null,
   shouts: [], special: {}, rate: 1, underwater: false, pending: [], hours: 12, crickets: null, cricketIdle: 0, lastCricket: -1, birdTimer: 2, lastTrim: 1,
-  radio: null, announcer: null, radioId: STATIONS[0].id, radioOn: true,
+  radio: null, announcer: null, rain: null, radioId: STATIONS[0].id, radioOn: true,
 });
 
 // ---------- contexte et bus ----------
@@ -297,7 +298,7 @@ export function init(game) {
       get playing() { return !!(S.radio && S.radio.playing); },
       set: setRadio, off: () => setRadio(null), next: () => cycleRadio(1), prev: () => cycleRadio(-1),
     },
-    stats: () => ({ rate: S.rate, hours: currentHours(), crickets: !!S.crickets, underwater: S.underwater, pending: S.pending.length, radio: S.radioOn ? S.radioId : null, radioPlaying: !!(S.radio && S.radio.playing), unlocked: S.unlocked, state: S.ctx ? S.ctx.state : "none", engineVoices: S.voices.size, oneShots: S.shots.length, ambience: S.amb.name }),
+    stats: () => ({ rain: S.rain ? S.rain.level : 0, rate: S.rate, hours: currentHours(), crickets: !!S.crickets, underwater: S.underwater, pending: S.pending.length, radio: S.radioOn ? S.radioId : null, radioPlaying: !!(S.radio && S.radio.playing), unlocked: S.unlocked, state: S.ctx ? S.ctx.state : "none", engineVoices: S.voices.size, oneShots: S.shots.length, ambience: S.amb.name }),
     config: CONFIG,
   };
 
@@ -419,6 +420,8 @@ export function update(dt) {
   updateAmbience(L, dt);
   updateCritters(dt);
   updateRadio(dt);
+  if (!S.rain) S.rain = createRain(S.ctx, S.nodes.ambience, S.noise);
+  S.rain.update(G.state.get("rain"), !!G.state.get("inVehicle"));
   if (S.swimming) {
     S.swimTimer -= dt;
     if (S.swimTimer <= 0) { S.swimTimer = CONFIG.swimStroke; playSound("stroke"); }

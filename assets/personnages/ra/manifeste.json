@@ -101,14 +101,14 @@
    "peau": "young_asian_female",
    "cheveux": "ponytail01",
    "vetements": [
-    "female_sportsuit01",
+    "female_casualsuit02",
     "shoes05"
    ],
    "zones": [
     "road",
     "countryside"
    ],
-   "ecart_tenue": "tenue de sport teintée ; casque ajouté (forme simple) ; pas de vélo",
+   "ecart_tenue": "haut et short teintés ; casque ajouté (forme simple) ; pas de vélo",
    "graine": 9004,
    "age_applique_ans": 34.0,
    "taille_makehuman_cm": 170.8

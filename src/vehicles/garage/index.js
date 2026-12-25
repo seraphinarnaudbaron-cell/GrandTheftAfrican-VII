@@ -28,6 +28,8 @@ function planter(a) {
   enseigne.add(poteau, panneauSol); enseigne.position.set(x, game.terrain.getHeightAt(x, z), z); game.render.addToScene(enseigne);
 }
 const donnees = (id) => game.vehicles.get(id);   // lecture seule (serialize() ne donne pas les identifiants)
+// Un modèle importé sans matériau de peinture (userData.paint) ne change pas de couleur : on ne la fait pas payer.
+function sansPeinture(id) { const m = game.render.scene?.getObjectByName('vehicle-' + id); return !!(m && m.userData.external && !m.userData.paint); }
 function bouton(texte, style, action, inactif) {
   const b = document.createElement('button'); b.textContent = texte; b.disabled = !!inactif;
   b.style.cssText = `margin:3px;padding:7px 10px;border:1px solid #889;border-radius:5px;background:#2b3240;color:#fff;cursor:pointer;${style || ''}`;
@@ -38,8 +40,9 @@ function dessiner() {
   const eco = game.get('economy'); const v = donnees(id); const mods = v?.mods || {};
   const payer = (args) => { const r = acheter({ eco, vehicles: game.vehicles, id, ...args }); message = r.ok ? `Payé ${r.prix} $` : (r.reason === 'insufficient-funds' ? `Pas assez d'argent (${r.prix} $)` : `Refusé : ${r.reason}`); dessiner(); };
   const titre = document.createElement('div'); titre.textContent = `Atelier — ${eco.getMoney()} $   (G pour fermer)`; titre.style.cssText = 'font-weight:700;margin-bottom:6px';
-  const peinture = document.createElement('div'); peinture.append(`Peinture (${PRIX_PEINTURE} $) `);
-  for (const c of PAINT_COLORS) { const b = bouton(v?.color === c ? '✓' : ' ', `background:#${c.toString(16).padStart(6, '0')};width:34px;height:30px`, () => payer({ mod: 'paint', couleur: c }), v?.color === c); b.dataset.couleur = c; peinture.append(b); }
+  const bloquee = sansPeinture(id);
+  const peinture = document.createElement('div'); peinture.append(bloquee ? 'Peinture indisponible sur ce modèle ' : `Peinture (${PRIX_PEINTURE} $) `);
+  for (const c of bloquee ? [] : PAINT_COLORS) { const b = bouton(v?.color === c ? '✓' : ' ', `background:#${c.toString(16).padStart(6, '0')};width:34px;height:30px`, () => payer({ mod: 'paint', couleur: c }), v?.color === c); b.dataset.couleur = c; peinture.append(b); }
   const lignes = MODS.map((mod) => {
     const n = mods[mod] || 0; const d = document.createElement('div'); d.append(`${NOMS[mod]} : niveau ${n} / ${MAX_LEVEL} `);
     const b = bouton(n >= MAX_LEVEL ? 'Au maximum' : `Niveau ${n + 1} — ${prixNiveau(n + 1)} $`, '', () => payer({ mod, niveau: n + 1 }), n >= MAX_LEVEL); b.dataset.mod = mod; d.append(b); return d;

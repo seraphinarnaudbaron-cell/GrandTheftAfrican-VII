@@ -190,23 +190,35 @@ function crosswalkBusy(ctx, cw) {
 }
 
 
-/** Rond-point : une voiture qui s'y engage cède aux véhicules qui y circulent, dans les 30 m avant l'entrée (priorité à l'anneau). */
-function ringYield(ctx, self, seg, next, node) {
-  if (seg.edge.oneway || !next.edge.oneway) return false;
+/**
+ * Rond-point : une voiture qui s'y engage cède aux véhicules qui y circulent, dans les 30 m avant l'entrée (priorité à l'anneau).
+ * Sur les routes réelles, l'anneau se reconnaît à `bd.nature === "Rond-point"` : les entrées à îlot y sont souvent à sens unique (#620).
+ * Sans `bd` (ville), on garde l'ancien indice : on passe d'une arête à double sens à une arête à sens unique.
+ * Les arcs d'anneau réels sont courts : on remonte l'anneau arête par arête jusqu'à 30 m.
+ */
+export function ringYield(ctx, self, seg, next, node) {
+  const real = Boolean(next.edge.bd);
+  const isRing = (e) => (real ? e.bd?.nature === "Rond-point" : true) && Boolean(e.oneway);
+  if (real ? seg.edge.bd?.nature === "Rond-point" || !isRing(next.edge) : seg.edge.oneway || !next.edge.oneway) return false;
   const { net } = ctx;
-  for (const id of net.nodes.get(node).edges) {
-    const e = net.edges.get(id);
-    if (!e.oneway || (e.oneway > 0 ? e.b : e.a) !== node) continue; // arête d'anneau qui arrive à ce nœud
-    for (let lane = 0; lane < net.lanesPerDir(e); lane++) {
-      const s2 = net.segment(id, e.oneway, lane), hw = net.laneWidth(e) / 2 + 1.5;
-      for (const o of ctx.others) {
-        if (o.id === self.id) continue;
-        const p = net.projectInto(s2, o.x, o.z, _pr);
-        if (p.s > s2.len - 30 && p.s <= s2.len + 1 && Math.abs(p.lat) < hw) return true;
+  const upstream = (n, left, hops) => {
+    for (const id of net.nodes.get(n).edges) {
+      const e = net.edges.get(id);
+      if (!isRing(e) || (e.oneway > 0 ? e.b : e.a) !== n) continue; // arête d'anneau qui arrive à ce nœud
+      for (let lane = 0; lane < net.lanesPerDir(e); lane++) {
+        const s2 = net.segment(id, e.oneway, lane), hw = net.laneWidth(e) / 2 + 1.5;
+        for (const o of ctx.others) {
+          if (o.id === self.id) continue;
+          const p = net.projectInto(s2, o.x, o.z, _pr);
+          if (p.s > s2.len - left && p.s <= s2.len + 1 && Math.abs(p.lat) < hw) return true;
+        }
       }
+      const rest = left - net.segment(id, e.oneway, 0).len;
+      if (real && rest > 0 && hops < 8 && upstream(e.oneway > 0 ? e.a : e.b, rest, hops + 1)) return true;
     }
-  }
-  return false;
+    return false;
+  };
+  return upstream(node, 30, 0);
 }
 
 /** Choisit la voie suivante au hasard à la fin de `seg` (pas de demi-tour sauf cul-de-sac). */

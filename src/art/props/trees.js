@@ -45,7 +45,7 @@ function conifer(seed) {
   const rng = mulberry32(hashSeed(seed, hashString('tree_conifer')));
   const rH = rng(), rTiers = rng(), rHue = rng(), rW = rng();
   const H = 8 + 7 * rH, trunkH = 0.18 * H, Rb = (0.17 + 0.07 * rW) * H, T = 3 + Math.floor(rTiers * 2);   // 3 ou 4 étages
-  const green = [0.1 + 0.08 * rHue, 0.3 + 0.1 * rHue, 0.15 + 0.07 * rHue];
+  const green = [0.044, 0.102, 0.036].map((v) => v * (0.8 + 0.4 * rHue));   // valeurs LINÉAIRES (Three.js lit les couleurs de sommet ainsi) : sapin vert sombre ±20 %, base conseillée 0x3b5a35 ; l'ancienne plage s'affichait vert menthe (#528b65 à l'écran sur le Vercors)
   const a = accumulator();
   addShaded(a, new THREE.CylinderGeometry(0.14, 0.24, trunkH * 1.5, 6, 1, true).translate(0, (trunkH * 1.5) / 2, 0), TRUNK, rng, 0, trunkH);
   const span = H - trunkH * 0.8;

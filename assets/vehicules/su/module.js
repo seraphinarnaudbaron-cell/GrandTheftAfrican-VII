@@ -1,10 +1,11 @@
 // Module « accessoires » (Su) : game.accessoires.attacher(vehicleId, type) / detacher(vehicleId). Ne change rien au jeu sans appel.
 // Démonstration : ajouter ?accessoires=demo à l'adresse (cinq voitures près du joueur, un accessoire chacune).
-// Suit le maillage « vehicle-<id> » créé par src/render/world.js. Les remorques n'ont PAS de collision.
+// Suit le maillage « vehicle-<id> » créé par src/render/world.js. Collision des remorques : visuelle seulement (elles pivotent hors des murs, sans freiner la voiture).
 import * as THREE from '../../../src/render/three.js';
 import { creer, liberer, TRACTES, TYPES } from './accessoires.js';
 import { pointAttelage, suivre } from './attelage.js';
 
+const RAYON = { remorque: 0.75, caravane: 1.05 };   // demi-largeur, pour la collision des tractés
 const equipes = new Map();   // vehicleId -> { type, objet, essieu }
 let jeu = null, demo = false;
 
@@ -48,7 +49,9 @@ export function lateUpdate() {
     if (!tracte) continue;
     const v = { x: m.position.x, z: m.position.z, heading: m.rotation.y };
     const h = pointAttelage(v, e.size.l);
-    e.essieu = suivre(e.essieu, h, v.heading, tracte);
+    const phys = jeu.physics && jeu.physics.resolveCapsule;
+    const corriger = phys ? (a, b) => jeu.physics.resolveCapsule({ x: a.x, y: m.position.y, z: a.z }, { x: b.x, y: m.position.y, z: b.z }, { radius: RAYON[e.type], height: 1.5 }) : null;
+    e.essieu = suivre(e.essieu, h, v.heading, tracte, corriger);
     const sol = jeu.terrain && jeu.terrain.getHeightAt ? jeu.terrain.getHeightAt(e.essieu.x, e.essieu.z) : m.position.y;
     e.objet.rotation.order = 'YXZ';
     e.objet.position.set(h.x, m.position.y, h.z);

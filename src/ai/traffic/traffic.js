@@ -33,7 +33,7 @@ const kindOf = (type) => (type === "bus" ? "bus" : type === "taxi" ? "taxi" : nu
 export function createTraffic(game, opts = {}) {
   const cfg = {
     realRules: opts.realRules !== false, // règle BD TOPO des routes réelles (realroads.js), si les arêtes portent `bd`
-    maxCars: 30, spawnMin: 70, spawnMax: 190, despawnRadius: 250, lodDistance: 120, metersPerCar: 35, laneChange: true, pedRadius: 100, pedFrozenBeyond: 100, farStuckRadius: 100, pedCautionSpeed: 7, controlHz: 30, popHz: 4,
+    maxCars: 40, spawnMin: 70, spawnMax: 190, despawnRadius: 250, lodDistance: 120, metersPerCar: 35, laneChange: true, pedRadius: 100, pedFrozenBeyond: 100, farStuckRadius: 100, pedCautionSpeed: 7, controlHz: 30, popHz: 4,
     fleet: DEFAULT_FLEET, seed: (Math.random() * 2 ** 31) | 0, ...opts,
   };
   const rng = createRng(cfg.seed);

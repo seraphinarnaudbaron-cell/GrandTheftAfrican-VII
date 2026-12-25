@@ -24,7 +24,6 @@ export const MODULES = [
   { name: "ui",          path: "./ui/index.js",                  opts: { deps: ["player", "economy", "combat"], pausable: false } },
   { name: "police",      path: "./ai/police/index.js",           opts: { deps: ["vehicles", "pedestrians", "player"] } },
   { name: "missions",    path: "./missions/index.js",            opts: { deps: ["player"] } },
-  { name: "missionsContenu", path: "./missions/contenu/index.js", opts: { deps: ["missions", "city"] } },   // Ava, #419
   { name: "missions-outils", path: "./missions/outils/index.js",   opts: { deps: ["missions"] } },
   { name: "economy",     path: "./economy/index.js",             opts: {} },
   { name: "boutiques",   path: "./economie/boutiques/index.js",  opts: { deps: ["economy"], pausable: false } },
@@ -43,6 +42,7 @@ export const MODULES = [
   { name: "zones",       path: "./world/zones/index.js",         opts: { deps: ["render", "terrain"] } },
   { name: "hameau-b2",   path: "./world/zones/vercors-secteurs/B2/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-batiments", path: "./art/buildings/vercors/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "vercors-vitrines",  path: "./art/buildings/vercors-shops.js",  opts: { deps: ["render", "terrain"] } },   // Walter : vitrines et balcons (#516)
   { name: "vercors-public", path: "./world/zones/vercors-public/index.js", opts: { deps: ["render", "terrain", "vercors-batiments"] } },
   { name: "lieux",       path: "./world/lieux/index.js",        opts: { deps: ["terrain", "player"] } },
   { name: "survol",      path: "./tools/survol.js",             opts: { deps: ["render", "terrain", "player", "lieux"] } },
@@ -50,13 +50,14 @@ export const MODULES = [
   { name: "accessoires-tenus", path: "../assets/accessoires/ao/index.js", opts: { deps: ["render"] } },
   { name: "vercors-a1",  path: "./world/zones/vercors-secteurs/A1/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-sentiers", path: "./world/terrain/vercors-sentiers/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "eau-visuelle", path: "./render/eau/index.js", opts: { deps: ["render"] } },
+  { name: "meteo-visuelle", path: "./world/meteo-visuelle/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-e6-clotures", path: "./world/zones/vercors-secteurs/E6/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-d3", path: "./world/zones/vercors-secteurs/D3/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "trottoirs", path: "./world/zones/vercors-secteurs/D3/trottoirs/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-d4d",  path: "./world/zones/vercors-secteurs/D4d/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "chalets-c5",  path: "./world/zones/vercors-secteurs/C5/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "jardins-e4",  path: "./world/zones/vercors-secteurs/E4/index.js", opts: { deps: ["render", "terrain"] } },
-  { name: "meteo-visuelle", path: "./world/meteo-visuelle/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-f1",  path: "./world/zones/vercors-secteurs/F1/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-infra", path: "./world/zones/vercors-infra/index.js", opts: { deps: ["render", "terrain"] } }, // Po #445 : parking P1 + gare routière
   { name: "vercors-eau", path: "./world/terrain/vercors-eau/index.js", opts: { deps: ["render", "terrain"] } },
@@ -74,4 +75,6 @@ export const MODULES = [
   { name: "details",     path: "./world/details/index.js",       opts: { deps: ["render", "terrain"] } },   // Er : calques réels du Vercors
   { name: "heists",      path: "./heists/index.js",              opts: { deps: ["missions"] } },
   { name: "vehicule-collisions", path: "./physics/vehicule-collisions/index.js", opts: { deps: ["render", "vehicles"] } },
+  { name: "combat-effets", path: "./combat/effets/index.js",     opts: { deps: ["render", "combat"] } }, // Eli (#618)
+  { name: "activites",   path: "./activites/index.js",           opts: { deps: ["player", "vehicles", "terrain"] } }, // (#618)
 ];

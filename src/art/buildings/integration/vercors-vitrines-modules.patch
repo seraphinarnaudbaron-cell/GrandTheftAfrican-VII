@@ -1,10 +1,8 @@
 diff --git a/src/modules.js b/src/modules.js
-index 5dff2d84..8e2fb7ac 100644
+index 27de9fc7..7b7d7691 100644
 --- a/src/modules.js
 +++ b/src/modules.js
-@@ -41,4 +41,5 @@ export const MODULES = [
-   { name: "hameau-b2",   path: "./world/zones/vercors-secteurs/B2/index.js", opts: { deps: ["render", "terrain"] } },
+@@ -45,2 +45,3 @@ export const MODULES = [
    { name: "vercors-batiments", path: "./art/buildings/vercors/index.js", opts: { deps: ["render", "terrain"] } },
 +  { name: "vercors-vitrines", path: "./art/buildings/vercors-shops.js", opts: { deps: ["render", "terrain"] } },
-   { name: "accessoires", path: "../assets/vehicules/su/module.js", opts: { deps: ["vehicles", "render"] } },
-   { name: "vercors-sentiers", path: "./world/terrain/vercors-sentiers/index.js", opts: { deps: ["render", "terrain"] } },
+   { name: "vercors-public", path: "./world/zones/vercors-public/index.js", opts: { deps: ["render", "terrain", "vercors-batiments"] } },

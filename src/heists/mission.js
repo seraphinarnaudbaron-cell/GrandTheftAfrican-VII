@@ -21,7 +21,7 @@ export const MISSION = {
 /** Enregistre la mission et le partage du butin. Lancée sans équipe prête (menu), elle est abandonnée. */
 export function registerMission(game, heistId) {
   if (!game.missions?.register) return;
-  game.missions.register(MISSION);
+  game.missions.register(missionFor(game));
   let replay = false;
   game.on("mission:started", (d) => {
     if (d?.id !== MISSION.id) return;
@@ -41,4 +41,17 @@ export function registerMission(game, heistId) {
     game.get?.("economy")?.addMoney?.(player, `heist:${heistId}`);
     plan.resolve({ survivors: plan.hired });
   });
+}
+
+// Carte réelle (Vercors, par défaut) : pas de ville, donc pas de POI. Deux nœuds de route près du départ, PROVISOIRES.
+const VERCORS = { lieu: { x: -23.7, z: -38.3 }, planque: { x: 57.9, z: 262.3 } };
+
+export function missionFor(game) {
+  if (!game.terrain?.real) return MISSION;
+  const steps = MISSION.steps.map((s) => {
+    if (!VERCORS[s.id]) return s;
+    const { poi, ...o } = s.objective;
+    return { ...s, objective: { ...o, ...VERCORS[s.id] } };
+  });
+  return { ...MISSION, steps };
 }

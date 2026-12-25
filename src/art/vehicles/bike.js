@@ -135,6 +135,11 @@ export function buildBicycle(shape, spec) {
   // pattes de fixation des deux lampes : sans elles, le feu arrière flottait au-dessus de la roue (vu en jeu le 2026-12-21)
   other.push(tube(seatTop, [0, 0.6 * h, -Math.min(0.5 * wb + 0.02, l / 2 - 0.015 * l)], tr * 0.4, dark),
     tube(headTop, [0, 0.86 * h, Math.min(headTop[2] + 0.06 * wb, l / 2 - 0.02 * l)], tr * 0.4, dark));
+  // transmission (côté +x) : plateau au pédalier, pignon à l'axe arrière, deux brins de chaîne tangents aux deux disques
+  const cx = 0.07 * w, R1 = 0.085 * h, R2 = 0.035 * h;
+  const disc = (rad, y, z, seg) => colored(new THREE.CylinderGeometry(rad, rad, 0.008, seg).rotateZ(Math.PI / 2).translate(cx, y, z), metal);
+  other.push(disc(R1, bb[1], bb[2], 14), disc(R2, r, zr, 8),
+    tube([cx, bb[1] + R1, bb[2]], [cx, r + R2, zr], 0.006, dark, 3), tube([cx, bb[1] - R1, bb[2]], [cx, r - R2, zr], 0.006, dark, 3));
   g.add(bikeWheel('wheel-f', zf, r, ww, c.rim, c.spokes, c.rPhase * Math.PI), bikeWheel('wheel-r', zr, r, ww, c.rim, c.spokes, c.rPhase * Math.PI));
   return finish(c, { type: spec.type, seed: spec.seed, paintParts, otherParts: other, lampHead, lampTail });
 }

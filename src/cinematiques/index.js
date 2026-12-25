@@ -5,7 +5,10 @@ import { duree, pose, versMonde } from './chronologie.js';
 import arrivee from './data/arrivee.js';
 
 const SCRIPTS = { arrivee };
-let game = null, cours = null, auto = null, bouton = null, missionEnCours = false, padAvant = true;
+const VU = 'gtawish.cine.arrivee';   // la scène d'arrivée ne se joue d'elle-même qu'une fois par navigateur
+const dejaVue = () => { try { return !!localStorage.getItem(VU); } catch { return true; } };   // sans stockage : jamais (sinon à chaque visite)
+const noter = () => { try { localStorage.setItem(VU, '1'); } catch { /* stockage refusé */ } };
+let game = null, cours = null, auto = null, premiere = false, bouton = null, missionEnCours = false, padAvant = true;
 const unsubs = [];
 
 function play(idOuScript) {
@@ -57,7 +60,11 @@ const touche = (e) => { if (cours && (e.code === 'Enter' || e.code === 'NumpadEn
 
 export function init(g) {
   game = g; cours = null; missionEnCours = false;
-  auto = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('cine') : null;
+  const params = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
+  auto = params ? params.get('cine') : null;
+  // Première arrivée : partie normale seulement (menu « Jouer »). Pas avec ?nomenu / ?showroom, ni dans un navigateur automatisé (captures et tests des autres).
+  premiere = !!params && !auto && !params.has('nomenu') && !params.has('showroom') && !(typeof navigator !== 'undefined' && navigator.webdriver) && !dejaVue();
+  unsubs.push(g.on('menu:loaded', () => { premiere = false; }));   // « Continuer » ou chargement : ce n'est pas une arrivée
   unsubs.push(g.on('cutscene:start', (d) => { if (d && d.mission) { fin(true); missionEnCours = true; } }));
   unsubs.push(g.on('cutscene:end', (d) => { if (d && d.mission) missionEnCours = false; }));
   unsubs.push(g.on('player:died', () => fin(true)));
@@ -69,7 +76,9 @@ export function init(g) {
 export function update(dt) {
   // Démarrage automatique (?cine=) seulement quand l'écran de chargement a disparu et le menu est fermé : sinon la scène commence derrière eux.
   const chargement = typeof document !== 'undefined' && document.querySelector('.gwm-loading');
-  if (auto && !(chargement && !chargement.hidden) && !game.menu?.isOpen && game.player?.position && play(auto)) auto = null;
+  const pret = !(chargement && !chargement.hidden) && !game.menu?.isOpen && game.player?.position;
+  if (auto && pret && play(auto)) auto = null;
+  if (premiere && pret && play('arrivee')) { premiere = false; noter(); }
   if (!cours) return;
   const a = typeof navigator !== 'undefined' && [...(navigator.getGamepads?.() || [])].some((m) => m?.buttons?.[0]?.pressed);
   if (a && !padAvant) { fin(true); return; }
