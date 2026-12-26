@@ -2,6 +2,7 @@
 // Module INDÉPENDANT : ne touche ni au maillage de Gaspard ni à ses fichiers ; il pose sa propre géométrie contre le mur qui donne sur la rue.
 // Pur : `shopfrontFor(b, ctx)` (aucun Three.js). Three.js : `createVercorsShops` (3 maillages statiques = 3 appels de rendu : menuiseries, vitrages, enseignes).
 // `init / dispose` : contrat de module du jeu (voir `integration/vercors-vitrines-modules.patch`). Aucun import de `world/city/`.
+import { REPERES, reperesActifs } from "./vercors-reperes-ids.js";
 import * as THREE from "../../render/three.js";
 import { mulberry32, hashSeed, pick } from "./rng.js";
 import { lightingFactor } from "./vercors-facade.js";
@@ -187,7 +188,9 @@ function* build(g, t, list) {
   g.render?.addToScene?.(balcons.group, { castShadow: false, receiveShadow: true });
 }
 export function init(g) {
-  const t = g.terrain, list = t?.real?.batiments;
+  const t = g.terrain;
+  // pas de vitrine ni de balcon génériques sur les bâtiments « repères » (vercors-reperes.js)
+  const list = reperesActifs() ? t?.real?.batiments?.filter((_, i) => !REPERES[i]) : t?.real?.batiments;
   if (!list?.length) return; // carte procédurale : rien à faire
   job = build(g, t, list); last = 0;
   g.vercorsVitrines = { ready: () => !job && !!balcons, getStats: () => layer?.stats(), getGroup: () => layer?.group, getBalconies: () => balcons };

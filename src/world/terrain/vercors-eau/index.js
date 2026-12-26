@@ -9,6 +9,7 @@
 import { createBridges } from "./ponts.js";
 import { createPonds } from "./plans.js";
 import { buildEauMeshes } from "./mesh.js";
+import { buildParapets } from "./parapets.js";
 
 /** Lit `data/<nom>.eau.json` (Node : fichier ; navigateur : fetch relatif à ce module). `null` si le fichier manque (ponts sans eau). */
 export async function loadEau(nom = "villard-5m") {
@@ -38,7 +39,7 @@ export async function init(g) {
   removers.push(t.addWaterProvider(ponds.levelAt));
   group = buildEauMeshes(t.bare, eau, B.bridges, B.nearBridge);
   g.render?.addToScene?.(group, { castShadow: false, receiveShadow: true });
-  g.vercorsEau = { bridges: B.bridges, ponds: ponds.list, getGroup: () => group, source: "Source : IGN (BD TOPO)" };
+  g.vercorsEau = { bridges: B.bridges, parapets: buildParapets(B.bridges, t.real.routes, deck.deckAt), ponds: ponds.list, getGroup: () => group, source: "Source : IGN (BD TOPO)" };
 }
 
 export function update() {}

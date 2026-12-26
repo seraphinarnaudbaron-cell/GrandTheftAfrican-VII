@@ -8,7 +8,7 @@
   "source": "MakeHuman généré par script (graine 9001), allégé avec Blender (pnj/lya/optimise_pnj.py)",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
   "poids_mo": 1.12,
-  "triangles": 6853,
+  "triangles": 6745,
   "maillages": 7,
   "materiaux": 7,
   "textures": 7,
@@ -16,9 +16,9 @@
   "animations": [],
   "os": 38,
   "taille_m": {
-   "l": 1.235,
+   "l": 1.179,
    "h": 1.821,
-   "p": 0.687
+   "p": 0.662
   },
   "origine": "pieds à y = 0 (mesuré)",
   "avant": "+z (heuristique valide-pnj ; non vérifié dans le jeu)",
@@ -51,9 +51,9 @@
   "animations": [],
   "os": 38,
   "taille_m": {
-   "l": 1.113,
+   "l": 1.058,
    "h": 1.677,
-   "p": 0.655
+   "p": 0.63
   },
   "origine": "pieds à y = 0 (mesuré)",
   "avant": "+z (heuristique valide-pnj ; non vérifié dans le jeu)",
@@ -78,7 +78,7 @@
   "source": "MakeHuman généré par script (graine 9003), allégé avec Blender (pnj/lya/optimise_pnj.py)",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
   "poids_mo": 0.94,
-  "triangles": 6149,
+  "triangles": 6018,
   "maillages": 6,
   "materiaux": 6,
   "textures": 6,
@@ -147,8 +147,8 @@
   "type": "pieton",
   "source": "MakeHuman généré par script (graine 9005), allégé avec Blender (pnj/lya/optimise_pnj.py)",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-  "poids_mo": 1.07,
-  "triangles": 6388,
+  "poids_mo": 1.06,
+  "triangles": 6280,
   "maillages": 7,
   "materiaux": 7,
   "textures": 6,
@@ -156,9 +156,9 @@
   "animations": [],
   "os": 38,
   "taille_m": {
-   "l": 1.177,
+   "l": 1.124,
    "h": 1.77,
-   "p": 0.535
+   "p": 0.511
   },
   "origine": "pieds à y = 0 (mesuré)",
   "avant": "+z (heuristique valide-pnj ; non vérifié dans le jeu)",
@@ -183,7 +183,7 @@
   "source": "MakeHuman généré par script (graine 9006), allégé avec Blender (pnj/lya/optimise_pnj.py)",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
   "poids_mo": 1.14,
-  "triangles": 7646,
+  "triangles": 7511,
   "maillages": 7,
   "materiaux": 7,
   "textures": 6,
@@ -191,9 +191,9 @@
   "animations": [],
   "os": 38,
   "taille_m": {
-   "l": 1.113,
+   "l": 1.057,
    "h": 1.722,
-   "p": 0.452
+   "p": 0.428
   },
   "origine": "pieds à y = 0 (mesuré)",
   "avant": "+z (heuristique valide-pnj ; non vérifié dans le jeu)",
@@ -217,8 +217,8 @@
   "type": "pieton",
   "source": "MakeHuman généré par script (graine 9007), allégé avec Blender (pnj/lya/optimise_pnj.py)",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-  "poids_mo": 1.22,
-  "triangles": 6733,
+  "poids_mo": 1.23,
+  "triangles": 6624,
   "maillages": 7,
   "materiaux": 7,
   "textures": 8,
@@ -252,8 +252,8 @@
   "type": "pieton",
   "source": "MakeHuman généré par script (graine 9008), allégé avec Blender (pnj/lya/optimise_pnj.py)",
   "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
-  "poids_mo": 1.16,
-  "triangles": 6853,
+  "poids_mo": 1.15,
+  "triangles": 6740,
   "maillages": 7,
   "materiaux": 7,
   "textures": 7,

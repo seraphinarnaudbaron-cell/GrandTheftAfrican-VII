@@ -1,0 +1,286 @@
+{
+ "attribution": "© contributeurs OpenStreetMap (ODbL)",
+ "nombre": 28,
+ "objets": [
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 214.79,
+   "z": 676.49,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9935892944"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 200.44,
+   "z": 676.4,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9935892945"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 187.64,
+   "z": 675.62,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9935892946"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 173.74,
+   "z": 675.25,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9935892947"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 159.28,
+   "z": 674.34,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9935892948"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 152.0,
+   "z": 674.02,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9935892949"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": -74.8,
+   "z": 43.26,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9936946079"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": -64.92,
+   "z": 48.33,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9936946080"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": -1093.1,
+   "z": -512.56,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/11229620819"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 288.25,
+   "z": 72.38,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106276900"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 284.5,
+   "z": 80.17,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106305301"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 278.32,
+   "z": 76.99,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106305302"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 281.23,
+   "z": 69.38,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106305303"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 274.05,
+   "z": 66.31,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106305304"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 271.71,
+   "z": 74.75,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106305305"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 319.11,
+   "z": 103.28,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106305306"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 312.51,
+   "z": 113.46,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106305307"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 329.94,
+   "z": 109.68,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106305308"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 335.75,
+   "z": 99.06,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106305309"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 324.13,
+   "z": 120.38,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12106305310"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 263.59,
+   "z": 164.37,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13351397564"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 264.94,
+   "z": 166.22,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13351397565"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 266.9,
+   "z": 168.04,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13351397566"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 226.41,
+   "z": 146.09,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13351397567"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 223.3,
+   "z": 144.48,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13351397568"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 214.36,
+   "z": 143.0,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13351397569"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 222.2,
+   "z": 129.73,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13351397570"
+  },
+  {
+   "type": "arbre",
+   "modele": null,
+   "x": 230.31,
+   "z": 133.93,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13351397571"
+  }
+ ]
+}

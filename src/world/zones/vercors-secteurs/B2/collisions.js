@@ -3,7 +3,7 @@
 // sur leur pourtour (débord d'environ 0,2 m au plus). Fonctions pures.
 import { EMPRISES, assise } from "./modeles.js";
 
-const HAUTEUR = { ferme: 5, grange: 3.8, abri: 2.4, puits: 0.8, botte_foin: 1.4, muret: 0.85, cloture: 1.1, haie: 1.4 };
+const HAUTEUR = { ferme: 5, grange: 3.8, abri: 2.4, puits: 0.8, botte_foin: 1.4, tas_bois: 1, charrette: 1.15, abreuvoir: 0.55, muret: 0.85, cloture: 1.1, haie: 1.4 };
 
 export function boites(objets, sol) {
   const out = [];

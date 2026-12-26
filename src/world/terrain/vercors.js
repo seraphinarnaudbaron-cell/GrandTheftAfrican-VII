@@ -153,6 +153,9 @@ export function createVercorsTerrain({ meta, grid, occ = null, routes = null, ba
      *  Lu par `mesh.js` à la construction de chaque lot de routes : n'agit que sur les lots pas encore construits, donc à régler dès l'initialisation.
      *  Ne touche ni au graphe routier, ni à `real.routes`, ni à `checkPlacement` : les sentiers restent des chemins réels. */
     hiddenRoadNatures: new Set(),
+    /** Indices (dans `real.batiments`) des emprises à NE PAS dessiner en boîtes, parce qu'un autre module les remplace (#624). Lu à la construction de chaque lot :
+     *  à remplir AVANT. Ne touche ni aux données, ni à `checkPlacement` (l'emprise reste un bâtiment). */
+    hiddenBuildings: new Set(),
     addDeckProvider: (fn) => addProvider(deckProviders, fn),
     addWaterProvider: (fn) => addProvider(waterProviders, fn),
     noWater: true, // pas de mer, de lac ni de ruisseau tant que l'hydrographie de la BD TOPO n'est pas branchée

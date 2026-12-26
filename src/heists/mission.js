@@ -10,7 +10,7 @@ export const MISSION = {
     {
       id: "coup",
       text: "Braque la boutique",
-      emit: [{ name: "crime:committed", data: { crime: "shop_robbery", characterId: "player", atPlayer: true } }],
+      emit: [{ name: "crime:committed", data: { crime: "shop_robbery", characterId: "player", atPlayer: true } }, { name: "heist:alarm", data: { atPlayer: true } }],
       objective: { type: "any", of: [{ type: "wanted", goal: "reach", stars: 2 }, { type: "wait", seconds: 8 }] },
     },
     { id: "planque", text: "Rejoins la planque en véhicule", objective: { type: "deliver", poi: { kind: "garage-mods", index: 1 }, radius: 10 }, timeLimit: 240, checkpoint: true },
@@ -29,9 +29,15 @@ export function registerMission(game, heistId) {
     if (!replay && !game.missions.heist(heistId)?.ready()) {
       queueMicrotask(() => {
         game.missions.abort();
-        game.emit("dialogue:line", { speaker: "Braquage", text: "Prépare d’abord l’équipe (touche B)." });
+        game.emit("dialogue:line", { speaker: "Braquage", text: "Prépare d’abord l’équipe (touche U)." });
       });
     }
+  });
+  // Approche « bruyant » : l'alarme sonne, la police est prévenue même sans témoin. « discret » : règle normale.
+  game.on("heist:alarm", (d) => {
+    if (game.missions.current?.()?.id !== MISSION.id) return;
+    if (game.missions.heist(heistId)?.approachId !== "bruyant") return;
+    game.police?.reportCrime?.("shop_robbery", { position: { x: d.x, z: d.z }, seen: "police" });
   });
   game.on("mission:passed", (d) => {
     if (d?.id !== MISSION.id || replay) return;

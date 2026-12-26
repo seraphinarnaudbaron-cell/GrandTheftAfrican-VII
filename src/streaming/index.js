@@ -10,7 +10,7 @@
 //    proche du joueur au plus lointain (`setFocus`). Le boost S'ARRÊTE à 2 tâches de la fin : `terrain.update` (Elsa) ne signale `terrain:ready`
 //    que s'il termine lui-même (`if (builder.done) return` avant `finishIfDone`) ; finir à sa place laisserait `terrain.ready` faux pour toujours.
 // 2. État du chargement : `game.streaming.status()` agrège terrain (progression, couronne autour du joueur), zones (Ben) et imports (Zinedine) ;
-//    événements `streaming:ring-ready` (la couronne de `ringM` m autour du joueur est construite) et `streaming:ready` (terrain + zones prêts).
+//    événements `streaming:ring-ready` (la couronne de `ringM` m autour du joueur est construite) et `streaming:ready` (terrain + zones prêts ; sur le Vercors, les zones ne retiennent pas, voir `zonesBlocking`).
 // 3. Aucune cellule n'est DÉCHARGÉE : mesuré, le terrain pèse ≈ 11,5 Mo de géométrie et le brouillard s'étend à 1 354 m sur une carte de 2 400 m ;
 //    décharger ne gagnerait presque rien (voir la décision). `cells.js` fournit la grille et l'hystérésis pour le jour où une mesure sur GPU réel
 //    montrera un besoin.
@@ -64,6 +64,15 @@ export function waitingForPlayer(g, seen, frames, maxFrames) {
   return !seen && !!g?.characters && !!g?.zinedine?.assets && g?.options?.characters?.playerModel !== false && frames <= maxFrames;
 }
 
+/**
+ * Les zones retiennent-elles `streaming.ready` ? Sur Baie-Nova oui : sans elles, des bâtiments manquent à la fermeture. Sur le Vercors
+ * (`terrain.real`) non : leur fichier n'ajoute que la forêt, dont les arbres procéduraux sont posés dès les premières images ; ce qui
+ * arrive ensuite n'est que leur remplacement par les modèles importés. À revoir si les zones du Vercors reçoivent des bâtiments.
+ */
+export function zonesBlocking(g, zonesReady) {
+  return !zonesReady && !g?.terrain?.real;
+}
+
 /** Fait avancer le terrain pendant le chargement. Renvoie le nombre de tâches faites. */
 export function boost(terrain, { budgetMs = cfg.boostMs, leaveTasks = cfg.leaveTasks, clock = now } = {}) {
   const mesh = terrain?.mesh;
@@ -112,7 +121,7 @@ function check() {
     const f = focus();
     if (ringComplete(game.terrain, f.x, f.z, cfg.ringM)) { st.ringReady = true; st.ringAt = Math.round(now() - st.t0); game.emit?.("streaming:ring-ready", { ringM: cfg.ringM, at_ms: st.ringAt }); }
   }
-  if (!st.ready && game.terrain?.ready && st.zonesReady && !waitingForPlayer(game, st.playerSeen, st.frames, cfg.playerWaitFrames)) { st.ready = true; st.readyAt = Math.round(now() - st.t0); game.emit?.("streaming:ready", status()); }
+  if (!st.ready && game.terrain?.ready && zonesBlocking(game, st.zonesReady) === false && !waitingForPlayer(game, st.playerSeen, st.frames, cfg.playerWaitFrames)) { st.ready = true; st.readyAt = Math.round(now() - st.t0); game.emit?.("streaming:ready", status()); }
 }
 
 export function update() {
@@ -137,4 +146,4 @@ export function dispose() {
   game = null; st = null;
 }
 
-export default { init, update, dispose, status, boost, ringComplete, tasksToLeave, waitingForPlayer };
+export default { init, update, dispose, status, boost, ringComplete, tasksToLeave, waitingForPlayer, zonesBlocking };

@@ -2,11 +2,13 @@
 // Non pausable (reçoit le dt réel). API et événements : voir claude/leo.md.
 // Le contexte audio n'est créé qu'après un geste du joueur (contrainte des navigateurs).
 
-import { relative, headingFromForward, selectVoices, engineParams, strideFor, surfaceFor, ambienceSpec, weaponSound, impactSound, engineProfile, quarterAmbience, thunderFor, critters, ambienceTrim, slowmoRate, outputCutoff } from "./mix.js";
+import { relative, headingFromForward, selectVoices, engineParams, familyOf, strideFor, surfaceFor, ambienceSpec, weaponSound, impactSound, engineProfile, quarterAmbience, thunderFor, critters, ambienceTrim, slowmoRate, outputCutoff } from "./mix.js";
+import { createPlaceAmbience } from "./lieux.js";
 import { STATIONS, stationById } from "./music.js";
 import { createRadio } from "./radio.js";
 import { createAnnouncer } from "./annonces.js";
 import { createRain } from "./pluie.js";
+import { loadSamples, engineSample } from "./echantillons.js";
 import { createNoiseBuffer, createEngineVoice, createAmbienceLayer, createCricketLayer, SOUNDS } from "./synth.js";
 
 export const CONFIG = {
@@ -39,7 +41,7 @@ const newState = () => ({
   amb: { name: null, layer: null }, zoneTimer: 0,
   stepAcc: 0, foot: 0, swimming: false, swimTimer: 0, gestureHandler: null,
   shouts: [], special: {}, rate: 1, underwater: false, pending: [], hours: 12, crickets: null, cricketIdle: 0, lastCricket: -1, birdTimer: 2, lastTrim: 1,
-  radio: null, announcer: null, rain: null, radioId: STATIONS[0].id, radioOn: true,
+  radio: null, announcer: null, rain: null, samples: null, place: null, radioId: STATIONS[0].id, radioOn: true,
 });
 
 // ---------- contexte et bus ----------
@@ -152,7 +154,8 @@ function updateVehicles(L) {
   for (const v of list) {
     if (!ids.has(v.id)) continue;
     let voice = S.voices.get(v.id);
-    if (!voice) { voice = createEngineVoice(S.ctx, S.nodes.sfx, S.noise, engineProfile(v)); S.voices.set(v.id, voice); }
+    if (!voice) { if (!S.samples) S.samples = loadSamples(S.ctx);
+      voice = createEngineVoice(S.ctx, S.nodes.sfx, S.noise, engineProfile(v), S.samples, engineSample(familyOf(v))); S.voices.set(v.id, voice); }
     const params = engineParams(v, L, { inside: v.id === playerVid, rate: S.rate });
     if (voice.gear !== undefined && params.gear !== undefined && params.gear !== voice.gear && params.gear > 0 && voice.gear > 0) voice.shift();
     voice.gear = params.gear;
@@ -182,6 +185,9 @@ function updateAmbience(L, dt) {
   S.zoneTimer -= dt;
   if (S.zoneTimer > 0) return;
   S.zoneTimer = CONFIG.zoneEvery;
+  if (!S.place) S.place = createPlaceAmbience();
+  const lieu = S.place(G, L.x, L.z, CONFIG.zoneEvery); // carte réelle : bourg, hameau, forêt, rivière, campagne
+  if (lieu) { setAmbience(lieu); return; }
   const info = G.terrain && G.terrain.getZoneInfo ? G.terrain.getZoneInfo(L.x, L.z) : null;
   const blocks = G.terrain && G.terrain.getBlocks ? G.terrain.getBlocks() : null;
   setAmbience(quarterAmbience(blocks, L.x, L.z, info && info.ambience));
@@ -298,7 +304,7 @@ export function init(game) {
       get playing() { return !!(S.radio && S.radio.playing); },
       set: setRadio, off: () => setRadio(null), next: () => cycleRadio(1), prev: () => cycleRadio(-1),
     },
-    stats: () => ({ rain: S.rain ? S.rain.level : 0, rate: S.rate, hours: currentHours(), crickets: !!S.crickets, underwater: S.underwater, pending: S.pending.length, radio: S.radioOn ? S.radioId : null, radioPlaying: !!(S.radio && S.radio.playing), unlocked: S.unlocked, state: S.ctx ? S.ctx.state : "none", engineVoices: S.voices.size, oneShots: S.shots.length, ambience: S.amb.name }),
+    stats: () => ({ samples: Object.keys(S.samples || {}), rain: S.rain ? S.rain.level : 0, rate: S.rate, hours: currentHours(), crickets: !!S.crickets, underwater: S.underwater, pending: S.pending.length, radio: S.radioOn ? S.radioId : null, radioPlaying: !!(S.radio && S.radio.playing), unlocked: S.unlocked, state: S.ctx ? S.ctx.state : "none", engineVoices: S.voices.size, oneShots: S.shots.length, ambience: S.amb.name }),
     config: CONFIG,
   };
 

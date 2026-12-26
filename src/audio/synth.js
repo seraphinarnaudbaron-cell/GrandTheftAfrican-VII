@@ -221,7 +221,7 @@ export const SOUNDS = {
 // Voix continue d'un véhicule : moteur (2 oscillateurs + filtre), dérapage (bruit), klaxon, sirène, et selon le profil de
 // la famille (voir ENGINE_PROFILES dans mix.js) : claquement/galop (modulation d'amplitude à la cadence de tir), sifflement
 // de turbo, souffle d'admission. apply(p) reçoit les paramètres de `engineParams` ; stop() la coupe en douceur.
-export function createEngineVoice(ctx, out, noise, profile = {}) {
+export function createEngineVoice(ctx, out, noise, profile = {}, bank = null, engine = 'voiture') {
   const prof = { wave: "sawtooth", rumble: 0, whine: 0, roar: 0, horn: { f1: 420, f2: 530, wave: "square", cutoff: 1800 }, ...profile };
   const now = () => ctx.currentTime;
   const mk = (type) => { const o = ctx.createOscillator(); o.type = type; return o; };
@@ -235,13 +235,14 @@ export function createEngineVoice(ctx, out, noise, profile = {}) {
   const o1 = mk(prof.wave), o2 = mk("square");
   const g2 = mkGain(0.3);
   const flt = ctx.createBiquadFilter(); flt.type = "lowpass"; flt.Q.value = 1.2;
-  const engine = mkGain(0);
-  o1.connect(flt); o2.connect(g2); g2.connect(flt); flt.connect(engine);
+  const engineNode = mkGain(0);
+  const engineGain = engineNode.gain;
+  o1.connect(flt); o2.connect(g2); g2.connect(flt); flt.connect(engineNode);
   let am = null, lfo = null, lfoG = null;
   if (prof.rumble > 0) {
     am = mkGain(1); lfo = mk("sine"); lfo.frequency.value = 30; lfoG = mkGain(0);
-    lfo.connect(lfoG); lfoG.connect(am.gain); engine.connect(am); am.connect(master);
-  } else engine.connect(master);
+    lfo.connect(lfoG); lfoG.connect(am.gain); engineNode.connect(am); am.connect(master);
+  } else engineNode.connect(master);
 
   // Sifflement de turbo / compresseur
   let wosc = null, wgain = null;
@@ -273,6 +274,19 @@ export function createEngineVoice(ctx, out, noise, profile = {}) {
 
   const all = [o1, o2, nsrc, h1, h2, sir, lfo, wosc, rsrc].filter(Boolean);
   all.forEach((x) => x.start());
+
+  // Sons réels (#642) : chaque boucle remplace sa version synthétique dès que son fichier est décodé.
+  const layers = {};
+  function sample(name) {
+    const s = bank?.[name];
+    if (!s) return null;
+    if (!layers[name]) {
+      const src = ctx.createBufferSource(); src.buffer = s.buffer; src.loop = true;
+      const g = mkGain(0); src.connect(g); g.connect(master); src.start(); all.push(src);
+      layers[name] = { src, gain: g.gain, level: s.level };
+    }
+    return layers[name];
+  }
   let stopped = false, dipUntil = 0;
 
   return {
@@ -285,17 +299,24 @@ export function createEngineVoice(ctx, out, noise, profile = {}) {
       o2.frequency.setTargetAtTime(p.freq * 2, t, 0.04);
       g2.gain.setTargetAtTime(p.sub, t, 0.1);
       flt.frequency.setTargetAtTime(p.cutoff, t, 0.05);
-      engine.gain.setTargetAtTime(t < dipUntil ? p.gain * 0.35 : p.gain, t, 0.03);
+      const gain = t < dipUntil ? p.gain * 0.35 : p.gain;
+      const real = sample(engine);
+      if (real) { real.gain.setTargetAtTime(gain * real.level * 1.6, t, 0.03); real.src.playbackRate.setTargetAtTime(p.playback || 1, t, 0.05); }
+      engineGain.setTargetAtTime(real ? 0 : gain, t, 0.03);
       if (am) {
         const d = p.rumbleDepth || 0;
         am.gain.setTargetAtTime(1 - d / 2, t, 0.05);
         lfoG.gain.setTargetAtTime(d / 2, t, 0.05);
         lfo.frequency.setTargetAtTime(p.rumbleHz || 30, t, 0.05);
       }
-      if (wosc) { wosc.frequency.setTargetAtTime(p.whineHz || 2500, t, 0.08); wgain.gain.setTargetAtTime(p.whine || 0, t, 0.08); }
-      if (rsrc) { rflt.frequency.setTargetAtTime(p.roarHz || 600, t, 0.08); rgain.gain.setTargetAtTime((p.roar || 0) * 5, t, 0.08); } // x5 : filtre étroit
-      skid.gain.setTargetAtTime(p.skid * 3, t, 0.06); // x3 : le filtre étroit ne laisse passer que ~3 % de la puissance du bruit
-      horn.gain.setTargetAtTime(p.horn, t, 0.02);
+      if (wosc) { wosc.frequency.setTargetAtTime(p.whineHz || 2500, t, 0.08); wgain.gain.setTargetAtTime(real ? 0 : p.whine || 0, t, 0.08); }
+      if (rsrc) { rflt.frequency.setTargetAtTime(p.roarHz || 600, t, 0.08); rgain.gain.setTargetAtTime(real ? 0 : (p.roar || 0) * 5, t, 0.08); } // x5 : filtre étroit
+      const tyres = p.skid > 0 || layers.pneus ? sample("pneus") : null;
+      if (tyres) tyres.gain.setTargetAtTime(p.skid * 0.6 * tyres.level, t, 0.06);
+      skid.gain.setTargetAtTime(tyres ? 0 : p.skid * 3, t, 0.06); // x3 : le filtre étroit ne laisse passer que ~3 % de la puissance du bruit
+      const beep = p.horn > 0 || layers.klaxon ? sample("klaxon") : null;
+      if (beep) { beep.gain.setTargetAtTime(p.horn * beep.level, t, 0.02); beep.src.playbackRate.setTargetAtTime(p.hornRate || 1, t, 0.02); }
+      horn.gain.setTargetAtTime(beep ? 0 : p.horn, t, 0.02);
       siren.gain.setTargetAtTime(p.siren, t, 0.03);
       if (p.siren > 0) sir.frequency.setTargetAtTime(900 + 350 * Math.sin(t * 5), t, 0.03); // wail
       if (pan) pan.pan.setTargetAtTime(p.pan, t, 0.05);

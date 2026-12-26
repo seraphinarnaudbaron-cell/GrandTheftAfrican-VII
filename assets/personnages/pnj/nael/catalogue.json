@@ -7,8 +7,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.77,
-  "triangles": 6452,
+  "poids_mo": 0.83,
+  "triangles": 7309,
   "maillages": 5,
   "materiaux": 5,
   "textures": 6,
@@ -40,8 +40,8 @@
      "materiau": "male_casualsuit05",
      "decalage_degres": 150
     },
-    "poids_mo": 0.78,
-    "triangles": 6452,
+    "poids_mo": 0.83,
+    "triangles": 7309,
     "os": 38,
     "etat": "mesure"
    }
@@ -55,8 +55,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.92,
-  "triangles": 5810,
+  "poids_mo": 1.01,
+  "triangles": 6914,
   "maillages": 5,
   "materiaux": 5,
   "textures": 7,
@@ -88,8 +88,8 @@
      "materiau": "male_casualsuit02",
      "decalage_degres": 140
     },
-    "poids_mo": 0.91,
-    "triangles": 5810,
+    "poids_mo": 1.01,
+    "triangles": 6914,
     "os": 38,
     "etat": "mesure"
    }
@@ -103,8 +103,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.81,
-  "triangles": 7341,
+  "poids_mo": 0.85,
+  "triangles": 7656,
   "maillages": 5,
   "materiaux": 5,
   "textures": 5,
@@ -139,8 +139,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.9,
-  "triangles": 6749,
+  "poids_mo": 0.99,
+  "triangles": 7752,
   "maillages": 5,
   "materiaux": 5,
   "textures": 7,
@@ -172,8 +172,8 @@
      "materiau": "male_worksuit01",
      "decalage_degres": 160
     },
-    "poids_mo": 0.9,
-    "triangles": 6749,
+    "poids_mo": 0.99,
+    "triangles": 7752,
     "os": 38,
     "etat": "mesure"
    }
@@ -187,8 +187,8 @@
   "type": "personnage",
   "source": "généré (MakeHuman + Blender), voir manifeste.json",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.84,
-  "triangles": 6971,
+  "poids_mo": 0.9,
+  "triangles": 7646,
   "maillages": 5,
   "materiaux": 5,
   "textures": 6,
@@ -221,8 +221,8 @@
      "materiau": "female_casualsuit02",
      "decalage_degres": 130
     },
-    "poids_mo": 0.84,
-    "triangles": 6971,
+    "poids_mo": 0.9,
+    "triangles": 7646,
     "os": 38,
     "etat": "mesure"
    }

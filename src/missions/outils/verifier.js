@@ -5,7 +5,7 @@ import { validateMission } from '../engine.js';
 import { LIEUX } from './lieux.js';
 
 // Clés lues par engine.js (en-tête « Format d'une mission ») et conditions.js.
-const MISSION = ['id', 'title', 'trigger', 'requires', 'repeatable', 'timeLimit', 'fail', 'medals', 'reward', 'clearWanted', 'steps', 'category', 'lockCharacterSwitch', 'stats', 'depart'];   // « depart » est lu par ce dossier, pas par le moteur
+const MISSION = ['id', 'title', 'trigger', 'requires', 'repeatable', 'timeLimit', 'fail', 'medals', 'reward', 'clearWanted', 'steps', 'category', 'lockCharacterSwitch', 'stats', 'depart', 'carte'];   // « depart » et « carte » sont lus par ce dossier, pas par le moteur
 const ETAPE = ['id', 'text', 'objective', 'timeLimit', 'checkpoint', 'fail', 'emit', 'cutscene'];
 const OBJECTIF = {
   goto: ['x', 'z', 'radius', 'poi'], wait: ['seconds'], event: ['name', 'match'], inVehicle: ['id'], notInVehicle: [],
@@ -41,6 +41,12 @@ function objectif(o, ou, out) {
   if (Array.isArray(o.of)) o.of.forEach((c, i) => objectif(c, `${ou} > ${o.type}[${i}]`, out));
 }
 
+/** Vrai si la mission désigne un lieu nommé (départ ou objectif) : elle ne peut alors se jouer que sur Baie-Nova. */
+export function utiliseUnLieu(def) {
+  const dans = (o) => (!o ? false : !!o.poi || (Array.isArray(o.of) && o.of.some(dans)));
+  return !!def?.depart?.kind || (Array.isArray(def?.steps) && def.steps.some((s) => dans(s?.objective)));
+}
+
 /** Renvoie la liste des problèmes (vide = mission acceptée). `pris` : ids déjà utilisés ; `connus` : ids pouvant servir de prérequis. */
 export function verifierMission(def, { pris = [], connus = null } = {}) {
   if (!def || typeof def !== 'object' || Array.isArray(def)) return ['le fichier doit contenir une mission (un objet { … })'];
@@ -56,11 +62,17 @@ export function verifierMission(def, { pris = [], connus = null } = {}) {
     const d = def.depart;
     if (!d || typeof d !== 'object') out.push('depart doit être un objet, ex. { "kind": "barber" }');
     else {
-      inconnus(d, ['kind', 'index', 'radius'], 'depart', out);
-      verifierLieu(d, 'depart', out);
+      inconnus(d, ['kind', 'index', 'radius', 'x', 'z'], 'depart', out);
+      if (d.kind !== undefined) verifierLieu(d, 'depart', out);
+      else if (!(Number.isFinite(d.x) && Number.isFinite(d.z))) out.push('depart : indiquer un lieu (kind) ou un point (x et z)');
+      else if (!def.carte) out.push('depart à un point : préciser la carte ("carte": "vercors" ou "baie-nova")');
       if (d.radius !== undefined && !(d.radius > 0)) out.push('depart : radius doit être positif');
     }
     if (def.trigger) out.push('choisir « depart » ou « trigger », pas les deux');
+  }
+  if (def.carte !== undefined && !['vercors', 'baie-nova'].includes(def.carte)) out.push('carte : « vercors » ou « baie-nova »');
+  if (def.carte === 'vercors') {
+    if (utiliseUnLieu(def)) out.push('sur le Vercors les lieux nommés n\'existent pas : utiliser un point (x, z)');
   }
   if (pris.includes(def.id)) out.push(`l'identifiant « ${def.id} » est déjà utilisé par une autre mission`);
   if (def.requires !== undefined && !Array.isArray(def.requires)) out.push('requires doit être une liste, ex. ["au-volant"]');

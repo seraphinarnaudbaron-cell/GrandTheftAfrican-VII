@@ -1,0 +1,2014 @@
+{
+ "batiments": {
+  "1171": {
+   "mur": "#d9d2c4",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1173": {
+   "mur": "#d8c3a5",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1174": {
+   "mur": "#9c948a",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1175": {
+   "mur": "#d9d2c4",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1176": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1177": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1178": {
+   "mur": "#9c948a",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1179": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1180": {
+   "mur": "#9c948a",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1181": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1182": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1183": {
+   "mur": "#6f4a2e",
+   "toit": "#7a4334",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1184": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1185": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 01 (pierre) ; toit BD TOPO 01 (tuiles) ; teintes : choix plausible"
+  },
+  "1186": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1187": {
+   "mur": "#d8c3a5",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1188": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1189": {
+   "mur": "#aaa296",
+   "toit": "#5a3d33",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1190": {
+   "mur": "#b7b5ae",
+   "toit": "#5a3d33",
+   "materiau": "beton",
+   "source": "murs BD TOPO 34 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1191": {
+   "mur": "#aaa296",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1192": {
+   "mur": "#d8c3a5",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1193": {
+   "mur": "#d9d2c4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1194": {
+   "mur": "#aaa296",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1195": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1196": {
+   "mur": "#d8c3a5",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1197": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1199": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1200": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1201": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1204": {
+   "mur": "#d0cec7",
+   "toit": "#8e959b",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1205": {
+   "mur": "#d0cec7",
+   "toit": "#5a3d33",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1208": {
+   "mur": "#d9d2c4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 56 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1209": {
+   "mur": "#d0cec7",
+   "toit": "#4a4f55",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1210": {
+   "mur": "#d8c3a5",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1211": {
+   "mur": "#aaa296",
+   "toit": "#5a3d33",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 12 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1212": {
+   "mur": "#d9d2c4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1214": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1215": {
+   "mur": "#d8c3a5",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1218": {
+   "mur": "#c4c2bc",
+   "toit": "#6b4a3a",
+   "materiau": "beton",
+   "source": "murs BD TOPO 35 (béton) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1219": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1220": {
+   "mur": "#9c948a",
+   "toit": "#5a3d33",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1222": {
+   "mur": "#9c948a",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1223": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1224": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1225": {
+   "mur": "#8d867c",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1227": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1231": {
+   "mur": "#d9d2c4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1232": {
+   "mur": "#d9d2c4",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1233": {
+   "mur": "#aaa296",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 13 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1235": {
+   "mur": "#aaa296",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1237": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1239": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1240": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1241": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1242": {
+   "mur": "#b5855a",
+   "toit": "#5a3d33",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1243": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1244": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1252": {
+   "mur": "#aaa296",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1253": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1254": {
+   "mur": "#d9d2c4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1255": {
+   "mur": "#aaa296",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1256": {
+   "mur": "#aaa296",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1257": {
+   "mur": "#c4c2bc",
+   "toit": "#6b4a3a",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1258": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1259": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1284": {
+   "mur": "#8d867c",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1285": {
+   "mur": "#efe8da",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1286": {
+   "mur": "#8d867c",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1287": {
+   "mur": "#d0cec7",
+   "toit": "#6b4a3a",
+   "materiau": "beton",
+   "source": "murs BD TOPO 35 (béton) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1288": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 24 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1289": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1290": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1291": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1292": {
+   "mur": "#d9d2c4",
+   "toit": "#8b4a38",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1293": {
+   "mur": "#8d867c",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1294": {
+   "mur": "#b7b5ae",
+   "toit": "#7a4334",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1295": {
+   "mur": "#8d867c",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 25 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1296": {
+   "mur": "#aaa296",
+   "toit": "#5a3d33",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1297": {
+   "mur": "#b5855a",
+   "toit": "#7a4334",
+   "materiau": "bois",
+   "source": "murs BD TOPO 60 (bois) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1298": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1299": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1300": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1301": {
+   "mur": "#9c948a",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 15 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1302": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1303": {
+   "mur": "#9c948a",
+   "toit": "#8e959b",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1304": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1305": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1306": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1307": {
+   "mur": "#d0cec7",
+   "toit": "#8b4a38",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1308": {
+   "mur": "#d0cec7",
+   "toit": "#4a4f55",
+   "materiau": "beton",
+   "source": "murs BD TOPO 35 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1309": {
+   "mur": "#8d867c",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 12 (pierre) ; toit BD TOPO 39 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1310": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1311": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1312": {
+   "mur": "#8d867c",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 26 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1313": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1314": {
+   "mur": "#6f4a2e",
+   "toit": "#4a4f55",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1315": {
+   "mur": "#d9d2c4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1316": {
+   "mur": "#cfc6b4",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 45 (briques) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1317": {
+   "mur": "#8a5a36",
+   "toit": "#6b4a3a",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1318": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1319": {
+   "mur": "#d9d2c4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1320": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1321": {
+   "mur": "#6f4a2e",
+   "toit": "#7a4334",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1322": {
+   "mur": "#a06c42",
+   "toit": "#3f444b",
+   "materiau": "bois",
+   "source": "murs BD TOPO 60 (bois) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1323": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1324": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1424": {
+   "mur": "#aaa296",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 16 (pierre) ; toit BD TOPO 23 (ardoises) ; teintes : choix plausible"
+  },
+  "1425": {
+   "mur": "#9c948a",
+   "toit": "#8e959b",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1426": {
+   "mur": "#d9d2c4",
+   "toit": "#3f444b",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1427": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1428": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1429": {
+   "mur": "#9c948a",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 26 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1430": {
+   "mur": "#9c948a",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1431": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1432": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1433": {
+   "mur": "#8d867c",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 16 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1434": {
+   "mur": "#efe8da",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1435": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1436": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1437": {
+   "mur": "#8d867c",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1438": {
+   "mur": "#8d867c",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1439": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 46 (briques) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1440": {
+   "mur": "#aaa296",
+   "toit": "#3f444b",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 13 (pierre) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1441": {
+   "mur": "#aaa296",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 13 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1442": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1443": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1444": {
+   "mur": "#9c948a",
+   "toit": "#8e959b",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1445": {
+   "mur": "#b7b5ae",
+   "toit": "#4a4f55",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1446": {
+   "mur": "#8a5a36",
+   "toit": "#6b4a3a",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1447": {
+   "mur": "#aaa296",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 13 (pierre) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1448": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 46 (briques) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1449": {
+   "mur": "#9c948a",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1450": {
+   "mur": "#6f4a2e",
+   "toit": "#7a4334",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1451": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1452": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1453": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1454": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1657": {
+   "mur": "#d8c3a5",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1658": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1659": {
+   "mur": "#aaa296",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1660": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1661": {
+   "mur": "#e8dfcc",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1662": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1663": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1665": {
+   "mur": "#d0cec7",
+   "toit": "#8e959b",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1666": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1667": {
+   "mur": "#8d867c",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 26 (meulière) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1668": {
+   "mur": "#d0cec7",
+   "toit": "#6b4a3a",
+   "materiau": "beton",
+   "source": "murs BD TOPO 35 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1669": {
+   "mur": "#d9d2c4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1670": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1671": {
+   "mur": "#aaa296",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1672": {
+   "mur": "#8d867c",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1674": {
+   "mur": "#d9d2c4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1675": {
+   "mur": "#aaa296",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1676": {
+   "mur": "#d8c3a5",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1677": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1679": {
+   "mur": "#c4c2bc",
+   "toit": "#6b4a3a",
+   "materiau": "beton",
+   "source": "murs BD TOPO 35 (béton) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1680": {
+   "mur": "#d8c3a5",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1682": {
+   "mur": "#efe8da",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1683": {
+   "mur": "#8a5a36",
+   "toit": "#6b4a3a",
+   "materiau": "bois",
+   "source": "murs BD TOPO 60 (bois) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1684": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1685": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1686": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1687": {
+   "mur": "#8d867c",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 25 (meulière) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1690": {
+   "mur": "#d8c3a5",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1691": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1692": {
+   "mur": "#b7b5ae",
+   "toit": "#3f444b",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1693": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1694": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1695": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 56 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1696": {
+   "mur": "#aaa296",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 13 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1697": {
+   "mur": "#d9d2c4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1698": {
+   "mur": "#c4c2bc",
+   "toit": "#6b4a3a",
+   "materiau": "beton",
+   "source": "murs BD TOPO 34 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1699": {
+   "mur": "#d8c3a5",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1700": {
+   "mur": "#c4c2bc",
+   "toit": "#5a3d33",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1701": {
+   "mur": "#d9d2c4",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1702": {
+   "mur": "#9c948a",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1703": {
+   "mur": "#e8dfcc",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 45 (briques) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1704": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1705": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1706": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1707": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1708": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1709": {
+   "mur": "#8d867c",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1710": {
+   "mur": "#8d867c",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1711": {
+   "mur": "#aaa296",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 01 (pierre) ; toit BD TOPO 01 (tuiles) ; teintes : choix plausible"
+  },
+  "1712": {
+   "mur": "#8d867c",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1713": {
+   "mur": "#8a5a36",
+   "toit": "#6b4a3a",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1714": {
+   "mur": "#8a5a36",
+   "toit": "#6b4a3a",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1715": {
+   "mur": "#d9d2c4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1716": {
+   "mur": "#d9d2c4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1717": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1718": {
+   "mur": "#6f4a2e",
+   "toit": "#4a4f55",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1719": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1720": {
+   "mur": "#d9d2c4",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1721": {
+   "mur": "#c4c2bc",
+   "toit": "#7d858c",
+   "materiau": "beton",
+   "source": "murs BD TOPO 36 (béton) ; toit BD TOPO 39 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1722": {
+   "mur": "#d8c3a5",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1723": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1724": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1726": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1727": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1728": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1729": {
+   "mur": "#8d867c",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1731": {
+   "mur": "#8d867c",
+   "toit": "#8a8883",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 40 (béton) ; teintes : choix plausible"
+  },
+  "1732": {
+   "mur": "#d8c3a5",
+   "toit": "#9a9893",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit BD TOPO 40 (béton) ; teintes : choix plausible"
+  },
+  "1733": {
+   "mur": "#8d867c",
+   "toit": "#4a4f55",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1734": {
+   "mur": "#a06c42",
+   "toit": "#4a4f55",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1735": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1736": {
+   "mur": "#d8c3a5",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1737": {
+   "mur": "#aaa296",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1738": {
+   "mur": "#aaa296",
+   "toit": "#5a3d33",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1739": {
+   "mur": "#d9d2c4",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1740": {
+   "mur": "#aaa296",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1741": {
+   "mur": "#aaa296",
+   "toit": "#3f444b",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1742": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1743": {
+   "mur": "#d9d2c4",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1744": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1745": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1746": {
+   "mur": "#9c948a",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1747": {
+   "mur": "#d0cec7",
+   "toit": "#7d858c",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1748": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1749": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1750": {
+   "mur": "#8d867c",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1751": {
+   "mur": "#8d867c",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1752": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1753": {
+   "mur": "#d9d2c4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1754": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1755": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1756": {
+   "mur": "#8d867c",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1757": {
+   "mur": "#b7b5ae",
+   "toit": "#8e959b",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1758": {
+   "mur": "#d9d2c4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1759": {
+   "mur": "#d8c3a5",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1760": {
+   "mur": "#d8c3a5",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1761": {
+   "mur": "#b7b5ae",
+   "toit": "#5a3d33",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1762": {
+   "mur": "#aaa296",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 12 (pierre) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1763": {
+   "mur": "#c4c2bc",
+   "toit": "#7a4334",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1764": {
+   "mur": "#d8c3a5",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1765": {
+   "mur": "#c4c2bc",
+   "toit": "#4a4f55",
+   "materiau": "beton",
+   "source": "murs BD TOPO 35 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1766": {
+   "mur": "#8d867c",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 15 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1767": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1768": {
+   "mur": "#8d867c",
+   "toit": "#5a3d33",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1769": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1770": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1771": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1772": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1773": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1776": {
+   "mur": "#d9d2c4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1777": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1778": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1779": {
+   "mur": "#d8c3a5",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1780": {
+   "mur": "#d9d2c4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1781": {
+   "mur": "#d9d2c4",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1782": {
+   "mur": "#b7b5ae",
+   "toit": "#6b4a3a",
+   "materiau": "beton",
+   "source": "murs BD TOPO 36 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1783": {
+   "mur": "#d8c3a5",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1784": {
+   "mur": "#9c948a",
+   "toit": "#3f444b",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1785": {
+   "mur": "#9c948a",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1786": {
+   "mur": "#9c948a",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1787": {
+   "mur": "#cfc6b4",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 45 (briques) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1788": {
+   "mur": "#a06c42",
+   "toit": "#4a4f55",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1789": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 40 (briques) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1790": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1791": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1792": {
+   "mur": "#8d867c",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1793": {
+   "mur": "#d0cec7",
+   "toit": "#7a4334",
+   "materiau": "beton",
+   "source": "murs BD TOPO 36 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1794": {
+   "mur": "#8d867c",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit BD TOPO 39 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1795": {
+   "mur": "#a06c42",
+   "toit": "#4a4f55",
+   "materiau": "bois",
+   "source": "murs BD TOPO 60 (bois) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1796": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1797": {
+   "mur": "#d8c3a5",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1798": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1799": {
+   "mur": "#b7b5ae",
+   "toit": "#3f444b",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit BD TOPO 20 (ardoises) ; teintes : choix plausible"
+  },
+  "1800": {
+   "mur": "#d9d2c4",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1801": {
+   "mur": "#aaa296",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1802": {
+   "mur": "#aaa296",
+   "toit": "#8e959b",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 13 (pierre) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1803": {
+   "mur": "#b7b5ae",
+   "toit": "#8a8883",
+   "materiau": "beton",
+   "source": "murs BD TOPO 35 (béton) ; toit BD TOPO 40 (béton) ; teintes : choix plausible"
+  },
+  "1804": {
+   "mur": "#aaa296",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 01 (pierre) ; toit BD TOPO 01 (tuiles) ; teintes : choix plausible"
+  },
+  "1805": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1806": {
+   "mur": "#9c948a",
+   "toit": "#5a3d33",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 16 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1807": {
+   "mur": "#9c948a",
+   "toit": "#5a3d33",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 02 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1808": {
+   "mur": "#8d867c",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1809": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1810": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1811": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1812": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1835": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1842": {
+   "mur": "#aaa296",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1890": {
+   "mur": "#c4c2bc",
+   "toit": "#5a3d33",
+   "materiau": "beton",
+   "source": "murs BD TOPO 03 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1891": {
+   "mur": "#efe8da",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1892": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1893": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 56 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1894": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1895": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1896": {
+   "mur": "#8a5a36",
+   "toit": "#8b4a38",
+   "materiau": "bois",
+   "source": "murs BD TOPO 60 (bois) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1897": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1898": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1899": {
+   "mur": "#8d867c",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1900": {
+   "mur": "#8d867c",
+   "toit": "#8b4a38",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1901": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 56 (aggloméré) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1902": {
+   "mur": "#b7b5ae",
+   "toit": "#8b4a38",
+   "materiau": "beton",
+   "source": "murs BD TOPO 30 (béton) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1903": {
+   "mur": "#cfc6b4",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1904": {
+   "mur": "#d8c3a5",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1905": {
+   "mur": "#e3cfae",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1906": {
+   "mur": "#b5855a",
+   "toit": "#5a3d33",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1907": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1908": {
+   "mur": "#aaa296",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1909": {
+   "mur": "#efe8da",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1910": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1911": {
+   "mur": "#9c948a",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1912": {
+   "mur": "#9c948a",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1913": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1914": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1915": {
+   "mur": "#8d867c",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1916": {
+   "mur": "#6f4a2e",
+   "toit": "#7a4334",
+   "materiau": "bois",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1917": {
+   "mur": "#cfc6b4",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1918": {
+   "mur": "#d0cec7",
+   "toit": "#4a4f55",
+   "materiau": "beton",
+   "source": "murs BD TOPO 34 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1919": {
+   "mur": "#e3cfae",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1920": {
+   "mur": "#8d867c",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 10 (pierre) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1921": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1922": {
+   "mur": "#cfc6b4",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1923": {
+   "mur": "#d8c3a5",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1924": {
+   "mur": "#e3cfae",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1925": {
+   "mur": "#b7b5ae",
+   "toit": "#7a4334",
+   "materiau": "beton",
+   "source": "murs BD TOPO 36 (béton) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1926": {
+   "mur": "#8d867c",
+   "toit": "#7a4334",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 23 (meulière) ; toit BD TOPO 13 (tuiles) ; teintes : choix plausible"
+  },
+  "1927": {
+   "mur": "#d8c3a5",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 56 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1928": {
+   "mur": "#efe8da",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 40 (briques) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1929": {
+   "mur": "#d9d2c4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 50 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1930": {
+   "mur": "#9c948a",
+   "toit": "#6b4a3a",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 20 (meulière) ; toit BD TOPO 10 (tuiles) ; teintes : choix plausible"
+  },
+  "1931": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1932": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1933": {
+   "mur": "#efe8da",
+   "toit": "#4a4f55",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1934": {
+   "mur": "#e8dfcc",
+   "toit": "#6b4a3a",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1935": {
+   "mur": "#9c948a",
+   "toit": "#7d858c",
+   "materiau": "pierre",
+   "source": "murs BD TOPO 13 (pierre) ; toit BD TOPO 30 (zinc/aluminium) ; teintes : choix plausible"
+  },
+  "1936": {
+   "mur": "#cfc6b4",
+   "toit": "#5a3d33",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1937": {
+   "mur": "#c4c2bc",
+   "toit": "#5a3d33",
+   "materiau": "beton",
+   "source": "murs BD TOPO 35 (béton) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1938": {
+   "mur": "#e3cfae",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs BD TOPO 56 (aggloméré) ; toit : choix plausible ; teintes : choix plausible"
+  },
+  "1939": {
+   "mur": "#e8dfcc",
+   "toit": "#7a4334",
+   "materiau": "crepi",
+   "source": "murs : choix plausible ; toit : choix plausible ; teintes : choix plausible"
+  }
+ }
+}

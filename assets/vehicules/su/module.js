@@ -1,13 +1,16 @@
-// Module « accessoires » (Su) : game.accessoires.attacher(vehicleId, type) / detacher(vehicleId). Ne change rien au jeu sans appel.
+// Module « accessoires » (Su) : game.accessoires.attacher(vehicleId, type) / detacher(vehicleId).
+// Équipe d'office une partie des voitures (voir trafic.js) ; ?accessoires=non pour couper.
 // Démonstration : ajouter ?accessoires=demo à l'adresse (cinq voitures près du joueur, un accessoire chacune).
 // Suit le maillage « vehicle-<id> » créé par src/render/world.js. Collision des remorques : visuelle seulement (elles pivotent hors des murs, sans freiner la voiture).
 import * as THREE from '../../../src/render/three.js';
 import { creer, liberer, TRACTES, TYPES } from './accessoires.js';
 import { pointAttelage, suivre } from './attelage.js';
+import { choisir, MAX_EQUIPES } from './trafic.js';
 
 const RAYON = { remorque: 0.75, caravane: 1.05 };   // demi-largeur, pour la collision des tractés
 const equipes = new Map();   // vehicleId -> { type, objet, essieu }
-let jeu = null, demo = false;
+let jeu = null, demo = false, auto = true, compteur = 0;
+const vus = new Set();   // véhicules déjà examinés : un accessoire retiré n'est pas remis
 
 export function detacher(id) { const e = equipes.get(id); if (!e) return false; if (e.objet) liberer(e.objet); equipes.delete(id); return true; }
 export function attacher(id, type) {
@@ -17,8 +20,9 @@ export function attacher(id, type) {
 }
 
 export function init(game) {
-  jeu = game; equipes.clear();
-  demo = typeof location !== 'undefined' && new URLSearchParams(location.search).get('accessoires') === 'demo';
+  jeu = game; equipes.clear(); vus.clear(); compteur = 0;
+  const option = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('accessoires') : null;
+  demo = option === 'demo'; auto = option !== 'non' && option !== 'demo';
   game.accessoires = { attacher, detacher, types: TYPES, liste: () => [...equipes].map(([vehicleId, e]) => ({ vehicleId, type: e.type })) };
   if (game.on) game.on('vehicle:remove', (d) => d && detacher(d.vehicleId));
 }
@@ -30,6 +34,16 @@ function hauteurReelle(mesh, defaut) {
   return Number.isFinite(haut) && haut > 0.5 ? Math.min(haut, defaut) : defaut;
 }
 
+function equiperCirculation() {
+  for (const v of jeu.vehicles.list()) {
+    if (equipes.size >= MAX_EQUIPES) return;
+    if (vus.has(v.id)) continue;
+    vus.add(v.id);
+    const type = choisir(v.type, v.id);
+    if (type) attacher(v.id, type);
+  }
+}
+
 function poserDemo() {
   const p = jeu.player && jeu.player.position; if (!p || !jeu.terrain || !jeu.terrain.ready) return;
   demo = false;
@@ -39,6 +53,7 @@ function poserDemo() {
 export function lateUpdate() {
   if (!jeu || !jeu.render || !jeu.render.scene) return;
   if (demo) poserDemo();
+  if (auto && compteur++ % 60 === 0) equiperCirculation();
   for (const [id, e] of equipes) {
     const m = jeu.render.scene.getObjectByName('vehicle-' + id); if (!m) continue;
     const tracte = TRACTES[e.type];

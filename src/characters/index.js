@@ -113,6 +113,8 @@ export function init(g) {
   const api = {
     states: STATES,
     CONFIG,
+    // Objet 3D du joueur à peau (null tant qu'il n'est pas chargé, ou en repli boîtes) : demande de Do (garde-robe).
+    get playerModel() { return playerSkin ? playerSkin.obj : null; },
     // Crée un personnage et l'ajoute à la scène. opts : { colors, scale, id, addToScene = true, auto = true }
     // auto : mis à jour à chaque frame par ce module (sinon, appelle handle.update(dt) toi-même).
     create(o = {}) {
@@ -222,8 +224,8 @@ export function init(g) {
 // Après tous les update : le joueur est déjà à sa position interpolée (même source que la caméra).
 /** Charge le protagoniste MakeHuman (une tentative par seconde tant qu'il n'est pas prêt) et branche l'animateur à peau sur le joueur. */
 function tryPlayerSkin(dt) {
-  playerSkinTimer -= dt; if (playerSkinTimer > 0) return; playerSkinTimer = 1;
-  if (++playerSkinTries > 150) { playerSkinFailed = true; return; }          // le catalogue et le modèle arrivent après le démarrage : on réessaie ~2 min, puis boîtes
+  playerSkinTimer -= dt; if (playerSkinTimer > 0) return; playerSkinTimer = 0.1;   // demande de Tom (streaming, patch mesuré 16,5 -> 13,4 s) : 0,1 s au lieu de 1 s
+  if (++playerSkinTries > 1500) { playerSkinFailed = true; return; }          // le catalogue et le modèle arrivent après le démarrage : on réessaie ~2 min, puis boîtes
   const want = (game.options && game.options.characters && game.options.characters.playerModel);
   if (want === false) { playerSkinFailed = true; return; }
   const id = typeof want === "string" ? want : "protagoniste_00";
@@ -239,6 +241,9 @@ function tryPlayerSkin(dt) {
   const scene = game.render && game.render.scene;
   if (!obj || !obj.userData || obj.userData.external !== true || !scene) { playerSkinFailed = true; return; }   // repli de l'adaptateur : on garde les boîtes
   scene.add(obj);
+  // #521 (Cleo) : la taille du modèle est tirée au hasard par le générateur (1,93 m mesuré) ; la capsule du joueur fait 1,8 m. On met le modèle à l'échelle de la capsule.
+  const capH = game.player && game.player.capsule && game.player.capsule.height, modelH = entry.taille_m && entry.taille_m.h;
+  if (capH > 0 && modelH > 0) obj.scale.multiplyScalar(capH / modelH);
   const an = animateSkin(obj);
   if (!an) { scene.remove(obj); playerSkinFailed = true; return; }          // squelette non reconnu
   for (const m of obj.children) if (m.isMesh || m.isSkinnedMesh) m.castShadow = true;

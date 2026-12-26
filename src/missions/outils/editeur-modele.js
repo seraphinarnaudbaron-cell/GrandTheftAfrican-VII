@@ -27,7 +27,9 @@ export function dialogue(texte) {
 function objectif(e) {
   const o = { type: e.type };
   if (e.type === 'say') o.lines = dialogue(e.lignes);
-  if (e.type === 'goto' || e.type === 'deliver') Object.assign(o, propre({ poi: e.lieu ? { kind: e.lieu, index: nombre(e.numero) ?? 0 } : undefined, radius: nombre(e.rayon) }));
+  if ((e.type === 'goto' || e.type === 'deliver') && e.lieu?.startsWith('repere:')) Object.assign(o, propre({ repere: e.lieu.slice(7), radius: nombre(e.rayon) }));
+  else if (e.type === 'goto' || e.type === 'deliver') Object.assign(o, propre(e.lieu === 'point' ? { x: nombre(e.x), z: nombre(e.z), radius: nombre(e.rayon) }
+    : { poi: e.lieu ? { kind: e.lieu, index: nombre(e.numero) ?? 0 } : undefined, radius: nombre(e.rayon) }));
   if (e.type === 'wait') Object.assign(o, propre({ seconds: nombre(e.secondes) }));
   if (e.type === 'kill') Object.assign(o, propre({ count: nombre(e.nombre) }));
   if (e.type === 'wanted') Object.assign(o, propre({ goal: e.but || undefined, stars: nombre(e.etoiles) }));
@@ -40,7 +42,9 @@ export function versMission(etat) {
     id: identifiant(etat.titre ?? ''),
     title: String(etat.titre ?? '').trim(),
     repeatable: etat.rejouable ? true : undefined,
-    depart: etat.depart ? { kind: etat.depart, index: nombre(etat.departNumero) ?? 0 } : undefined,
+    carte: etat.carte || undefined,
+    depart: !etat.depart ? undefined : etat.depart.startsWith('repere:') ? { repere: etat.depart.slice(7) } : etat.depart === 'point' ? propre({ x: nombre(etat.departX), z: nombre(etat.departZ) })
+      : { kind: etat.depart, index: nombre(etat.departNumero) ?? 0 },
     reward: argent === undefined ? undefined : { money: argent },
     steps: (etat.etapes ?? []).map((e, i) => propre({
       id: `etape-${i + 1}`, text: String(e.texte ?? '').trim() || TYPES[e.type]?.nom, objective: objectif(e),

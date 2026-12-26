@@ -1,0 +1,747 @@
+{
+ "source": "© les contributeurs d'OpenStreetMap, ODbL",
+ "points": [
+  {
+   "id": "node/333091561",
+   "nom": "Avia",
+   "genre": "convenience",
+   "x": 65.7,
+   "z": -397.6
+  },
+  {
+   "id": "node/1695977779",
+   "nom": "Café des Sports",
+   "genre": "bar",
+   "x": -108.2,
+   "z": 76.1
+  },
+  {
+   "id": "node/2275877561",
+   "nom": "Le Cerf",
+   "genre": "restaurant",
+   "x": -96,
+   "z": 53.5
+  },
+  {
+   "id": "node/2275877562",
+   "nom": "Boulangerie Valentin",
+   "genre": "bakery",
+   "x": -38.1,
+   "z": 77.5
+  },
+  {
+   "id": "node/2275877565",
+   "nom": "Chez Marthe",
+   "genre": "restaurant",
+   "x": -54.2,
+   "z": 88.1
+  },
+  {
+   "id": "node/2275877566",
+   "nom": "Le Fournil Des 4 Montagnes",
+   "genre": "bakery",
+   "x": -95.8,
+   "z": 37.8
+  },
+  {
+   "id": "node/2275898990",
+   "nom": "Edelweiss",
+   "genre": "clothes",
+   "x": -65.7,
+   "z": 6
+  },
+  {
+   "id": "node/2329655268",
+   "nom": "Caisse d'Épargne",
+   "genre": "bank",
+   "x": 55.4,
+   "z": 89.1
+  },
+  {
+   "id": "node/2329655270",
+   "nom": "Crédit Agricole",
+   "genre": "bank",
+   "x": 61.1,
+   "z": -176.6
+  },
+  {
+   "id": "node/2329655272",
+   "nom": "La Montagne",
+   "genre": "restaurant",
+   "x": -78.9,
+   "z": 88.4
+  },
+  {
+   "id": "node/2329655273",
+   "nom": "La Vieille Forge",
+   "genre": "restaurant",
+   "x": 47.6,
+   "z": 88.2
+  },
+  {
+   "id": "node/2329655274",
+   "nom": "Au Fil du Bois",
+   "genre": "toys",
+   "x": 53,
+   "z": 100.5
+  },
+  {
+   "id": "node/2329655276",
+   "nom": "Poissonnerie du Vercors",
+   "genre": "seafood",
+   "x": 28.7,
+   "z": 98.2
+  },
+  {
+   "id": "node/2329655277",
+   "nom": "Spar",
+   "genre": "convenience",
+   "x": 84.5,
+   "z": -198.4
+  },
+  {
+   "id": "node/2329655295",
+   "nom": "La focaccia",
+   "genre": "clothes",
+   "x": 45.8,
+   "z": 100
+  },
+  {
+   "id": "node/2329961700",
+   "nom": "Café Le Chalet",
+   "genre": "cafe",
+   "x": 3.7,
+   "z": -121.4
+  },
+  {
+   "id": "node/2329961701",
+   "nom": "Le Ranch",
+   "genre": "restaurant",
+   "x": 45.4,
+   "z": -158.7
+  },
+  {
+   "id": "node/2329961703",
+   "nom": "Vercors Audition",
+   "genre": "hearing_aids",
+   "x": 65.8,
+   "z": -188.3
+  },
+  {
+   "id": "node/2329961747",
+   "nom": "CIC",
+   "genre": "bank",
+   "x": -44.6,
+   "z": -48.2
+  },
+  {
+   "id": "node/2329961751",
+   "nom": "Pharmacie de Villard de Lans",
+   "genre": "pharmacy",
+   "x": 12.2,
+   "z": -129
+  },
+  {
+   "id": "node/2329961776",
+   "nom": "Laverie automatique",
+   "genre": "laundry",
+   "x": 102.3,
+   "z": -220.9
+  },
+  {
+   "id": "node/2329961778",
+   "nom": "Cordonnerie clés minute",
+   "genre": "shoe_repair",
+   "x": 107.7,
+   "z": -226.8
+  },
+  {
+   "id": "node/2329989664",
+   "nom": "Casino Shop",
+   "genre": "convenience",
+   "x": -97.9,
+   "z": 104.5
+  },
+  {
+   "id": "node/2330022363",
+   "nom": "Cabotine",
+   "genre": "shoes",
+   "x": -186,
+   "z": 158
+  },
+  {
+   "id": "node/2330022364",
+   "nom": "Ma Factory",
+   "genre": "clothes",
+   "x": -133.6,
+   "z": 132.3
+  },
+  {
+   "id": "node/2330022365",
+   "nom": "Cybelle Institut",
+   "genre": "beauty",
+   "x": -163.7,
+   "z": 114.2
+  },
+  {
+   "id": "node/2330022366",
+   "nom": "L'Atelier des Lauzes",
+   "genre": "gift",
+   "x": -172.5,
+   "z": 136.5
+  },
+  {
+   "id": "node/2330022367",
+   "nom": "Le Roc' Cornaf",
+   "genre": "restaurant",
+   "x": -208,
+   "z": 201.8
+  },
+  {
+   "id": "node/2330022368",
+   "nom": "Le Yéti",
+   "genre": "restaurant",
+   "x": -184.2,
+   "z": 190.3
+  },
+  {
+   "id": "node/2330022369",
+   "nom": "La Féérie des Cadeaux",
+   "genre": "gift",
+   "x": -199.9,
+   "z": 190.5
+  },
+  {
+   "id": "node/2330022370",
+   "nom": "La Marguerite",
+   "genre": "restaurant",
+   "x": -105.1,
+   "z": 70.5
+  },
+  {
+   "id": "node/2330022371",
+   "nom": "La Taverne",
+   "genre": "restaurant",
+   "x": -186.1,
+   "z": 209.3
+  },
+  {
+   "id": "node/2330022372",
+   "nom": "Le Central Bar",
+   "genre": "bar",
+   "x": -102.4,
+   "z": 65.1
+  },
+  {
+   "id": "node/2330022373",
+   "nom": "Le Daim Bleu",
+   "genre": "newsagent",
+   "x": -152.8,
+   "z": 126
+  },
+  {
+   "id": "node/2330022375",
+   "nom": "Riders on the storm",
+   "genre": "bicycle",
+   "x": -224.5,
+   "z": 210.1
+  },
+  {
+   "id": "node/2330022376",
+   "nom": "Librairie au temps retrouvé",
+   "genre": "books",
+   "x": -183,
+   "z": 152.6
+  },
+  {
+   "id": "node/2330022377",
+   "nom": "M. Coiffure",
+   "genre": "hairdresser",
+   "x": -187.4,
+   "z": 162.8
+  },
+  {
+   "id": "node/2330022378",
+   "nom": "Prêt à porter femmes",
+   "genre": "clothes",
+   "x": -148.3,
+   "z": 138
+  },
+  {
+   "id": "node/2330022379",
+   "nom": "Sport 2000 SportNeige",
+   "genre": "sports",
+   "x": -180.4,
+   "z": 148.2
+  },
+  {
+   "id": "node/2330022380",
+   "nom": "Villard Sports",
+   "genre": "sports",
+   "x": 138.2,
+   "z": -327.5
+  },
+  {
+   "id": "node/2330022381",
+   "nom": "Vivi Bigoudi",
+   "genre": "hairdresser",
+   "x": -184.9,
+   "z": 195.9
+  },
+  {
+   "id": "node/2330022385",
+   "nom": "Le Mékong",
+   "genre": "restaurant",
+   "x": -209.5,
+   "z": 222.6
+  },
+  {
+   "id": "node/2330022386",
+   "nom": "Les Trente Pas",
+   "genre": "restaurant",
+   "x": -196.3,
+   "z": 181.5
+  },
+  {
+   "id": "node/2330022387",
+   "nom": "Sport Vercors",
+   "genre": "sports",
+   "x": -190.8,
+   "z": 172.3
+  },
+  {
+   "id": "node/2331189478",
+   "nom": "Ma Tonka",
+   "genre": "pastry",
+   "x": -82.7,
+   "z": 96.6
+  },
+  {
+   "id": "node/2331206767",
+   "nom": "La Piste Verte",
+   "genre": "toys",
+   "x": -116.4,
+   "z": 85.1
+  },
+  {
+   "id": "node/2331206768",
+   "nom": "La Maison de la Polaire",
+   "genre": "clothes",
+   "x": -126.4,
+   "z": 119.1
+  },
+  {
+   "id": "node/2331206769",
+   "nom": "Crèmerie du Vercors",
+   "genre": "cheese",
+   "x": -122.7,
+   "z": 114
+  },
+  {
+   "id": "node/2331206770",
+   "nom": "Didier Mazzoleni",
+   "genre": "butcher",
+   "x": -112.6,
+   "z": 97.3
+  },
+  {
+   "id": "node/2331206771",
+   "nom": "AMI Sport",
+   "genre": "clothes",
+   "x": -126.5,
+   "z": 98.5
+  },
+  {
+   "id": "node/2331206772",
+   "nom": "L'Orée du Bois",
+   "genre": "gift",
+   "x": -136.1,
+   "z": 112.1
+  },
+  {
+   "id": "node/2331206773",
+   "nom": "La Bergerie",
+   "genre": "restaurant",
+   "x": -132,
+   "z": 106
+  },
+  {
+   "id": "node/2331206774",
+   "nom": "La Grassolle",
+   "genre": "restaurant",
+   "x": -107.2,
+   "z": 99.7
+  },
+  {
+   "id": "node/2331206775",
+   "nom": "Le Marchand de Sable",
+   "genre": "clothes",
+   "x": -131.9,
+   "z": 129
+  },
+  {
+   "id": "node/2331206776",
+   "nom": "Matheron",
+   "genre": "interior_decoration",
+   "x": -122.5,
+   "z": 93.1
+  },
+  {
+   "id": "node/2331206779",
+   "nom": "Makisarts",
+   "genre": "clothes",
+   "x": -130.7,
+   "z": 125.2
+  },
+  {
+   "id": "node/2331259288",
+   "nom": "Guillaume Touraille",
+   "genre": "optician",
+   "x": -43.3,
+   "z": 88.3
+  },
+  {
+   "id": "node/2331259289",
+   "nom": "Vercors Republic",
+   "genre": "clothes",
+   "x": -14.2,
+   "z": 88.9
+  },
+  {
+   "id": "node/2331259291",
+   "nom": "Aux Goûts du Terroir",
+   "genre": "deli",
+   "x": 13.4,
+   "z": 92.9
+  },
+  {
+   "id": "node/2331259292",
+   "nom": "Banque Populaire des Alpes",
+   "genre": "bank",
+   "x": -3.2,
+   "z": -112.4
+  },
+  {
+   "id": "node/2331259293",
+   "nom": "La Coutellerie Du Vercors",
+   "genre": "gift",
+   "x": -20.6,
+   "z": 79.7
+  },
+  {
+   "id": "node/2331259296",
+   "nom": "Crèperie de l'Ours",
+   "genre": "restaurant",
+   "x": -24.2,
+   "z": 88.4
+  },
+  {
+   "id": "node/2331259297",
+   "nom": "Cyrilou",
+   "genre": "clothes",
+   "x": -29.7,
+   "z": 78.2
+  },
+  {
+   "id": "node/2331259298",
+   "nom": "Deux Solutions",
+   "genre": "clothes",
+   "x": -52.4,
+   "z": -29.8
+  },
+  {
+   "id": "node/2331259299",
+   "nom": "Le Comptoir du Père Jo",
+   "genre": "coffee",
+   "x": -43.4,
+   "z": -63.4
+  },
+  {
+   "id": "node/2331259300",
+   "nom": "Green & Glace",
+   "genre": "clothes",
+   "x": -31.4,
+   "z": 87.1
+  },
+  {
+   "id": "node/2331259301",
+   "nom": "Café Clop'",
+   "genre": "gift",
+   "x": 15.3,
+   "z": 83.4
+  },
+  {
+   "id": "node/2331259304",
+   "nom": "Landry Sport",
+   "genre": "sports",
+   "x": -33,
+   "z": -81.7
+  },
+  {
+   "id": "node/2331259305",
+   "nom": "Karolo",
+   "genre": "clothes",
+   "x": -8.5,
+   "z": 89.9
+  },
+  {
+   "id": "node/2331259306",
+   "nom": "L'Arbre de Lune",
+   "genre": "interior_decoration",
+   "x": -35.7,
+   "z": 88
+  },
+  {
+   "id": "node/2331259307",
+   "nom": "L'Hair du Temps",
+   "genre": "hairdresser",
+   "x": -24.8,
+   "z": 78.8
+  },
+  {
+   "id": "node/2331259308",
+   "nom": "Chez Mamie",
+   "genre": "restaurant",
+   "x": -45.8,
+   "z": -5.7
+  },
+  {
+   "id": "node/2331259309",
+   "nom": "La Coutellerie du Vercors",
+   "genre": "knives",
+   "x": -32.7,
+   "z": 78.4
+  },
+  {
+   "id": "node/2331259310",
+   "nom": "Bar & vous",
+   "genre": "restaurant",
+   "x": 8.8,
+   "z": 82.7
+  },
+  {
+   "id": "node/2331259311",
+   "nom": "Le Pot de Vin",
+   "genre": "restaurant",
+   "x": -163.3,
+   "z": 44.1
+  },
+  {
+   "id": "node/2331259312",
+   "nom": "La Villardienne",
+   "genre": "butcher",
+   "x": -126.8,
+   "z": 47.3
+  },
+  {
+   "id": "node/2331259314",
+   "nom": "Hiboubox",
+   "genre": "restaurant",
+   "x": -131.4,
+   "z": 62.1
+  },
+  {
+   "id": "node/2331259315",
+   "nom": "Le Matafan",
+   "genre": "restaurant",
+   "x": 8.6,
+   "z": 91.3
+  },
+  {
+   "id": "node/2331259319",
+   "nom": "Le Petit Alpin",
+   "genre": "deli",
+   "x": 33.3,
+   "z": 85.8
+  },
+  {
+   "id": "node/2331259320",
+   "nom": "Le Petit Paysan",
+   "genre": "restaurant",
+   "x": -12.1,
+   "z": 79.8
+  },
+  {
+   "id": "node/2331259321",
+   "nom": "Le Collectif Des Lunetiers",
+   "genre": "optician",
+   "x": -50.3,
+   "z": -35.7
+  },
+  {
+   "id": "node/2331259322",
+   "nom": "Maison de la presse / tabac",
+   "genre": "newsagent",
+   "x": -68,
+   "z": 83.7
+  },
+  {
+   "id": "node/2331259324",
+   "nom": "Aux bons vivants",
+   "genre": "restaurant",
+   "x": -15.2,
+   "z": -99.9
+  },
+  {
+   "id": "node/2331259326",
+   "nom": "Terra terre",
+   "genre": "convenience",
+   "x": -85.2,
+   "z": -60.2
+  },
+  {
+   "id": "node/2331259329",
+   "nom": "La Petite Boutique",
+   "genre": "clothes",
+   "x": 11.4,
+   "z": 92
+  },
+  {
+   "id": "node/2331259334",
+   "nom": "Le Mont Chocolat",
+   "genre": "chocolate",
+   "x": -57.7,
+   "z": -18.6
+  },
+  {
+   "id": "node/2331259336",
+   "nom": "My Little Terroir",
+   "genre": "restaurant",
+   "x": -27.6,
+   "z": -86.8
+  },
+  {
+   "id": "node/2331259337",
+   "nom": "Groupama",
+   "genre": "bank",
+   "x": -23.8,
+   "z": -91.1
+  },
+  {
+   "id": "node/2332339432",
+   "nom": "Garage de la Bourne",
+   "genre": "car_repair",
+   "x": -305,
+   "z": -143.6
+  },
+  {
+   "id": "node/4992189835",
+   "nom": "La Boule d'Antan",
+   "genre": "bakery",
+   "x": -44.2,
+   "z": 132.3
+  },
+  {
+   "id": "node/6483724359",
+   "nom": "Recyclerie Villard-De-Lans",
+   "genre": "second_hand",
+   "x": -65.3,
+   "z": -240.3
+  },
+  {
+   "id": "node/7394878439",
+   "nom": "Biocoop",
+   "genre": "supermarket",
+   "x": 47.9,
+   "z": -429
+  },
+  {
+   "id": "node/9017814225",
+   "nom": "La Bougie",
+   "genre": "restaurant",
+   "x": -87.2,
+   "z": 154.8
+  },
+  {
+   "id": "node/10980700934",
+   "nom": "Brasserie du Vercors",
+   "genre": "bar",
+   "x": -453,
+   "z": -57
+  },
+  {
+   "id": "node/10980700935",
+   "nom": "La Fabrique Du Ski",
+   "genre": "ski",
+   "x": -441.3,
+   "z": -74.2
+  },
+  {
+   "id": "node/11017949693",
+   "nom": "Mille et une saveurs",
+   "genre": "fast_food",
+   "x": -150.5,
+   "z": 56.4
+  },
+  {
+   "id": "node/11017979835",
+   "nom": "Tacos des ours",
+   "genre": "fast_food",
+   "x": -154.3,
+   "z": 57.2
+  },
+  {
+   "id": "node/11042467547",
+   "nom": "La Biscuiterie",
+   "genre": "convenience",
+   "x": -133.6,
+   "z": 141
+  },
+  {
+   "id": "node/11042467829",
+   "nom": "La Galerie",
+   "genre": "tattoo",
+   "x": -129.3,
+   "z": 142.8
+  },
+  {
+   "id": "node/12087602687",
+   "nom": "In Casa",
+   "genre": "fast_food",
+   "x": -0.2,
+   "z": 143.4
+  },
+  {
+   "id": "node/13046432186",
+   "nom": "La Goule Benèze",
+   "genre": "restaurant",
+   "x": -47.7,
+   "z": 5.1
+  },
+  {
+   "id": "node/13288956452",
+   "nom": "Barbe de Jupiter",
+   "genre": "florist",
+   "x": -77.6,
+   "z": -55.1
+  },
+  {
+   "id": "node/13288956453",
+   "nom": "Le spot",
+   "genre": "restaurant",
+   "x": -59.9,
+   "z": -59.5
+  },
+  {
+   "id": "node/13295452685",
+   "nom": "Vercors litterie",
+   "genre": "bed",
+   "x": -39.5,
+   "z": -35.6
+  },
+  {
+   "id": "way/54240858",
+   "nom": "Pharmacie du Parc",
+   "genre": "pharmacy",
+   "x": -187.8,
+   "z": -100.7
+  },
+  {
+   "id": "way/54730196",
+   "nom": "Garage des Bains",
+   "genre": "car_repair",
+   "x": 58.5,
+   "z": 402.5
+  }
+ ]
+}

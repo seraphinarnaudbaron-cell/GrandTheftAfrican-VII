@@ -11,8 +11,8 @@ export function createMenu() {
     get shop() { return shop; }, get ouvert() { return ouvert; }, get index() { return index; }, get message() { return message; },
     entrer(s) { shop = { ...s, items: s.items instanceof Map ? [...s.items.values()] : s.items }; ouvert = false; index = 0; message = ""; },
     sortir() { shop = null; ouvert = false; index = 0; message = ""; },
-    basculer() { if (shop) { ouvert = !ouvert; message = ""; } return ouvert; },
-    deplacer(pas) { if (!ouvert) return; const n = shop.items.length; index = (index + pas + n) % n; message = ""; },
+    basculer() { if (shop && shop.items.length) { ouvert = !ouvert; message = ""; } return ouvert; },
+    deplacer(pas) { if (!ouvert || !shop.items.length) return; const n = shop.items.length; index = (index + pas + n) % n; message = ""; },
     /** `buy(shopId, itemId)` est l'API publique de l'économie ; le résultat devient un message. */
     acheter(buy) {
       if (!ouvert) return null;

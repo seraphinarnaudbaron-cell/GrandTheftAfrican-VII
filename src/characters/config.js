@@ -6,7 +6,7 @@ export const CONFIG = {
   // Proportions d'un adulte de 1,8 m, cohérentes avec la capsule du joueur (Cleo : height 1.8)
   body: { thigh: 0.43, shin: 0.43, torso: 0.52, neck: 0.06, foot: 0.07, head: 0.22, upperArm: 0.30, foreArm: 0.28, shoulderHalf: 0.21, hipHalf: 0.10 },
   // Fréquence de pas = vitesse / longueur de foulée (m par cycle complet)
-  gait: { strideWalk: 1.5, strideRun: 2.6, minRate: 0.0 },
+  gait: { strideWalk: 0.548, strideRun: 1.105, strideSprint: 1.412, strideCrouch: 1.5, minRate: 0.0 },
   // Lissage des articulations : plus grand = plus rapide (1/s)
   blendRate: 14,
   // Seuils de vitesse (m/s) pour choisir marche / course quand l'état est inconnu

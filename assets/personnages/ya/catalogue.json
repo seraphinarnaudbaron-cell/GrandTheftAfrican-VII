@@ -21,7 +21,7 @@
   "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
   "avant": "+z (heuristique de valide-pnj.mjs)",
   "etat": "mesure",
-  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Peau cachée dans les chaussures retirée (retouche_pieds.py). Non essayé dans le jeu.",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré. Squelette aligné (optimise-pnj-aligne.py, #344/#594), peau cachée dans les chaussures retirée.",
   "profil": {
    "role": "étudiante de l'université",
    "age_apparent": "24 ans",
@@ -53,7 +53,7 @@
   "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
   "avant": "+z (heuristique de valide-pnj.mjs)",
   "etat": "mesure",
-  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Peau cachée dans les chaussures retirée (retouche_pieds.py). Non essayé dans le jeu.",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré. Squelette aligné (optimise-pnj-aligne.py, #344/#594), peau cachée dans les chaussures retirée.",
   "profil": {
    "role": "joggeuse",
    "age_apparent": "29 ans",
@@ -86,7 +86,7 @@
   "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
   "avant": "+z (heuristique de valide-pnj.mjs)",
   "etat": "mesure",
-  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Peau cachée dans les chaussures retirée (retouche_pieds.py). Non essayé dans le jeu.",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré. Squelette aligné (optimise-pnj-aligne.py, #344/#594), peau cachée dans les chaussures retirée.",
   "profil": {
    "role": "serveuse en repos",
    "age_apparent": "33 ans",
@@ -118,7 +118,7 @@
   "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
   "avant": "+z (heuristique de valide-pnj.mjs)",
   "etat": "mesure",
-  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Peau cachée dans les chaussures retirée (retouche_pieds.py). Non essayé dans le jeu.",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré. Squelette aligné (optimise-pnj-aligne.py, #344/#594), peau cachée dans les chaussures retirée.",
   "profil": {
    "role": "architecte",
    "age_apparent": "38 ans",
@@ -150,7 +150,7 @@
   "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
   "avant": "+z (heuristique de valide-pnj.mjs)",
   "etat": "mesure",
-  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Peau cachée dans les chaussures retirée (retouche_pieds.py). Non essayé dans le jeu.",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré. Squelette aligné (optimise-pnj-aligne.py, #344/#594), peau cachée dans les chaussures retirée.",
   "profil": {
    "role": "commerçante du marché",
    "age_apparent": "45 ans",
@@ -182,7 +182,7 @@
   "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
   "avant": "+z (heuristique de valide-pnj.mjs)",
   "etat": "mesure",
-  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Peau cachée dans les chaussures retirée (retouche_pieds.py). Non essayé dans le jeu.",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré. Squelette aligné (optimise-pnj-aligne.py, #344/#594), peau cachée dans les chaussures retirée.",
   "profil": {
    "role": "touriste",
    "age_apparent": "41 ans",
@@ -215,7 +215,7 @@
   "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
   "avant": "+z (heuristique de valide-pnj.mjs)",
   "etat": "mesure",
-  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Peau cachée dans les chaussures retirée (retouche_pieds.py). Non essayé dans le jeu.",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré. Squelette aligné (optimise-pnj-aligne.py, #344/#594), peau cachée dans les chaussures retirée.",
   "profil": {
    "role": "médecin hors service",
    "age_apparent": "52 ans",
@@ -247,7 +247,7 @@
   "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
   "avant": "+z (heuristique de valide-pnj.mjs)",
   "etat": "mesure",
-  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Peau cachée dans les chaussures retirée (retouche_pieds.py). Non essayé dans le jeu.",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré. Squelette aligné (optimise-pnj-aligne.py, #344/#594), peau cachée dans les chaussures retirée.",
   "profil": {
    "role": "entraîneuse de club",
    "age_apparent": "36 ans",
@@ -265,7 +265,7 @@
   "type": "pnj",
   "source": "MakeHuman généré par script (graine 7009), corps basse résolution female1605, allégé avec optimise-pnj.py",
   "licence": "CC0 (créations MakeHuman, décision 0015)",
-  "poids_mo": 1.13,
+  "poids_mo": 1.14,
   "triangles": 7382,
   "maillages": 6,
   "materiaux": 6,
@@ -279,7 +279,7 @@
   "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
   "avant": "+z (heuristique de valide-pnj.mjs)",
   "etat": "mesure",
-  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Peau cachée dans les chaussures retirée (retouche_pieds.py). Non essayé dans le jeu.",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré. Squelette aligné (optimise-pnj-aligne.py, #344/#594), peau cachée dans les chaussures retirée.",
   "profil": {
    "role": "retraitée jardinière",
    "age_apparent": "68 ans",
@@ -311,7 +311,7 @@
   "origine": "pieds à y = 0 (mesuré par valide-pnj.mjs)",
   "avant": "+z (heuristique de valide-pnj.mjs)",
   "etat": "mesure",
-  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré pour varier les tenues. Peau cachée dans les chaussures retirée (retouche_pieds.py). Non essayé dans le jeu.",
+  "remarques": "Adulte. Aucune animation embarquée. Haut recoloré. Squelette aligné (optimise-pnj-aligne.py, #344/#594), peau cachée dans les chaussures retirée.",
   "profil": {
    "role": "libraire retraitée",
    "age_apparent": "64 ans",

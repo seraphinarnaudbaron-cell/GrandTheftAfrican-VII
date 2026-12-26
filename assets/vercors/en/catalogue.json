@@ -112,6 +112,34 @@
   ]
  },
  {
+  "id": "pin-sylvestre",
+  "origine": "géométrie de Ni (LOD0, LOD1), LOD2 par En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "pin-sylvestre_lod0.glb",
+    "triangles": 154,
+    "octets": 17504,
+    "hauteur": 12.24
+   },
+   {
+    "lod": 1,
+    "fichier": "pin-sylvestre_lod1.glb",
+    "triangles": 56,
+    "octets": 6916,
+    "hauteur": 12.24
+   },
+   {
+    "lod": 2,
+    "fichier": "pin-sylvestre_lod2.glb",
+    "triangles": 8,
+    "octets": 1724,
+    "hauteur": 12.24
+   }
+  ]
+ },
+ {
   "id": "frene",
   "origine": "En",
   "licence": "création interne au projet, aucune source externe",
@@ -248,6 +276,118 @@
     "triangles": 8,
     "octets": 1724,
     "hauteur": 1.3
+   }
+  ]
+ },
+ {
+  "id": "erable-sycomore",
+  "origine": "En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "erable-sycomore_lod0.glb",
+    "triangles": 206,
+    "octets": 23116,
+    "hauteur": 16.3
+   },
+   {
+    "lod": 1,
+    "fichier": "erable-sycomore_lod1.glb",
+    "triangles": 30,
+    "octets": 4104,
+    "hauteur": 16.3
+   },
+   {
+    "lod": 2,
+    "fichier": "erable-sycomore_lod2.glb",
+    "triangles": 8,
+    "octets": 1720,
+    "hauteur": 16.3
+   }
+  ]
+ },
+ {
+  "id": "sorbier",
+  "origine": "En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "sorbier_lod0.glb",
+    "triangles": 182,
+    "octets": 20524,
+    "hauteur": 8.8
+   },
+   {
+    "lod": 1,
+    "fichier": "sorbier_lod1.glb",
+    "triangles": 30,
+    "octets": 4104,
+    "hauteur": 8.8
+   },
+   {
+    "lod": 2,
+    "fichier": "sorbier_lod2.glb",
+    "triangles": 8,
+    "octets": 1720,
+    "hauteur": 8.8
+   }
+  ]
+ },
+ {
+  "id": "noisetier",
+  "origine": "En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "noisetier_lod0.glb",
+    "triangles": 192,
+    "octets": 21608,
+    "hauteur": 4
+   },
+   {
+    "lod": 1,
+    "fichier": "noisetier_lod1.glb",
+    "triangles": 24,
+    "octets": 3440,
+    "hauteur": 4
+   },
+   {
+    "lod": 2,
+    "fichier": "noisetier_lod2.glb",
+    "triangles": 8,
+    "octets": 1708,
+    "hauteur": 4
+   }
+  ]
+ },
+ {
+  "id": "genevrier",
+  "origine": "En",
+  "licence": "création interne au projet, aucune source externe",
+  "niveaux": [
+   {
+    "lod": 0,
+    "fichier": "genevrier_lod0.glb",
+    "triangles": 120,
+    "octets": 13832,
+    "hauteur": 3.05
+   },
+   {
+    "lod": 1,
+    "fichier": "genevrier_lod1.glb",
+    "triangles": 24,
+    "octets": 3456,
+    "hauteur": 3.05
+   },
+   {
+    "lod": 2,
+    "fichier": "genevrier_lod2.glb",
+    "triangles": 8,
+    "octets": 1724,
+    "hauteur": 3.05
    }
   ]
  }

@@ -2,6 +2,9 @@
 // Repère : (ux, uz) = direction depuis le carrefour le long de la branche ; la voiture qui ARRIVE roule dans le sens -u,
 // sa droite est (uz, -ux) (même convention que les feux de src/render/world.js).
 
+/** Carte entière du Vercors. */
+export const CARTE = { minX: -1200, maxX: 1200.01, minZ: -1200, maxZ: 1200.01 };
+
 /** Secteur D2 du Vercors (claude/vercors-secteurs.md). */
 export const SECTEUR_D2 = { minX: 0, maxX: 400, minZ: -800, maxZ: -400 };
 

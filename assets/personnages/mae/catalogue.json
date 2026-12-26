@@ -1,0 +1,238 @@
+[
+ {
+  "id": "mae_01",
+  "dossier": "assets/personnages/mae/mae_01",
+  "fichier": "mae_01.glb",
+  "nom": "Livreur (tenue bordeaux)",
+  "type": "personnage",
+  "source": "variante de couleur de assets/personnages/pnj/nael/pnj_23/pnj_23.glb (variantes.py)",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.74,
+  "triangles": 5438,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (réglage demandé ; taille réelle des images non relue)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.174,
+   "h": 1.845,
+   "p": 0.532
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (constaté sur l'aperçu, face visible côté caméra Blender ; non testé en jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Livreur",
+   "genre": "homme",
+   "age_apparent": "~26 ans",
+   "demarche": "pressée, sac à l'épaule (proposée, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  },
+  "remarques": "Seule la texture de la tenue change (tenue bordeaux).",
+  "variantes": [
+   {
+    "fichier": "pnj_23_v1.glb",
+    "teinte": {
+     "materiau": "male_casualsuit05",
+     "decalage_degres": 150
+    },
+    "poids_mo": 0.75,
+    "triangles": 5438,
+    "os": 38,
+    "etat": "mesure"
+   }
+  ]
+ },
+ {
+  "id": "mae_02",
+  "dossier": "assets/personnages/mae/mae_02",
+  "fichier": "mae_02.glb",
+  "nom": "Agent de sécurité privé (salopette verte)",
+  "type": "personnage",
+  "source": "variante de couleur de assets/personnages/pnj/nael/pnj_26/pnj_26.glb (variantes.py)",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.89,
+  "triangles": 6058,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 7,
+  "texture_max": "256x256 (réglage demandé ; taille réelle des images non relue)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.253,
+   "h": 1.974,
+   "p": 0.557
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (constaté sur l'aperçu, face visible côté caméra Blender ; non testé en jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Agent de sécurité privé",
+   "genre": "homme",
+   "age_apparent": "imposant",
+   "demarche": "lente, bras écartés du corps (proposée, non animée)",
+   "zones": [
+    "downtown"
+   ]
+  },
+  "remarques": "Seule la texture de la tenue change (salopette verte).",
+  "variantes": [
+   {
+    "fichier": "pnj_26_v1.glb",
+    "teinte": {
+     "materiau": "male_worksuit01",
+     "decalage_degres": 160
+    },
+    "poids_mo": 0.9,
+    "triangles": 6058,
+    "os": 38,
+    "etat": "mesure"
+   }
+  ]
+ },
+ {
+  "id": "mae_03",
+  "dossier": "assets/personnages/mae/mae_03",
+  "fichier": "mae_03.glb",
+  "nom": "Agent d'entretien / balayeur (tenue violette)",
+  "type": "personnage",
+  "source": "variante de couleur de assets/personnages/pnj/nael/pnj_27/pnj_27.glb (variantes.py)",
+  "licence": "CC0 (créations MakeHuman)",
+  "poids_mo": 0.8,
+  "triangles": 5839,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (réglage demandé ; taille réelle des images non relue)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 0.956,
+   "h": 1.568,
+   "p": 0.407
+  },
+  "origine": "pieds à y = 0 (mesuré)",
+  "avant": "+z (constaté sur l'aperçu, face visible côté caméra Blender ; non testé en jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "Agent d'entretien / balayeur",
+   "genre": "femme",
+   "age_apparent": "~48 ans",
+   "demarche": "régulière, mesurée (proposée, non animée)",
+   "zones": [
+    "downtown",
+    "beach"
+   ]
+  },
+  "remarques": "Seule la texture de la tenue change (tenue violette).",
+  "variantes": [
+   {
+    "fichier": "pnj_27_v1.glb",
+    "teinte": {
+     "materiau": "female_casualsuit02",
+     "decalage_degres": 130
+    },
+    "poids_mo": 0.81,
+    "triangles": 5839,
+    "os": 38,
+    "etat": "mesure"
+   }
+  ]
+ },
+ {
+  "id": "mae_04",
+  "dossier": "assets/personnages/mae/mae_04",
+  "fichier": "mae_04.glb",
+  "nom": "PNJ 13 : joggeuse (survêtement orange)",
+  "type": "personnage",
+  "source": "variante de couleur de assets/personnages/pnj/zia/pnj_13/pnj_13.glb (variantes.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 0.78,
+  "triangles": 5812,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (demandé ; taille réelle non mesurée)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 0.971,
+   "h": 1.619,
+   "p": 0.413
+  },
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (même chaîne que Colin ; vérifié sur un rendu Blender de face le 2026-12-13, pas dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "joggeuse",
+   "age_apparent": 28,
+   "genre": "femme",
+   "demarche": "course régulière (proposition ; aucune animation n'existe)",
+   "zones": [
+    "downtown",
+    "beach",
+    "countryside"
+   ],
+   "note": "zones et démarche proposées par Zia, non validées par Hugo"
+  },
+  "apparence": {
+   "genre": 0.0,
+   "age": 0.5231,
+   "poids": 0.28,
+   "muscles": 0.5,
+   "taille": 0.5,
+   "vetements": [
+    "female_sportsuit01.mhclo",
+    "shoes06.mhclo"
+   ],
+   "cheveux": "ponytail01.mhclo",
+   "peau": "young_asian_female.mhmat",
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": 0.092,
+    "hip/hip-scale-horiz-decr|incr": 0.16,
+    "neck/neck-scale-vert-decr|incr": 0.104,
+    "head/head-scale-horiz-decr|incr": 0.224
+   }
+  },
+  "remarques": "Seule la texture de la tenue change (survêtement orange)."
+ },
+ {
+  "id": "mae_05",
+  "dossier": "assets/personnages/mae/mae_05",
+  "fichier": "mae_05.glb",
+  "nom": "Employée de bureau (tailleur bleu canard)",
+  "type": "pnj",
+  "source": "variante de couleur de assets/personnages/pnj/lya/pnj_02/pnj_02.glb (variantes.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.15,
+  "triangles": 7491,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "512x512 (peau), 256x256 (autres)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.012,
+   "h": 1.687,
+   "p": 0.413
+  },
+  "origine": "pieds à y = 0, centré en x et z (mesuré par mesure-gltf.mjs)",
+  "avant": "+z (visage tourné vers +z sur les rendus Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "employée de bureau",
+   "age_apparent": "30 ans",
+   "demarche": "pas rapide, un peu nerveux (intention ; non animé)",
+   "zones": [
+    "downtown"
+   ]
+  },
+  "remarques": "Seule la texture de la tenue change (tailleur bleu canard)."
+ }
+]

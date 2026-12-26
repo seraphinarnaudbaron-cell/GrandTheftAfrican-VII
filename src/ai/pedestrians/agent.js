@@ -28,14 +28,14 @@ export function makeAgent(id, net, rng, edgeId, t) {
 const TG = { x: 0, y: 0, z: 0 }; // cible temporaire réutilisée (aucune allocation par image)
 
 function apply(a, net, ch, flip, ctx) {
-  a.via = null; a.look = 0; a.hurry = false;
+  a.via = null; a.look = 0; a.lookDue = 0; a.hurry = false;
   if (flip && !ch.uturn && net.crosswalkAt) { // traversée : passer par le passage piéton de la branche traversée s'il existe
     const old = net.edges.get(a.edge), cw = old && net.crosswalkAt(a.dir > 0 ? old.b : old.a, ch.edgeId);
     if (cw) {
       const da = Math.hypot(a.x - cw.a.x, a.z - cw.a.z), db = Math.hypot(a.x - cw.b.x, a.z - cw.b.z);
       a.via = da <= db ? [cw.a, cw.b] : [cw.b, cw.a];
       a.viaNode = a.dir > 0 ? old.b : old.a; a.viaEdge = ch.edgeId;
-      a.look = ctx && ctx.rng ? 0.7 + ctx.rng() * 0.9 : 0.8; // regarde de chaque côté avant de s'engager
+      a.lookDue = ctx && ctx.rng ? 0.7 + ctx.rng() * 0.9 : 0.8; // regard de chaque côté, déclenché une fois au début du passage
     }
   }
   a.edge = ch.edgeId; a.dir = ch.dir; a.t = ch.t;
@@ -46,7 +46,7 @@ function apply(a, net, ch, flip, ctx) {
 export function startFlee(a, net, tx, tz, duration) {
   if (a.state === "dead") return;
   const e = net.edges.get(a.edge);
-  a.via = null; // en fuite, on ne suit plus le passage piéton
+  a.via = null; a.look = 0; a.lookDue = 0; // en fuite, on ne suit plus le passage piéton
   a.state = "flee"; a.speed = a.runSpeed; a.fleeTimer = duration; a.threat = { x: tx, z: tz };
   a.pending = null;
   const along = (a.x - tx) * e.ux + (a.z - tz) * e.uz; // >0 : s'éloigner = vers b
@@ -89,7 +89,10 @@ export function stepAgent(a, dt, ctx) {
   const e = net.edges.get(a.edge);
   let tg = net.pointOn(e, a.t, a.s, a.dir);
   if (a.via) { // traversée guidée : on vise les extrémités du passage l'une après l'autre
-    if (a.via.length && Math.hypot(a.via[0].x - a.x, a.via[0].z - a.z) < 0.5) a.via.shift();
+    if (a.via.length && Math.hypot(a.via[0].x - a.x, a.via[0].z - a.z) < 0.5) {
+      a.via.shift();
+      if (a.via.length === 1 && a.lookDue) { a.look = a.lookDue; a.lookDue = 0; } // arrivé au bord du passage, pas avant
+    }
     if (a.via.length) { TG.x = a.via[0].x; TG.y = tg.y; TG.z = a.via[0].z; tg = TG; } else a.via = null;
   }
   const d0 = Math.hypot(tg.x - a.x, tg.z - a.z); // distance à la cible avant décalage et avant déplacement : « en traversée » si > 1,5 m (le contournement ne compte pas)

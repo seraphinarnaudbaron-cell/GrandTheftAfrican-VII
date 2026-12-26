@@ -5,7 +5,7 @@ import { createPathSearch } from "../../navigation/path.js";
 const DEF = {
   clearance: 0.5,   // m : marge autour des murs (rayon de la capsule : 0,35 m)
   maxDist: 60,      // m : au-delà, pas de recherche
-  budget: 150,      // nœuds A* par appel et par agent
+  budget: 40,       // nœuds A* par appel et par agent
   replanMove: 6,    // m : le joueur s'est déplacé, on recalcule
   reach: 0.8,       // m : point de passage atteint
   maxTime: 30,      // s : au-delà, l'agent n'est plus considéré « en route »
@@ -17,7 +17,17 @@ export function createContournement(game, options = {}) {
   const cfg = { ...DEF, ...options };
   const agents = new Map();   // id -> { search, path, i, goal, time, wait }
 
-  const walkable = (x, z) => game.navigation.isWalkable(x, z);
+  // Les bâtiments et le relief ne bougent pas : chaque point n'est testé qu'une fois (pas de 0,25 m).
+  const cache = new Map();
+  const walkable = (x, z) => {
+    const key = Math.round(x * 4) * 1000003 + Math.round(z * 4);
+    let v = cache.get(key);
+    if (v === undefined) {
+      if (cache.size > 100000) cache.clear();
+      cache.set(key, v = game.navigation.isWalkable(Math.round(x * 4) / 4, Math.round(z * 4) / 4));
+    }
+    return v;
+  };
   const roomy = (x, z) => walkable(x, z) && walkable(x + cfg.clearance, z) && walkable(x - cfg.clearance, z)
     && walkable(x, z + cfg.clearance) && walkable(x, z - cfg.clearance);
 

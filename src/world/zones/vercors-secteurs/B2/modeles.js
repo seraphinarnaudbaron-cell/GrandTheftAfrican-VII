@@ -3,8 +3,8 @@
 // Repère local d'un objet : x = largeur, z = profondeur, y = hauteur ; `rot` autour de Y (radians).
 import * as THREE from "../../../../render/three.js";
 
-export const EMPRISES = { ferme: [12, 8], grange: [10, 7], abri: [5, 4], puits: [2, 2], botte_foin: [1.6, 1.6] };
-const C = { crepi: 0xd9ceb6, pierre: 0x8d877b, pierre2: 0x9d968a, bois: 0x6e4f34, bois2: 0x805d3d, toit: 0x4a4f57, tuile: 0x7d4a38, volet: 0x4f6b4a, porte: 0x4a3322, vitre: 0x26333f, foin: 0xc9a94f, eau: 0x2a3b44, terre: 0x7a5f40, ble: 0xb89d4c, piquet: 0x5d4630, tronc: 0x5a4230, feuille: 0x4d7a35, feuille2: 0x628c3c, haie: 0x3f6330, haie2: 0x4a7036, pomme: 0x7f9a3f };
+export const EMPRISES = { ferme: [12, 8], grange: [10, 7], abri: [5, 4], puits: [2, 2], botte_foin: [1.6, 1.6], tas_bois: [2.4, 1], charrette: [3, 1.8], abreuvoir: [2, 0.8] };
+const C = { crepi: 0xd9ceb6, pierre: 0x8d877b, pierre2: 0x9d968a, bois: 0x6e4f34, bois2: 0x805d3d, toit: 0x4a4f57, tuile: 0x7d4a38, volet: 0x4f6b4a, porte: 0x4a3322, vitre: 0x26333f, foin: 0xc9a94f, eau: 0x2a3b44, terre: 0x7a5f40, ble: 0xb89d4c, piquet: 0x5d4630, tronc: 0x5a4230, feuille: 0x4d7a35, feuille2: 0x628c3c, haie: 0x3f6330, chemin: 0x8a7458, haie2: 0x4a7036, pomme: 0x7f9a3f };
 
 /** Accumulateur de triangles non indexés avec couleur par sommet. */
 export function tampon() { return { pos: [], col: [] }; }
@@ -42,7 +42,9 @@ function batiment(t, o, sol, { mur, couvre, hMur, hToit, fenetres }) {
   boite(t, P, -L / 2 - 0.1, L / 2 + 0.1, bas - 0.4, y, -p / 2 - 0.1, p / 2 + 0.1, C.pierre);   // soubassement qui rattrape la pente
   boite(t, P, -L / 2, L / 2, y, y + hMur * e, -p / 2, p / 2, mur);
   toit(t, P, L, p, y + hMur * e, hToit * e, couvre, o.modele === "ferme" ? C.bois2 : mur);
-  boite(t, P, -0.7, 0.7, y, y + 2.2 * e, p / 2, p / 2 + 0.08, C.porte);
+  // La porte est au niveau du sol devant la façade (dans le soubassement quand la pente le découvre) : le chemin y arrive de plain-pied.
+  const seuil = P(0, 0, p / 2 + 0.2), sp = sol(seuil[0], seuil[2]);
+  boite(t, P, -0.7, 0.7, sp, sp + 2.2 * e, p / 2, p / 2 + 0.18, C.porte);
   for (let niveau = 0; niveau < fenetres; niveau++) for (const fx of [-L / 3, L / 3]) for (const face of [1, -1]) {
     const y0 = y + (0.9 + niveau * 2.5) * e, z0 = face * (p / 2), z1 = face * (p / 2 + 0.06);
     boite(t, P, fx - 0.55, fx + 0.55, y0, y0 + 1.1 * e, Math.min(z0, z1), Math.max(z0, z1), C.vitre);
@@ -97,7 +99,45 @@ function haie(t, o, sol) {
   }
 }
 
+/** Chemin de terre de 1,3 m, drapé sur le terrain, de (x, z) à (x2, z2). */
+function chemin(t, o, sol) {
+  const dx = o.x2 - o.x, dz = o.z2 - o.z, L = Math.hypot(dx, dz), n = Math.max(1, Math.ceil(L)), nx = (-dz / L) * 0.65, nz = (dx / L) * 0.65;
+  const v = (i, s) => { const x = o.x + (dx * i) / n + nx * s, z = o.z + (dz * i) / n + nz * s; return [x, sol(x, z) + 0.1, z]; };
+  for (let i = 0; i < n; i++) quad(t, v(i, -1), v(i, 1), v(i + 1, 1), v(i + 1, -1), C.chemin);
+}
+/** Portail ouvert : deux poteaux à ±1,2 m et un vantail rabattu vers l'intérieur (-z local). */
+function portail(t, o, sol) {
+  const P = monde(o);
+  for (const s of [-1, 1]) { const q = P(s * 1.2, 0, 0), h = sol(q[0], q[2]); boite(t, P, s * 1.2 - 0.12, s * 1.2 + 0.12, h - 0.3, h + 1.35, -0.12, 0.12, C.piquet); }
+  const q = P(-1.2, 0, -1), h = sol(q[0], q[2]);
+  for (const y of [0.35, 0.75, 1.05]) boite(t, P, -1.26, -1.18, h + y, h + y + 0.1, -2.1, -0.15, C.bois2);
+  boite(t, P, -1.27, -1.17, h + 0.25, h + 1.2, -2.15, -2.05, C.bois);
+}
+
+/** Tas de bois : trois rangs de bûches entre deux piquets. */
+function tasBois(t, o, sol) {
+  const P = monde(o), h = sol(o.x, o.z) - 0.05;
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 6 - r; i++) { const x = -1.05 + i * 0.38 + r * 0.19; boite(t, P, x, x + 0.34, h + r * 0.32, h + r * 0.32 + 0.3, -0.45 + ((i + r) % 2) * 0.08, 0.45, (i + r) % 2 ? C.bois : C.bois2); }
+  for (const s of [-1, 1]) boite(t, P, s * 1.18 - 0.05, s * 1.18 + 0.05, h - 0.2, h + 1.05, -0.05, 0.05, C.piquet);
+}
+/** Charrette : plateau, ridelles, deux roues octogonales et un timon. */
+function charrette(t, o, sol) {
+  const P = monde(o), h = sol(o.x, o.z), R = 0.55;
+  boite(t, P, -0.9, 0.9, h + 0.7, h + 0.8, -0.65, 0.65, C.bois2);
+  for (const z of [-0.65, 0.59]) boite(t, P, -0.9, 0.9, h + 0.8, h + 1.15, z, z + 0.06, C.bois);
+  boite(t, P, 0.9, 1.9, h + 0.68, h + 0.76, -0.05, 0.05, C.piquet);
+  for (const z of [-0.78, 0.78]) for (let i = 0; i < 8; i++) { const a = (i / 8) * 2 * Math.PI, b = ((i + 1) / 8) * 2 * Math.PI; tri(t, P(0, h + R, z), P(Math.cos(a) * R, h + R + Math.sin(a) * R, z), P(Math.cos(b) * R, h + R + Math.sin(b) * R, z), C.porte); }
+}
+/** Abreuvoir en pierre, rempli d'eau. */
+function abreuvoir(t, o, sol) {
+  const P = monde(o), h = sol(o.x, o.z);
+  boite(t, P, -1, 1, h - 0.3, h + 0.55, -0.4, 0.4, C.pierre2);
+  boite(t, P, -0.88, 0.88, h + 0.55, h + 0.56, -0.28, 0.28, C.eau);
+}
+
 export const MODELES = {
+  tas_bois: tasBois, charrette, abreuvoir,
+  chemin, portail,
   arbre, fruitier: arbre, haie,
   ferme: (t, o, sol) => batiment(t, o, sol, { mur: C.crepi, couvre: C.toit, hMur: 5, hToit: 3.6, fenetres: 2 }),
   grange: (t, o, sol) => batiment(t, o, sol, { mur: C.bois, couvre: C.tuile, hMur: 3.8, hToit: 3, fenetres: 0 }),
@@ -113,7 +153,7 @@ export function construire(objets, sol) {
   const t = tampon(), stats = { poses: 0, ecartes: 0, parModele: {}, triangles: 0 };
   for (const o of Array.isArray(objets) ? objets : []) {
     const ok = o && MODELES[o.modele] && Number.isFinite(o.x) && Number.isFinite(o.z)
-      && (!["cloture", "muret", "haie"].includes(o.modele) || (Number.isFinite(o.x2) && Number.isFinite(o.z2) && Math.hypot(o.x2 - o.x, o.z2 - o.z) > 0.5))
+      && (!["cloture", "muret", "haie", "chemin"].includes(o.modele) || (Number.isFinite(o.x2) && Number.isFinite(o.z2) && Math.hypot(o.x2 - o.x, o.z2 - o.z) > 0.5))
       && (o.modele !== "champ" || (o.largeur > 0 && o.profondeur > 0));
     if (!ok) { stats.ecartes++; continue; }
     MODELES[o.modele](t, o, sol); stats.poses++; stats.parModele[o.modele] = (stats.parModele[o.modele] || 0) + 1;

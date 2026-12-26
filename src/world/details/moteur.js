@@ -53,6 +53,7 @@ export function creerMoteur({ tuiles, geometries, material, hauteur, seuils = SE
       const n = niveau(t, x, z, seuils);
       if (n < 0) continue;
       for (const id of t.modeles.keys()) {
+        if (!geometries[id][n]) continue;   // pas de modèle à cette distance (mobilier au loin)
         const k = `${id}|${n}`;
         let lot = lots.get(k);
         if (!lot) lots.set(k, (lot = { id, n, parts: [], total: 0 }));

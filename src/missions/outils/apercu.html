@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Prévisualiser une mission (Da)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{color-scheme:dark} body{font:14px system-ui,sans-serif;background:#1d2128;color:#e6e8eb;margin:0;padding:16px}
+  select,button{background:#2a2f37;border:1px solid #444c57;color:#e6e8eb;border-radius:6px;padding:7px 10px;font:inherit;margin:0 10px 8px 0}
+  iframe{width:960px;max-width:100%;height:540px;border:1px solid #444c57;display:none}
+</style></head><body>
+<h1>Prévisualiser une mission</h1>
+<p>La mission démarre à l'étape choisie, sans récompense. Le joueur reste au point d'apparition : se rendre sur place (ou monter dans un véhicule) si l'étape le demande.</p>
+<label>Mission <select id="mission"></select></label><label>Étape <select id="etape"></select></label>
+<label>Carte <select id="carte"><option value="vercors">Vercors</option><option value="baie-nova">Baie-Nova</option></select></label>
+<button id="lancer" disabled>Lancer</button>
+<div id="etat">Chargement de la liste…</div>
+<iframe id="jeu" title="aperçu"></iframe>
+<script type="module">
+import { apercu } from './apercu.js';
+import { utiliseUnLieu } from './verifier.js';
+const $ = (id) => document.getElementById(id);
+const missions = new Map();
+const ajouter = (liste) => liste.forEach((d) => missions.set(d.id, d));
+const manquantes = [];
+try { ajouter((await import('../data/index.js')).MISSIONS); } catch (e) { manquantes.push('data'); }
+try { ajouter((await import('../contenu/missions.js')).default); } catch (e) { manquantes.push('contenu'); }
+try { for (const f of await (await fetch('./missions/index.json')).json()) ajouter([await (await fetch(`./missions/${f}`)).json()]); } catch (e) { manquantes.push('outils/missions'); }
+for (const d of missions.values()) $('mission').append(new Option(`${d.title} (${d.id})`, d.id));
+const etapes = () => $('etape').replaceChildren(...missions.get($('mission').value).steps.map((s, i) => new Option(`${i + 1}. ${s.text ?? s.id}`, i + 1)));
+// Une mission à lieux nommés (salon, atelier…) ne se joue que sur Baie-Nova : la carte est choisie d'office, et reste modifiable.
+const choisir = () => { etapes(); const d = missions.get($('mission').value); $('carte').value = d.carte ?? (utiliseUnLieu(d) ? 'baie-nova' : 'vercors'); };
+$('mission').onchange = choisir; choisir(); $('lancer').disabled = false;
+$('etat').textContent = manquantes.length ? `Liste incomplète : ${manquantes.join(', ')} illisible.` : `${missions.size} missions.`;
+let essai = 0;
+$('lancer').onclick = () => {
+  const def = apercu(missions.get($('mission').value), Number($('etape').value)); const n = ++essai; const f = $('jeu');
+  f.style.display = 'block'; f.src = `../../../index.html?carte=${$('carte').value}&apercu=${n}`;
+  $('etat').textContent = 'Chargement… puis cliquer sur « Jouer » dans le cadre.';
+  let ecoute = null; let pret = false;
+  const t = setInterval(() => {
+    if (n !== essai) return clearInterval(t);
+    const w = f.contentWindow; const g = w?.__game;
+    if (!g?.running || !w.location.search.includes(`apercu=${n}`)) return;
+    if (ecoute !== g) { ecoute = g; g.on('menu:ready', () => { pret = true; }); }
+    if (!pret || g.paused || !g.missions) return;
+    clearInterval(t); g.missions.register(def);
+    $('etat').textContent = g.missions.start(def.id) ? `« ${def.title} » lancée.` : 'Le jeu refuse de la lancer (lieu absent de cette carte, ou mission déjà en cours).';
+  }, 500);
+};
+</script></body></html>

@@ -12,6 +12,8 @@ import { createSignalMeshes } from "./signals.js";
 import { createPlacementModel } from "./placement.js";
 import { planStreetDecor, buildStreetDecor, avoidShelters } from "./decor.js";
 import { planBusShelters, buildBusShelters, SHELTER_W, SHELTER_D, SHELTER_H } from "./transit.js";
+import { pushColliders } from "./add-colliders.js";
+export { addColliders, boxesAlong } from "./add-colliders.js";
 import { markPalms, buildPalms } from "./palms.js";
 import { deriveStreetLines, nameStreets, streetNameAt } from "./streets.js";
 
@@ -269,6 +271,8 @@ const { buildings, parks, pois, grounds, baseProps, replaced, replacedParks } = 
      * rendu : aucune allocation par appel (à privilégier dans une boucle par image). Sans `out`, un nouveau tableau.
      */
     getCollidersNear: (x, z, r = 0, out) => index.near(x, z, r, out),
+    /** Ajoute des boîtes `{ minX..maxZ, minY, maxY }` d'un secteur (#576) : `{ added, ids, remove() }`. */
+    addColliders: (boxes) => pushColliders(game, colliders, boxes, () => { index = buildIndex(colliders); }),
     /** Bâtiment dont l'emprise contient (x, z), sinon null. */
     getBuildingAt(x, z) {
       const hits = index.near(x, z, 0, scratch);

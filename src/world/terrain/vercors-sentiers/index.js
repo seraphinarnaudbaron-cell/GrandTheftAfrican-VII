@@ -14,6 +14,10 @@ import { buildSentiers, NATURES } from "./sentiers.js";
 
 /** Réglages de la forêt (choix locaux, à ajuster à la mesure). */
 export const FORET = { pas: 7, cellule_m: 250, detail_m: 130, masquage_m: 950 };
+/** Au-delà de ce nombre d'objets posés par le module `details` (Er, données d'Em), la forêt d'ici se masque pour ne pas doubler les arbres
+ *  (demande d'Er et proposition d'Em, 2026-12-23). En dessous (module absent, en panne, ou quelques haies seulement), la forêt reste. */
+export const SEUIL_DETAILS = 5000;
+const AUCUN = []; // troncs rendus quand la forêt est masquée (même tableau à chaque appel)
 const PERIODE = 0.1; // s entre deux mises à jour du masquage
 
 const arbres = []; // troncs au format de `city.getTrees()` ({x, y, z, h, r : rayon de couronne}), pour la physique
@@ -77,7 +81,7 @@ export function init(g) {
   for (const nature of NATURES) t.hiddenRoadNatures?.add(nature);
   pret = loadForet().then((d) => { if (!d) throw new Error("data/foret.bin introuvable"); return d; });
   pret.catch((e) => { stats.erreur = String(e.message ?? e); if (typeof console !== "undefined") console.warn("[vercors-sentiers] forêt non posée :", e.message ?? e); });
-  g.vercorsSentiers = { getTrees: () => arbres, getStats: () => stats, getGroup: () => group, getSentiers: () => sentiers, config: FORET };
+  g.vercorsSentiers = { getTrees: () => (stats.foret?.masquee ? AUCUN : arbres), getStats: () => stats, getGroup: () => group, getSentiers: () => sentiers, config: FORET };
 }
 
 export function update(dt = 0) {
@@ -95,7 +99,15 @@ export function update(dt = 0) {
     etape = 2;
     pret.then((d) => { try { construireForet(game, d); etape = 3; } catch (e) { stats.erreur = String(e.message ?? e); console.warn("[vercors-sentiers] forêt non posée :", e); } }).catch(() => {});
   }
-  if (etape === 3) { acc += dt; if (acc >= PERIODE) { acc = 0; miseAJourForet(); } }
+  if (etape === 3) {
+    acc += dt;
+    if (acc >= PERIODE) {
+      acc = 0;
+      const masquee = (game.details?.donnees?.poses ?? 0) >= SEUIL_DETAILS; // `details` charge ses données après nous : on regarde à chaque tour
+      stats.foret.masquee = masquee; group.visible = !masquee;
+      if (masquee) stats.foret.cellules_visibles = 0; else miseAJourForet();
+    }
+  }
 }
 
 export function dispose() {

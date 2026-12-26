@@ -4,10 +4,12 @@
 // provisoire (capsules instanciées) n'est créé que si game.render.scene existe.
 import { createNetwork } from "./network.js";
 import { makeAgent, stepAgent, startFlee, kill, freeSeat } from "./agent.js";
+import { skeletonOffset, THRESHOLD as SKELETON_THRESHOLD } from "./skeleton-check.js";
 
 const DEFAULTS = {
   maxPeds: 40, spawnMin: 35, spawnMax: 110, despawnRadius: 140, seed: 4242,
-  models: true, modelRadius: 100, maxModels: 40, // models : personnages importés (MakeHuman, game.zinedine.assets) pour les piétons à moins de 100 m, 40 au plus (avant : 12 à 25 m) ; coût de rendu NON mesuré (#246)
+  models: true, modelRadius: 100, maxModels: 40, modelVariety: 8, // modelVariety : nombre de modèles différents que la foule demande à charger (#615)
+   // models : personnages importés (MakeHuman, game.zinedine.assets) pour les piétons à moins de 100 m, 40 au plus (avant : 12 à 25 m) ; coût de rendu NON mesuré (#246)
   characters: false, characterRadius: 25, maxCharacters: 12, // characters : rig procédural de Paco (même corps que le joueur) ; désactivé : il remplaçait les modèles MakeHuman par des clones du joueur
   groupChance: 0.35, // part des discussions qui accueillent un troisième piéton
   photoTypes: ["sport_coupe"], photoRadius: 14, photoChance: 0.12, // une voiture de ces types, en bon état, attire les photographes
@@ -71,7 +73,12 @@ export function createPedestrianSystem(game, options = {}) {
 
   const hour = () => (game.state && game.state.get("hour")) ?? (game.environment && game.environment.hour) ?? 12;
   const rainNow = () => Math.min(1, Math.max(0, Number(game.state && game.state.get("rain")) || 0));
-  const zoneDensity = (x, z) => { const t = terrain(); try { const i = t && t.getZoneInfo && t.getZoneInfo(x, z); return i ? i.pedestrians : 1; } catch { return 1; } };
+  const areas = []; // densités déclarées par d'autres modules (addDensityArea, #631) : un village classé « campagne » par le terrain peut ainsi être peuplé
+  const zoneDensity = (x, z) => {
+    let d = 1; const t = terrain(); try { const i = t && t.getZoneInfo && t.getZoneInfo(x, z); if (i) d = i.pedestrians; } catch { /* sans zone */ }
+    for (const a of areas) if (x >= a.minX && x <= a.maxX && z >= a.minZ && z <= a.maxZ && a.density > d) d = a.density;
+    return d;
+  };
 
   // getSignalHeads parcourt tous les feux et alloue à chaque appel : la réponse est gardée 0,15 s par (nœud, branche).
   const crossCache = new Map();
@@ -463,6 +470,7 @@ export function createPedestrianSystem(game, options = {}) {
   // « protagoniste », « arme », « vehicule_militaire », et les versions « _loin » (le LOD de l'adaptateur les gère).
   const MODEL_TYPES = new Set(["pieton", "pnj"]);
   const modelPool = new Map(), modelAsked = new Set();
+  const skeletonSeen = new Set(), broken = new Set(); // #344 : modèles au squelette décalé, écartés du tirage (vérifiés une fois, à la première construction)
   let eligibleCache = null, eligibleKey = -1;
   const modelAssets = () => { const a = game.zinedine && game.zinedine.assets; return a && a.build && a.catalogue ? a : null; };
   const modelScene = () => (game.render && game.render.scene) || null;
@@ -471,17 +479,29 @@ export function createPedestrianSystem(game, options = {}) {
     const loaded = A.sources ? A.sources.size : 0;
     if (eligibleCache && eligibleKey === loaded) return eligibleCache;
     eligibleKey = loaded;
-    eligibleCache = A.catalogue("personnage").filter((e) => e && (MODEL_TYPES.has(e.type) || (e.type === "personnage" && e.profil && Number(e.triangles) > 0 && Number(e.triangles) <= 10000)) && !/_loin$/.test(e.id)); // « personnage » avec profil et léger : PNJ de zia et nael ; soldat et policier (sans profil, 10 000 à 36 000 triangles) restent écartés
+    eligibleCache = A.catalogue("personnage").filter((e) => e && !broken.has(e.id) && (MODEL_TYPES.has(e.type) || (e.type === "personnage" && e.profil && Number(e.triangles) > 0 && Number(e.triangles) <= 10000)) && !/_loin$/.test(e.id)); // « personnage » avec profil et léger : PNJ de zia et nael ; soldat et policier (sans profil, 10 000 à 36 000 triangles) restent écartés
     return eligibleCache;
   }
+  // Zones reconnues (identifiants d'Elsa, `terrain.getZoneInfo(x, z).id`). Une étiquette de `profil.zones` hors de cette liste (« village », « road », « snow »…) est ignorée :
+  // un profil sans aucune zone reconnue n'a pas de restriction, au lieu d'être exclu partout (#651).
+  const KNOWN_ZONES = new Set(["downtown", "residential", "countryside", "hills", "mountain", "desert", "beach", "river", "lake", "sea", "military"]);
+  const inZone = (e, zone) => { const z = e.profil && Array.isArray(e.profil.zones) ? e.profil.zones.filter((x) => KNOWN_ZONES.has(x)) : []; return !z.length || !zone || z.includes(zone); };
   function pickModel(A, p) { // choix déterministe par piéton (graine + identifiant), selon la zone si l'entrée en déclare
     const all = eligibleModels(A); if (!all.length) return null;
     let zone = null; try { const t = terrain(); const zi = t && t.getZoneInfo && t.getZoneInfo(p.x, p.z); zone = zi && zi.id; } catch { /* sans zone */ }
     const ready = all.filter((e) => !A.sources || A.sources.get("personnage:" + e.id));
     const pool = ready.length ? ready : all;
-    const byZone = zone ? pool.filter((e) => !e.profil || !Array.isArray(e.profil.zones) || e.profil.zones.includes(zone)) : pool;
+    const byZone = pool.filter((e) => inZone(e, zone));
     const list = byZone.length ? byZone : pool;
     return list[hashId(p.id) % list.length];
+  }
+  // Sans ceci, dès qu'un modèle est prêt, pickModel ne sert plus que les prêts : les autres ne seraient jamais demandés (#615, signalé par Ka).
+  function askVariety(A, p) {
+    if (typeof A.ensure !== "function" || !A.sources || modelAsked.size - broken.size >= opts.modelVariety) return;
+    const missing = eligibleModels(A).filter((e) => !modelAsked.has(e.id) && !A.sources.get("personnage:" + e.id));
+    if (!missing.length) return;
+    const e = missing[hashId(p.id) % missing.length]; modelAsked.add(e.id);
+    try { const r = A.ensure("personnage", e.id); if (r && r.catch) r.catch(() => {}); } catch { /* sans chargement */ }
   }
   function acquireModel(p) {
     const A = modelAssets(), scene = modelScene();
@@ -492,11 +512,21 @@ export function createPedestrianSystem(game, options = {}) {
       if (typeof A.ensure === "function" && !modelAsked.has(entry.id)) { modelAsked.add(entry.id); try { const r = A.ensure("personnage", entry.id); if (r && r.catch) r.catch(() => {}); } catch { /* sans chargement */ } }
       return null;
     }
+    askVariety(A, p);
     const pool = modelPool.get(entry.id);
     let obj = pool && pool.length ? pool.pop() : null;
     if (!obj) {
       try { obj = A.build("personnage", entry.id, { foule: true }); } catch { obj = null; }
       if (!obj || !obj.userData || obj.userData.external !== true) return null; // repli de l'adaptateur (« bonhomme ») : on garde la capsule
+      if (!skeletonSeen.has(entry.id)) {
+        skeletonSeen.add(entry.id);
+        let off = null; try { off = skeletonOffset(obj); } catch { /* géométrie illisible : on garde le modèle */ }
+        if (off !== null && off > SKELETON_THRESHOLD) {
+          broken.add(entry.id); eligibleCache = null; stats.brokenModels = broken.size;
+          console.warn(`[pedestrians] modèle écarté, squelette décalé de ${Math.round(100 * off)} % : ${entry.id} (#344)`);
+          return null; // capsule ce tour-ci ; un autre modèle sera tiré à l'image suivante
+        }
+      }
       scene.add(obj);
     }
     obj.visible = true;
@@ -597,6 +627,19 @@ export function createPedestrianSystem(game, options = {}) {
     init, update, dispose, setRoadGraph, scare, damage, getNear, obstacles,
     setFocus(x, z) { forcedFocus = { x, z }; }, clearFocus() { forcedFocus = null; },
     setDensity(n) { maxPeds = n; },
+    /** Densité minimale (0..1, 1 = centre-ville) dans un rectangle du monde ; ne baisse jamais celle du terrain. Renvoie la fonction qui la retire. */
+    addDensityArea({ minX, maxX, minZ, maxZ, density }) {
+      if (![minX, maxX, minZ, maxZ, density].every(Number.isFinite)) return () => {};
+      const a = { minX, maxX, minZ, maxZ, density: Math.min(1, Math.max(0, density)) }; areas.push(a);
+      return () => { const i = areas.indexOf(a); if (i >= 0) areas.splice(i, 1); };
+    },
+    /** Arrête un piéton pour une activité (`kind` libre : « rest », « phone »…) pendant `duration` s (1 à 120), puis il repart seul. false s'il ne marche pas, traverse, ou s'il pleut. */
+    pause(id, kind = "rest", duration = 8) {
+      const p = peds.get(id);
+      if (!p || p.state !== "walk" || p.crossing || rainNow() >= opts.rainThreshold) return false;
+      p.state = "idle"; p.idleKind = String(kind); p.timer = Math.min(120, Math.max(1, Number(duration) || 8)); p.speed = 0;
+      return true;
+    },
     fill() { focus = readFocus(); manage(); for (let i = 0; i < 400 && peds.size < desired; i++) spawnOne(); },
     list: () => [...peds.values()], get: (id) => peds.get(id),
     getStats: () => ({ count: peds.size, desired, ...stats }),

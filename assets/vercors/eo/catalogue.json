@@ -1,5 +1,89 @@
 [
   {
+    "id": "conteneur_tri",
+    "fichier": "conteneur_tri.glb",
+    "triangles": 48,
+    "octets": 6084,
+    "taille_m": {
+      "l": 1.26,
+      "h": 1.58,
+      "p": 1.16
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "conteneur_tri.glb",
+        "triangles": 48,
+        "hauteur": 1.58
+      }
+    ]
+  },
+  {
+    "id": "borne_incendie",
+    "fichier": "borne_incendie.glb",
+    "triangles": 76,
+    "octets": 9112,
+    "taille_m": {
+      "l": 0.36,
+      "h": 0.8,
+      "p": 0.28
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "borne_incendie.glb",
+        "triangles": 76,
+        "hauteur": 0.8
+      }
+    ]
+  },
+  {
+    "id": "table_pique_nique",
+    "fichier": "table_pique_nique.glb",
+    "triangles": 132,
+    "octets": 15160,
+    "taille_m": {
+      "l": 1.8,
+      "h": 0.77,
+      "p": 1.56
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "table_pique_nique.glb",
+        "triangles": 132,
+        "hauteur": 0.77
+      }
+    ]
+  },
+  {
+    "id": "abribus_bois",
+    "fichier": "abribus_bois.glb",
+    "triangles": 132,
+    "octets": 15136,
+    "taille_m": {
+      "l": 3.3,
+      "h": 2.73,
+      "p": 2.05
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "abribus_bois.glb",
+        "triangles": 132,
+        "hauteur": 2.73
+      }
+    ]
+  },
+  {
     "id": "panneau_stop",
     "fichier": "panneau_stop.glb",
     "triangles": 128,
@@ -10,7 +94,15 @@
       "p": 0.08
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "panneau_stop.glb",
+        "triangles": 128,
+        "hauteur": 2.67
+      }
+    ]
   },
   {
     "id": "panneau_cedez",
@@ -23,7 +115,15 @@
       "p": 0.07
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "panneau_cedez.glb",
+        "triangles": 33,
+        "hauteur": 2.55
+      }
+    ]
   },
   {
     "id": "panneau_sens_interdit",
@@ -36,7 +136,15 @@
       "p": 0.08
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "panneau_sens_interdit.glb",
+        "triangles": 108,
+        "hauteur": 2.65
+      }
+    ]
   },
   {
     "id": "panneau_30",
@@ -49,7 +157,15 @@
       "p": 0.08
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "panneau_30.glb",
+        "triangles": 142,
+        "hauteur": 2.65
+      }
+    ]
   },
   {
     "id": "panneau_parking",
@@ -62,7 +178,15 @@
       "p": 0.08
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "panneau_parking.glb",
+        "triangles": 56,
+        "hauteur": 2.63
+      }
+    ]
   },
   {
     "id": "lampadaire_lanterne",
@@ -75,7 +199,15 @@
       "p": 0.47
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "lampadaire_lanterne.glb",
+        "triangles": 112,
+        "hauteur": 4.07
+      }
+    ]
   },
   {
     "id": "banc_bois",
@@ -88,7 +220,15 @@
       "p": 0.48
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "banc_bois.glb",
+        "triangles": 108,
+        "hauteur": 0.87
+      }
+    ]
   },
   {
     "id": "borne",
@@ -101,7 +241,15 @@
       "p": 0.16
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "borne.glb",
+        "triangles": 64,
+        "hauteur": 1
+      }
+    ]
   },
   {
     "id": "barriere_ville",
@@ -114,7 +262,15 @@
       "p": 0.05
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "barriere_ville.glb",
+        "triangles": 204,
+        "hauteur": 1
+      }
+    ]
   },
   {
     "id": "poubelle_ville",
@@ -127,7 +283,15 @@
       "p": 0.53
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "poubelle_ville.glb",
+        "triangles": 80,
+        "hauteur": 0.86
+      }
+    ]
   },
   {
     "id": "poteau_bois",
@@ -140,7 +304,15 @@
       "p": 0.3
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "poteau_bois.glb",
+        "triangles": 44,
+        "hauteur": 8
+      }
+    ]
   },
   {
     "id": "borne_pierre",
@@ -153,6 +325,14 @@
       "p": 0.28
     },
     "licence": "Création originale du projet, générée par code",
-    "dimensions": "estimées"
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "borne_pierre.glb",
+        "triangles": 44,
+        "hauteur": 0.67
+      }
+    ]
   }
 ]

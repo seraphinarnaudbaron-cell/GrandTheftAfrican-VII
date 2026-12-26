@@ -31,6 +31,54 @@ export function skinSupported(root) {
   return !!b && NEED.every((n) => b[n] && b[n].isObject3D);
 }
 
+
+// Squelette décalé ? (#344, #310) Un squelette tourné par rapport au maillage ne se voit pas au repos mais plie tout le corps dès qu'un os tourne.
+// Même mesure que src/art/characters/tools/verifie-squelette.mjs : distance, dans l'espace de liaison, entre l'articulation (inverse de la matrice
+// de liaison) et le barycentre pondéré des sommets qu'elle pilote, rapportée à la hauteur du maillage ; seuil 20 % (sains : 8 à 16 %, décalés : 60 à 70 %).
+// Résultat mis en cache par géométrie (les clones d'un même modèle la partagent). Un modèle décalé reste en pose statique au lieu d'être déformé.
+const ALIGN_BONES = ["head", "lowerarm01L", "wristL", "lowerleg01L", "footL"], ALIGN_MAX = 0.2;
+const alignCache = new WeakMap();
+export function skeletonMisalignment(THREE, root) {
+  let bestDist = 0, bestCount = -1, height = 0, measured = false;
+  root.traverse((m) => {
+    if (!m.isSkinnedMesh || !m.skeleton || !m.geometry) return;
+    let r = alignCache.get(m.geometry);
+    if (r === undefined) {
+      r = null;
+      const g = m.geometry, pos = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, sk = m.skeleton;
+      if (pos && si && sw) {
+        // sommets dans l'espace de liaison : Three applique boneInverse APRÈS bindMatrix (matrice du maillage à la liaison)
+        const bm = (m.bindMatrix || m.matrixWorld || new THREE.Matrix4()).elements, P = new Float32Array(pos.count * 3);
+        let y0 = Infinity, y1 = -Infinity;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+          P[3 * i] = bm[0] * x + bm[4] * y + bm[8] * z + bm[12]; P[3 * i + 1] = bm[1] * x + bm[5] * y + bm[9] * z + bm[13]; P[3 * i + 2] = bm[2] * x + bm[6] * y + bm[10] * z + bm[14];
+          if (P[3 * i + 1] < y0) y0 = P[3 * i + 1]; if (P[3 * i + 1] > y1) y1 = P[3 * i + 1];
+        }
+        const tmp = new THREE.Matrix4(), jp = new THREE.Vector3();
+        r = { height: y1 - y0, dist: 0, count: pos.count };
+        for (const name of ALIGN_BONES) {
+          const bi = sk.bones.findIndex((b) => b.name === name);
+          if (bi < 0 || !sk.boneInverses[bi]) continue;
+          jp.setFromMatrixPosition(tmp.copy(sk.boneInverses[bi]).invert());
+          let sx = 0, sy = 0, sz = 0, sum = 0;
+          for (let i = 0; i < pos.count; i++) for (let k = 0; k < 4; k++) {
+            if (si.getComponent(i, k) !== bi) continue;
+            const w = sw.getComponent(i, k); if (w < 0.3) continue;
+            sx += w * P[3 * i]; sy += w * P[3 * i + 1]; sz += w * P[3 * i + 2]; sum += w;
+          }
+          if (sum > 0) r.dist = Math.max(r.dist, Math.hypot(sx / sum - jp.x, sy / sum - jp.y, sz / sum - jp.z));
+        }
+      }
+      alignCache.set(m.geometry, r);
+    }
+    // écart : celui du maillage le plus gros (le corps) ; les accessoires (sac, appareil photo, bâtons) skinnés à un poignet faussent le barycentre
+    // hauteur : celle du personnage entier (le plus grand maillage en hauteur), pas celle des cheveux
+    if (r) { measured = true; if (r.count > bestCount) { bestCount = r.count; bestDist = r.dist; } height = Math.max(height, r.height); }
+  });
+  return measured && height > 0 ? bestDist / height : 0;
+}
+
 /** Repos du modèle dans le repère du modèle (racine). Appelé sur un exemplaire NEUF (os au repos). */
 export function prepareSkin(THREE, root) {
   const bones = root.userData.bonesThree;
@@ -121,6 +169,7 @@ export function skinRigFactory(THREE, root, skin) {
  */
 export function createSkinAnimator(THREE, root, opts = {}) {
   if (!skinSupported(root)) return null;
+  if (skeletonMisalignment(THREE, root) > ALIGN_MAX) return null;     // squelette tourné par rapport au maillage : pose statique, pas de déformation
   const skin = prepareSkin(THREE, root);
   const char = createCharacter(THREE, { rigFactory: skinRigFactory(THREE, root, skin), heldProps: opts.heldProps, id: root.userData.id || "peau" });
   return {

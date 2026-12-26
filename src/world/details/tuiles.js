@@ -61,7 +61,7 @@ export function troncsPres(tuiles, modeles, x, z, r) {
   for (let i = Math.floor((x - r) / TUILE); i <= Math.floor((x + r) / TUILE); i++) {
     for (let j = Math.floor((z - r) / TUILE); j <= Math.floor((z + r) / TUILE); j++) {
       for (const [id, l] of tuiles.get(`${i}:${j}`)?.modeles ?? []) {
-        if (id === "buisson" || id === "haie") continue;
+        if (id === "buisson" || id === "haie" || modeles[id].sansTronc) continue;
         for (let k = 0; k < l.length; k += 4) {
           const h = modeles[id].hauteur * l[k + 3];
           if (Math.hypot(l[k] - x, l[k + 1] - z) <= r) sortie.push({ x: l[k], z: l[k + 1], h, rayon: h * 0.02 });
@@ -70,4 +70,50 @@ export function troncsPres(tuiles, modeles, x, z, r) {
     }
   }
   return sortie;
+}
+
+/**
+ * Règle anti-doublon (demande de Ed) : retire des arbres simulés ceux à moins de max(rayon, 2 m) d'un arbre réel.
+ * Les objets qui ne sont pas de type "arbre" ou "arbuste" sont gardés tels quels.
+ */
+export function sansDoublons(reels, simules) {
+  const C = 8, grille = new Map();
+  let portee = 2;
+  for (const a of reels) {
+    const k = `${Math.floor(a.x / C)}:${Math.floor(a.z / C)}`;
+    let l = grille.get(k);
+    if (!l) grille.set(k, (l = []));
+    l.push(a);
+    portee = Math.max(portee, a.rayon || 0);
+  }
+  const n = Math.ceil(portee / C);
+  return simules.filter((o) => {
+    if (o?.type !== "arbre" && o?.type !== "arbuste") return true;
+    const ci = Math.floor(o.x / C), cj = Math.floor(o.z / C);
+    for (let i = ci - n; i <= ci + n; i++) for (let j = cj - n; j <= cj + n; j++) {
+      for (const a of grille.get(`${i}:${j}`) ?? []) {
+        const r = Math.max(a.rayon || 0, 2);
+        if ((a.x - o.x) ** 2 + (a.z - o.z) ** 2 < r * r) return false;
+      }
+    }
+    return true;
+  });
+}
+
+// Objets OpenStreetMap (calques de El, sans `modele`) -> modèle de Eo, seulement quand la nature est certaine.
+const PAR_SOUS_TYPE = {
+  banc: "banc_bois", "amenity=waste_basket": "poubelle_ville", "barrier=bollard": "borne", "power=pole": "poteau_bois",
+  "barrier=gate": "barriere_ville", "barrier=lift_gate": "barriere_ville",
+};
+
+/** Donne un modèle aux points OSM reconnus ; les lignes, surfaces et natures inconnues sont écartées et comptées. */
+export function mobilierOSM(objets, correspondance = {}) {
+  const table = { ...PAR_SOUS_TYPE, ...correspondance };
+  const sortie = [], ecartes = {};
+  for (const o of objets) {
+    const modele = table[o.sous_type] ?? table[o.type];
+    if (modele && !o.forme) sortie.push({ ...o, modele });
+    else { const k = o.sous_type ?? o.type; ecartes[k] = (ecartes[k] || 0) + 1; }
+  }
+  return { objets: sortie, ecartes };
 }

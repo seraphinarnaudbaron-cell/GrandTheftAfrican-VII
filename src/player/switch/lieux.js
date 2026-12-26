@@ -9,7 +9,7 @@ function dedans(x, z, pts) {
   return d;
 }
 /** Point devant la plus longue façade, hors de tout bâtiment ; null si aucun côté n'est libre. */
-export function devant(b, tous, { marge = 1.4, libre = null } = {}) {
+export function devant(b, tous, { marge = 1.4, libre = null, degagement = 0 } = {}) {
   const cotes = b.pts.map((a, i) => [a, b.pts[(i + 1) % b.pts.length]])
     .map(([a, c]) => ({ a, c, l: Math.hypot(c[0] - a[0], c[1] - a[1]) }))
     .filter((e) => e.l > 1).sort((p, q) => q.l - p.l);
@@ -19,23 +19,40 @@ export function devant(b, tous, { marge = 1.4, libre = null } = {}) {
       const x = (a[0] + c[0]) / 2 + nx * marge, z = (a[1] + c[1]) / 2 + nz * marge;
       if (tous.some((o) => dedans(x, z, o.pts))) continue;
       if (libre && !libre(x, z)) continue;
+      let bouche = false; // un bâtiment dans les `degagement` mètres devant le personnage
+      for (let d = 1; d <= degagement && !bouche; d++) bouche = tous.some((o) => dedans(x + nx * d, z + nz * d, o.pts));
+      if (bouche) continue;
       return { x, z, heading: Math.atan2(nx, nz) };
     }
   }
   return null;
 }
-/** `ids` : personnages à placer ; `depart` : point du joueur. Chacun va le plus loin possible des points déjà pris, dans `rayonMax`. */
-export function choisirLieux(batiments, ids, depart, { rayonMax = 1500, ...opts } = {}) {
-  const pool = batiments.filter((b) => b.usage === "Résidentiel" && b.pts?.length >= 3)
-    .filter((b) => Math.hypot(b.pts[0][0] - depart.x, b.pts[0][1] - depart.z) <= rayonMax);
+/**
+ * `ids` : personnages à placer ; `depart` : point du joueur. Chacun va le plus loin possible des points déjà pris, dans `rayonMax`.
+ * Le premier résultat est gardé pour la même liste de bâtiments (même ids, rayon, dégagement).
+ * Distances et rayon sont mesurés sur le point d'arrivée. L'appelant doit fournir `libre(x, z)` pour exclure eau et pentes.
+ */
+const dejaChoisis = new WeakMap(); // par carte : les lieux ne bougent pas si le « départ » bouge ensuite
+export function choisirLieux(batiments, ids, depart, { rayonMax = 1500, degagement = 20, ...opts } = {}) {
+  const cle = `${ids.join()}|${rayonMax}|${degagement}`;
+  const cache = dejaChoisis.get(batiments) ?? new Map();
+  if (cache.has(cle)) return cache.get(cle);
+  const loin = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+  const chercher = (vue) => batiments.filter((b) => b.usage === "Résidentiel" && b.pts?.length >= 3)
+    .map((b) => devant(b, batiments, { ...opts, degagement: vue }))
+    .filter((p) => p && loin(p, depart) <= rayonMax);
+  let points = chercher(degagement);
+  if (points.length < ids.length) points = chercher(0); // quartier trop dense : on accepte une vue bouchée
   const pris = [depart], res = {};
   for (const id of ids) {
-    const ecart = (b) => Math.min(...pris.map((p) => Math.hypot(b.pts[0][0] - p.x, b.pts[0][1] - p.z)));
-    res[id] = null;
-    for (const b of [...pool].sort((p, q) => ecart(q) - ecart(p))) {
-      const pt = devant(b, batiments, opts);
-      if (pt) { res[id] = pt; pris.push(pt); break; }
+    let meilleur = null, max = 0;
+    for (const p of points) {
+      const e = Math.min(...pris.map((q) => loin(p, q)));
+      if (e > max) { max = e; meilleur = p; }
     }
+    res[id] = meilleur;
+    if (meilleur) pris.push(meilleur);
   }
+  dejaChoisis.set(batiments, cache.set(cle, res));
   return res;
 }

@@ -10,14 +10,23 @@ export function maillages(objet) {
   return out;
 }
 
+/** Certains fichiers (pnj_15 à 18, pnj_ki_*) ont un squelette couché : tourné de 90° autour de X par rapport au maillage, qui
+ *  reste debout. Rend une fonction `nom → articulation` remise debout autour de `root` (identité pour les autres modèles). */
+export function redresser(THREE, brut) {
+  const racine = brut("root"), axe = brut("head").sub(racine).normalize();
+  if (!(axe.z < -0.7)) return brut;
+  return (n) => brut(n).sub(racine).applyAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2).add(racine);
+}
+
 export function mesurer(THREE, objet) {
   const liste = maillages(objet);
   if (!liste.length) return null;
   const cle = liste.reduce((a, b) => (b.geometry.getAttribute("position").count > a.geometry.getAttribute("position").count ? b : a)).geometry;
   if (cache.has(cle)) return cache.get(cle);
   const sk = liste[0].skeleton, index = new Map(sk.bones.map((b, i) => [b.name, i]));
-  const joint = (n) => new THREE.Vector3().setFromMatrixPosition(sk.boneInverses[index.get(n)].clone().invert());
   for (const n of ["root", "head", "upperarm01L", "upperarm01R", "wristL", "wristR", "lowerarm01L", "lowerarm01R"]) if (!index.has(n)) return null;
+  const brut = (n) => new THREE.Vector3().setFromMatrixPosition(sk.boneInverses[index.get(n)].clone().invert());
+  const joint = redresser(THREE, brut);
   const Y = joint("head").sub(joint("root")).normalize();
   const X = joint("upperarm01L").sub(joint("upperarm01R")); X.addScaledVector(Y, -X.dot(Y)).normalize();
   const Z = new THREE.Vector3().crossVectors(X, Y);

@@ -35,25 +35,33 @@ export const MODULES = [
   { name: "savegame",    path: "./save/index.js",                opts: {} },
   { name: "solNu",       path: "./world/zones/vercors-secteurs/A2/sol/index.js", opts: { deps: ["terrain", "render"] } },
   { name: "vercors-a2",  path: "./world/zones/vercors-secteurs/A2/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "herbeNu",    path: "./world/zones/vercors-secteurs/A2/herbe/index.js", opts: { deps: ["terrain", "render"] } },
   { name: "garde-robe",  path: "./player/garde-robe/index.js", opts: { deps: ["characters"] } },
   { name: "menu",        path: "./menu/index.js",                opts: { pausable: false } },
   { name: "assets",      path: "./assets/index.js",          opts: { pausable: false } },
   { name: "zinedine",    path: "./import/index.js",            opts: { deps: ["render"] } },
   { name: "zones",       path: "./world/zones/index.js",         opts: { deps: ["render", "terrain"] } },
   { name: "hameau-b2",   path: "./world/zones/vercors-secteurs/B2/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "tu-f4",       path: "../assets/batiments/tu/module.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-batiments", path: "./art/buildings/vercors/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "vercors-reperes",   path: "./art/buildings/vercors-reperes.js",  opts: { deps: ["render", "terrain", "vercors-batiments"] } },   // chef : bâtiments repères d'après les photos du propriétaire
+  { name: "vercors-facades",  path: "./art/vercors-facades/ev/chargeur.js", opts: { deps: ["vercors-batiments"] } },
+  { name: "vercors-mairie",    path: "./art/vercors-facades/go/mairie.js", opts: { deps: ["vercors-batiments"] } },
   { name: "vercors-vitrines",  path: "./art/buildings/vercors-shops.js",  opts: { deps: ["render", "terrain"] } },   // Walter : vitrines et balcons (#516)
+  { name: "vercors-devantures-ha", path: "./art/vercors-facades/ha/index.js", opts: { deps: ["render", "terrain"] } },   // Ha : couleurs des devantures du bourg
+  { name: "vercors-enseignes-he", path: "./art/vercors-facades/he/index.js", opts: { deps: ["render", "terrain", "vercors-vitrines"] } }, // He : enseignes réelles validées
   { name: "vercors-public", path: "./world/zones/vercors-public/index.js", opts: { deps: ["render", "terrain", "vercors-batiments"] } },
   { name: "lieux",       path: "./world/lieux/index.js",        opts: { deps: ["terrain", "player"] } },
   { name: "survol",      path: "./tools/survol.js",             opts: { deps: ["render", "terrain", "player", "lieux"] } },
   { name: "accessoires", path: "../assets/vehicules/su/module.js", opts: { deps: ["vehicles", "render"] } },
   { name: "accessoires-tenus", path: "../assets/accessoires/ao/index.js", opts: { deps: ["render"] } },
   { name: "vercors-a1",  path: "./world/zones/vercors-secteurs/A1/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "vercors-b6",  path: "./world/zones/vercors-secteurs/B6/index.js", opts: { deps: ["render", "terrain"] } }, // Ro : végétation et mobilier du secteur B6
   { name: "vercors-sentiers", path: "./world/terrain/vercors-sentiers/index.js", opts: { deps: ["render", "terrain"] } },
-  { name: "eau-visuelle", path: "./render/eau/index.js", opts: { deps: ["render"] } },
-  { name: "meteo-visuelle", path: "./world/meteo-visuelle/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "vercors-centre", path: "./world/zones/vercors-centre/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-e6-clotures", path: "./world/zones/vercors-secteurs/E6/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-d3", path: "./world/zones/vercors-secteurs/D3/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "vercors-d5", path: "./world/zones/vercors-secteurs/D5/index.js", opts: { deps: ["render", "terrain"] } }, // Lili : mobilier urbain
   { name: "trottoirs", path: "./world/zones/vercors-secteurs/D3/trottoirs/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-d4d",  path: "./world/zones/vercors-secteurs/D4d/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "chalets-c5",  path: "./world/zones/vercors-secteurs/C5/index.js", opts: { deps: ["render", "terrain"] } },
@@ -61,20 +69,25 @@ export const MODULES = [
   { name: "vercors-f1",  path: "./world/zones/vercors-secteurs/F1/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-infra", path: "./world/zones/vercors-infra/index.js", opts: { deps: ["render", "terrain"] } }, // Po #445 : parking P1 + gare routière
   { name: "vercors-eau", path: "./world/terrain/vercors-eau/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "vercors-c1", path: "./world/zones/vercors-secteurs/C1/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-c4d", path: "./world/zones/vercors-secteurs/C4d/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "projectiles", path: "./combat/projectiles/index.js", opts: { deps: ["combat"] } },
   { name: "garage",      path: "./vehicles/garage/index.js",     opts: { deps: ["vehicles"] } },
   { name: "streaming",   path: "./streaming/index.js",           opts: { deps: ["terrain"], pausable: false } },
   { name: "eclairage",   path: "./art/eclairage/index.js",       opts: { deps: ["render", "terrain"] } },
   { name: "secteur-a3",  path: "./world/zones/vercors-secteurs/A3/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "commerces-c2", path: "./world/zones/vercors-secteurs/C2/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "skills",      path: "./skills/index.js",              opts: { deps: ["player"] } },
   { name: "signalisation", path: "./world/signalisation/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "vercors-d2",   path: "./world/zones/vercors-secteurs/D2/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "navigation",  path: "./ai/navigation/index.js",       opts: { deps: ["render", "terrain"] } },
   { name: "cinematiques", path: "./cinematiques/index.js",       opts: { deps: ["render", "player"] } },
   { name: "cameras-jeu", path: "./render/cameras-jeu/index.js",  opts: { deps: ["render"], pausable: false } },
   { name: "details",     path: "./world/details/index.js",       opts: { deps: ["render", "terrain"] } },   // Er : calques réels du Vercors
   { name: "heists",      path: "./heists/index.js",              opts: { deps: ["missions"] } },
   { name: "vehicule-collisions", path: "./physics/vehicule-collisions/index.js", opts: { deps: ["render", "vehicles"] } },
+  { name: "vercors-eglise", path: "./art/vercors-facades/gi/index.js", opts: { deps: ["render", "terrain"] } },   // Gi : église Saint-Bonnet
   { name: "combat-effets", path: "./combat/effets/index.js",     opts: { deps: ["render", "combat"] } }, // Eli (#618)
+  { name: "combat-pnj",  path: "./ai/combat-pnj/index.js",       opts: { deps: ["combat", "pedestrians", "terrain"] } }, // Luc (#421)
   { name: "activites",   path: "./activites/index.js",           opts: { deps: ["player", "vehicles", "terrain"] } }, // (#618)
 ];

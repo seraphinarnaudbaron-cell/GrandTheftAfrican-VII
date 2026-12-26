@@ -37,8 +37,14 @@ export function troncCouche() {
 const enfonce = (fabrique, dy) => (s) => {
   const r = fabrique(s); r.geometry.translate(0, -dy, 0); return r;
 };
+/** Calcaire de sous-bois : la roche claire de src/art/props paraît blanche sous les calques de forêt d'Er. */
+const assombri = (fabrique, k) => (s) => {
+  const r = fabrique(s), c = r.geometry.getAttribute("color");
+  for (let i = 0; i < c.array.length; i++) c.array[i] *= k;
+  return r;
+};
 export const MODELES = {
-  rock_limestone: enfonce(PROPS.rock_limestone, 0.22), stump: enfonce(PROPS.stump, 0.08),
+  rock_limestone: assombri(enfonce(PROPS.rock_limestone, 0.22), 0.32), stump: enfonce(PROPS.stump, 0.08),
   bush_green: enfonce(PROPS.bush_green, 0.08), bush_olive: enfonce(PROPS.bush_olive, 0.08),
   arbre_mort: arbreMort, tronc_couche: troncCouche,
 };

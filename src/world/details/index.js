@@ -2,18 +2,35 @@
 // Sans carte du Vercors, sans calque ou sans modèle : le module ne fait rien et le signale en console.
 import * as THREE from "../../render/three.js";
 import { GLTFLoader } from "../../import/vendor/GLTFLoader.js";
-import { ranger, troncsPres } from "./tuiles.js";
+import { ranger, troncsPres, sansDoublons, mobilierOSM } from "./tuiles.js";
 import { creerMoteur } from "./moteur.js";
+import { construireLignes } from "./lignes.js";
 
-export const CALQUES = ["em/vegetation.json"];   // ajouter ici ceux de Ed et El quand ils seront livrés
+// Calques sous assets/vercors-reference/. Un fichier absent est ignoré (message en console).
+export const CALQUES = {
+  reels: ["ed/arbres.json"],                        // arbres détectés au LiDAR (Ed) : prioritaires
+  simules: ["em/vegetation.json"],                  // végétation BD TOPO (Em), dédoublonnée avec les précédents
+  lignes: ["el/cloture.json", "el/muret.json"],     // tracés dessinés par lignes.js
+  osm: ["el/banc.json", "el/mobilier.json"],        // lampadaires non affichés : à coordonner avec Loïc ; panneaux : nature absente des données
+};
 const RACINE = new URL("../../../assets/", import.meta.url).href;
 
-let jeu = null, moteur = null;
+let jeu = null, moteur = null, lignes = null;
 
 async function json(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`HTTP ${r.status} : ${url}`);
   return r.json();
+}
+
+// Première géométrie d'un GLB, transformation du nœud appliquée.
+async function geometrie(loader, url) {
+  const gltf = await loader.loadAsync(url);
+  let geo = null;
+  gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse((o) => { if (o.isMesh && !geo) geo = o.geometry.clone().applyMatrix4(o.matrixWorld); });
+  if (!geo) throw new Error(`aucun maillage dans ${url}`);
+  return geo;
 }
 
 async function chargerModeles() {
@@ -23,15 +40,18 @@ async function chargerModeles() {
   await Promise.all(catalogue.map(async (e) => {
     try {
       const niveaux = [...e.niveaux].sort((a, b) => a.lod - b.lod);
-      geometries[e.id] = await Promise.all(niveaux.map(async (n) => {
-        const gltf = await loader.loadAsync(base + n.fichier);
-        let geo = null;
-        gltf.scene.updateMatrixWorld(true);
-        gltf.scene.traverse((o) => { if (o.isMesh && !geo) geo = o.geometry.clone().applyMatrix4(o.matrixWorld); });
-        if (!geo) throw new Error(`aucun maillage dans ${n.fichier}`);
-        return geo;
-      }));
+      geometries[e.id] = await Promise.all(niveaux.map((n) => geometrie(loader, base + n.fichier)));
       modeles[e.id] = { hauteur: niveaux[0].hauteur };
+    } catch (err) { console.warn(`[details] modèle ${e.id} écarté :`, err.message ?? err); }
+  }));
+  // Mobilier de Eo : un seul niveau, affiché jusqu'au deuxième seuil.
+  const eo = `${RACINE}vercors/eo/`;
+  await Promise.all((await json(`${eo}catalogue.json`).catch(() => [])).map(async (e) => {
+    try {
+      const n = e.niveaux?.[0];
+      const g = await geometrie(loader, eo + (n?.fichier ?? e.fichier));
+      geometries[e.id] = [g, g, null];
+      modeles[e.id] = { hauteur: n?.hauteur ?? e.taille_m.h, sansTronc: e.id !== "poteau_bois" };
     } catch (err) { console.warn(`[details] modèle ${e.id} écarté :`, err.message ?? err); }
   }));
   return { modeles, geometries };
@@ -42,17 +62,21 @@ export function init(game) {
   const terrain = game.terrain;
   if (!terrain?.real || !game.render?.addToScene) return;   // `terrain.real` n'existe que sur ?carte=vercors
   (async () => {
-    const [{ modeles, geometries }, calques] = await Promise.all([
-      chargerModeles(),
-      Promise.all(CALQUES.map((c) => json(`${RACINE}vercors-reference/${c}`).catch((e) => { console.warn("[details] calque absent :", e.message); return []; }))),
-    ]);
-    const objets = calques.flat();
+    const lire = async (liste) => (await Promise.all(liste.map((c) => json(`${RACINE}vercors-reference/${c}`)
+      .then((d) => (Array.isArray(d) ? d : d.objets ?? []))
+      .catch((e) => { console.warn("[details] calque absent :", e.message); return []; })))).flat();
+    const [{ modeles, geometries }, reels, simules, osm, correspondance, traces] = await Promise.all([chargerModeles(), lire(CALQUES.reels), lire(CALQUES.simules), lire(CALQUES.osm),
+      json(`${RACINE}vercors/eo/correspondance.json`).catch(() => ({})), lire(CALQUES.lignes)]);
+    const gardes = sansDoublons(reels, simules);
+    const objets = reels.concat(gardes, mobilierOSM(osm, correspondance).objets);
     if (jeu !== game || !objets.length) return;
     const refuse = terrain.checkPlacement ? (x, z) => terrain.checkPlacement(x, z, 0.3) !== null : undefined;
     const { tuiles, stats } = ranger(objets, modeles, refuse);
     const material = new THREE.MeshLambertMaterial({ vertexColors: true });
     moteur = creerMoteur({ tuiles, geometries, material, hauteur: (x, z) => terrain.getHeightAt(x, z) });
     game.render.addToScene(moteur.group, { castShadow: false, receiveShadow: false });
+    lignes = construireLignes(traces, (x, z) => terrain.getHeightAt(x, z));
+    game.render.addToScene(lignes, { castShadow: false, receiveShadow: false });
     game.details = { stats: moteur.stats, donnees: stats, troncsPres: (x, z, r) => troncsPres(tuiles, modeles, x, z, r) };
   })().catch((e) => console.warn("[details] rien n'est affiché :", e.message ?? e));
 }
@@ -64,6 +88,8 @@ export function update() {
 
 export function dispose() {
   moteur?.dispose();
+  lignes?.parent?.remove(lignes);
+  lignes?.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
   if (jeu) delete jeu.details;
-  moteur = jeu = null;
+  moteur = lignes = jeu = null;
 }

@@ -14,35 +14,60 @@
 <label>Titre <input id="titre" size="34" placeholder="Livraison à l'atelier"></label>
 <label>Récompense ($) <input id="argent" size="6" inputmode="numeric"></label>
 <label><input id="rejouable" type="checkbox" checked> rejouable</label>
-<br><label>Départ sur la carte <select id="depart"><option value="">aucun (lancée par la console)</option></select></label>
+<br><label>Carte <select id="carte"><option value="baie-nova">Baie-Nova</option><option value="vercors">Vercors</option></select></label>
+<button id="visiter">Visiter la carte (pour choisir des points)</button><br>
+<label>Départ sur la carte <select id="depart"><option value="">aucun (lancée par la console)</option></select></label>
 <label>Exemplaire <input id="departNumero" size="3" placeholder="0"></label>
+<span id="departPoint" hidden><label>x <input id="departX" size="7"></label><label>z <input id="departZ" size="7"></label><button id="departIci">Prendre ma position dans le jeu</button></span>
+<fieldset><legend>Repères nommés (réutilisables)</legend><label>Nom <input id="nomRepere" size="20" placeholder="col-du-nord"></label><button id="ajouterRepere">Enregistrer ma position dans le jeu</button><button id="telechargerReperes">Télécharger reperes.json</button> <span id="listeReperes" class="petit"></span></fieldset>
 <div id="etapes"></div>
 <button id="ajouter">+ Ajouter une étape</button>
 <p><button id="essayer" class="fort">Essayer dans le jeu</button> <button id="telecharger">Télécharger</button></p>
 <div id="erreurs"></div><div id="ok"></div>
 <iframe id="jeu" title="essai de la mission"></iframe>
 <script type="module">
-import { TYPES, BUTS, versMission } from './editeur-modele.js';
+import { TYPES, BUTS, versMission, identifiant } from './editeur-modele.js';
 import { verifierMission } from './verifier.js';
+import { resoudre } from './reperes.js';
 import { LIEUX } from './lieux.js';
 import { MISSIONS } from '../data/index.js';
 
 const $ = (id) => document.getElementById(id);
+let reperes = {};
+try { reperes = await (await fetch('./missions/reperes.json')).json(); } catch { /* pas encore de repères */ }
+const complete = () => resoudre(mission(), reperes);
 const pris = MISSIONS.map((m) => m.id);
 const etapes = [{ type: 'say', lignes: '' }];
 const el = (tag, props = {}, ...enfants) => { const n = Object.assign(document.createElement(tag), props); n.append(...enfants); return n; };
-const mission = () => versMission({ titre: $('titre').value, argent: $('argent').value, rejouable: $('rejouable').checked, depart: $('depart').value, departNumero: $('departNumero').value, etapes });
+const mission = () => versMission({ titre: $('titre').value, argent: $('argent').value, rejouable: $('rejouable').checked, depart: $('depart').value, departNumero: $('departNumero').value,
+  carte: $('carte').value, departX: $('departX').value, departZ: $('departZ').value, etapes });
 
 function champ(e, cle, libelle, ctrl) {
   ctrl.value = e[cle] ?? ''; ctrl.addEventListener('input', () => { e[cle] = ctrl.value; verifier(); });
   return el('label', {}, `${libelle} `, ctrl);
 }
 const liste = (paires) => el('select', {}, el('option', { value: '' }, '(choisir)'), ...paires.map(([v, t]) => el('option', { value: v }, t)));
+// Sur le Vercors, seuls les points existent ; sur Baie-Nova, les lieux nommés ou un point.
+const lieuxProposes = () => [['point', 'Point choisi dans le jeu'], ...Object.entries(reperes).filter(([, r]) => r.carte === $('carte').value).map(([n]) => [`repere:${n}`, `Repère « ${n} »`]), ...($('carte').value === 'vercors' ? [] : Object.entries(LIEUX).map(([k, l]) => [k, l.nom]))];
+function position() {
+  const p = $('jeu').contentWindow?.__game?.player?.position;
+  if (!p) { $('ok').textContent = 'Ouvrir d\'abord « Visiter la carte », cliquer sur « Jouer » et aller à l\'endroit voulu.'; return null; }
+  return { x: String(Math.round(p.x)), z: String(Math.round(p.z)) };
+}
+function menuDepart() {
+  const s = $('depart'); const avant = s.value;
+  s.replaceChildren(el('option', { value: '' }, 'aucun (lancée par la console)'), ...lieuxProposes().map(([v, t]) => el('option', { value: v }, t)));
+  s.value = [...s.options].some((o) => o.value === avant) ? avant : '';
+  $('departPoint').hidden = s.value !== 'point';
+}
 function champs(e) {
   const c = {
     lignes: () => champ(e, 'lignes', 'Une réplique par ligne, « Nom : phrase »', el('textarea', { rows: 3, cols: 70 })),
-    lieu: () => champ(e, 'lieu', 'Lieu', liste(Object.entries(LIEUX).map(([k, l]) => [k, l.nom]))),
-    numero: () => champ(e, 'numero', `Exemplaire (0 à ${(LIEUX[e.lieu]?.n ?? 1) - 1})`, el('input', { size: 3 })),
+    lieu: () => champ(e, 'lieu', 'Lieu', liste(lieuxProposes())),
+    numero: () => (e.lieu?.startsWith('repere:') ? el('span') : e.lieu === 'point'
+      ? el('span', {}, champ(e, 'x', 'x', el('input', { size: 7 })), champ(e, 'z', 'z', el('input', { size: 7 })),
+        el('button', { textContent: 'Prendre ma position dans le jeu', onclick: () => { const p = position(); if (p) { Object.assign(e, p); dessiner(); } } }))
+      : champ(e, 'numero', `Exemplaire (0 à ${(LIEUX[e.lieu]?.n ?? 1) - 1})`, el('input', { size: 3 }))),
     rayon: () => champ(e, 'rayon', 'Distance acceptée (m)', el('input', { size: 4, placeholder: '10' })),
     secondes: () => champ(e, 'secondes', 'Secondes', el('input', { size: 4 })),
     nombre: () => champ(e, 'nombre', 'Nombre de cibles', el('input', { size: 4 })),
@@ -70,14 +95,17 @@ function dessiner() {
   verifier();
 }
 function verifier() {
-  const m = mission(); const erreurs = verifierMission(m, { pris, connus: [...pris, m.id] });
+  const { def: m, erreurs: manquants } = complete(); const erreurs = manquants.length ? manquants : verifierMission(m, { pris, connus: [...pris, m.id] });
   $('erreurs').replaceChildren(...erreurs.map((t) => el('div', {}, `• ${t}`)));
   $('ok').textContent = erreurs.length ? '' : `Mission « ${m.id} » prête.`;
   $('essayer').disabled = $('telecharger').disabled = erreurs.length > 0;
   return erreurs.length === 0;
 }
-$('depart').append(...Object.entries(LIEUX).map(([k, l]) => el('option', { value: k }, l.nom)));
-$('titre').oninput = $('argent').oninput = $('departNumero').oninput = $('rejouable').onchange = $('depart').onchange = verifier;
+$('titre').oninput = $('argent').oninput = $('departNumero').oninput = $('departX').oninput = $('departZ').oninput = $('rejouable').onchange = verifier;
+$('depart').onchange = () => { menuDepart(); verifier(); };
+$('carte').onchange = () => { menuDepart(); dessiner(); $('jeu').src = 'about:blank'; $('jeu').style.display = 'none'; };
+$('departIci').onclick = () => { const p = position(); if (p) { $('departX').value = p.x; $('departZ').value = p.z; verifier(); } };
+$('visiter').onclick = () => { const f = $('jeu'); essai++; f.style.display = 'block'; f.src = `../../../index.html?carte=${$('carte').value}`; $('ok').textContent = 'Cliquer sur « Jouer » dans le cadre, aller à l\'endroit voulu, puis « Prendre ma position ».'; };
 $('ajouter').onclick = () => { etapes.push({ type: 'goto' }); dessiner(); };
 $('telecharger').onclick = () => {
   const m = mission(); const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(m, null, 2) + '\n'], { type: 'application/json' })), download: `${m.id}.json` });
@@ -86,8 +114,8 @@ $('telecharger').onclick = () => {
 let essai = 0;
 $('essayer').onclick = () => {
   if (!verifier()) return;
-  const def = mission(); const numero = ++essai; const f = $('jeu');
-  f.style.display = 'block'; f.src = `../../../index.html?carte=baie-nova&essai=${numero}`;
+  const def = complete().def; const numero = ++essai; const f = $('jeu');
+  f.style.display = 'block'; f.src = `../../../index.html?carte=${def.carte}&essai=${numero}`;
   $('ok').textContent = 'Chargement du jeu… puis cliquer sur « Jouer » dans le cadre.';
   let ecoute = null; let pret = false;
   const t = setInterval(() => {
@@ -101,6 +129,19 @@ $('essayer').onclick = () => {
     $('ok').textContent = g.missions.start(def.id) ? `Mission « ${def.title} » lancée.` : 'Le jeu refuse de lancer la mission (une autre mission est peut-être en cours).';
   }, 500);
 };
+$('ajouterRepere').onclick = () => {
+  const nom = identifiant($('nomRepere').value); const p = position();
+  if (!nom) { $('ok').textContent = 'Donner un nom au repère.'; return; }
+  if (!p) return;
+  if (Object.hasOwn(reperes, nom) && !(reperes[nom].x === +p.x && reperes[nom].z === +p.z)) { $('ok').textContent = `Le repère « ${nom} » existe déjà : choisir un autre nom.`; return; }
+  reperes[nom] = { x: +p.x, z: +p.z, carte: $('carte').value }; listerReperes(); menuDepart(); dessiner();
+};
+$('telechargerReperes').onclick = () => {
+  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(reperes, null, 2) + '\n'], { type: 'application/json' })), download: 'reperes.json' });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+function listerReperes() { $('listeReperes').textContent = Object.entries(reperes).map(([n, r]) => `${n} (${r.carte} ${r.x}, ${r.z})`).join(' · '); }
+listerReperes();
 window.__editeur = { etapes, dessiner, mission };   // pour les tests
-dessiner();
+menuDepart(); dessiner();
 </script></body></html>

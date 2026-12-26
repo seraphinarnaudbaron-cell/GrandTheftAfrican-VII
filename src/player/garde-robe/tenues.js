@@ -14,6 +14,10 @@ export const TENUES = [
   { id: "rouge",   nom: "Sortie rouge",    teintes: { vetements: 0xd0403a, chaussures: 0x5a3a2a, cheveux: 0xffffff } },
   { id: "foret",   nom: "Randonnée",       teintes: { vetements: 0x6f8f4a, chaussures: 0x6a4a30, cheveux: 0xffffff } },
   // Tenues débloquées par un article de la boutique « clothes-store » (catalogue de Quentin, src/economy/data/shops.js).
+  { id: "chemise", nom: "Chemise et jean sombre", habit: { donneur: "pieton_08", maillage: "male_casualsuit01" },
+    teintes: { vetements: 0xffffff, chaussures: 0xffffff, cheveux: 0xffffff } },
+  { id: "pull", nom: "Pull bleu et jean", habit: { donneur: "pieton_07", maillage: "male_casualsuit02" },
+    teintes: { vetements: 0xffffff, chaussures: 0xffffff, cheveux: 0xffffff } },
   { id: "veste",   nom: "Veste cuir",      achat: "jacket-basic",   teintes: { vetements: 0x8a5a34, chaussures: 0x3a2a20, cheveux: 0xffffff } },
   { id: "baskets", nom: "Baskets bleues",  achat: "sneakers-basic", teintes: { vetements: 0xffffff, chaussures: 0x2f6fe0, cheveux: 0xffffff } },
 ];

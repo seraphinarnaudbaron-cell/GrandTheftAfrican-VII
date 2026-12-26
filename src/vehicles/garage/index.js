@@ -29,7 +29,7 @@ function planter(a) {
 }
 const donnees = (id) => game.vehicles.get(id);   // lecture seule (serialize() ne donne pas les identifiants)
 // Un modèle importé sans matériau de peinture (userData.paint) ne change pas de couleur : on ne la fait pas payer.
-function sansPeinture(id) { const m = game.render.scene?.getObjectByName('vehicle-' + id); return !!(m && m.userData.external && !m.userData.paint); }
+function sansPeinture(id) { const m = game.render.scene?.getObjectByName('vehicle-' + id); return !!(m && (m.userData.paintable === false || (m.userData.external && !m.userData.paint))); }
 function bouton(texte, style, action, inactif) {
   const b = document.createElement('button'); b.textContent = texte; b.disabled = !!inactif;
   b.style.cssText = `margin:3px;padding:7px 10px;border:1px solid #889;border-radius:5px;background:#2b3240;color:#fff;cursor:pointer;${style || ''}`;

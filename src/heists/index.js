@@ -1,5 +1,5 @@
 import { MISSION, registerMission } from "./mission.js";
-// Braquages (Emma) : écran de préparation (touche B). N'écrit aucune règle : tout passe par game.missions.heist (Mona).
+// Braquages (Emma) : écran de préparation (touche U). N'écrit aucune règle : tout passe par game.missions.heist (Mona).
 const HEIST_ID = "bijouterie";
 let game = null, panel = null;
 
@@ -28,7 +28,7 @@ export function panelHtml(plan) {
 
 function refresh() {
   const plan = game.missions?.heist(HEIST_ID);
-  panel.innerHTML = (plan ? panelHtml(plan) : "<p>Braquage indisponible.</p>") + '<small>B pour fermer</small>';
+  panel.innerHTML = (plan ? panelHtml(plan) : "<p>Braquage indisponible.</p>") + '<small>U pour fermer</small>';
 }
 
 export function toggle(open = panel.hidden) {
@@ -55,6 +55,6 @@ export function init(g) {
   });
   window.addEventListener("keydown", (e) => {
     const enMenu = [...document.querySelectorAll(".gwm-menu")].some((m) => m.offsetParent !== null || m.getClientRects().length);
-    if (e.code === "KeyB" && !e.repeat && (!panel.hidden || !enMenu)) toggle();
+    if (e.code === "KeyU" && !e.repeat && (!panel.hidden || !enMenu)) toggle();
   });
 }

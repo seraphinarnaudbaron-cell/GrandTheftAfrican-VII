@@ -1,0 +1,184 @@
+{
+ "attribution": "© contributeurs OpenStreetMap (ODbL)",
+ "nombre": 6,
+ "objets": [
+  {
+   "type": "muret",
+   "modele": null,
+   "x": -68.42,
+   "z": -194.36,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:way/1353934416",
+   "forme": "ligne",
+   "points": [
+    [
+     -53.86,
+     -170.12
+    ],
+    [
+     -72.29,
+     -194.98
+    ],
+    [
+     -75.1,
+     -204.26
+    ],
+    [
+     -72.42,
+     -208.07
+    ]
+   ]
+  },
+  {
+   "type": "muret",
+   "modele": null,
+   "x": 538.34,
+   "z": 883.88,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:way/1426382691",
+   "forme": "ligne",
+   "points": [
+    [
+     543.69,
+     880.81
+    ],
+    [
+     532.99,
+     886.96
+    ]
+   ]
+  },
+  {
+   "type": "muret",
+   "modele": null,
+   "x": 601.61,
+   "z": 847.03,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:way/1426382692",
+   "forme": "ligne",
+   "points": [
+    [
+     556.33,
+     874.48
+    ],
+    [
+     646.89,
+     819.58
+    ]
+   ]
+  },
+  {
+   "type": "muret",
+   "modele": null,
+   "x": -182.27,
+   "z": 175.68,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:way/1427087215",
+   "forme": "ligne",
+   "points": [
+    [
+     -183.88,
+     180.67
+    ],
+    [
+     -180.67,
+     170.69
+    ]
+   ]
+  },
+  {
+   "type": "muret",
+   "modele": null,
+   "x": 220.5,
+   "z": 246.3,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:way/1455775226",
+   "forme": "ligne",
+   "points": [
+    [
+     243.46,
+     277.37
+    ],
+    [
+     242.89,
+     271.99
+    ],
+    [
+     232.3,
+     259.59
+    ],
+    [
+     228.0,
+     259.41
+    ],
+    [
+     222.21,
+     252.91
+    ],
+    [
+     222.93,
+     244.01
+    ],
+    [
+     200.72,
+     217.49
+    ],
+    [
+     199.71,
+     216.28
+    ],
+    [
+     192.32,
+     217.68
+    ]
+   ]
+  },
+  {
+   "type": "muret",
+   "modele": null,
+   "x": 501.17,
+   "z": 834.24,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:way/1456017791",
+   "forme": "ligne",
+   "points": [
+    [
+     482.57,
+     830.26
+    ],
+    [
+     487.94,
+     831.26
+    ],
+    [
+     496.64,
+     832.83
+    ],
+    [
+     504.91,
+     834.54
+    ],
+    [
+     512.7,
+     836.54
+    ],
+    [
+     522.27,
+     839.98
+    ]
+   ]
+  }
+ ]
+}

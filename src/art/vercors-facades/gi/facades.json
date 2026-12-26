@@ -1,0 +1,4 @@
+{"batiments": {
+  "491": {"mur": "#d8d2c2", "toit": "#4a4e57", "materiau": "pierre", "source": "choix plausible (la mairie cite la pierre blanche du pays pour le clocher : villard-de-lans.fr/fr/mon-village/historique/)"},
+  "503": {"mur": "#d8d2c2", "toit": "#4a4e57", "materiau": "pierre", "source": "choix plausible (annexe accolée à 491, assortie)"}
+}}

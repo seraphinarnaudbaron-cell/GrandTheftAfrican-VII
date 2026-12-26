@@ -9,7 +9,7 @@
 //
 // Entrée `b` (champs de `terrain.real.batiments`) : { usage, murs, toit, pts: [[x, z], ...] } ; `murs` et `toit` sont des codes à 1 ou 2 chiffres
 // (nomenclature Cerema « Fichiers fonciers », voir codes.js ; le chiffre des dizaines est le matériau dominant, hypothèse de Gaspard).
-// Sortie : { wall, roof, family } avec `wall` et `roof` en sRGB 0xRRGGBB, `family` = famille de mur (render | stone | wood | brick | concrete |
+// Sortie : { wall, roof, family, shutter } avec `wall`, `roof` et `shutter` (volets) en sRGB 0xRRGGBB, `family` = famille de mur (render | stone | wood | brick | concrete |
 // industrial | barn), pour les tests et les captures.
 
 import { VERCORS_BUILDINGS as VB } from "./palettes.js";
@@ -87,5 +87,6 @@ export function vercorsBuildingColors(b) {
   // toit : tuiles connues = surtout tuile vieillie (les photos ne montrent presque pas de toit orange) ; code connu = sa famille ; absent = tirage pondéré ; annexes plus souvent en tôle
   let rf = toit === 1 ? (hash01(ix, iz, 307) < 0.2 ? "tile" : "tileBrown") : ROOF_BY_CODE[toit] ?? weighted(ROOF_UNKNOWN, hash01(ix, iz, 401));
   if ((toit === 0 || toit === 9) && b.usage === "Annexe" && hash01(ix, iz, 503) < 0.35) rf = "steel";
-  return { wall, roof: pickRoof(rf, wall, hash01(ix, iz, 601)), family };
+  const shutter = VB.shutters[Math.floor(hash01(ix, iz, 701) * VB.shutters.length) % VB.shutters.length];
+  return { wall, roof: pickRoof(rf, wall, hash01(ix, iz, 601)), family, shutter };
 }

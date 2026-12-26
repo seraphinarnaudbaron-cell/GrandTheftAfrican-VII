@@ -22,3 +22,12 @@ export function patcher(shader, uniforms) {
   shader.fragmentShader = FRAGMENT_DECL + f.replace('#include <color_fragment>', `#include <color_fragment>\n${FRAGMENT_CODE}`);
   return true;
 }
+
+export const ALTITUDE_MIN = 1060;  // m : jamais plus bas, le village (environ 1025 m) reste dégagé
+export const DESCENTE = 1, REMONTEE = 0.3; // m par seconde de jeu réelle (dt), sous la pluie / au sec
+
+/** Nouvelle limite (m) après dt secondes : descend quand il pleut (au-dessus de la limite, c'est de la neige), remonte au sec. */
+export function evoluer(altitude, pluie, dt) {
+  const v = pluie > 0.3 ? altitude - DESCENTE * pluie * dt : altitude + REMONTEE * dt;
+  return Math.min(ALTITUDE_NEIGE, Math.max(ALTITUDE_MIN, v));
+}

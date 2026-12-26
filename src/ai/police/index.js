@@ -1,14 +1,14 @@
 // Police (Jules) : niveau de recherche branché au jeu. La logique pure est dans wanted.js,
 // les données (crimes, durées) dans crimes.js. Voir claude/jules.md pour l'API et les limites.
 //
-// ÉTAT : étape 1 (niveau de recherche). Les unités de police (voitures, sirènes, barrages,
-// arrestation) viennent ensuite ; elles attendent #14 (événements de tir/explosion), la physique de
-// Nils et la PR de Dante. Rien ici n'invente d'API : ce qui n'existe pas encore est marqué PROVISOIRE.
+// ÉTAT : niveau de recherche, flotte (voitures, agents à pied, hélicoptères, barrages), arrestation et zones
+// interdites sont branchés (voir claude/jules.md). Ce qui est encore provisoire est marqué PROVISOIRE.
 
 import { createWantedSystem } from "./wanted.js";
 import { planUnits, createArrestMeter } from "./units.js";
 import { createFleet } from "./cruisers.js";
 import { createZoneWatcher } from "./zones.js";
+import { sightFactor } from "./sight.js";
 import { VICTIM_CRIMES, VEHICLE_TYPE_CRIMES, ZONE_KIND_CRIMES } from "./crimes.js";
 
 export const CONFIG = {
@@ -51,7 +51,7 @@ export function createPolice(game, opts = {}) {
     if (!p) return { seen: false };
     for (const v of cops) {
       const dx = p.x - v.state.x, dz = p.z - v.state.z, dist = Math.hypot(dx, dz);
-      if (dist > cfg.sightRange) continue;
+      if (dist > cfg.sightRange * sightFactor(game)) continue;      // nuit et discrétion (sight.js)
       const hit = game.physics?.raycastHit?.(
         { x: v.state.x, y: (v.state.y ?? 0) + 1.5, z: v.state.z },
         { x: dx, y: (p.y + 1.2) - ((v.state.y ?? 0) + 1.5), z: dz }, dist, { ignoreVehicleId: v.id });

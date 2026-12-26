@@ -15,7 +15,7 @@ let game = null, groupe = null, demande = false, stats = { demande: false, poses
 export function init(g) {
   game = g; demande = false; boites = []; stats = { demande: false, poses: 0, erreurs: 0, denivele: [] };
   if (!g.terrain?.real) return;
-  groupe = new THREE.Group(); groupe.name = 'chalets-c5-ti'; g.render?.addToScene?.(groupe, { castShadow: false, receiveShadow: true });
+  groupe = new THREE.Group(); groupe.name = 'chalets-c5-ti'; g.render?.addToScene?.(groupe, { castShadow: true, receiveShadow: true });
   g.chaletsTi = { getColliders: () => boites,   // boîtes prêtes pour la physique (pas encore branchées : aucune API d'ajout)
     getStats: () => stats, getGroup: () => groupe };
 }
@@ -39,6 +39,7 @@ async function charger() {
       let l = 0, p = 0; m.traverse((x) => { if (x.isMesh) { const a = x.geometry.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) < -0.5) { l = Math.max(l, Math.abs(a.getX(i))); p = Math.max(p, -a.getZ(i));   /* arrière : pas de marche de seuil */ } } });
       boites.push(...boitesEmprise(o.x, o.z, o.rot, l, p, bas, m.position.y + boite.max.y));
       stats.denivele.push({ modele: o.modele, m: +(haut - bas).toFixed(2) });
+      m.traverse((x) => { if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; } });
       cible.add(m); stats.poses++;
     } catch (e) { stats.erreurs++; console.warn(`chalets C5 : ${o.modele} non chargé`, e); }
   }

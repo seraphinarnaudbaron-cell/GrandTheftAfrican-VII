@@ -4,6 +4,7 @@
 // le ciel (c'est lui qui rend la recherche difficile à semer), et tire à partir de 3 étoiles. Il ne peut pas être abattu
 // (les cibles d'Iris sont des capsules de piéton) : `aircraft_downed` n'a donc toujours pas de cible.
 
+import { sightFactor } from "./sight.js";
 import { createShooter, aimError, jitterDirection } from "./shooting.js";
 import { POLICE_LOADOUT } from "./units.js";
 
@@ -20,7 +21,7 @@ export const HELI = {
   sniperAim: 1.6,        // s : durée totale d'une visée du tireur d'élite (3★)
   sniperLock: 0.7,       // s (fin de la visée) : le point visé est figé, le joueur esquive en bougeant
   sniperPause: 3,        // s entre deux tirs de précision
-  aimHeight: 0.6,        // m au-dessus des pieds : le tir plongeant entre alors dans le torse (viser 1,1 m touchait la tête, dégâts ×2,5)
+  aimBody: 1.1,          // m au-dessus des pieds : hauteur où la balle doit entrer dans le corps (tête au-delà de ~1,5 m : dégâts ×2,5)
   leaveMax: 30,          // s avant retrait forcé d'un hélicoptère qui repart
   leaveDist: 500,        // m : retiré au-delà (sauf s'il est encore à l'écran, jusqu'à `leaveHardCap`)
   leaveHardCap: 90,      // s : retrait forcé même à l'écran
@@ -75,10 +76,15 @@ export function createHelicopters(game, police, opts = {}) {
     }
     if (a.t < cfg.sniperAim) return;
     const from = { x: h.x, y: h.y - 1, z: h.z };
-    const d = Math.hypot(a.x - from.x, a.y + cfg.aimHeight - from.y, a.z - from.z) || 1;
-    game.combat.shootRay(h.id, weaponId, from, { x: (a.x - from.x) / d, y: (a.y + cfg.aimHeight - from.y) / d, z: (a.z - from.z) / d }, { spreadMul: 0 });
+    const d = Math.hypot(a.x - from.x, a.y + aimHeight(from, a) - from.y, a.z - from.z) || 1;
+    game.combat.shootRay(h.id, weaponId, from, { x: (a.x - from.x) / d, y: (a.y + aimHeight(from, a) - from.y) / d, z: (a.z - from.z) / d }, { spreadMul: 0 });
     h.aim = null; h.pause = cfg.sniperPause;
   }
+
+  // Tir plongeant : la balle entre dans la capsule (rayon ~0,35 m) au-dessus du point visé, d'autant plus que le tir est raide.
+  // On vise donc plus bas pour que l'entrée reste au torse.
+  const aimHeight = (from, to) => Math.min(cfg.aimBody, Math.max(0.05,
+    cfg.aimBody - 0.35 * (from.y - to.y - cfg.aimBody) / Math.max(1, Math.hypot(to.x - from.x, to.z - from.z))));
 
   function tick(h, dt, p, stars, phase) {
     h.age += dt;
@@ -104,7 +110,7 @@ export function createHelicopters(game, police, opts = {}) {
     const wantY = ground(h.x, h.z) + cfg.altitude + (h.mode === "leave" ? 40 : 0);
     h.y += Math.max(-cfg.climb * dt, Math.min(cfg.climb * dt, wantY - h.y));
     h.heading = Math.atan2(focus.x - h.x, focus.z - h.z);                    // le nez vers ce qu'il observe
-    h.sees = h.mode !== "leave" && Math.hypot(p.x - h.x, p.z - h.z) <= cfg.sightRange && lineClear(h, p);
+    h.sees = h.mode !== "leave" && Math.hypot(p.x - h.x, p.z - h.z) <= cfg.sightRange * sightFactor(game) && lineClear(h, p);
     h.spot = h.mode === "leave" ? null : (h.sees ? { x: p.x, y: p.y, z: p.z } : { x: focus.x, y: ground(focus.x, focus.z), z: focus.z });
 
     // Tir (4★ et plus) : il vise le joueur qu'il voit, avec une imprécision de vol stationnaire (jamais mortel d'un coup).
@@ -121,7 +127,7 @@ export function createHelicopters(game, police, opts = {}) {
     }
     h.aim = null;
     if (h.shooter.update(dt, { weaponId, distance: Math.min(dist3, 40), los: allowed && dist3 <= cfg.fireRange, allowed })) {
-      const dir = { x: p.x - h.x, y: (p.y + 1.1) - h.y, z: p.z - h.z };
+      const dir = { x: p.x - h.x, y: (p.y + aimHeight(h, p)) - h.y, z: p.z - h.z };
       game.combat.shootRay(h.id, weaponId, { x: h.x, y: h.y - 1, z: h.z }, jitterDirection(dir, aimError(weaponId, dist3, cfg.speed), rng));
     }
   }

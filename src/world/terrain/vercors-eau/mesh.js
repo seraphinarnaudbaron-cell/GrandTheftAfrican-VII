@@ -1,4 +1,4 @@
-// Maillage des ponts et de l'eau de la carte Vercors (Soren). Trois appels de dessin au plus pour toute la carte, couleurs de sommets, aucun triangle caché.
+// Maillage des ponts et de l'eau de la carte Vercors (Soren). Un appel de dessin par matériau de pont (modèles de Wi, modeles.js), plus la dalle des ponts courbes et l'eau.
 //  - ponts : dalle sous la chaussée, deux garde-corps, pile sous les longs tabliers (un seul maillage, `terrain-vercors-ponts`) ;
 //  - cours d'eau : ruban d'eau pour les tracés PERMANENTS, ruban de berge (terre humide) pour tous (`terrain-vercors-rives`, `terrain-vercors-cours`) ;
 //  - plans d'eau : surfaces plates (`terrain-vercors-plans`).
@@ -7,6 +7,7 @@
 import * as THREE from "../../../render/three.js";
 import { GROUND } from "../../../style/palettes.js";
 import { createPonds } from "./plans.js";
+import { buildModeles } from "./modeles.js";
 
 const C = (hex) => new THREE.Color(hex);
 const CONCRETE = C(0xb8b4aa), RAIL = C(0x9a968c), BANK = C(0x7a6d58), WET = C(0x5f564a);
@@ -148,7 +149,9 @@ export function buildEauMeshes(bare, eau, bridges, underBridge) {
   };
   mats.bank.polygonOffset = true; mats.bank.polygonOffsetFactor = -1; mats.bank.polygonOffsetUnits = -1;
   const s = buildStreams(eau?.cours ?? [], bare.getHeightAt, mats, underBridge);
-  for (const m of [buildBridges(bridges ?? [], mats.bridge), s.banks, s.water, buildPonds(eau?.plans ?? [], bare.getHeightAt, mats.water)]) if (m) group.add(m);
-  group.userData.dispose = () => { group.traverse((o) => { o.geometry?.dispose?.(); }); Object.values(mats).forEach((m) => m.dispose()); };
+  const wi = buildModeles(bridges ?? []); // modèles de Wi sur les tracés droits ; la dalle ci-dessus pour les courbes
+  group.userData.ponts = { types: wi.types, courbes: wi.courbes.length };
+  for (const m of [...wi.meshes, buildBridges(wi.courbes, mats.bridge), s.banks, s.water, buildPonds(eau?.plans ?? [], bare.getHeightAt, mats.water)]) if (m) group.add(m);
+  group.userData.dispose = () => { group.traverse((o) => { o.geometry?.dispose?.(); if (o.isInstancedMesh) { o.material.dispose(); o.dispose(); } }); Object.values(mats).forEach((m) => m.dispose()); };
   return group;
 }

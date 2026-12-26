@@ -5,6 +5,8 @@
 
 import { createShooter, statsFor, aimError, jitterDirection } from "./shooting.js";
 import { POLICE_LOADOUT, UNIT_TABLE } from "./units.js";
+import { createWalkability } from "./walkable.js";
+import { createContournement } from "./poursuite/contournement.js";   // A* de Cy (Max) ; sans game.navigation il ne fait rien
 
 export const OFFICER = {
   hp: 100,
@@ -17,7 +19,7 @@ export const OFFICER = {
   deadLifetime: 20,          // s : un cadavre reste au sol
   standDown: 6,              // s : les agents se retirent quand la recherche est finie
   maxDist: 170,              // m : au-delà du joueur, retiré
-  lostSight: 6,              // s sans ligne de vue avant d'être retiré
+  lostSight: 14,             // s sans ligne de vue avant d'être retiré (assez pour longer un bâtiment)
   chestY: 1.4,
   radius: 0.35,              // m : capsule de l'agent
   height: 1.8,
@@ -72,15 +74,22 @@ export function createOfficers(game, police, opts = {}) {
   }
 
   const capsule = { radius: cfg.radius, height: cfg.height };
+  const contour = createContournement(createWalkability(game));
   // Déplacement vers (x, z), arrêté ou dévié par les murs et les véhicules (sans physique : déplacement direct).
   function move(o, x, z) {
     const r = game.physics?.resolveCapsule?.({ x: o.x, y: o.y, z: o.z }, { x, y: o.y, z }, capsule);
     o.x = r ? r.x : x; o.z = r ? r.z : z; o.y = ground(o.x, o.z);
   }
 
-  // Un pas de course vers le joueur, avec contournement : bloqué, l'agent part à angle droit (et change de côté s'il l'est encore).
-  function advance(o, dt, ux, uz, step, dist) {
-    if (o.detourT > 0) { o.detourT -= dt; [ux, uz] = [-uz * o.side, ux * o.side]; }
+  // Un pas de course vers le joueur, avec contournement : bloqué, l'agent part à angle droit (et change de côté s'il l'est encore),
+  // et continue tant qu'il ne voit pas le joueur (il longe le bâtiment jusqu'au coin) ; dès qu'il le revoit, il repart tout droit.
+  function advance(o, dt, ux, uz, step, dist, los, target) {
+    const path = dist > cfg.noDetourDist ? contour.direction(o, target, dt) : null;   // chemin A* quand la ligne droite est coupée
+    if (path) { ux = path.x; uz = path.z; o.detourT = 0; }
+    else if (o.detourT > 0) {
+      o.detourT = los ? Math.min(o.detourT - dt, 0.3) : Math.max(o.detourT - dt, 2 * dt);
+      [ux, uz] = [-uz * o.side, ux * o.side];
+    }
     const x0 = o.x, z0 = o.z;
     o.heading = Math.atan2(ux, uz);
     move(o, o.x + ux * step, o.z + uz * step);
@@ -102,7 +111,7 @@ export function createOfficers(game, police, opts = {}) {
   }
 
   function remove(o, reason) {
-    list.delete(o.id);
+    list.delete(o.id); contour.forget(o.id);
     game.emit("police:officer-remove", { id: o.id, reason });
   }
 
@@ -119,12 +128,12 @@ export function createOfficers(game, police, opts = {}) {
     const arrestDist = game.player?.inVehicle ? cfg.arrestDistVehicle : cfg.arrestDist;
     const act = decideOfficer({ dist, stars, los, range, shootOnSight, arrestDist, holdMax: cfg.holdMax });
     if (act === "standdown") { o.state = "idle"; o.standT += dt; if (o.standT > cfg.standDown) remove(o, "standdown"); return; }
-    if (o.lostT > cfg.lostSight) { remove(o, "lost"); return; }
+    if (o.lostT > cfg.lostSight && !contour.enRoute(o.id)) { remove(o, "lost"); return; }
     if (dist > 0.01) o.heading = Math.atan2(dx, dz);
     if (act === "advance") {
       o.state = "run";
       const step = Math.min(cfg.runSpeed * dt, Math.max(0, dist - arrestDist * 0.5));
-      if (step > 0) advance(o, dt, dx / dist, dz / dist, step, dist);
+      if (step > 0) advance(o, dt, dx / dist, dz / dist, step, dist, los, p);
       o.shooter.update(dt, { weaponId: o.weaponId, distance: dist, los: false, allowed: false });   // il court : pas de tir, réaction à zéro
       return;
     }

@@ -1,0 +1,519 @@
+{
+ "attribution": "© contributeurs OpenStreetMap (ODbL)",
+ "nombre": 51,
+ "objets": [
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 760.56,
+   "z": 391.73,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/1871592561"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 66.41,
+   "z": 89.35,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655306"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 48.88,
+   "z": 72.5,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655318"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 114.51,
+   "z": 39.83,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655345"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 13.75,
+   "z": -135.51,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961753"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 27.23,
+   "z": -174.61,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961759"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 525.39,
+   "z": 327.23,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2346939608"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -298.87,
+   "z": 217.97,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/6361112274"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -131.34,
+   "z": -49.13,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9932152831"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 446.38,
+   "z": 835.01,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9932152949"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 445.8,
+   "z": 839.58,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9932152950"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 302.64,
+   "z": 171.47,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9932235066"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -485.4,
+   "z": 77.21,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9932287538"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 34.03,
+   "z": 354.14,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9933790975"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 55.72,
+   "z": 359.68,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9933790977"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 30.31,
+   "z": 362.82,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9933790978"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 47.39,
+   "z": 377.16,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9933790979"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 212.44,
+   "z": 756.61,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9935892956"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 63.27,
+   "z": 88.9,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9936946060"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -48.07,
+   "z": 83.51,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9936946061"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -44.74,
+   "z": 83.61,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9936946062"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -49.69,
+   "z": 48.73,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9936946065"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -73.39,
+   "z": 40.36,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9936946081"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -34.77,
+   "z": 44.41,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9936946085"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 524.77,
+   "z": 328.44,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9936946102"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 445.38,
+   "z": 851.76,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9976579156"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -256.79,
+   "z": -1126.46,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9990225148",
+   "nom": "Banc public"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -311.24,
+   "z": -973.36,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9990350493",
+   "nom": "2° banc public"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 729.68,
+   "z": 548.16,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/11649294372",
+   "nom": "Banc \"Le Dessus du Corps\""
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 245.43,
+   "z": 296.23,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12088442253"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 690.48,
+   "z": 527.88,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12102949666"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 148.33,
+   "z": -144.71,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12103017234"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 295.06,
+   "z": 439.81,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12110560948"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 413.74,
+   "z": 514.54,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12110563943"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -46.53,
+   "z": 40.7,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12420703982"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 731.22,
+   "z": 549.29,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13026764058"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 564.77,
+   "z": -961.97,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13046406767"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 565.27,
+   "z": -965.93,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13046406768"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -79.06,
+   "z": -0.96,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13106265353"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -76.49,
+   "z": -7.91,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13106265354"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -72.96,
+   "z": -16.07,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13106265355"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -55.68,
+   "z": -78.5,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13106265361"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -24.12,
+   "z": -136.47,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119080475"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -20.95,
+   "z": -133.5,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119080476"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -24.66,
+   "z": -130.22,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119080477"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -26.96,
+   "z": -132.2,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119080478"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -147.06,
+   "z": 219.2,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119206628"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -88.84,
+   "z": 688.4,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13180553874"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -128.42,
+   "z": 59.12,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13189201674"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": 205.11,
+   "z": 221.68,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13351397582"
+  },
+  {
+   "type": "banc",
+   "modele": null,
+   "x": -307.19,
+   "z": 203.13,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13377991018"
+  }
+ ]
+}

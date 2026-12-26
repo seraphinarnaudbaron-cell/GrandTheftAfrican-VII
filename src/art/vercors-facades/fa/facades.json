@@ -1,0 +1,2002 @@
+{
+ "batiments": {
+  "131": {
+   "mur": "#d4b99a",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "132": {
+   "mur": "#dcd3c3",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 90)"
+  },
+  "133": {
+   "mur": "#cfcdc6",
+   "toit": "#625f5a",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "134": {
+   "mur": "#e3d9c6",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "135": {
+   "mur": "#dcd3c3",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "136": {
+   "mur": "#c9a98a",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 90)"
+  },
+  "137": {
+   "mur": "#cfd2c4",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 24, toit 30)"
+  },
+  "138": {
+   "mur": "#dcd3c3",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "139": {
+   "mur": "#9a7a55",
+   "toit": "#8e5c46",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "140": {
+   "mur": "#cdbf9f",
+   "toit": "#9c6248",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "141": {
+   "mur": "#d8c8a8",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 16, toit 30)"
+  },
+  "142": {
+   "mur": "#e3d9c6",
+   "toit": "#494846",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "143": {
+   "mur": "#e3d9c6",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "144": {
+   "mur": "#d4b99a",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "145": {
+   "mur": "#c9a98a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 30)"
+  },
+  "146": {
+   "mur": "#6f5740",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "147": {
+   "mur": "#cfcdc6",
+   "toit": "#a1a8ad",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "148": {
+   "mur": "#e3d9c6",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "149": {
+   "mur": "#cdbf9f",
+   "toit": "#5f6b66",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "150": {
+   "mur": "#e3d9c6",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "151": {
+   "mur": "#9a7a55",
+   "toit": "#a1a8ad",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "152": {
+   "mur": "#b4ab9a",
+   "toit": "#54524e",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "153": {
+   "mur": "#c7baa0",
+   "toit": "#54524e",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "215": {
+   "mur": "#bdb099",
+   "toit": "#625f5a",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "216": {
+   "mur": "#dcd3c3",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "217": {
+   "mur": "#cfd2c4",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "218": {
+   "mur": "#cdbf9f",
+   "toit": "#494846",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "219": {
+   "mur": "#e3d9c6",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "220": {
+   "mur": "#e3d9c6",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "221": {
+   "mur": "#c4c2bb",
+   "toit": "#625f5a",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "222": {
+   "mur": "#cfd2c4",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "223": {
+   "mur": "#c4c2bb",
+   "toit": "#7a5c4f",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "224": {
+   "mur": "#cfcdc6",
+   "toit": "#7a7e80",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "225": {
+   "mur": "#e3d9c6",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "226": {
+   "mur": "#e0d2b6",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "227": {
+   "mur": "#e6ddd0",
+   "toit": "#6f7a73",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "228": {
+   "mur": "#e6ddd0",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "229": {
+   "mur": "#c9a98a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 30)"
+  },
+  "230": {
+   "mur": "#dcd3c3",
+   "toit": "#965f4a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "231": {
+   "mur": "#dcd3c3",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "232": {
+   "mur": "#d9cdb0",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "233": {
+   "mur": "#d9cdb0",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "234": {
+   "mur": "#6f5740",
+   "toit": "#6f7a73",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "235": {
+   "mur": "#e6ddd0",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "236": {
+   "mur": "#d8c8a8",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 20)"
+  },
+  "237": {
+   "mur": "#cdbf9f",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 39)"
+  },
+  "238": {
+   "mur": "#dcd3c3",
+   "toit": "#494846",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "239": {
+   "mur": "#b4ab9a",
+   "toit": "#868e94",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 12, toit 30)"
+  },
+  "240": {
+   "mur": "#cfd2c4",
+   "toit": "#7a7e80",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 90)"
+  },
+  "241": {
+   "mur": "#c7baa0",
+   "toit": "#868e94",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 39)"
+  },
+  "248": {
+   "mur": "#cbbfa8",
+   "toit": "#625f5a",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 90)"
+  },
+  "249": {
+   "mur": "#cfcdc6",
+   "toit": "#54524e",
+   "materiau": "beton",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 90)"
+  },
+  "252": {
+   "mur": "#6f5740",
+   "toit": "#75756d",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "256": {
+   "mur": "#e0d2b6",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 10)"
+  },
+  "257": {
+   "mur": "#cdbf9f",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "258": {
+   "mur": "#d4b99a",
+   "toit": "#494846",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 23)"
+  },
+  "260": {
+   "mur": "#c7baa0",
+   "toit": "#7a5c4f",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "261": {
+   "mur": "#d9cdb0",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 90, toit 90)"
+  },
+  "262": {
+   "mur": "#e0d2b6",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 90)"
+  },
+  "263": {
+   "mur": "#d4b99a",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 90)"
+  },
+  "264": {
+   "mur": "#c9a98a",
+   "toit": "#8f8e89",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 40)"
+  },
+  "265": {
+   "mur": "#cdbf9f",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 90)"
+  },
+  "266": {
+   "mur": "#c9a98a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "267": {
+   "mur": "#c9a98a",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "268": {
+   "mur": "#c9a98a",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 90)"
+  },
+  "269": {
+   "mur": "#e3d9c6",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 23, toit 30)"
+  },
+  "270": {
+   "mur": "#cdbf9f",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "271": {
+   "mur": "#e0d2b6",
+   "toit": "#7a7e80",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "272": {
+   "mur": "#d9cdb0",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 90)"
+  },
+  "273": {
+   "mur": "#e0d2b6",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "274": {
+   "mur": "#d9cdb0",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 90)"
+  },
+  "275": {
+   "mur": "#d9cdb0",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "276": {
+   "mur": "#d4b99a",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "277": {
+   "mur": "#cfd2c4",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "278": {
+   "mur": "#c9a98a",
+   "toit": "#5f6b66",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "279": {
+   "mur": "#d4b99a",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "280": {
+   "mur": "#c9a98a",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "281": {
+   "mur": "#6f5740",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "282": {
+   "mur": "#cbbfa8",
+   "toit": "#7a5c4f",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "283": {
+   "mur": "#d8c8a8",
+   "toit": "#5f6b66",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "284": {
+   "mur": "#cbbfa8",
+   "toit": "#7a5c4f",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "285": {
+   "mur": "#cbbfa8",
+   "toit": "#7a5c4f",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "286": {
+   "mur": "#e6ddd0",
+   "toit": "#9c6248",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "287": {
+   "mur": "#cfd2c4",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "288": {
+   "mur": "#e6ddd0",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 23, toit 10)"
+  },
+  "289": {
+   "mur": "#dcd3c3",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "290": {
+   "mur": "#d8c8a8",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "291": {
+   "mur": "#dcd3c3",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "292": {
+   "mur": "#cdbf9f",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "293": {
+   "mur": "#e0d2b6",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "294": {
+   "mur": "#e0d2b6",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "295": {
+   "mur": "#cfd2c4",
+   "toit": "#8e5c46",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 36, toit 10)"
+  },
+  "296": {
+   "mur": "#d8c8a8",
+   "toit": "#6f7a73",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "297": {
+   "mur": "#cfd2c4",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 23, toit 90)"
+  },
+  "298": {
+   "mur": "#d9cdb0",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 90)"
+  },
+  "299": {
+   "mur": "#d8c8a8",
+   "toit": "#965f4a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "300": {
+   "mur": "#d8c8a8",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "301": {
+   "mur": "#e3d9c6",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 90)"
+  },
+  "302": {
+   "mur": "#d9cdb0",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 30)"
+  },
+  "303": {
+   "mur": "#c4c2bb",
+   "toit": "#54524e",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "304": {
+   "mur": "#c9a98a",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "305": {
+   "mur": "#bdb099",
+   "toit": "#6c5043",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "306": {
+   "mur": "#d4b99a",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 15, toit 30)"
+  },
+  "307": {
+   "mur": "#dcd3c3",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 13, toit 30)"
+  },
+  "308": {
+   "mur": "#9a6a52",
+   "toit": "#83868d",
+   "materiau": "bois",
+   "source": "photo 9 (bois à l'étage ; socle clair non rendu), identification probable"
+  },
+  "309": {
+   "mur": "#b9b8b1",
+   "toit": "#929aa0",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "310": {
+   "mur": "#7a5a3c",
+   "toit": "#7a7e80",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "311": {
+   "mur": "#d8d4c8",
+   "toit": "#65676c",
+   "materiau": "crepi",
+   "source": "photo 9, identification probable"
+  },
+  "312": {
+   "mur": "#dcd3c3",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "313": {
+   "mur": "#e0d2b6",
+   "toit": "#9c9b96",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 40)"
+  },
+  "314": {
+   "mur": "#cdbf9f",
+   "toit": "#7a7e80",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "315": {
+   "mur": "#9a7a55",
+   "toit": "#72584b",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "316": {
+   "mur": "#6f5740",
+   "toit": "#7a7e80",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "317": {
+   "mur": "#7a5a3c",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "318": {
+   "mur": "#e3d9c6",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 30)"
+  },
+  "319": {
+   "mur": "#cdbf9f",
+   "toit": "#6f7a73",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 90, toit 90)"
+  },
+  "320": {
+   "mur": "#cdbf9f",
+   "toit": "#6f7a73",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "321": {
+   "mur": "#b9b8b1",
+   "toit": "#8f8e89",
+   "materiau": "beton",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 40)"
+  },
+  "322": {
+   "mur": "#e3d9c6",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "323": {
+   "mur": "#d9cdb0",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "324": {
+   "mur": "#dcd3c3",
+   "toit": "#965f4a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "325": {
+   "mur": "#e3d9c6",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 90)"
+  },
+  "326": {
+   "mur": "#c7baa0",
+   "toit": "#625f5a",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "327": {
+   "mur": "#e0d2b6",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "328": {
+   "mur": "#b4ab9a",
+   "toit": "#625f5a",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "329": {
+   "mur": "#c9a98a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "330": {
+   "mur": "#9a7a55",
+   "toit": "#8e5c46",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "331": {
+   "mur": "#cdbf9f",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "332": {
+   "mur": "#e6ddd0",
+   "toit": "#965f4a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "333": {
+   "mur": "#cdbf9f",
+   "toit": "#9c6248",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "334": {
+   "mur": "#8c6a47",
+   "toit": "#929aa0",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "335": {
+   "mur": "#d4b99a",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "359": {
+   "mur": "#d9cdb0",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "360": {
+   "mur": "#d9cdb0",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "361": {
+   "mur": "#e0d2b6",
+   "toit": "#5f6b66",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "362": {
+   "mur": "#d4b99a",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "363": {
+   "mur": "#8c6a47",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "364": {
+   "mur": "#e3d9c6",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "365": {
+   "mur": "#c9a98a",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "366": {
+   "mur": "#c7baa0",
+   "toit": "#7a5c4f",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "367": {
+   "mur": "#7a5a3c",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "368": {
+   "mur": "#cfcdc6",
+   "toit": "#72584b",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "369": {
+   "mur": "#c4c2bb",
+   "toit": "#a56c52",
+   "materiau": "beton",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 10)"
+  },
+  "370": {
+   "mur": "#e6ddd0",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "371": {
+   "mur": "#d4b99a",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "372": {
+   "mur": "#8c6a47",
+   "toit": "#a1a8ad",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "373": {
+   "mur": "#e3d9c6",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 23, toit 90)"
+  },
+  "374": {
+   "mur": "#c7baa0",
+   "toit": "#72584b",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "375": {
+   "mur": "#e3d9c6",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 90)"
+  },
+  "376": {
+   "mur": "#bdb099",
+   "toit": "#6c5043",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "377": {
+   "mur": "#d9cdb0",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "378": {
+   "mur": "#cdbf9f",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 23, toit 30)"
+  },
+  "390": {
+   "mur": "#e3d9c6",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 90)"
+  },
+  "392": {
+   "mur": "#9a7a55",
+   "toit": "#6c5043",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "395": {
+   "mur": "#e6ddd0",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 13, toit 29)"
+  },
+  "396": {
+   "mur": "#c7baa0",
+   "toit": "#965f4a",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "397": {
+   "mur": "#a65a44",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 40, toit 30)"
+  },
+  "398": {
+   "mur": "#a65a44",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 40, toit 90)"
+  },
+  "399": {
+   "mur": "#9a7a55",
+   "toit": "#929aa0",
+   "materiau": "bois",
+   "source": "choix plausible, guidé par BD TOPO (murs 04, toit 09)"
+  },
+  "400": {
+   "mur": "#e6ddd0",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 20)"
+  },
+  "401": {
+   "mur": "#e6ddd0",
+   "toit": "#7a7e80",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "402": {
+   "mur": "#cfcdc6",
+   "toit": "#8f8e89",
+   "materiau": "beton",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 40)"
+  },
+  "403": {
+   "mur": "#d8c8a8",
+   "toit": "#9c9b96",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 40)"
+  },
+  "404": {
+   "mur": "#e6ddd0",
+   "toit": "#494846",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "405": {
+   "mur": "#bdb099",
+   "toit": "#a56c52",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "406": {
+   "mur": "#cfcdc6",
+   "toit": "#75756d",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "407": {
+   "mur": "#cfd2c4",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 30)"
+  },
+  "408": {
+   "mur": "#cfcdc6",
+   "toit": "#868e94",
+   "materiau": "beton",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "409": {
+   "mur": "#cdbf9f",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 26, toit 30)"
+  },
+  "410": {
+   "mur": "#cdbf9f",
+   "toit": "#8e5c46",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "411": {
+   "mur": "#bdb099",
+   "toit": "#6f7a73",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 05, toit 04)"
+  },
+  "412": {
+   "mur": "#c9a98a",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "413": {
+   "mur": "#e3d9c6",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 03, toit 04)"
+  },
+  "414": {
+   "mur": "#e6ddd0",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "415": {
+   "mur": "#e6ddd0",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "416": {
+   "mur": "#cbbfa8",
+   "toit": "#846452",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "417": {
+   "mur": "#b4ab9a",
+   "toit": "#6f7a73",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "418": {
+   "mur": "#e0d2b6",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "419": {
+   "mur": "#9a7a55",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "420": {
+   "mur": "#d8c8a8",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "421": {
+   "mur": "#7a5a3c",
+   "toit": "#7a7e80",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "422": {
+   "mur": "#d9cdb0",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "423": {
+   "mur": "#cfd2c4",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 59, toit 90)"
+  },
+  "424": {
+   "mur": "#cfd2c4",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "425": {
+   "mur": "#cdbf9f",
+   "toit": "#8e5c46",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "426": {
+   "mur": "#e6ddd0",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 90)"
+  },
+  "427": {
+   "mur": "#cfd2c4",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 90)"
+  },
+  "428": {
+   "mur": "#b0604a",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 45, toit 30)"
+  },
+  "429": {
+   "mur": "#6f5740",
+   "toit": "#7a7e80",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "430": {
+   "mur": "#cfd2c4",
+   "toit": "#8f8e89",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 40)"
+  },
+  "431": {
+   "mur": "#d4b99a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 12, toit 30)"
+  },
+  "432": {
+   "mur": "#cfd2c4",
+   "toit": "#7a7e80",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "433": {
+   "mur": "#dcd3c3",
+   "toit": "#8e5c46",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "434": {
+   "mur": "#d9cdb0",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 15, toit 20)"
+  },
+  "435": {
+   "mur": "#6f5740",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "436": {
+   "mur": "#dcd3c3",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "437": {
+   "mur": "#cfd2c4",
+   "toit": "#6f7a73",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "438": {
+   "mur": "#d8c8a8",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 30)"
+  },
+  "439": {
+   "mur": "#6e676a",
+   "toit": "#484848",
+   "materiau": "bois",
+   "source": "photo 10, identification probable"
+  },
+  "440": {
+   "mur": "#c4c2bb",
+   "toit": "#7a5c4f",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "441": {
+   "mur": "#a39a86",
+   "toit": "#6b665c",
+   "materiau": "crepi",
+   "source": "photo 10, identification probable"
+  },
+  "442": {
+   "mur": "#e0d2b6",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "443": {
+   "mur": "#cfd2c4",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 30)"
+  },
+  "444": {
+   "mur": "#e0d2b6",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "445": {
+   "mur": "#c9a98a",
+   "toit": "#7a7e80",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "446": {
+   "mur": "#e0d2b6",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 01, toit 01)"
+  },
+  "447": {
+   "mur": "#b9b8b1",
+   "toit": "#54524e",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "448": {
+   "mur": "#e6ddd0",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "452": {
+   "mur": "#d9cdb0",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "453": {
+   "mur": "#9a7a55",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "454": {
+   "mur": "#6f5740",
+   "toit": "#75756d",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "455": {
+   "mur": "#7a5a3c",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "456": {
+   "mur": "#dcd3c3",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "457": {
+   "mur": "#bdb099",
+   "toit": "#6c5043",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "458": {
+   "mur": "#d8c8a8",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "459": {
+   "mur": "#e6ddd0",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 20)"
+  },
+  "460": {
+   "mur": "#e6ddd0",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 30)"
+  },
+  "461": {
+   "mur": "#d9cdb0",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 30)"
+  },
+  "462": {
+   "mur": "#d4b99a",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "463": {
+   "mur": "#cdbf9f",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 30)"
+  },
+  "464": {
+   "mur": "#d9cdb0",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "465": {
+   "mur": "#cfd2c4",
+   "toit": "#494846",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "466": {
+   "mur": "#cfd2c4",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "467": {
+   "mur": "#cdbf9f",
+   "toit": "#8e5c46",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 10)"
+  },
+  "468": {
+   "mur": "#d8c8a8",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "470": {
+   "mur": "#9a7a55",
+   "toit": "#5f6b66",
+   "materiau": "bois",
+   "source": "choix plausible, guidé par BD TOPO (murs 02, toit 09)"
+  },
+  "471": {
+   "mur": "#d9cdb0",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "472": {
+   "mur": "#c7baa0",
+   "toit": "#929aa0",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "475": {
+   "mur": "#c9a98a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "476": {
+   "mur": "#6f5740",
+   "toit": "#75756d",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "477": {
+   "mur": "#cfd2c4",
+   "toit": "#965f4a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "479": {
+   "mur": "#d8c8a8",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "480": {
+   "mur": "#dcd3c3",
+   "toit": "#5f6b66",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "481": {
+   "mur": "#e3d9c6",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "482": {
+   "mur": "#d8c8a8",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "483": {
+   "mur": "#d8c8a8",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "484": {
+   "mur": "#b4ab9a",
+   "toit": "#846452",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "485": {
+   "mur": "#d8c8a8",
+   "toit": "#494846",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "486": {
+   "mur": "#d9cdb0",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 20)"
+  },
+  "487": {
+   "mur": "#d4b99a",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 12, toit 12)"
+  },
+  "488": {
+   "mur": "#cfcdc6",
+   "toit": "#7a5c4f",
+   "materiau": "beton",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 90)"
+  },
+  "489": {
+   "mur": "#c9a98a",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "492": {
+   "mur": "#e6ddd0",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 30)"
+  },
+  "494": {
+   "mur": "#cdbf9f",
+   "toit": "#5f6b66",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "495": {
+   "mur": "#cbbfa8",
+   "toit": "#a56c52",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "501": {
+   "mur": "#d4b99a",
+   "toit": "#9c6248",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 34, toit 10)"
+  },
+  "518": {
+   "mur": "#dcd3c3",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "519": {
+   "mur": "#cfd2c4",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "520": {
+   "mur": "#e0d2b6",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 90)"
+  },
+  "521": {
+   "mur": "#7a5a3c",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "522": {
+   "mur": "#bdb099",
+   "toit": "#846452",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "523": {
+   "mur": "#c9a98a",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "524": {
+   "mur": "#e3d9c6",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "525": {
+   "mur": "#e3d9c6",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 12, toit 12)"
+  },
+  "526": {
+   "mur": "#e6ddd0",
+   "toit": "#5f6b66",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "527": {
+   "mur": "#c9a98a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "528": {
+   "mur": "#e6ddd0",
+   "toit": "#6f7a73",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "529": {
+   "mur": "#cdbf9f",
+   "toit": "#5f6b66",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "530": {
+   "mur": "#dcd3c3",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 30)"
+  },
+  "531": {
+   "mur": "#cdbf9f",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "532": {
+   "mur": "#cdbf9f",
+   "toit": "#5f6b66",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 90, toit 90)"
+  },
+  "533": {
+   "mur": "#d4b99a",
+   "toit": "#965f4a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "534": {
+   "mur": "#c4c2bb",
+   "toit": "#6c5043",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "535": {
+   "mur": "#b8705a",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 40, toit 90)"
+  },
+  "536": {
+   "mur": "#6f5740",
+   "toit": "#75756d",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "537": {
+   "mur": "#e3d9c6",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 30)"
+  },
+  "538": {
+   "mur": "#c9a98a",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "539": {
+   "mur": "#cfcdc6",
+   "toit": "#5f6b66",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "540": {
+   "mur": "#cbbfa8",
+   "toit": "#846452",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "541": {
+   "mur": "#dcd3c3",
+   "toit": "#8f8e89",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 40)"
+  },
+  "542": {
+   "mur": "#e0d2b6",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 90, toit 90)"
+  },
+  "543": {
+   "mur": "#e0d2b6",
+   "toit": "#9c9b96",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 40)"
+  },
+  "544": {
+   "mur": "#d4b99a",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "545": {
+   "mur": "#e3d9c6",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 30)"
+  },
+  "546": {
+   "mur": "#e6ddd0",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "547": {
+   "mur": "#cbbfa8",
+   "toit": "#72584b",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 90)"
+  },
+  "551": {
+   "mur": "#c4c2bb",
+   "toit": "#6f7a73",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "552": {
+   "mur": "#c9a98a",
+   "toit": "#494846",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "553": {
+   "mur": "#dcd3c3",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 30)"
+  },
+  "554": {
+   "mur": "#c9a98a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 30)"
+  },
+  "555": {
+   "mur": "#e3d9c6",
+   "toit": "#5f6b66",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "556": {
+   "mur": "#e3d9c6",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 23)"
+  },
+  "558": {
+   "mur": "#6f5740",
+   "toit": "#6f7a73",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "559": {
+   "mur": "#c7baa0",
+   "toit": "#6c5043",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "560": {
+   "mur": "#dcd3c3",
+   "toit": "#8e5c46",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "561": {
+   "mur": "#c9a98a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 12, toit 30)"
+  },
+  "562": {
+   "mur": "#cfcdc6",
+   "toit": "#a1a8ad",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "563": {
+   "mur": "#d8c8a8",
+   "toit": "#7a5c4f",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 90)"
+  },
+  "564": {
+   "mur": "#cdbf9f",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 30, toit 90)"
+  },
+  "568": {
+   "mur": "#cbbfa8",
+   "toit": "#494846",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "610": {
+   "mur": "#d9cdb0",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "611": {
+   "mur": "#9a7a55",
+   "toit": "#72584b",
+   "materiau": "bois",
+   "source": "choix plausible, guidé par BD TOPO (murs 60, toit 13)"
+  },
+  "612": {
+   "mur": "#cdbf9f",
+   "toit": "#7a7e80",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 90)"
+  },
+  "613": {
+   "mur": "#b9b8b1",
+   "toit": "#868e94",
+   "materiau": "beton",
+   "source": "choix plausible, guidé par BD TOPO (murs 34, toit 90)"
+  },
+  "614": {
+   "mur": "#b4ab9a",
+   "toit": "#868e94",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 23, toit 30)"
+  },
+  "615": {
+   "mur": "#c4c2bb",
+   "toit": "#6f7a73",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "616": {
+   "mur": "#cbbfa8",
+   "toit": "#7a5c4f",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "617": {
+   "mur": "#d8c8a8",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 30)"
+  },
+  "618": {
+   "mur": "#d8c8a8",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "619": {
+   "mur": "#dcd3c3",
+   "toit": "#a56c52",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "620": {
+   "mur": "#d8c8a8",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 35, toit 90)"
+  },
+  "621": {
+   "mur": "#bdb099",
+   "toit": "#846452",
+   "materiau": "pierre",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "622": {
+   "mur": "#d4b99a",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "623": {
+   "mur": "#d8c8a8",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 56, toit 90)"
+  },
+  "624": {
+   "mur": "#e0d2b6",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "625": {
+   "mur": "#d8c8a8",
+   "toit": "#846452",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "626": {
+   "mur": "#b8705a",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 45, toit 90)"
+  },
+  "627": {
+   "mur": "#d8c8a8",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 90)"
+  },
+  "628": {
+   "mur": "#cdbf9f",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "629": {
+   "mur": "#6f5740",
+   "toit": "#868e94",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "630": {
+   "mur": "#7a5a3c",
+   "toit": "#6f7a73",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "631": {
+   "mur": "#6f5740",
+   "toit": "#868e94",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "632": {
+   "mur": "#9a7a55",
+   "toit": "#6c5043",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "633": {
+   "mur": "#c9a98a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "634": {
+   "mur": "#d8c8a8",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 23, toit 30)"
+  },
+  "635": {
+   "mur": "#d9cdb0",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 10)"
+  },
+  "636": {
+   "mur": "#b0604a",
+   "toit": "#a1a8ad",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 40, toit 30)"
+  },
+  "701": {
+   "mur": "#c9a98a",
+   "toit": "#965f4a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 12, toit 12)"
+  },
+  "703": {
+   "mur": "#d9cdb0",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 90, toit 90)"
+  },
+  "706": {
+   "mur": "#b9b8b1",
+   "toit": "#7a5c4f",
+   "materiau": "beton",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "707": {
+   "mur": "#d9cdb0",
+   "toit": "#6c5043",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "708": {
+   "mur": "#b4ab9a",
+   "toit": "#6c5043",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 01, toit 12)"
+  },
+  "709": {
+   "mur": "#6f5740",
+   "toit": "#6f7a73",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "712": {
+   "mur": "#c9a98a",
+   "toit": "#54524e",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 20, toit 90)"
+  },
+  "713": {
+   "mur": "#d4b99a",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 20)"
+  },
+  "714": {
+   "mur": "#d9cdb0",
+   "toit": "#75756d",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "716": {
+   "mur": "#bdb099",
+   "toit": "#625f5a",
+   "materiau": "pierre",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 23)"
+  },
+  "718": {
+   "mur": "#d4b99a",
+   "toit": "#72584b",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 90)"
+  },
+  "719": {
+   "mur": "#7a5a3c",
+   "toit": "#494846",
+   "materiau": "bois",
+   "source": "choix plausible (d'après l'usage)"
+  },
+  "730": {
+   "mur": "#e0d2b6",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 30)"
+  },
+  "731": {
+   "mur": "#c9a98a",
+   "toit": "#868e94",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 50, toit 30)"
+  },
+  "732": {
+   "mur": "#d9cdb0",
+   "toit": "#929aa0",
+   "materiau": "crepi",
+   "source": "choix plausible, guidé par BD TOPO (murs 10, toit 30)"
+  },
+  "733": {
+   "mur": "#d4b99a",
+   "toit": "#625f5a",
+   "materiau": "crepi",
+   "source": "choix plausible (d'après l'usage)"
+  }
+ }
+}

@@ -1,0 +1,1626 @@
+{
+ "attribution": "© contributeurs OpenStreetMap (ODbL)",
+ "nombre": 162,
+ "objets": [
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -170.63,
+   "z": 147.16,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/15862575"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -88.05,
+   "z": 72.04,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/15862586"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -92.63,
+   "z": 31.79,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/15862589"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 211.01,
+   "z": 115.56,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/15862622"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -125.8,
+   "z": 15.2,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/49319274"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -183.68,
+   "z": 42.55,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/49319289"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 32.72,
+   "z": 397.73,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/49319307"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 90.38,
+   "z": 337.57,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/49319311"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 406.56,
+   "z": 508.81,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/262316314"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 381.94,
+   "z": 518.52,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/262316315"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -87.04,
+   "z": -51.2,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/262316322"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -84.54,
+   "z": 45.91,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/361160616"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -182.13,
+   "z": 168.53,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/361177286"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -39.5,
+   "z": 329.45,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/361179276"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 530.99,
+   "z": 74.85,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/361459694"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -17.95,
+   "z": 338.4,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/363532788"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -176.83,
+   "z": 170.57,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/365339293"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -150.8,
+   "z": 227.67,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/365339299"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 57.92,
+   "z": -194.83,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/365362885"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 548.98,
+   "z": 250.76,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/379962849"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -292.16,
+   "z": 896.21,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/388409849"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 130.28,
+   "z": -265.41,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/683946582"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -320.13,
+   "z": 401.36,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/685165999"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -291.53,
+   "z": -108.78,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/685166202"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -333.33,
+   "z": 469.27,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/687506321"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 12.6,
+   "z": -143.16,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2129571402"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 388.18,
+   "z": 266.31,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655283"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 364.24,
+   "z": 241.8,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655286"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 407.93,
+   "z": 233.77,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655287"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 328.57,
+   "z": 206.72,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655288"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 296.2,
+   "z": 173.77,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655289"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 175.26,
+   "z": 103.38,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655292"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 477.17,
+   "z": 86.64,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655293"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -123.78,
+   "z": 105.86,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655294"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 189.45,
+   "z": 93.22,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655298"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 75.82,
+   "z": 94.71,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655301"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -106.5,
+   "z": 88.33,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655312"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 108.67,
+   "z": 39.16,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655347"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 213.64,
+   "z": 9.73,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655369"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 458.83,
+   "z": 2.06,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655371"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -75.89,
+   "z": 8.05,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655379"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 221.1,
+   "z": -4.63,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655385"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 441.31,
+   "z": -15.54,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655389"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 217.51,
+   "z": -16.77,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655394"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -48.79,
+   "z": -71.71,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655442"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 296.29,
+   "z": -117.82,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655471"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -8.41,
+   "z": -120.84,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655473"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 307.51,
+   "z": -138.59,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655475"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 36.43,
+   "z": -166.45,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655478"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 18.13,
+   "z": -155.2,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655480"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -2.85,
+   "z": -167.24,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655482"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 56.77,
+   "z": -187.24,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655489"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 15.77,
+   "z": -195.19,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655491"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 89.98,
+   "z": -212.62,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655493"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 78.96,
+   "z": -210.05,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655496"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 106.96,
+   "z": -239.3,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655500"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 143.38,
+   "z": -267.93,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655510"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 130.82,
+   "z": -307.35,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655540"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 97.34,
+   "z": -367.49,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329655545"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -479.87,
+   "z": 428.23,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961704"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -419.53,
+   "z": 422.97,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961705"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -340.29,
+   "z": 402.77,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961706"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -285.64,
+   "z": 334.82,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961710"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -160.42,
+   "z": 269.05,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961712"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -153.92,
+   "z": 266.47,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961713"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -160.95,
+   "z": 262.83,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961714"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -244.29,
+   "z": 218.03,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961722"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -261.05,
+   "z": 215.41,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961724"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -252.45,
+   "z": 214.12,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961725"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -199.56,
+   "z": 211.71,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961726"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 114.8,
+   "z": 101.53,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329961735"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 22.1,
+   "z": 406.85,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987469"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 15.75,
+   "z": 398.25,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987470"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -88.55,
+   "z": 400.04,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987471"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 21.67,
+   "z": 392.79,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987473"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -327.4,
+   "z": 396.95,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987475"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 74.86,
+   "z": 372.05,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987482"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 23.7,
+   "z": 356.34,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987487"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -9.24,
+   "z": 264.64,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987550"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -3.0,
+   "z": 263.54,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987554"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -233.08,
+   "z": 153.81,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987597"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -161.33,
+   "z": 143.75,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987616"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -164.37,
+   "z": 136.34,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329987618"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 419.69,
+   "z": 545.55,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329997012"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 350.52,
+   "z": 512.2,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329997014"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 339.66,
+   "z": 512.14,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329997015"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 476.37,
+   "z": 441.64,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329997018"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 460.62,
+   "z": 426.98,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329997022"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 450.78,
+   "z": 413.24,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329997024"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 599.87,
+   "z": 161.37,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2329997046"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -443.51,
+   "z": 615.62,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2331189515"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 53.02,
+   "z": -443.46,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/2332317000"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -352.22,
+   "z": -284.15,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/3537894683"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 269.19,
+   "z": -108.48,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/4023865235"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 268.49,
+   "z": -138.15,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/4023865238"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 277.09,
+   "z": -104.74,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/4023868248"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 545.34,
+   "z": 546.4,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/4375497702"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -149.82,
+   "z": -577.57,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/4654004751"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 91.81,
+   "z": -902.07,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/4818251027"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -328.56,
+   "z": 1038.35,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/6830385374"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -48.43,
+   "z": 412.62,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/7220894665"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -142.95,
+   "z": 132.96,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/7387010844"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 195.97,
+   "z": -854.05,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/7999716142"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 274.26,
+   "z": -142.19,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/8047185270"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -466.73,
+   "z": 465.42,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/8102002638"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 19.99,
+   "z": -144.49,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9330671680"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -28.83,
+   "z": -99.99,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9330671681"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -175.89,
+   "z": 400.03,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9330671683"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -152.55,
+   "z": 133.72,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9330671684"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -87.81,
+   "z": 71.54,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9932152860"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 461.93,
+   "z": 852.55,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9932152936"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -388.03,
+   "z": 988.17,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9932153027"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 189.79,
+   "z": 92.77,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9932235072"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 291.84,
+   "z": -728.59,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9932287327"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -40.76,
+   "z": 328.39,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9933790921"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 199.56,
+   "z": 92.34,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9935892938"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 460.0,
+   "z": 416.52,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9935892970"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 490.73,
+   "z": 306.27,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9936946105"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -79.12,
+   "z": 72.69,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9937033481"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -300.61,
+   "z": 990.27,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9937033506"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -312.79,
+   "z": 1020.21,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9937033507"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 650.21,
+   "z": 812.36,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9948853594"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -203.19,
+   "z": -457.41,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10223979858"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 345.09,
+   "z": -238.41,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10231374361"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 350.78,
+   "z": -233.63,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10231374362"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -461.85,
+   "z": 767.34,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10240889474"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -311.31,
+   "z": 554.44,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10253561960"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -292.27,
+   "z": 852.58,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10253561995"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 275.33,
+   "z": 148.64,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10287443870"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -315.69,
+   "z": 526.51,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10674575164"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 89.25,
+   "z": -896.96,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10674575199"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -278.64,
+   "z": 661.25,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10748464299"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 451.22,
+   "z": 829.51,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10778841563"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 477.58,
+   "z": 844.28,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10778841564"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 447.93,
+   "z": 848.67,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10778841565"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 655.26,
+   "z": -209.7,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10779151620"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 480.31,
+   "z": 827.88,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10912596869"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -278.39,
+   "z": 733.81,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/10980697098"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 569.95,
+   "z": -258.11,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/11238209613"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -83.46,
+   "z": 28.29,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/11802682025"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -72.46,
+   "z": 17.74,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12072065507"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 419.79,
+   "z": 300.16,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12419324489"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 359.4,
+   "z": 243.74,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/12662279692"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 716.59,
+   "z": 737.59,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13106044822"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 687.32,
+   "z": 706.24,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13106044823"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -62.93,
+   "z": -40.77,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13106091276"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -52.59,
+   "z": -81.52,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13106091277"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -60.32,
+   "z": -32.9,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13106265360"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -185.47,
+   "z": 167.59,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13107115220"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -92.69,
+   "z": 97.64,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13112051509"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 507.61,
+   "z": 492.97,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13112268214"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 716.29,
+   "z": 755.21,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13112268218"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -269.62,
+   "z": 300.88,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13112382313"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -445.41,
+   "z": 658.73,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13112382431"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -401.31,
+   "z": 1119.21,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13112402224"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 280.11,
+   "z": 8.3,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13114313565"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 212.55,
+   "z": -200.04,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13114313642"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 4.07,
+   "z": -554.13,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13114313699"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 96.74,
+   "z": -358.72,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13114313703"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": 81.36,
+   "z": -404.45,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13114313732"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -321.41,
+   "z": -5.52,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119008909"
+  },
+  {
+   "type": "passage_pieton",
+   "modele": null,
+   "x": -28.05,
+   "z": 145.24,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119239005"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "lampadaire": "lampadaire_lanterne",
+  "banc": "banc_bois",
+  "amenity=waste_basket": "poubelle_ville",
+  "amenity=recycling": "conteneur_tri",
+  "emergency=fire_hydrant": "borne_incendie",
+  "leisure=picnic_table": "table_pique_nique",
+  "power=pole": "poteau_bois",
+  "barrier=bollard": "borne",
+  "amenity=shelter": "abribus_bois"
+}

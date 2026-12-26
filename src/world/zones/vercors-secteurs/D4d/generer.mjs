@@ -17,13 +17,13 @@ const ligne = (x, z, p) => { let d = Infinity; for (let i = 0; i + 1 < p.length;
 const dedans = (x, z, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < ((p[j][0] - p[i][0]) * (z - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 const bati = (x, z) => Math.min(Infinity, ...data.bati.map((b) => dedans(x, z, b.pts) ? -1 : ligne(x, z, [...b.pts, b.pts[0]])));
 const objets = [];
-function poser(type, modele, x, z, echelle) {
+function poser(type, modele, x, z, echelle, serre = 0.8) {
   const r = rayon[modele] * echelle;
   if (x < 200 + r || x > 400 - r || z < 200 + r || z > 400 - r) return false;
   if (data.routes.some((q) => ligne(x, z, q.pts) < (q.largeur || 2) / 2 + r + 0.5)) return false;
   if (data.hydro.some((h) => h.pts.length > 1 && ligne(x, z, h.pts) < r + 2)) return false;
   if (bati(x, z) < r + 0.8) return false;
-  if (objets.some((o) => Math.hypot(o.x - x, o.z - z) < (r + rayon[o.modele] * o.echelle) * 0.8)) return false;
+  if (objets.some((o) => Math.hypot(o.x - x, o.z - z) < (r + rayon[o.modele] * o.echelle) * serre)) return false;
   objets.push({ type, modele, x: +x.toFixed(1), z: +z.toFixed(1), rot: +(rnd() * 6.28).toFixed(2), echelle: +echelle.toFixed(2) });
   return true;
 }
@@ -36,5 +36,19 @@ for (let i = 0, n = 0; i < 8000 && n < 70; i++) { const [x, z] = pt(); if (t.rea
 for (let i = 0, n = 0; i < 4000 && n < 40; i++) { const [x, z] = pt(); if (bati(x, z) > 8 && poser("arbre", "tree_broadleaf", x, z, 0.8 + rnd() * 0.3)) n++; }
 // 4. rochers près du cours d'eau
 for (let i = 0, n = 0; i < 6000 && n < 15; i++) { const [x, z] = pt(); if (data.hydro.some((h) => ligne(x, z, h.pts) < 8) && poser("rocher", "rock_granite", x, z, 0.5 + rnd() * 0.5)) n++; }
+// 5. haies le long des routes carrossables, par tronçons de 12 m avec des trouées de 8 m
+let haies = 0;
+for (const q of data.routes.filter((r) => r.largeur > 0)) {
+  let s = 0;
+  for (let i = 0; i + 1 < q.pts.length; i++) {
+    const [ax, az] = q.pts[i], [bx, bz] = q.pts[i + 1], l = Math.hypot(bx - ax, bz - az);
+    for (let d = 0; d < l; d += 1.5, s += 1.5) {
+      if (s % 20 >= 12) continue;
+      const e = q.largeur / 2 + rayon.bush_green * 1.35 + 0.8, x = ax + ((bx - ax) * d) / l, z = az + ((bz - az) * d) / l;
+      for (const c of [-1, 1]) if (haies < 300 && poser("buisson", "bush_green", x - (c * e * (bz - az)) / l, z + (c * e * (bx - ax)) / l, 1.35, 0.55)) haies++;
+    }
+  }
+}
+console.log("haies", haies);
 writeFileSync(new URL("objets.json", import.meta.url), "[\n" + objets.map((o) => JSON.stringify(o)).join(",\n") + "\n]\n");
 console.log("rayons", rayon, "objets", objets.length);

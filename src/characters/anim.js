@@ -36,6 +36,42 @@ export function groundedHipY(pose) {
   return Math.max(legReach(pose.hipL, pose.kneeL), legReach(pose.hipR, pose.kneeR));
 }
 
+
+// Jambes à pied planté (#310) : le pied d'appui avance vers l'arrière, par rapport au corps, exactement à la vitesse du corps
+// (course linéaire de +A à −A pendant la fraction f du cycle), donc il ne glisse pas sur le sol ; le pied en l'air revient par une
+// courbe d'Hermite dont les vitesses aux deux bouts valent celle de l'appui (pas de patinage à la pose). La distance d'un cycle
+// complet vaut 2A/f : c'est ce qu'attend advancePhase (CONFIG.gait.strideWalk, strideRun, strideSprint = A/f de chaque état). Cinématique inverse à deux
+// segments dans le plan sagittal ; le rig pose lui-même le bassin à la hauteur du pied le plus bas (groundedHipY).
+const PLANT = {
+  walk: { A: 0.34, f: 0.62, lift: 0.07, dNom: 0.82 },
+  run: { A: 0.42, f: 0.38, lift: 0.16, dNom: 0.76 },
+};
+PLANT.sprint = { A: 0.48, f: 0.34, lift: 0.2, dNom: 0.74 };
+const hermite = (s, x0, x1, m) => (2 * s ** 3 - 3 * s * s + 1) * x0 + (s ** 3 - 2 * s * s + s) * m + (-2 * s ** 3 + 3 * s * s) * x1 + (s ** 3 - s * s) * m;
+function footTrack(u, g) {
+  if (u < g.f) return { x: g.A - 2 * g.A * (u / g.f), lift: 0, stance: true };
+  const s = (u - g.f) / (1 - g.f), m = (-2 * g.A / g.f) * (1 - g.f);
+  return { x: hermite(s, -g.A, g.A, m), lift: g.lift * Math.sin(PI * s) ** 2, stance: false };
+}
+function legIK(x, dy) {
+  const T = CONFIG.body.thigh, S = CONFIG.body.shin, Lmax = (T + S) * 0.995;
+  const r = Math.min(Math.hypot(x, dy), Lmax);
+  const th = Math.atan2(x, dy);
+  const hip = th + Math.acos(Math.min(1, Math.max(-1, (T * T + r * r - S * S) / (2 * T * r))));
+  const knee = PI - Math.acos(Math.min(1, Math.max(-1, (T * T + S * S - r * r) / (2 * T * S))));
+  return { hip, knee };
+}
+function plantedLegs(pose, phase, g) {
+  const u0 = (((phase - PI / 2) / (2 * PI)) % 1 + 1) % 1;
+  const L = footTrack(u0, g), R = footTrack((u0 + 0.5) % 1, g);
+  const Lmax = (CONFIG.body.thigh + CONFIG.body.shin) * 0.995;
+  let d = g.dNom;
+  for (const f of [L, R]) if (f.stance) d = Math.min(d, Math.sqrt(Math.max(0, Lmax * Lmax - f.x * f.x)));
+  const a = legIK(L.x, d - L.lift), b = legIK(R.x, d - R.lift);
+  pose.hipL = a.hip; pose.kneeL = a.knee; pose.hipR = b.hip; pose.kneeR = b.knee;
+  pose.bob = 0;   // le bassin suit déjà la hauteur des jambes (groundedHipY)
+}
+
 // Cycle de marche / course. phase en radians (un tour = deux pas).
 function gait(pose, phase, { hipAmp, kneeAmp, armAmp, lean, bob, elbow }) {
   const s = Math.sin(phase), s2 = Math.sin(phase + PI);
@@ -155,12 +191,15 @@ export function poseFor(state, phase = 0, opts = {}) {
   switch (state) {
     case "walk":
       gait(p, phase, { hipAmp: rad(28), kneeAmp: rad(40), armAmp: rad(24), lean: rad(3), bob: 0.025, elbow: rad(14) });
+      plantedLegs(p, phase, PLANT.walk);
       break;
     case "run":
       gait(p, phase, { hipAmp: rad(48), kneeAmp: rad(85), armAmp: rad(55), lean: rad(12), bob: 0.05, elbow: rad(80) });
+      plantedLegs(p, phase, PLANT.run);
       break;
     case "sprint":
       gait(p, phase, { hipAmp: rad(58), kneeAmp: rad(100), armAmp: rad(68), lean: rad(20), bob: 0.06, elbow: rad(90) });
+      plantedLegs(p, phase, PLANT.sprint);
       break;
     case "crouch":
       p.hipL = p.hipR = rad(62); p.kneeL = p.kneeR = rad(118);
@@ -337,8 +376,10 @@ export function rootHeight(state, pose) {
 export function advancePhase(phase, state, speed, dt) {
   let rate; // rad/s
   switch (state) {
-    case "walk": case "crouchwalk": rate = (speed / CONFIG.gait.strideWalk) * 2 * PI * 0.5; break;
-    case "run": case "sprint": rate = (speed / CONFIG.gait.strideRun) * 2 * PI * 0.5; break;
+    case "walk": rate = (speed / CONFIG.gait.strideWalk) * 2 * PI * 0.5; break;
+    case "crouchwalk": rate = (speed / CONFIG.gait.strideCrouch) * 2 * PI * 0.5; break;
+    case "run": rate = (speed / CONFIG.gait.strideRun) * 2 * PI * 0.5; break;
+    case "sprint": rate = (speed / CONFIG.gait.strideSprint) * 2 * PI * 0.5; break;
     case "swim": rate = 4.2 + speed * 0.8; break;
     case "dive": rate = 2.6 + speed * 0.6; break;
     case "diveidle": rate = 1.4; break;

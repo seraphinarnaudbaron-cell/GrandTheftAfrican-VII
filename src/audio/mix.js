@@ -106,6 +106,9 @@ export function engineParams(v, listener, { inside = false, rate = 1 } = {}) {
   return {
     running,
     freq: Math.max(8, (rpm / 60) * (c.cylinders / 2) * c.pitch * rate), // ralenti : le moteur devient plus grave
+    // Vitesse de lecture de la boucle réelle : monte avec le régime, un peu plus grave pour les familles lourdes.
+    playback: (0.7 + 1.1 * norm) * (0.6 + 0.4 * c.pitch) * rate,
+    hornRate: clamp(c.horn.f1 / 500, 0.5, 1.4) * rate,
     cutoff: (c.cutoffBase + norm * c.cutoffSpan) * (inside ? 0.6 : 1),
     gain: running ? (0.10 + 0.22 * norm) * c.level * dg * (inside ? 0.8 : 1) : 0,
     sub: c.sub + 0.4 * (1 - norm),
@@ -155,6 +158,12 @@ export const AMBIENCES = {
   modest:   { type: "lowpass",  f: 340,  q: 0.7, level: 0.20, lfoRate: 0.10, lfoDepth: 0.15 }, // Basse-Ville : maisons serrées, plus de passage et de voix
   military: { type: "lowpass",  f: 220,  q: 0.7, level: 0.2,  lfoRate: 0.06, lfoDepth: 0.30 }, // grondement sourd d'un camp (Elsa)
   desert:   { type: "bandpass", f: 400,  q: 0.8, level: 0.15, lfoRate: 0.04, lfoDepth: 0.50 },
+  // Lieux réels du Vercors (table d'Is, voir lieux.js).
+  bourg:    { type: "lowpass",  f: 300,  q: 0.7, level: 0.20, lfoRate: 0.10, lfoDepth: 0.15 },
+  hameau:   { type: "lowpass",  f: 260,  q: 0.7, level: 0.07, lfoRate: 0.06, lfoDepth: 0.40 },
+  foret:    { type: "bandpass", f: 900,  q: 0.6, level: 0.16, lfoRate: 0.09, lfoDepth: 0.55 },
+  riviere:  { type: "bandpass", f: 1500, q: 0.7, level: 0.35, lfoRate: 0,    lfoDepth: 0 },
+  campagne: { type: "bandpass", f: 600,  q: 0.8, level: 0.10, lfoRate: 0.07, lfoDepth: 0.50 },
 };
 export const ambienceSpec = (name) => (name && AMBIENCES[name]) || null;
 
@@ -189,8 +198,10 @@ export function daylight(hours) {
   return smooth((20.5 - h) / 3);
 }
 
-const BIRDS = { country: 0.7, heights: 0.6, modest: 0.12, suburb: 0.35, mountain: 0.2, lake: 0.35, river: 0.35, beach: 0.15 };  // chants par seconde, plein jour
-const CRICKETS = { country: 0.5, heights: 0.35, modest: 0.1, suburb: 0.25, lake: 0.3, river: 0.3, desert: 0.2 };                   // niveau, pleine nuit
+const BIRDS = { country: 0.7, heights: 0.6, modest: 0.12, suburb: 0.35, mountain: 0.2, lake: 0.35, river: 0.35, beach: 0.15,
+  bourg: 0.15, hameau: 0.5, foret: 0.9, riviere: 0.35, campagne: 0.7 };  // chants par seconde, plein jour
+const CRICKETS = { country: 0.5, heights: 0.35, modest: 0.1, suburb: 0.25, lake: 0.3, river: 0.3, desert: 0.2,
+  bourg: 0.1, hameau: 0.35, foret: 0.2, riviere: 0.3, campagne: 0.5 };                   // niveau, pleine nuit
 
 // Petites bêtes selon la zone et l'heure : cadence des oiseaux (jour), niveau des grillons (nuit).
 export function critters(ambience, hours) {
@@ -201,6 +212,8 @@ export function critters(ambience, hours) {
 // La ville s'apaise la nuit (circulation moindre).
 export function ambienceTrim(ambience, hours) {
   const d = daylight(hours);
+  if (ambience === "bourg") return 0.6 + 0.4 * d;
+  if (ambience === "hameau") return 0.8 + 0.2 * d;
   return ambience === "city" ? 0.55 + 0.45 * d : ambience === "suburb" || ambience === "modest" ? 0.7 + 0.3 * d : 1;
 }
 

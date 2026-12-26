@@ -74,6 +74,8 @@ export const VERCORS_BUILDINGS = {
     concrete: [0x9c9b96, 0x8f8e89],
     steel: [0x6f7a73, 0x7a7e80, 0x5f6b66], // bac acier gris-vert
   },
+  // Volets (photos du propriétaire : brun surtout, bleu, rouge). Brun répété = plus fréquent.
+  shutters: [0x6c4332, 0x5a3a2c, 0x7a4e38, 0x3f5670, 0x8a3b30],
   // Toit sans code de matériau (55 % des bâtiments) : famille tirée au sort selon ces poids (somme 100).
   unknownRoofWeights: { tileBrown: 38, slate: 34, zinc: 12, steel: 10, tile: 6 }, // d'après les photos : gris ardoise et brun dominent (estimé à l'œil)
 };

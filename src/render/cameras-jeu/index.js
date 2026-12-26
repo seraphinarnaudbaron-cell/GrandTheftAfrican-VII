@@ -20,8 +20,8 @@ export function init(game, { target = globalThis.window } = {}) {
   const restore = () => { if (rig()) apply(preferredMode(state, rig().mode, driving)); };
   const toggle = () => { if (rig()) apply(toggleView(state, rig().mode)); };
 
-  offs.push(game.on('vehicle:enter', (d) => { if (isPlayerVehicleEvent(game, d)) { driving = true; restore(); } }));
-  offs.push(game.on('vehicle:exit', (d) => { if (isPlayerVehicleEvent(game, d)) { driving = false; restore(); } }));
+  offs.push(game.on('vehicle:enter', (d) => { if (isPlayerVehicleEvent(game, d)) { driving = true; state.vehicleType = d?.type ?? null; restore(); } }));
+  offs.push(game.on('vehicle:exit', (d) => { if (isPlayerVehicleEvent(game, d)) { driving = false; state.vehicleType = null; restore(); } }));
   offs.push(game.on('player:aim', restore));
 
   const slowmo = createSlowmo(

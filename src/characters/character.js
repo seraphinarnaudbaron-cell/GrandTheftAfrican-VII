@@ -4,6 +4,8 @@ import { CONFIG } from "./config.js";
 import { createRig as createBoxRig, disposeRig } from "./rig.js";
 import { createWeaponModel, GRIP_FRONT } from "./weapons.js";
 import { solveArm } from "./ik.js";
+const LOCO = new Set(["walk", "run", "sprint"]);
+const LEG_KEYS = ["hipL", "hipR", "kneeL", "kneeR"];
 import { STATES, ARMED_STATES, RIDE_STATES, ONE_HANDED_SLOTS, ACTIONS, RELEASE, actionPose, weaponPitchTarget, neutralPose, poseFor, rootHeight, groundedHipY, advancePhase, blendPose, stateFromPed } from "./anim.js";
 
 let nextId = 1;
@@ -21,6 +23,7 @@ export function createCharacter(THREE, opts = {}) {
   const base = neutralPose();      // même pose lissée SANS le recul : sert à tenir l'arme à l'inclinaison voulue
   let state = "idle";
   let phase = Math.random() * Math.PI * 2; // décale les cycles des foules
+  let locoW = 0; // poids (0..1) de la jambe « brute » à pied planté : monte en 0,25 s à l'entrée de marche / course (#310)
   let aiming = false;
   let lean = 0;
   let weaponSlot = null, weaponNode = null, weaponKeyName = null;
@@ -200,8 +203,13 @@ export function createCharacter(THREE, opts = {}) {
         aimWeapon();
       }
       blendPose(cur, target, dt, rate);
+      // Marche / course : un pied planté ne supporte aucun retard. Le lissage exponentiel des jambes et du bassin décalait le pied
+      // d'autant plus que le cycle est rapide (glissement mesuré en cm/s, #310) : une fois l'état établi, jambes et bassin suivent la cible.
+      locoW = LOCO.has(state) ? Math.min(1, locoW + dt / 0.25) : 0;
+      if (locoW > 0) for (const k of LEG_KEYS) cur[k] += (target[k] - cur[k]) * locoW;
       const hipTarget = FLOATING.has(state) ? rootHeight(state, cur) : groundHip() + cur.bob;
       hipY += (hipTarget - hipY) * (1 - Math.exp(-CONFIG.blendRate * dt));
+      if (locoW > 0) hipY += (hipTarget - hipY) * locoW;
       syncHeld();
       rig.setPose(cur, hipY);
       leftHandOnGrip(dt);

@@ -5,6 +5,7 @@
 // le groupe de remplacement `terrain.mesh.buildings` au démarrage, et le rétablit à `dispose()`.
 // Budget d'appels : 12 lots = 12 maillages, comme le rendu de remplacement (ROAD_BATCHES = 12 dans mesh.js). Un lot est construit par image.
 // Ombres : castShadow = false (le remplacement en portait ; le plafond d'ombres de Boris est de 60 appels à moins de 60 m, voir D2).
+import { REPERES, reperesActifs } from "../vercors-reperes-ids.js";
 import * as THREE from "../../../render/three.js";
 import { buildVercorsBuildings } from "./roofs.js";
 import { createFacadeMaterial, disposeFacadeArrays, lightingFactor } from "../vercors-facade.js"; // façades et facteur de nuit (Walter, #516) : aucune dépendance à la ville de Baie-Nova
@@ -25,7 +26,9 @@ export function init(g) {
   }
   group = new THREE.Group(); group.name = "vercors-batiments-group";
   g.render?.addToScene?.(group, { castShadow: false, receiveShadow: true });
-  lots = Array.from({ length: LOTS }, (_, i) => liste.slice(Math.floor((i * liste.length) / LOTS), Math.floor(((i + 1) * liste.length) / LOTS)));
+  // les bâtiments « repères » (vercors-reperes.js) remplacent ces emprises ; les collisions gardent la liste complète
+  const generiques = reperesActifs() ? liste.filter((_, i) => !REPERES[i]) : liste;
+  lots = Array.from({ length: LOTS }, (_, i) => generiques.slice(Math.floor((i * generiques.length) / LOTS), Math.floor(((i + 1) * generiques.length) / LOTS)));
   stats = { ...vide(), actif: true, lots: LOTS };
   if (t.mesh?.buildings) { masque = t.mesh.buildings; masque.visible = false; }
   g.vercorsBatiments = { getStats: () => stats, getGroup: () => group, getColliders };

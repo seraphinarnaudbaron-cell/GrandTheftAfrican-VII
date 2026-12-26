@@ -3,11 +3,12 @@
 
 const DIRS = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,Math.SQRT2],[1,-1,Math.SQRT2],[-1,1,Math.SQRT2],[-1,-1,Math.SQRT2]];
 
-export function createPathSearch({ walkable, start, goal, cell = 1, maxNodes = 20000 }) {
+export function createPathSearch({ walkable, start, goal, cell = 1, maxNodes = 20000, costAt = () => 1 }) {
   const gx = Math.round(goal.x / cell), gz = Math.round(goal.z / cell);
   const h = (x, z) => { const a = Math.abs(x - gx), b = Math.abs(z - gz); return Math.max(a, b) + (Math.SQRT2 - 1) * Math.min(a, b); };
-  const free = (x, z) => walkable(x * cell, z * cell);
   const id = (x, z) => x + "," + z;
+  const seen = new Map(); // walkable() lit le terrain : un seul appel par point et par recherche
+  const free = (x, z) => { const k = id(x, z); let v = seen.get(k); if (v === undefined) seen.set(k, (v = walkable(x * cell, z * cell))); return v; };
   const heap = [], nodes = new Map();
   const push = (n) => { let i = heap.push(n) - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p].f <= n.f) break; heap[i] = heap[p]; i = p; } heap[i] = n; };
   const pop = () => {
@@ -40,7 +41,7 @@ export function createPathSearch({ walkable, start, goal, cell = 1, maxNodes = 2
       for (const [dx, dz, cost] of DIRS) {
         const x = n.x + dx, z = n.z + dz;
         if (!free(x, z) || (dx && dz && (!free(n.x + dx, n.z) || !free(n.x, n.z + dz)))) continue; // pas de coupe de coin
-        const k = id(x, z), g = n.g + cost, old = nodes.get(k);
+        const k = id(x, z), g = n.g + cost * Math.max(1, costAt(x * cell, z * cell)), old = nodes.get(k);
         if (old && (old.closed || old.g <= g)) continue;
         const next = { x, z, g, f: g + h(x, z), parent: n, closed: false };
         nodes.set(k, next); push(next);

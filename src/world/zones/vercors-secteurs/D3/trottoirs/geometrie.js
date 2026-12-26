@@ -29,6 +29,20 @@ export function echantillonner(pts, pas) {
 }
 
 /**
+ * Sommets d'une polyligne avec leur normale « en onglet » : `p + n·d` reste à `d` m des deux segments qui s'y joignent.
+ * Sans cela, le bord intérieur d'un virage tombait sur la chaussée et les dalles du coude étaient écartées (trou signalé par Ji).
+ */
+export function onglets(pts) {
+  const s = pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 0.01);
+  const n = s.slice(1).map((b, i) => { const dx = b[0] - s[i][0], dz = b[1] - s[i][1], l = Math.hypot(dx, dz); return [-dz / l, dx / l]; });
+  return s.map((p, i) => {
+    const a = n[Math.max(0, i - 1)], b = n[Math.min(n.length - 1, i)];
+    const k = Math.max(0.5, 1 + (a?.[0] * b?.[0] + a?.[1] * b?.[1]));   // borné : un angle très aigu n'étire pas la dalle
+    return { x: p[0], z: p[1], nx: a ? (a[0] + b[0]) / k : 0, nz: a ? (a[1] + b[1]) / k : 0 };
+  });
+}
+
+/**
  * @returns {{positions:number[], bandes:Array<Array<[number,number]>>, stats:{rues:number, dalles:number, ecartees:number, longueur_m:number, triangles:number}}}
  * `positions` : triangles non indexés (xyz). `bandes` : les 4 coins au sol de chaque dalle gardée (pour les contrôles).
  */
@@ -43,11 +57,17 @@ export function construireTrottoirs({ routes, batiments = [], hauteur, zone = SE
   const tri = (a, b, c) => positions.push(...a, ...b, ...c);
   const haut = (a, b, c) => ((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])) >= 0 ? tri(a, b, c) : tri(a, c, b);   // face vers le ciel
   for (const r of rues) {
-    const s = echantillonner(r.pts, R.pas), d0 = demiLargeur(r) + R.jeu, d1 = d0 + R.largeur;
+    const s = onglets(r.pts), d0 = demiLargeur(r) + R.jeu, d1 = d0 + R.largeur;
     for (const cote of [1, -1]) {
-      const bord = (p, d) => [p.x - p.tz * d * cote, p.z + p.tx * d * cote];
-      for (let i = 0; i + 1 < s.length; i++) {
-        const i0 = bord(s[i], d0), i1 = bord(s[i + 1], d0), e0 = bord(s[i], d1), e1 = bord(s[i + 1], d1);
+      const bord = (p, d) => [p.x + p.nx * d * cote, p.z + p.nz * d * cote];
+      for (let j = 0; j + 1 < s.length; j++) {
+        const A = s[j], B = s[j + 1], n = Math.ceil(Math.hypot(B.x - A.x, B.z - A.z) / R.pas);
+        const [a0, a1, b0, b1] = [bord(A, d0), bord(A, d1), bord(B, d0), bord(B, d1)];
+        // segment plus court que le recouvrement d'un virage serré : la bande se retournerait
+        if ((b0[0] - a0[0]) * (B.x - A.x) + (b0[1] - a0[1]) * (B.z - A.z) <= 0) continue;
+        const entre = (u, v, t) => [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t];
+        for (let i = 0; i < n; i++) {
+          const i0 = entre(a0, b0, i / n), i1 = entre(a0, b0, (i + 1) / n), e0 = entre(a1, b1, i / n), e1 = entre(a1, b1, (i + 1) / n);
         const coins = [i0, i1, e1, e0];
         if (!coins.every(dedans)) continue;
         const milieux = coins.map((p, k) => [(p[0] + coins[(k + 1) % 4][0]) / 2, (p[1] + coins[(k + 1) % 4][1]) / 2]);
@@ -60,6 +80,7 @@ export function construireTrottoirs({ routes, batiments = [], hauteur, zone = SE
         if (cote === 1) { tri(pa, a, b); tri(pa, b, pb); } else { tri(pa, b, a); tri(pa, pb, b); }
         bandes.push(coins);
         longueur += Math.hypot(i1[0] - i0[0], i1[1] - i0[1]);
+        }
       }
     }
   }

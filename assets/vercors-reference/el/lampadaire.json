@@ -1,0 +1,96 @@
+{
+ "attribution": "© contributeurs OpenStreetMap (ODbL)",
+ "nombre": 9,
+ "objets": [
+  {
+   "type": "lampadaire",
+   "modele": null,
+   "x": 441.34,
+   "z": 831.87,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9953132517"
+  },
+  {
+   "type": "lampadaire",
+   "modele": null,
+   "x": 439.14,
+   "z": 844.72,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/9953132617"
+  },
+  {
+   "type": "lampadaire",
+   "modele": null,
+   "x": 76.87,
+   "z": -891.6,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119017683"
+  },
+  {
+   "type": "lampadaire",
+   "modele": null,
+   "x": 53.05,
+   "z": -893.72,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119017684"
+  },
+  {
+   "type": "lampadaire",
+   "modele": null,
+   "x": 49.52,
+   "z": -917.74,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119017685"
+  },
+  {
+   "type": "lampadaire",
+   "modele": null,
+   "x": 44.64,
+   "z": -933.54,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119017686"
+  },
+  {
+   "type": "lampadaire",
+   "modele": null,
+   "x": 73.65,
+   "z": -926.25,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119017687"
+  },
+  {
+   "type": "lampadaire",
+   "modele": null,
+   "x": 27.06,
+   "z": -992.15,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119017688"
+  },
+  {
+   "type": "lampadaire",
+   "modele": null,
+   "x": 33.09,
+   "z": -1025.76,
+   "h": null,
+   "rayon": null,
+   "rot": null,
+   "source": "osm:node/13119017689"
+  }
+ ]
+}

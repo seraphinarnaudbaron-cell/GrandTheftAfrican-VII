@@ -1,5 +1,5 @@
 // Module « accessoires-tenus » (Ao, d5-art) : accessoires et objets tenus fixés sur les OS des personnages MakeHuman (joueur et PNJ).
-// Objets rigides, aucune déformation, aucun calcul par image : l'os anime l'objet. Ne modifie aucun module d'un autre propriétaire ;
+// Objets rigides, aucune déformation : l'os anime l'objet (par image, seule la visibilité des objets en main est mise à jour). Ne modifie aucun module d'un autre propriétaire ;
 // écoute `player:model` (src/characters) et `ped:model` / `ped:model:drop` (src/ai/pedestrians).
 // API `game.accessoiresTenus` : liste, attacher(objet, id, teinte), retirer(objet, id?), equiperJoueur(ids), joueur, nombre.
 // Le joueur porte le sac à dos par défaut. Adresse : ?tenus=casquette,sac_a_dos choisit sa tenue (vide = rien) ; ?tenus=non coupe le module.
@@ -10,6 +10,9 @@ import { mesurer, maillages } from "./mesures.js";
 let materiau = null;
 const portes = new Map();    // objet -> Map(id -> Mesh)
 const geometries = new Map(); // géométrie partagée par (modèle, accessoire, teinte)
+const pietons = new Map();   // objet -> id du piéton (pour connaître son état)
+let suivre = null;
+export function update() { suivre?.(); }
 
 /** Fixe l'accessoire `id` sur `objet` (personnage à peau). Renvoie le maillage, ou null si le squelette n'est pas reconnu. */
 export function attacher(objet, id, teinte = 0) {
@@ -51,6 +54,17 @@ export function retirer(objet, id = null) {
   if (!deja.size) portes.delete(objet);
 }
 
+// États où les mains sont prises (objet tenu de D5) ou occupées (nage, guidon) : les accessoires en main sont alors masqués.
+const MAINS_PRISES = new Set(["phone", "smoke", "tablet", "eat", "drink", "photo", "swim", "swimidle", "dive", "diveidle", "ride", "pillion", "cycle"]);
+/** Montre ou masque les accessoires en main de `objet` selon son état et son arme. */
+export function mains(objet, etat, arme = null) {
+  const libres = !MAINS_PRISES.has(etat) && !arme;
+  for (const [id, mesh] of portes.get(objet) ?? []) if (ACCESSOIRES[id].type === "main") mesh.visible = libres;
+}
+
+// Modèles qui portent déjà un casque (pompiers de Ki) : pas de couvre-chef par-dessus.
+const CASQUES = new Set(["pnj_ki_01", "pnj_ki_02"]), COUVRE_CHEFS = new Set(["casquette", "bonnet", "chapeau"]);
+
 /** Tenue d'un piéton, déterministe d'après son identifiant : au plus un objet de tête ou de visage, parfois un sac. Rien dans les mains
  *  (les objets tenus au repos sont ceux de `src/art/characters/props.js`, D5). */
 export function tenuePieton(id) {
@@ -66,6 +80,7 @@ export function tenuePieton(id) {
 export function init(game) {
   portes.clear(); geometries.clear();
   const param = typeof location !== "undefined" ? new URLSearchParams(location.search).get("tenus") : null;
+  suivre = null;
   if (param === "non") return;
   let joueur = null, voulu = (param === null ? "sac_a_dos" : param).split(",").filter((x) => ACCESSOIRES[x]);   // par défaut : le sac à dos ; ?tenus= (vide) : rien
   const habiller = () => { if (!joueur) return; retirer(joueur); for (const id of voulu) attacher(joueur, id); };
@@ -76,6 +91,13 @@ export function init(game) {
     get nombre() { let n = 0; for (const p of portes.values()) n += p.size; return n; },
   };
   game.accessoiresTenus = api;
+  pietons.clear();
+  suivre = () => {
+    const p = game.characters?.player;
+    if (joueur && p) mains(joueur, p.state, p.weapon);
+    for (const [objet, id] of pietons) { const ped = portes.has(objet) && game.pedestrians?.get?.(id); if (ped) mains(objet, ped.state === "idle" ? ped.idleKind || "idle" : ped.state); }
+  };
+  game.on("ped:model:drop", (d) => { for (const [objet, id] of pietons) if (id === d?.id) pietons.delete(objet); });
   game.on("player:model", (d) => {
     const scene = game.render && game.render.scene;
     joueur = (scene && d && scene.children.find((o) => o.userData && o.userData.kind === "personnage" && o.userData.id === d.id && o.userData.external)) || null;
@@ -85,6 +107,8 @@ export function init(game) {
     if (!d || !d.object) return;
     retirer(d.object);                       // objet réutilisé par le module des piétons : on repart à nu
     const t = tenuePieton(d.id);
-    for (const id of t.ids) attacher(d.object, id, t.teinte);
+    const casque = CASQUES.has(d.object.userData?.id);
+    for (const id of t.ids) if (!casque || !COUVRE_CHEFS.has(id)) attacher(d.object, id, t.teinte);
+    pietons.set(d.object, d.id);
   });
 }

@@ -25,10 +25,10 @@ import { PROPS, PROP_KINDS } from "../../art/props/index.js";
 import { loadZone, validateLayout } from "../../assets/zones.js";
 
 /** Fichiers de zone lus, relatifs à ce module. */
-export const ZONE_FILES = ["campagne/layout.json", "campagne/layout-rochers.json", "ville/layout.json", "campagne/layout-densite.json", "campagne/layout-densite-rochers.json", "ville/arbres.json", "campagne/layout-mobilier.json"];  // lot D (#296) ajouté à la fin : les tests indexent les trois premiers
+export const ZONE_FILES = ["campagne/layout.json", "campagne/layout-rochers.json", "ville/layout.json", "campagne/layout-densite.json", "campagne/layout-densite-rochers.json", "ville/arbres.json", "campagne/layout-mobilier.json", "ville/mobilier.json"];  // lot D (#296) ajouté à la fin : les tests indexent les trois premiers
 
-/** Fichiers de zone de la carte réelle (Vercors, carte par défaut depuis le 2026-12-21) : les fichiers de ZONE_FILES sont en coordonnées de Baie-Nova et ne s'y posent pas. */
-export const ZONE_FILES_VERCORS = ["vercors/layout-foret.json"];
+/** Fichiers de zone de la carte réelle (Vercors) : aucun depuis le 2026-12-24 (le propriétaire a demandé de retirer la forêt de ben, qui doublait celle de `vercors-sentiers`). Pour la remettre : "vercors/layout-foret.json". */
+export const ZONE_FILES_VERCORS = [];
 
 /** Règle de rendu de référence, utilisée si un fichier n'a pas de bloc `rendu`. */
 export const RENDU_DEFAUT = {

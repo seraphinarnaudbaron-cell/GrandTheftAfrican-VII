@@ -2,17 +2,6 @@
 // Entrées : routes et emprises BD TOPO de `terrain.real` (repère du jeu : x Est, z Sud, mètres).
 export function hash(x, z) { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); }
 
-/** Part des fenêtres encore allumées selon l'heure (0..24) : toutes en soirée, 20 % au cœur de la nuit, retour au réveil. */
-export function partAllumee(h) {
-  const points = [[0, 0.45], [2, 0.2], [5, 0.2], [7, 0.7], [9, 1], [23, 1], [24, 0.45]];
-  const x = ((h % 24) + 24) % 24;
-  for (let i = 1; i < points.length; i++) {
-    const [a, va] = points[i - 1], [b, vb] = points[i];
-    if (x <= b) return va + ((vb - va) * (x - a)) / (b - a);
-  }
-  return 1;
-}
-
 const CARROSSABLE = new Set(["Route à 1 chaussée", "Route à 2 chaussées", "Rond-point"]);
 
 function distSegment(px, pz, a, b) {
@@ -56,30 +45,4 @@ export function placerLampadaires(routes, batiments, { pas = 32, proche = 35, ec
   }
   if (out.length <= max) return out;
   return out.sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z)).slice(0, max);
-}
-
-/** Fenêtres allumées : { x, y, z, ry, teinte } ; choix déterministe, les plus proches du centre d'abord si `max` est dépassé. */
-export function placerFenetres(batiments, hauteur, { part = 0.24, travee = 3.2, etage = 2.8, max = 5000 } = {}) {
-  const out = [];
-  for (const b of batiments ?? []) {
-    const pts = b.pts; if (!pts || pts.length < 3 || b.usage === "Annexe") continue;
-    let aire = 0;
-    for (let i = 0; i < pts.length; i++) { const [x, z] = pts[i], [x2, z2] = pts[(i + 1) % pts.length]; aire += x * z2 - x2 * z; }
-    const sens = aire >= 0 ? 1 : -1;
-    const sol = Math.max(...pts.map(([x, z]) => hauteur(x, z)));
-    const egout = b.h > 0 ? Math.min(b.h, 40) : b.etages > 0 ? etage * b.etages + 0.5 : 5.5;
-    for (let i = 0; i < pts.length; i++) {
-      const [x, z] = pts[i], [x2, z2] = pts[(i + 1) % pts.length], l = Math.hypot(x2 - x, z2 - z);
-      const n = Math.floor(l / travee); if (n < 1) continue;
-      const nx = ((z2 - z) / l) * sens, nz = (-(x2 - x) / l) * sens;
-      for (let k = 0; k < n; k++) for (let h = 1.5; h + 0.8 < egout; h += etage) {
-        const t = (k + 0.5) / n, px = x + (x2 - x) * t, pz = z + (z2 - z) * t, tirage = hash(px + h, pz - h);
-        if (tirage >= part) continue;
-        out.push({ x: px + nx * 0.08, y: sol + h, z: pz + nz * 0.08, ry: Math.atan2(nx, nz), teinte: hash(pz, px) });
-      }
-    }
-  }
-  const gardees = out.length <= max ? out : out.sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z)).slice(0, max);
-  // Ordre mélangé (déterministe) : réduire le nombre d'instances éteint des fenêtres partout, pas seulement au loin.
-  return gardees.sort((a, b) => hash(a.x + a.y, a.z) - hash(b.x + b.y, b.z));
 }
