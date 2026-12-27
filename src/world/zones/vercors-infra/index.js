@@ -5,26 +5,26 @@ import { fusionner, buildPoteletBois, buildPoteauRougeBlanc } from "./parking.js
 
 let game = null, mesh = null, stats = {};
 
-// Véhicules garés : les vrais modèles du jeu (game.zinedine.build), jamais des boîtes (retour du propriétaire, Chef_main).
-// Seuls les plus proches du joueur sont affichés (MAX dans un rayon de RAYON m) : chaque modèle coûte plusieurs appels de dessin.
-const TAILLES = { city_hatch: { l: 3.9, w: 1.7, h: 1.5 }, sport_coupe: { l: 4.4, w: 1.9, h: 1.3 }, suv: { l: 4.8, w: 2, h: 1.9 }, van: { l: 5.4, w: 2, h: 2.3 }, bus: { l: 11.5, w: 2.55, h: 3.2 } };
-const RAYON = 110, MAX = 28, garees = new Map();
+// Véhicules garés (Chef_main, demande du propriétaire : conduisibles, et on ne passe pas à travers) : de VRAIS véhicules
+// (game.vehicles.spawn) : physique, collisions, on monte dedans. Créés autour du joueur seulement (MAX sous RAYON m), retirés au loin.
+// Un véhicule que le joueur a pris devient « persistant » : on ne le retire plus et sa place reste vide.
+const RAYON = 100, MARGE = 30, MAX = 18, places = new Map(), prises = new Set();
 let attente = 0;
 function majVehicules() {
-  const p = game.player?.position || { x: 0, z: 0 };
-  const proches = (stats.vehicules || []).map((v, i) => [Math.hypot(v.x - p.x, v.z - p.z), i, v]).filter((e) => e[0] < RAYON).sort((x, y) => x[0] - y[0]).slice(0, MAX);
-  const voulus = new Set(proches.map((e) => e[1]));
-  for (const [i, m] of garees) if (!voulus.has(i)) { m.removeFromParent(); garees.delete(i); }
+  const V = game.vehicles, p = game.player?.position;
+  if (!V?.spawn || !p) return;
+  for (const [i, id] of places) {
+    const veh = V.get(id), v = stats.vehicules[i];
+    if (!veh) { places.delete(i); continue; }
+    if (veh.persistent) { places.delete(i); prises.add(i); continue; }
+    const libre = !veh.seats?.some(Boolean);
+    if (libre && Math.hypot(v.x - p.x, v.z - p.z) > RAYON + MARGE) { V.remove(id); places.delete(i); }
+  }
+  const proches = stats.vehicules.map((v, i) => [Math.hypot(v.x - p.x, v.z - p.z), i, v]).filter((e) => e[0] < RAYON && e[0] > 5).sort((x, y) => x[0] - y[0]);
   for (const [, i, v] of proches) {
-    if (garees.get(i)?.userData.external) continue;
-    const size = { ...TAILLES[v.type], ...(game.vehicles?.types?.[v.type]?.size || {}) };
-    let m = null;
-    try { m = game.zinedine.build({ type: v.type, kind: v.type === "bus" ? "bus" : "car", size, color: v.color, seed: 7919 * (i + 1), model: null }); } catch (e) { console.warn("[vercors-infra] véhicule garé :", e.message); }
-    if (!m || (garees.has(i) && !m.userData.external)) continue; // le modèle détaillé arrive parfois après : on réessaie
-    garees.get(i)?.removeFromParent();
-    m.position.set(v.x, v.y, v.z); m.rotation.set(0, v.heading, 0); m.name = `vercors-infra-vehicule-${i}`;
-    game.render.addToScene(m, { castShadow: false, receiveShadow: false });
-    garees.set(i, m);
+    if (places.size >= MAX) break;
+    if (places.has(i) || prises.has(i) || !V.types[v.type] || V.nearest?.(v.x, v.z, 2)) continue; // place déjà occupée
+    try { places.set(i, V.spawn(v.type, { x: v.x, z: v.z, heading: v.heading, color: v.color }).id); } catch (e) { console.warn("[vercors-infra] véhicule garé :", e.message); }
   }
 }
 
@@ -106,17 +106,20 @@ export async function init(g) {
   mesh.name = "vercors-infra";
   g.render.addToScene(mesh, { castShadow: false, receiveShadow: false });
   attente = 0;
+  places.clear();
+  prises.clear();
 }
 export function update(dt = 0) {
-  if (!game?.zinedine || !stats.vehicules?.length) return;
+  if (!game?.vehicles || !stats.vehicules?.length) return;
   attente -= dt;
   if (attente > 0) return;
   attente = 1.5;
   majVehicules();
 }
 export function dispose() {
-  for (const m of garees.values()) m.removeFromParent();
-  garees.clear();
+  for (const id of places.values()) game?.vehicles?.remove(id);
+  places.clear();
+  prises.clear();
   if (mesh) { mesh.removeFromParent(); mesh.geometry.dispose(); mesh.material.dispose(); mesh = null; }
   if (game) delete game.vercorsInfra;
 }

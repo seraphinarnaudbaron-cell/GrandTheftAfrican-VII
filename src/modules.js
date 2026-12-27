@@ -25,6 +25,7 @@ export const MODULES = [
   { name: "police",      path: "./ai/police/index.js",           opts: { deps: ["vehicles", "pedestrians", "player"] } },
   { name: "missions",    path: "./missions/index.js",            opts: { deps: ["player"] } },
   { name: "missions-outils", path: "./missions/outils/index.js",   opts: { deps: ["missions"] } },
+  { name: "missionsContenu", path: "./missions/contenu/index.js", opts: { deps: ["missions", "city"] } },   // Ava, #419 (rebranchees a la demande du proprietaire)
   { name: "economy",     path: "./economy/index.js",             opts: {} },
   { name: "boutiques",   path: "./economie/boutiques/index.js",  opts: { deps: ["economy"], pausable: false } },
   { name: "combat",      path: "./combat/index.js",              opts: { deps: ["player", "vehicles", "pedestrians"] } },
@@ -67,7 +68,7 @@ export const MODULES = [
   { name: "chalets-c5",  path: "./world/zones/vercors-secteurs/C5/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "jardins-e4",  path: "./world/zones/vercors-secteurs/E4/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-f1",  path: "./world/zones/vercors-secteurs/F1/index.js", opts: { deps: ["render", "terrain"] } },
-  { name: "vercors-infra", path: "./world/zones/vercors-infra/index.js", opts: { deps: ["render", "terrain"] } }, // Po #445 : parking P1 + gare routière
+  { name: "vercors-infra", path: "./world/zones/vercors-infra/index.js", opts: { deps: ["render", "terrain", "vehicles"] } }, // Po #445 : parking P1 + gare routière
   { name: "vercors-eau", path: "./world/terrain/vercors-eau/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-c1", path: "./world/zones/vercors-secteurs/C1/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-c4d", path: "./world/zones/vercors-secteurs/C4d/index.js", opts: { deps: ["render", "terrain"] } },
