@@ -44,10 +44,47 @@ function enseigne(dest, texte, w, h, x, y, z, fond, encre) {
   p.position.set(x, y, z); dest.add(p);
 }
 
-const VITRE = () => mat(0x25333f, { roughness: 0.2, metalness: 0.3 });
+/** Décor reflété par les vitres, calculé (aucune image) : ciel, quelques nuages, crête boisée, façades d'en face, rue. */
+let reflet = null;
+function ciel() {
+  if (reflet) return reflet;
+  const W = 256, H = 128, d = new Uint8Array(W * H * 4);
+  for (let j = 0; j < H; j += 1) for (let i = 0; i < W; i += 1) {
+    const h = j / (H - 1), u = i / W * Math.PI * 2;          // h : 0 = nadir, 1 = zénith
+    const crete = 0.53 + 0.02 * Math.sin(u * 5) + 0.015 * Math.sin(u * 13 + 1);
+    const toits = 0.5 + (Math.floor(i / 11) % 3) * 0.012;
+    let c;
+    if (h < 0.48) c = [92, 88, 82];
+    else if (h < toits) c = Math.floor(i / 11) % 2 ? [176, 168, 152] : [128, 112, 98];
+    else if (h < crete) c = [62, 84, 66];
+    else {
+      const t = Math.min(1, (h - crete) / 0.4), n = Math.max(0, Math.sin(u * 7 + h * 19) * Math.sin(u * 3 - h * 31));
+      c = [205 - 105 * t, 222 - 62 * t, 238 - 16 * t].map((v) => v + (250 - v) * n * 0.7);
+    }
+    d.set([c[0], c[1], c[2], 255], (j * W + i) * 4);
+  }
+  reflet = new THREE.DataTexture(d, W, H);
+  reflet.mapping = THREE.EquirectangularReflectionMapping; reflet.colorSpace = THREE.SRGBColorSpace;
+  reflet.magFilter = reflet.minFilter = THREE.LinearFilter; reflet.needsUpdate = true;
+  return reflet;
+}
+const VITRE = () => {
+  const m = mat(0x55697a, { roughness: 0.06, metalness: 0.75 });
+  if (!m.envMap) { m.envMap = ciel(); m.envMapIntensity = 0.85; }
+  return m;
+};
+/** Reflet en biais sur une vitre : deux bandes claires à peine visibles. */
+function eclat(A, x, y, w, h, z) {
+  const m = mat(0xdcecff, { transparent: true, opacity: 0.13, depthWrite: false, roughness: 0.1 });
+  for (const [a, e] of [[0.06, 0.26], [0.44, 0.09]]) {
+    const x0 = x - w / 2 + a * w, l = e * w, p = 0.34 * w, b = y - h / 2, t = y + h / 2;
+    A.quad([x0, b, z], [x0 + l, b, z], [x0 + l + p, t, z], [x0 + p, t, z], m);
+  }
+}
 function fenetre(A, x, y, w, h, z, volet, ouverts = true) {
   A.box(w + 0.16, h + 0.16, 0.08, x, y, z + 0.02, mat(0xe9e4da));
   A.box(w, h, 0.06, x, y, z + 0.07, VITRE());
+  eclat(A, x, y, w, h, z + 0.103);
   A.box(0.06, h, 0.05, x, y, z + 0.11, mat(0xe9e4da));
   A.box(w + 0.3, 0.1, 0.2, x, y - h / 2 - 0.1, z + 0.1, mat(0xbdb5a6));
   if (volet === undefined) return;
@@ -81,6 +118,37 @@ function pignon(A, x, w, egout, faite, prof, mur, toit, redans = 0, debord = 0.4
   for (const s of [-1, 1]) A.quad([x + s * (w / 2), egout, -0.35], [x, faite - haut * 0.7, -0.35], [x, faite - haut * 0.7, -prof], [x + s * (w / 2), egout, -prof], toit);
   A.box(0.7, 1.2, 0.6, x, faite + 0.4, -0.3, mat(0x9b8f80));
 }
+// ——— petits détails réutilisables par les plans des zones ———
+/** Volet en bois : lames verticales et renforts en Z. */
+function volet(A, x, y, w, h, z, couleur = 0x7a4a2a) {
+  const bois = mat(couleur), joint = mat(0x3f2414), renfort = mat(0x5e3820);
+  A.box(w, h, 0.07, x, y, z, bois);
+  for (let i = 1; i < 4; i += 1) A.box(0.014, h, 0.012, x - w / 2 + i * w / 4, y, z + 0.04, joint);
+  for (const dy of [-0.34, 0.34]) A.box(w * 0.92, 0.09, 0.03, x, y + dy * h, z + 0.05, renfort);
+  A.add(new THREE.BoxGeometry(Math.hypot(w * 0.8, h * 0.6), 0.07, 0.025), renfort, x, y, z + 0.052, 0, 0, Math.atan2(h * 0.6, w * 0.8));
+}
+/** Lanterne de façade sur sa potence. */
+function lanterne(A, x, y, z) {
+  const fer = mat(0x1d1f22);
+  A.box(0.05, 0.05, 0.42, x, y + 0.34, z + 0.21, fer); A.box(0.04, 0.32, 0.04, x, y + 0.18, z + 0.02, fer);
+  A.add(new THREE.CylinderGeometry(0.16, 0.1, 0.32, 6), mat(0xf2e7b8, { emissive: 0x403410 }), x, y + 0.1, z + 0.4);
+  A.add(new THREE.ConeGeometry(0.22, 0.16, 6), fer, x, y + 0.34, z + 0.4);
+}
+/** Pot avec plante. */
+function pot(A, x, z, h = 0.45, couleur = 0x6b6e72, feuille = 0x3f6b34) {
+  A.add(new THREE.CylinderGeometry(h * 0.42, h * 0.32, h, 10), mat(couleur), x, h / 2, z);
+  for (const [dx, dy, r] of [[0, 0.3, 0.42], [-0.2, 0.12, 0.28], [0.22, 0.16, 0.3]]) A.add(new THREE.IcosahedronGeometry(h * r, 1), mat(feuille), x + dx * h, h + dy * h, z);
+}
+/** Câble ou tuyau entre deux points. */
+function cable(A, a, b, r = 0.012, couleur = 0x222222) {
+  const v = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L = v.length();
+  const g = new THREE.CylinderGeometry(r, r, L, 5);
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()));
+  A.add(g, mat(couleur), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+}
+
+/** Outils passés aux plans des zones. */
+const outils = () => ({ THREE, mat, fenetre, balcon, pignon, corps, terrasse, enseigne, VITRE, eclat, volet, lanterne, pot, cable });
 function corps(A, x, w, h, prof, m, z0 = 0) { A.box(w, h + 2, prof, x, h / 2 - 1, z0 - prof / 2, m); }
 function terrasse(A, x0, x1, z0, z1, parasol) {
   const bois = mat(0x6b4a2f), chaise = mat(0x3b3430), pied = mat(0x333333);
@@ -174,7 +242,9 @@ const PLANS = {
   },
 };
 
-/** Repère de façade d'un bâtiment : milieu et normale de l'arête avant, largeur, profondeur (étendue de l'emprise vers l'arrière). */
+export { PLANS, atelier, outils };
+
+/** Repère de façade d'un bâtiment : milieu et normale de l'arête avant, largeur, profondeur. */
 export function repereFacade(pts, arete) {
   const a = pts[arete], b = pts[(arete + 1) % pts.length];
   const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -200,7 +270,9 @@ export function init(g) {
     local.position.set(f.x, Math.max(sol, t.getHeightAt(f.x + f.nx, f.z + f.nz)), f.z);
     local.rotation.y = Math.atan2(f.nx, f.nz);
     const A = atelier();
-    PLANS[id](A, local, def.largeur ?? f.largeur, Math.min(f.prof, def.profMax ?? 14));
+    const plan = def.plan ?? PLANS[id];
+    try { plan(A, local, def.largeur ?? f.largeur, Math.min(f.prof, def.profMax ?? 14), outils()); }
+    catch (e) { console.error(`bâtiment repère ${id} :`, e); }
     A.finir(local);
     group.add(local);
   }
@@ -208,6 +280,7 @@ export function init(g) {
 
 export function dispose() {
   if (group) { game?.render?.removeFromScene?.(group); group.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); }
+  reflet?.dispose(); reflet = null;
   M.clear(); group = null; game = null;
 }
 

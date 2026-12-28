@@ -81,6 +81,7 @@ export const MODULES = [
   { name: "skills",      path: "./skills/index.js",              opts: { deps: ["player"] } },
   { name: "signalisation", path: "./world/signalisation/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-d2",   path: "./world/zones/vercors-secteurs/D2/index.js", opts: { deps: ["render", "terrain"] } },
+  { name: "villard-objets", path: "./world/zones/vercors-secteurs/villard.js", opts: { deps: ["render", "terrain"] } }, // chef : objets des rues de Villard
   { name: "navigation",  path: "./ai/navigation/index.js",       opts: { deps: ["render", "terrain"] } },
   { name: "cinematiques", path: "./cinematiques/index.js",       opts: { deps: ["render", "player"] } },
   { name: "cameras-jeu", path: "./render/cameras-jeu/index.js",  opts: { deps: ["render"], pausable: false } },
