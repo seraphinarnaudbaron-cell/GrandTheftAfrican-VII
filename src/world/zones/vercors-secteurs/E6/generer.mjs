@@ -1,7 +1,7 @@
 // Wa : écrit objets.json. Une rangée par bâtiment du secteur, parallèle à la route la plus proche, entre les deux. Lancer : node generer.mjs
 import { writeFileSync } from 'node:fs';
 import { routes, bati, E6, proche, motifPiece, demiVoie } from './geometrie.mjs';
-const STYLES = [['wa_cloture_bois', 'wa_portail_bois'], ['wa_muret_pierre', 'wa_portail_metal'], ['wa_haie', 'wa_portail_bois'], ['wa_grillage', 'wa_portail_metal'], ['wa_cloture_lisses', 'wa_portail_bois']];
+const STYLES = [['wa_cloture_bois', 'wa_portail_bois'], ['wa_muret_pierre', 'wa_portail_metal'], ['wa_haie', 'wa_portail_bois'], ['wa_grillage', 'wa_portail_metal'], ['wa_palissade', 'wa_portail_bois']];
 const objets = [], pris = [];
 // Culs-de-sac : extrémités de voie qui ne touchent aucune autre voie. Un portail doit tomber en face (relecture d5, #592).
 const impasses = routes.flatMap((r) => [r.pts[0], r.pts[r.pts.length - 1]].filter((e) => !routes.some((o) => o !== r && o.pts.slice(1).some((b, i) => proche(e[0], e[1], o.pts[i], b).d < 1))));

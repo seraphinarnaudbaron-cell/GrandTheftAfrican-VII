@@ -102,6 +102,9 @@ export const ONE_HANDED_SLOTS = new Set(["pistol", "smg"]);
 const TWO_HANDED_SLOTS = new Set(["rifle", "sniper", "shotgun", "heavy"]);
 
 // Arme en main : bras « position basse » hors visée, tenue à deux mains pour les armes longues, rechargement.
+/** Visée à deux mains (angles) : crosse à l'épaule sans traverser la tête (#537). Exporté pour les tests et le réglage. */
+export const AIM_2H = { shoulderR: rad(21), elbowR: rad(118), adductR: rad(45), torsoTwist: -rad(32), shoulderL: rad(85), elbowL: rad(35) };
+
 // opts : { weapon: slot|null, reload: bool }. La visée à deux mains (opts.aiming) est appliquée ensuite.
 function applyWeapon(p, state, phase, opts) {
   const slot = opts.weapon;
@@ -351,9 +354,10 @@ export function poseFor(state, phase = 0, opts = {}) {
     p.elbowL = rad(22); p.elbowR = rad(8);
     p.torsoTwist = -rad(8);
     if (TWO_HANDED_SLOTS.has(opts.weapon) && ARMED_STATES.has(state)) { // posture de tir : buste tourné de 40°, crosse à l'épaule
-      // (valeurs trouvées par recherche numérique : crosse à ~11 cm de l'épaule, garde-main à portée de la main gauche)
-      p.shoulderR = rad(45); p.elbowR = rad(110); p.adductR = rad(40); p.torsoTwist = -rad(40);
-      p.shoulderL = rad(84); p.elbowL = rad(34); p.headPitch = rad(2);
+      // (valeurs : recherche numérique, voir AIM_2H : crosse à ~10 cm de l'épaule et sous le visage, garde-main sous la main gauche)
+      const a = AIM_2H;
+      p.shoulderR = a.shoulderR; p.elbowR = a.elbowR; p.adductR = a.adductR; p.torsoTwist = a.torsoTwist;
+      p.shoulderL = a.shoulderL; p.elbowL = a.elbowL; p.headPitch = rad(2);
     }
   }
   return p;

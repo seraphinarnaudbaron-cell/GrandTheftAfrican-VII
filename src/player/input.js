@@ -54,6 +54,14 @@ export function createInput(bindings = DEFAULT_BINDINGS) {
   let lookY = 0;
   let locked = false;
   let pad = NO_PAD;
+  // Entrée tactile (#508) : même forme que la manette. Ses codes « Touch<n> » valent les boutons « Pad<n> ».
+  let touch = NO_PAD;
+  let padCodes = new Set();
+  let touchCodes = new Set();
+  const touchTap = new Set(); // appuis tactiles de cette image : un tapotement plus court qu'une image compte quand même (#343)
+  const clamp1 = (v) => Math.max(-1, Math.min(1, v));
+  /** Stick fusionné (manette + tactile), chaque axe borné à [-1, 1]. */
+  const merged = (key, b) => (touch === NO_PAD ? pad[key] : { x: clamp1(pad[key].x + touch[key].x), [b]: clamp1(pad[key][b] + touch[key][b]) });
 
   const isPad = (k) => k.charCodeAt(0) === 80 && k.startsWith("Pad"); // « Pad<n> » : bouton de manette
   /**
@@ -61,7 +69,7 @@ export function createInput(bindings = DEFAULT_BINDINGS) {
    * qu'une image : machine lente, Issue #343) compte comme enfoncée pour cette seule image : sans cela elle disparaîtrait avant
    * d'avoir été vue, et ni `pressed()` ni `down()` ne la verraient. `pressedNow` est vidé à chaque fin d'image.
    */
-  const isHeld = (k) => held.has(k) || (pressedNow.has(k) && !isPad(k)); // manette : lue une fois par image, rien à rattraper
+  const isHeld = (k) => held.has(k) || (pressedNow.has(k) && (!isPad(k) || touchTap.has(k))); // manette : lue une fois par image, rien à rattraper
   /** Tous les boutons de l'accord sont enfoncés ? (`usePad` faux : un accord qui contient un bouton de manette ne compte pas) */
   const allHeld = (ps, usePad) => {
     for (let j = 0; j < ps.length; j++) if (!isHeld(ps[j]) || (!usePad && isPad(ps[j]))) return false;
@@ -81,6 +89,12 @@ export function createInput(bindings = DEFAULT_BINDINGS) {
       if (releasedNow.has(k)) any = true; else if (!held.has(k)) return false;
     }
     return any;
+  };
+
+  /** Un bouton « Pad<n> » est enfoncé tant que la manette OU le tactile le tient : l'un ne relâche jamais l'autre. */
+  const syncButtons = () => {
+    for (const c of [...held]) if (isPad(c) && !padCodes.has(c) && !touchCodes.has(c)) { held.delete(c); releasedNow.add(c); }
+    for (const set of [padCodes, touchCodes]) for (const c of set) if (!held.has(c)) { held.add(c); pressedNow.add(c); }
   };
 
   const input = {
@@ -106,7 +120,7 @@ export function createInput(bindings = DEFAULT_BINDINGS) {
      */
     setLocked(value) {
       locked = !!value;
-      if (locked) { pressedNow.clear(); releasedNow.clear(); lookX = 0; lookY = 0; }
+      if (locked) { touchTap.clear(); pressedNow.clear(); releasedNow.clear(); lookX = 0; lookY = 0; }
     },
     get locked() { return locked; },
 
@@ -143,8 +157,9 @@ export function createInput(bindings = DEFAULT_BINDINGS) {
 
     /** Direction de déplacement dans le repère de l'écran : x = droite, z = avant, norme <= 1 (clavier + stick gauche). */
     move() {
-      let x = input.axis("left", "right") + (locked ? 0 : pad.move.x);
-      let z = input.axis("back", "forward") + (locked ? 0 : pad.move.z);
+      const m = locked ? NO_PAD.move : merged("move", "z");
+      let x = input.axis("left", "right") + m.x;
+      let z = input.axis("back", "forward") + m.z;
       const len = Math.hypot(x, z);
       if (len > 1) { x /= len; z /= len; }
       return { x, z };
@@ -155,22 +170,29 @@ export function createInput(bindings = DEFAULT_BINDINGS) {
      * Les boutons deviennent des touches « Pad<n> » avec fronts montants et descendants.
      */
     setGamepad(state) {
-      const next = new Set(state ? state.codes : []);
-      for (const c of [...held]) {
-        if (c.startsWith("Pad") && !next.has(c)) { held.delete(c); releasedNow.add(c); }
-      }
-      for (const c of next) {
-        if (!held.has(c)) { held.add(c); pressedNow.add(c); }
-      }
+      padCodes = new Set(state ? state.codes.filter(isPad) : []);
+      syncButtons();
       pad = state ? { move: state.move, look: state.look, lt: state.lt, rt: state.rt } : NO_PAD;
+    },
+    /**
+     * État tactile : { move:{x,z}, look:{x,y}, lt, rt, codes:["Touch<n>"] } (numéros des boutons « Pad<n> »), ou null sans doigt.
+     * Fusionné avec le clavier et la manette ; `{ pad: false }` l'ignore comme la manette.
+     */
+    setTouch(state) {
+      const next = new Set();
+      for (const c of (state && state.codes) || []) if (c.startsWith("Touch")) next.add("Pad" + c.slice(5));
+      for (const c of next) if (!touchCodes.has(c) && !held.has(c)) touchTap.add(c);
+      touchCodes = next;
+      syncButtons();
+      touch = state ? { move: state.move || NO_PAD.move, look: state.look || NO_PAD.look, lt: state.lt || 0, rt: state.rt || 0 } : NO_PAD;
     },
     get hasGamepad() { return pad !== NO_PAD; },
     /** Stick gauche seul : { x, z } (pour la direction d'un véhicule, sans le clavier). */
-    stick() { return locked ? NO_PAD.move : pad.move; },
+    stick() { return locked ? NO_PAD.move : merged("move", "z"); },
     /** Gâchette analogique 0..1 ("left" = frein, "right" = accélérateur). */
-    trigger(side) { return locked ? 0 : (side === "left" ? pad.lt : pad.rt); },
+    trigger(side) { const k = side === "left" ? "lt" : "rt"; return locked ? 0 : Math.max(pad[k], touch[k]); },
     /** Stick droit : { x, y } dans [-1, 1], y vers le bas. Vitesse de rotation, à multiplier par dt. */
-    lookStick() { return locked ? NO_PAD.look : pad.look; },
+    lookStick() { return locked ? NO_PAD.look : merged("look", "y"); },
 
     /** Rotation de caméra accumulée depuis le dernier appel (pixels de souris). */
     consumeLook() {
@@ -180,9 +202,9 @@ export function createInput(bindings = DEFAULT_BINDINGS) {
     },
 
     /** À appeler une fois par frame, après lecture des fronts. */
-    endFrame() { pressedNow.clear(); releasedNow.clear(); },
+    endFrame() { touchTap.clear(); pressedNow.clear(); releasedNow.clear(); },
 
-    releaseAll() { held.clear(); pressedNow.clear(); releasedNow.clear(); lookX = 0; lookY = 0; pad = NO_PAD; },
+    releaseAll() { held.clear(); pressedNow.clear(); releasedNow.clear(); lookX = 0; lookY = 0; pad = NO_PAD; touch = NO_PAD; padCodes = new Set(); touchCodes = new Set(); touchTap.clear(); },
 
     /** Remplace les touches d'une action (ex. rebind("jump", ["KeyJ"])). */
     rebind(action, codes) { map[action] = [...codes]; compiled[action] = compile(map[action]); },

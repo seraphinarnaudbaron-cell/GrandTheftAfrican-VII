@@ -2,7 +2,7 @@
 // Le choix est mémorisé séparément à pied et en voiture.
 
 // Véhicules dont la vue cockpit (hauteur unique dans cameras.js) ne montre pas la route : on y garde la poursuite.
-export const NO_COCKPIT = new Set(['suv', 'truck', 'van', 'bus', 'armored_truck']);
+export const NO_COCKPIT = new Set(['suv', 'truck', 'van', 'bus', 'armored_truck', 'police_cruiser']);
 
 export function createViewState() {
   return { footFirst: false, carCockpit: false, vehicleType: null };

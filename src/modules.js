@@ -63,6 +63,7 @@ export const MODULES = [
   { name: "vercors-e6-clotures", path: "./world/zones/vercors-secteurs/E6/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-d3", path: "./world/zones/vercors-secteurs/D3/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-d5", path: "./world/zones/vercors-secteurs/D5/index.js", opts: { deps: ["render", "terrain"] } }, // Lili : mobilier urbain
+  { name: "vercors-circulation", path: "./ai/traffic/vercors/index.js", opts: { deps: ["traffic", "terrain"] } }, // Inès : vitesses réelles (zone 30 du Spar)
   { name: "trottoirs", path: "./world/zones/vercors-secteurs/D3/trottoirs/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "vercors-d4d",  path: "./world/zones/vercors-secteurs/D4d/index.js", opts: { deps: ["render", "terrain"] } },
   { name: "chalets-c5",  path: "./world/zones/vercors-secteurs/C5/index.js", opts: { deps: ["render", "terrain"] } },

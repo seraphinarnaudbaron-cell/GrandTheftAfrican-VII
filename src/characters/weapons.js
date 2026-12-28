@@ -3,6 +3,8 @@
 // bras tendu vers l'avant, il pointe vers l'avant), le dessus de l'arme est +Z local, le côté est X.
 // Le point de prise est l'origine.
 
+import { createWeaponModel as createEvaModel, CLES as EVA_KEYS } from "../../assets/armes/eva/modeles.js";
+
 const KEYS = ["pistol", "smg", "rifle", "sniper", "shotgun", "heavy", "thrown", "knife", "bat"];
 
 // Clé de modèle selon l'arme de Iris (slot de `src/combat/data/weapons.js`) ; mêlée : couteau ou batte.
@@ -58,6 +60,8 @@ const PARTS = {
 
 /** Crée le groupe d'une arme (null si clé inconnue). */
 export function createWeaponModel(THREE, key, { castShadow = true } = {}) {
+  // #418 / #537 : modèles d'Eva (profils extrudés, même repère) en premier ; l'ancienne forme en volumes simples sert de repli (null ou clé absente)
+  if (EVA_KEYS.includes(key)) { const e = createEvaModel(THREE, key, { castShadow }); if (e) { if (!e.name) e.name = `weapon-${key}`; return e; } }
   const parts = PARTS[key];
   if (!parts) return null;
   const { geos, mats } = assets(THREE);

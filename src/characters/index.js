@@ -281,13 +281,19 @@ export function lateUpdate(dt) {
     playerChar.setVisible(riding ? !dead : playerVisible);
     playerChar.update(dt);
     if (!playerSkin && !playerSkinFailed) tryPlayerSkin(dt);
-    if (playerSkin) {                                   // modèle MakeHuman : remplace les boîtes (sauf sur une moto, pas de pose adaptée)
+    if (playerSkin) {                                   // modèle MakeHuman : remplace les boîtes, à pied comme à moto (#488)
       const o = playerSkin.obj, ch = playerSkin.an.char;
-      if (!riding) playerChar.root.visible = false;
-      o.visible = !riding && (dead || playerVisible);
-      o.position.set(t.position.x, t.position.y + (dead ? 0.2 : 0), t.position.z);
-      o.rotation.y = t.heading; o.rotation.x = dead ? -Math.PI / 2 : 0;
-      ch.setState(dead ? "idle" : playerState); ch.setSpeed(dead ? 0 : (t.speed || 0));
+      playerChar.root.visible = false;
+      if (riding) {
+        // à moto : même place et même cap que le rig en boîtes (posé par syncAttached) ; état, vitesse, inclinaison et visée sont déjà relayés
+        o.visible = !dead;
+        o.position.copy(playerChar.root.position); o.rotation.set(0, playerChar.root.rotation.y, 0);
+      } else {
+        o.visible = dead || playerVisible;
+        o.position.set(t.position.x, t.position.y + (dead ? 0.2 : 0), t.position.z);
+        o.rotation.set(dead ? -Math.PI / 2 : 0, t.heading, 0);
+        ch.setState(dead ? "idle" : playerState); ch.setSpeed(dead ? 0 : (t.speed || 0));
+      }
       if (o.visible) ch.update(dt);
     }
   }

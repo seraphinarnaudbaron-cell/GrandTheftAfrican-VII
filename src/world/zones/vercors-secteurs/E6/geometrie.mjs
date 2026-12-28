@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs';
 import { DEMI_LARGEUR } from '../../../terrain/vercors-sentiers/foret.js';
 const lire = (n) => JSON.parse(readFileSync(new URL(`../../../terrain/data/villard-5m.${n}.json`, import.meta.url), 'utf8'));
 export const routes = lire('routes'), bati = lire('bati'), eau = lire('hydro');
+// Murets et clôtures RÉELS (OSM), déjà dessinés par le module `details` d'Er : pas de doublon.
+const ref = (n) => JSON.parse(readFileSync(new URL(`../../../../../assets/vercors-reference/el/${n}.json`, import.meta.url), 'utf8')).objets;
+export const lignesReelles = [...ref('muret'), ...ref('cloture')].filter((o) => o.points?.length > 1).map((o) => o.points);
 export const E6 = { x0: 400, x1: 800, z0: 800, z1: 1200 };
 export function proche(x, z, a, b) {   // point du segment ab le plus proche
   const dx = b[0] - a[0], dz = b[1] - a[1]; const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1)));
@@ -18,6 +21,7 @@ export function motif(x, z) {
   if (routes.some((r) => distLigne(x, z, r.pts) < demiVoie(r) + 0.5)) return 'route';
   if (bati.some((b) => dans(x, z, b.pts) || distLigne(x, z, [...b.pts, b.pts[0]]) < 0.4)) return 'bâtiment';
   if (eau.some((c) => distLigne(x, z, c.pts) < 3)) return 'eau';
+  if (lignesReelles.some((pts) => distLigne(x, z, pts) < 1.5)) return 'tracé réel';
   return null;
 }
 export const DEMI = { wa_portail_bois: 1.6, wa_portail_metal: 1.6, wa_pilier_pierre: 0.3 };

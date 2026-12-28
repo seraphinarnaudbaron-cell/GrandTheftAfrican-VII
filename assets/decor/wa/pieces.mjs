@@ -31,7 +31,8 @@ export const PIECES = {
   wa_pilier_pierre: () => piece([...serie(4, (i) => [0.5, 0.3, 0.5, 0, 0.15 + i * 0.31, 0, PIERRE[i % 3]]), [0.62, 0.1, 0.62, 0, 1.3, 0, PIERRE[1]]]),
   wa_portail_bois: () => piece([[0.18, 1.4, 0.18, -1.5, 0.7, 0, BOIS2], [0.18, 1.4, 0.18, 1.5, 0.7, 0, BOIS2], ...serie(14, (i) => [0.14, 1.05, 0.04, -1.3 + i * 0.2, 0.65, 0.02, BOIS]), [2.8, 0.09, 0.05, 0, 0.3, 0, BOIS2], [2.8, 0.09, 0.05, 0, 1.0, 0, BOIS2]]),
   wa_portail_metal: () => piece([[0.14, 1.7, 0.14, -1.5, 0.85, 0, METAL], [0.14, 1.7, 0.14, 1.5, 0.85, 0, METAL], ...serie(15, (i) => [0.04, 1.3, 0.04, -1.33 + i * 0.19, 0.8, 0, METAL]), [2.85, 0.07, 0.06, 0, 0.2, 0, METAL], [2.85, 0.07, 0.06, 0, 1.4, 0, METAL]]),
-  // Haie (retouche demandée par d5, #592) : verts plus clairs, blocs de tailles, hauteurs et profondeurs inégales ; une seule pièce, aucun appel de plus.
-  wa_haie: () => piece([[2.02, 0.6, 0.55, 0, 0.3, 0, '#76a852'], ...[[-0.78, 0.52, 0.46, 0.62, '#5c8c3e'], [-0.36, 0.44, 0.66, 0.52, '#6a9a47'], [0.04, 0.5, 0.38, 0.66, '#4f7d36'], [0.46, 0.46, 0.58, 0.56, '#639343'], [0.82, 0.4, 0.3, 0.6, '#57873a']].map(([x, l, h, e, c], i) => [l, h, e, x, 0.55 + h / 2, (i % 2 ? 0.03 : -0.03), c])]),
+  // Haie taillée dense et palissade pleine (#744), d'après des vues de référence de Villard (aucune image copiée). 2 boîtes chacune ; dimensions estimées à l'oeil.
+  wa_haie: () => piece([[2.04, 1.45, 0.8, 0, 0.725, 0, '#8aab58'], [2.04, 0.18, 0.7, 0, 1.53, 0, '#9dba66']]),
+  wa_palissade: () => piece([[1.94, 1.9, 0.07, 0.04, 0.99, 0, '#d0a272'], [0.11, 2.05, 0.12, -0.95, 1.025, 0, '#a57c52']]),
 };
 export const triangles = (g) => g.attributes.position.count / 3;

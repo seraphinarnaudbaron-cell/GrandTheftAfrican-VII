@@ -104,7 +104,7 @@ export function prepareSkin(THREE, root) {
   const parentM = new THREE.Matrix4().copy(root.matrixWorld).invert().multiply(bones.root.parent ? bones.root.parent.matrixWorld : root.matrixWorld);
   const inv = parentM.clone().invert();
   const hipsUp = new THREE.Vector3(0, 1, 0).applyMatrix4(inv).sub(new THREE.Vector3(0, 0, 0).applyMatrix4(inv));
-  return { bones, rest, fix, swapLR, side, order, parentName, Wsrc, hipsUp, restHip: CONFIG.body.thigh + CONFIG.body.shin + CONFIG.body.foot };
+  return { bones, rest, fix, swapLR, side, order, parentName, Wsrc, hipsUp, restHip: CONFIG.body.thigh + CONFIG.body.shin + CONFIG.body.foot, scale0: root.getWorldScale(new THREE.Vector3()).y };
 }
 
 /** Fabrique de rig (contrat `rigFactory` de createCharacter) : fantôme à pivots qui pilote les os du modèle. */
@@ -121,18 +121,50 @@ export function skinRigFactory(THREE, root, skin) {
     const Wg = new Map(), target = new Map();
     const rq = (n) => S.rest.get(n).q;
     const tmpV = new THREE.Vector3();
+    // Main gauche sur le garde-main (#521) : la cinématique inverse de character.js travaille sur le rig fantôme (proportions en boîtes) ;
+    // les bras MakeHuman ont d'autres longueurs, la main finissait à ~19 cm. On résout ici épaule → coude → paume sur les VRAIS os.
+    const ikA = new THREE.Vector3(), ikB = new THREE.Vector3(), ikC = new THREE.Vector3(), ikT = new THREE.Vector3(), ikU = new THREE.Vector3(), ikP = new THREE.Vector3(), ikE = new THREE.Vector3();
+    const qd = new THREE.Quaternion(), qw = new THREE.Quaternion(), qp = new THREE.Quaternion();
+    const turn = (bone, from, to) => {   // tourne `bone` (en monde) pour amener la direction `from` sur `to`
+      qd.setFromUnitVectors(from.normalize(), to.normalize());
+      bone.getWorldQuaternion(qw).premultiply(qd);
+      bone.quaternion.copy(bone.parent.getWorldQuaternion(qp).invert().multiply(qw));
+      bone.updateMatrixWorld(true);
+    };
+    function armToGrip(grip) {
+      root.updateMatrixWorld(true);
+      const up = B[sd("upperarm01", "L")], low = B[sd("lowerarm01", "L")], wr = B[sd("wrist", "L")];
+      up.getWorldPosition(ikA); low.getWorldPosition(ikB); wr.getWorldPosition(ikC);
+      const scale = root.getWorldScale(ikP).y / S.scale0, hand = HAND_OFFSET * scale;
+      const l1 = ikA.distanceTo(ikB), l2 = ikB.distanceTo(ikC) + hand;                  // la paume prolonge l'avant-bras
+      const palm = ikC.clone().addScaledVector(ikU.subVectors(ikC, ikB).normalize(), hand);
+      grip.node.localToWorld(ikT.set(grip.point[0], grip.point[1], grip.point[2]));
+      ikT.lerpVectors(palm, ikT, Math.min(1, grip.w));
+      ikU.subVectors(ikT, ikA);
+      const d = Math.min(l1 + l2 - 1e-4, Math.max(Math.abs(l1 - l2) + 1e-4, ikU.length()));
+      ikU.normalize();
+      ikP.subVectors(ikB, ikA).addScaledVector(ikU, -ikP.dot(ikU)).normalize();            // le coude reste dans son plan actuel
+      const x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+      ikE.copy(ikA).addScaledVector(ikU, x).addScaledVector(ikP, h);
+      turn(up, ikB.clone().sub(ikA), ikE.clone().sub(ikA));
+      low.getWorldPosition(ikB); wr.getWorldPosition(ikC);
+      turn(low, ikC.clone().sub(ikB), ikT.clone().sub(ikB));
+    }
 
-    function finalize() {
-      qT.copy(j.torso.quaternion);
+
+    function finalize(grip = null) {
+      const qB = j.body.quaternion;   // corps entier : inclinaison de la moto (rootRoll), nage et allongé (rootPitch) ; ignoré avant (#488)
+      qT.copy(qB).multiply(j.torso.quaternion);
       for (const s of ["L", "R"]) {
         W.sh[s].copy(qT).multiply(j[`shoulder${s}`].quaternion);
         W.el[s].copy(W.sh[s]).multiply(j[`elbow${s}`].quaternion);
-        W.hip[s].copy(j[`hip${s}`].quaternion);
+        W.hip[s].copy(qB).multiply(j[`hip${s}`].quaternion);
         W.kn[s].copy(W.hip[s]).multiply(j[`knee${s}`].quaternion);
         W.an[s].copy(W.kn[s]).multiply(j[`ankle${s}`].quaternion);
       }
       target.clear();
-      for (const [bone, f] of SPINE) target.set(bone, new THREE.Quaternion().slerpQuaternions(I, qT, f).multiply(rq(bone)));
+      target.set("root", new THREE.Quaternion().copy(qB).multiply(rq("root")));
+      for (const [bone, f] of SPINE) target.set(bone, new THREE.Quaternion().slerpQuaternions(qB, qT, f).multiply(rq(bone)));
       for (const [bone, f] of NECK) target.set(bone, new THREE.Quaternion().copy(qT).multiply(new THREE.Quaternion().slerpQuaternions(I, j.head.quaternion, f)).multiply(rq(bone)));
       for (const s of ["L", "R"]) {
         const put = (bone, q) => { const n = sd(bone, s); target.set(n, new THREE.Quaternion().copy(q).multiply(S.fix.get(n) || I).multiply(rq(n))); };
@@ -158,6 +190,7 @@ export function skinRigFactory(THREE, root, skin) {
         hand.position.copy(hand.parent.worldToLocal(tmpV));
         hand.position.y -= HAND_OFFSET;
       }
+      if (grip && grip.w > 0.01) armToGrip(grip);
     }
     return { root: ghost.root, joints: ghost.joints, setPose: ghost.setPose, meshes: [], hands: ghost.hands, finalize, detail: "skin", ghost };
   };

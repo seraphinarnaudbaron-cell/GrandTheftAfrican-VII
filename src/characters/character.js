@@ -64,9 +64,9 @@ export function createCharacter(THREE, opts = {}) {
     const want = weaponNode && weaponNode.visible ? weaponPitchTarget(weaponSlot, aiming, reloading) : null;
     if (want == null) { if (weaponNode) weaponNode.rotation.z = 0; return; }
     // le recul relève la bouche du canon un instant (kickAmt) puis elle retombe
-    const wantUp = Math.sin(want - Math.PI / 2 + kickAmt * rad9 * 1.5), hd = rig.root.rotation.y, ch = Math.cos(hd), sh = Math.sin(hd);
+    const wantUp = Math.sin(want - Math.PI / 2 + kickAmt * rad9 * 1.5), fw = rig.root.getWorldDirection(new THREE.Vector3()), hd = Math.atan2(fw.x, fw.z), ch = Math.cos(hd), sh = Math.sin(hd);   // cap MONDE (correctif de Ja, #521) : rig.root.rotation.y vaut 0 avec la peau
     weaponNode.rotation.z = 0;
-    for (let it = 0; it < 3; it++) {
+    for (let it = 0; it < 8; it++) {   // 8 : le bras rapproché (AIM_2H) converge plus lentement (lance-roquettes)
       rig.root.updateMatrixWorld(true);
       dirV.set(0, -1, 0).transformDirection(weaponNode.matrixWorld);
       const lateral = dirV.x * ch - dirV.z * sh, forward = dirV.x * sh + dirV.z * ch;
@@ -74,6 +74,8 @@ export function createCharacter(THREE, opts = {}) {
       weaponNode.rotation.x += Math.asin(Math.max(-1, Math.min(1, dirV.y))) - Math.asin(wantUp);
     }
   }
+  // Point du garde-main à rejoindre par la main gauche, pour un rig qui recopie la pose sur d'autres proportions (peau)
+  const gripTarget = () => (weaponNode && gripW > 0.01 && GRIP_FRONT[weaponSlot] ? { node: weaponNode, point: GRIP_FRONT[weaponSlot], w: gripW } : null);
   function leftHandOnGrip(dt) {
     // Bras droit rapproché du centre (adductR) et tourné autour de son axe (twistR) : armes longues, objets portés au visage
     j0().shoulderR.rotation.z = cur.adductR; j0().shoulderR.rotation.y = cur.twistR;
@@ -213,7 +215,7 @@ export function createCharacter(THREE, opts = {}) {
       syncHeld();
       rig.setPose(cur, hipY);
       leftHandOnGrip(dt);
-      if (rig.finalize) rig.finalize(); // crochet optionnel du contrat de rig : un rig à peau y recopie les pivots sur ses os
+      if (rig.finalize) rig.finalize(gripTarget()); // crochet optionnel du contrat de rig : un rig à peau y recopie les pivots sur ses os
     },
     // Donne la pose cible immédiatement (sans lissage) : apparition, tests, captures.
     snap() {
@@ -226,7 +228,7 @@ export function createCharacter(THREE, opts = {}) {
       syncHeld();
       rig.setPose(cur, hipY);
       leftHandOnGrip(null);
-      if (rig.finalize) rig.finalize();
+      if (rig.finalize) rig.finalize(gripTarget());
     },
     get pose() { return cur; },
     rig,

@@ -19,7 +19,10 @@ let trouve = null;
 function modele() {
   const scene = game && game.render && game.render.scene;
   const pos = game && game.player && game.player.target && game.player.target.position;
-  if (!scene || !pos) return null;
+  if (!scene) return null;
+  const direct = game.characters?.playerModel;              // exposé par Paco ; sinon on cherche dans la scène
+  if (direct) return direct;
+  if (!pos) return null;
   if (trouve && trouve.parent === scene) return trouve;
   trouve = trouverModele(scene.children, pos);
   return trouve;

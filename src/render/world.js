@@ -235,7 +235,7 @@ export function syncVehicleMesh(mesh, v, night, dt = 0, time = 0, pose = null) {
     if (/^wheel-f/.test(wh.name)) wh.rotation.y = -(s.steer || 0) * 0.5;
   }
   if (ud.siren) { const blink = s.siren && Math.floor(time * 6) % 2 === 0; ud.siren.forEach((m, i) => m.material.color.setHex(s.siren && (i === 0) === blink ? m.userData.on : 0x222222)); }
-  if (s.destroyed && !mesh.userData.burnt) { mesh.userData.burnt = true; mesh.userData.paint.color.setHex(0x161616); }
+  if (s.destroyed && !mesh.userData.burnt) { mesh.userData.burnt = true; mesh.userData.paint?.color.setHex(0x161616); }
 }
 
 // ---------- Feux tricolores ----------
