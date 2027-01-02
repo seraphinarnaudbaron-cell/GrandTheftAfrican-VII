@@ -14,7 +14,7 @@ export function init(g) {
   debug = typeof location !== "undefined" && new URLSearchParams(location.search).get("navdebug") === "1";
   g.navigation = {
     isWalkable: (x, z) => (walkable ??= createWalkable(g))(x, z),
-    findPath: (start, goal, opts) => createPathSearch({ costAt: (roadCost ??= createRoadCost(g.terrain?.real?.routes)), ...opts, start, goal, walkable: g.navigation.isWalkable }),
+    findPath: (start, goal, opts) => createPathSearch({ costAt: (roadCost ??= createRoadCost(g.terrain?.real?.routes)), ...opts, start, goal, walkable: g.navigation.isWalkable, passable: (...s) => (walkable ??= createWalkable(g)).passable(...s) }),
     requestPath: (start, goal, done, opts) => queue.add(g.navigation.findPath(start, goal, opts), done),
     getStats: () => stats,
   };
@@ -60,7 +60,7 @@ export function dispose() {
   queue.clear();
   if (group) { game?.render?.removeFromScene?.(group); group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); }
   if (game) delete game.navigation;
-  game = roadCost = walkable = group = search = null;
+  game = roadCost = walkable = group = null;
 }
 
 export default { init, update, dispose };

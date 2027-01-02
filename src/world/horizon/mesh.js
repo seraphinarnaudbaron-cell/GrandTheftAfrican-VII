@@ -11,8 +11,9 @@ export function buildHorizon(meta, grid) {
     const dx = alt(Math.min(i + 1, nx - 1), j) - alt(Math.max(i - 1, 0), j);
     const dz = alt(i, Math.min(j + 1, nz - 1)) - alt(i, Math.max(j - 1, 0));
     const slope = Math.hypot(dx, dz) / (2 * pas);
-    let c = mix([0.16, 0.22, 0.09], [0.05, 0.10, 0.05], step(0.1, 0.3, slope));   // prairie -> forêt
-    c = mix(c, [0.30, 0.29, 0.26], Math.max(step(0.65, 1.0, slope), step(1650, 1900, h)));   // roche
+    // Été, comme les captures de juin 2025 : massifs boisés, roche dans les pentes raides, pas de neige.
+    let c = mix([0.17, 0.20, 0.09], [0.025, 0.065, 0.035], step(0.08, 0.25, slope));   // prairie -> sapins
+    c = mix(c, [0.25, 0.24, 0.22], step(0.7, 1.05, slope));                            // roche
     color.set(c, n);
   }
   const inHole = (i, j) => Math.abs(x0 + (i + 0.5) * pas) < trou && Math.abs(z0 + (j + 0.5) * pas) < trou;

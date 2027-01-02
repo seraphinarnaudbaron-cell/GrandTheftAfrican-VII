@@ -1,1 +1,218 @@
-[]
+[
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 206.97,
+  "z": 96.86,
+  "rot": -1.019,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 207.96,
+  "z": 98.46,
+  "rot": -1.019,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 208.95,
+  "z": 100.07,
+  "rot": -1.019,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 209.94,
+  "z": 101.68,
+  "rot": -1.019,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 211.09,
+  "z": 103.24,
+  "rot": -0.855,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 212.41,
+  "z": 104.75,
+  "rot": -0.855,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 213.71,
+  "z": 106.45,
+  "rot": -0.97,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 215.02,
+  "z": 108.35,
+  "rot": -0.97,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 216.64,
+  "z": 109.82,
+  "rot": -0.493,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 218.58,
+  "z": 110.87,
+  "rot": -0.493,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 220.52,
+  "z": 111.91,
+  "rot": -0.493,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 222.42,
+  "z": 112.85,
+  "rot": -0.423,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 224.27,
+  "z": 113.69,
+  "rot": -0.423,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 226.13,
+  "z": 114.52,
+  "rot": -0.423,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 227.99,
+  "z": 115.36,
+  "rot": -0.423,
+  "echelle": 1
+ },
+ {
+  "type": "cloture",
+  "modele": "wa_cloture_bois",
+  "x": 229.84,
+  "z": 116.2,
+  "rot": -0.423,
+  "echelle": 1
+ },
+ {
+  "type": "voiture",
+  "modele": "city_hatch",
+  "x": 209.37,
+  "z": 86.06,
+  "rot": -0.07,
+  "echelle": 1
+ },
+ {
+  "type": "voiture",
+  "modele": "city_hatch",
+  "x": 212.28,
+  "z": 86.44,
+  "rot": -0.192,
+  "echelle": 1
+ },
+ {
+  "type": "voiture",
+  "modele": "suv",
+  "x": 215.12,
+  "z": 87.17,
+  "rot": -0.314,
+  "echelle": 1
+ },
+ {
+  "type": "voiture",
+  "modele": "city_hatch",
+  "x": 217.84,
+  "z": 88.25,
+  "rot": -0.436,
+  "echelle": 1
+ },
+ {
+  "type": "voiture",
+  "modele": "van",
+  "x": 220.95,
+  "z": 88.8,
+  "rot": -0.559,
+  "echelle": 1
+ },
+ {
+  "type": "mobilier",
+  "modele": "banc_bois",
+  "x": 302.39,
+  "z": 166.77,
+  "rot": -0.244,
+  "echelle": 1
+ },
+ {
+  "type": "muret",
+  "modele": "wa_muret_pierre",
+  "x": 306.65,
+  "z": 166.81,
+  "rot": -2.129,
+  "echelle": 1
+ },
+ {
+  "type": "muret",
+  "modele": "wa_muret_pierre",
+  "x": 305.62,
+  "z": 168.46,
+  "rot": -2.129,
+  "echelle": 1
+ },
+ {
+  "type": "muret",
+  "modele": "wa_muret_pierre",
+  "x": 304.58,
+  "z": 170.11,
+  "rot": -2.129,
+  "echelle": 1
+ },
+ {
+  "type": "muret",
+  "modele": "wa_muret_pierre",
+  "x": 303.55,
+  "z": 171.76,
+  "rot": -2.129,
+  "echelle": 1
+ },
+ {
+  "type": "muret",
+  "modele": "wa_muret_pierre",
+  "x": 302.52,
+  "z": 173.41,
+  "rot": -2.129,
+  "echelle": 1
+ }
+]

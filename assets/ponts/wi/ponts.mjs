@@ -88,7 +88,7 @@ export function versThree(THREE, pont) {
   const parMat = new Map();
   for (const bo of pont.boites) (parMat.get(bo.mat) || parMat.set(bo.mat, []).get(bo.mat)).push(bo);
   for (const [mat, liste] of parMat) {
-    const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: COULEURS[mat], roughness: mat === 'metal' ? 0.5 : 0.95, metalness: mat === 'metal' ? 0.6 : 0 }), liste.length);
+    const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: COULEURS[mat], roughness: mat === 'metal' ? 0.5 : 0.95, metalness: mat === 'metal' ? 0.15 : 0 }), liste.length);
     liste.forEach((bo, i) => { d.position.set(...bo.c); d.scale.set(...bo.t); d.rotation.set(0, 0, bo.rz); d.updateMatrix(); m.setMatrixAt(i, d.matrix); });
     m.castShadow = m.receiveShadow = true; groupe.add(m);
   }

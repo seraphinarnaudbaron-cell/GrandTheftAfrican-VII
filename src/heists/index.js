@@ -43,7 +43,7 @@ export function init(g) {
   panel = document.createElement("div");
   panel.id = "heist-panel";
   panel.hidden = true;
-  panel.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:50;width:min(560px,92vw);max-height:86vh;overflow:auto;padding:18px;background:rgba(15,18,24,.95);color:#fff;font:14px system-ui,sans-serif;border-radius:10px";
+  panel.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1500;width:min(560px,92vw);max-height:86vh;overflow:auto;padding:18px;background:rgba(15,18,24,.95);color:#fff;font:14px system-ui,sans-serif;border-radius:10px";
   document.body.appendChild(panel);
   panel.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-act]");

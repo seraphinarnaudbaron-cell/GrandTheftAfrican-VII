@@ -49,8 +49,8 @@ export function registerMission(game, heistId) {
   });
 }
 
-// Carte réelle (Vercors, par défaut) : pas de ville, donc pas de POI. Deux nœuds de route près du départ, PROVISOIRES.
-const VERCORS = { lieu: { x: -23.7, z: -38.3 }, planque: { x: 57.9, z: 262.3 } };
+// Carte réelle (Vercors, par défaut) : pas de POI de ville. Positions d’Im (#675, claude/reports/im/positions-v2.json sur claude/im) pour les mêmes POI.
+export const VERCORS = { lieu: { x: -27.1, z: 87.5 }, planque: { x: 68.2, z: -431.5 } };
 
 export function missionFor(game) {
   if (!game.terrain?.real) return MISSION;

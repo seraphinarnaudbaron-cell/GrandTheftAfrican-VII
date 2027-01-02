@@ -1,0 +1,17 @@
+[
+  {"type":"vehicule_gare","modele":"gare_suv","x":1125.05,"z":662.44,"rot":2.88,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_utilitaire","x":1171.21,"z":483.07,"rot":0.19,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_4x4","x":1132.5,"z":667.09,"rot":5.96,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_suv","x":1128.75,"z":677.5,"rot":6.15,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_utilitaire","x":1169.3,"z":473.37,"rot":-2.95,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_break","x":1097.05,"z":665.93,"rot":0.84,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_pickup","x":1128.97,"z":651.23,"rot":6.02,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_suv","x":1174.2,"z":492.37,"rot":0.24,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_utilitaire","x":1103.7,"z":670.3,"rot":0.98,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_4x4","x":1107.2,"z":680.77,"rot":0.98,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_suv","x":1136.08,"z":656.41,"rot":2.88,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_utilitaire","x":1113.14,"z":676.73,"rot":-2.16,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_break","x":1093.71,"z":538.13,"rot":-2.24,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_pickup","x":1123.32,"z":669.96,"rot":5.96,"echelle":1},
+  {"type":"vehicule_gare","modele":"gare_suv","x":1169.14,"z":466.19,"rot":-2.76,"echelle":1}
+]

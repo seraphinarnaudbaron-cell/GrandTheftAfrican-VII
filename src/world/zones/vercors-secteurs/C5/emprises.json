@@ -1,0 +1,92 @@
+[
+ {
+  "modele": "ferme_grange",
+  "emprise": 611,
+  "x": -348.94,
+  "z": 681.1,
+  "rot": -1.486,
+  "sx": 0.968,
+  "sz": 1.035
+ },
+ {
+  "modele": "chalet_grand",
+  "emprise": 439,
+  "x": -164.2,
+  "z": 426.0,
+  "rot": 0.0,
+  "sx": 1.015,
+  "sz": 1.08
+ },
+ {
+  "modele": "ferme_longue",
+  "emprise": 610,
+  "x": -339.3,
+  "z": 687.81,
+  "rot": 1.663,
+  "sx": 0.948,
+  "sz": 0.98
+ },
+ {
+  "modele": "grange_bois",
+  "emprise": 442,
+  "x": -138.9,
+  "z": 460.61,
+  "rot": -3.091,
+  "sx": 0.951,
+  "sz": 0.901
+ },
+ {
+  "modele": "ferme_vertacorienne",
+  "emprise": 441,
+  "x": -150.35,
+  "z": 424.3,
+  "rot": -1.571,
+  "sx": 1.017,
+  "sz": 1.011
+ },
+ {
+  "modele": "chalet_crepi",
+  "emprise": 310,
+  "x": -305.57,
+  "z": 421.27,
+  "rot": -3.058,
+  "sx": 0.963,
+  "sz": 0.997
+ },
+ {
+  "modele": "chalet_balcon",
+  "emprise": 428,
+  "x": -258.2,
+  "z": 434.65,
+  "rot": -0.02,
+  "sx": 1.13,
+  "sz": 1.038
+ },
+ {
+  "modele": "chalet_etroit",
+  "emprise": 453,
+  "x": -186.05,
+  "z": 458.73,
+  "rot": 3.131,
+  "sx": 1.033,
+  "sz": 1.318
+ },
+ {
+  "modele": "chalet_refuge",
+  "emprise": 629,
+  "x": -307.01,
+  "z": 526.68,
+  "rot": 3.412,
+  "sx": 0.853,
+  "sz": 0.745
+ },
+ {
+  "modele": "chalet_petit",
+  "emprise": 624,
+  "x": -283.73,
+  "z": 618.09,
+  "rot": -1.282,
+  "sx": 1.12,
+  "sz": 0.721
+ }
+]

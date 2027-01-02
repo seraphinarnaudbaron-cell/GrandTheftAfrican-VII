@@ -27,4 +27,39 @@ export function bac_de_tri() {
   }
   return fini(a, 1.09, 0.75);
 }
-export const PIECES = { potelet, jardiniere, bac_de_tri };
+// #746 : objets fréquents sur les images de référence (formes originales, sans texte)
+export function garde_corps() {
+  const a = accumulator(), g = [0.22, 0.24, 0.26];
+  for (const x of [-0.95, 0, 0.95]) a.box(0.06, 1.05, 0.06, x, 0.525, 0, g);
+  a.box(1.96, 0.06, 0.07, 0, 1.05, 0, g); a.box(1.9, 0.04, 0.04, 0, 0.2, 0, g);
+  for (let i = -8; i <= 8; i += 2) a.box(0.025, 0.83, 0.025, i * 0.11 + 0.06, 0.62, 0, g);
+  return fini(a, 1.08, 0.98);
+}
+export function poteau_bois() {
+  const a = accumulator(), bois = [0.36, 0.26, 0.17];
+  cyl(a, 0.11, 0.15, 8, 0, bois); a.box(1.2, 0.08, 0.08, 0, 7.7, 0, bois);
+  for (const x of [-0.5, -0.17, 0.17, 0.5]) a.box(0.06, 0.12, 0.06, x, 7.8, 0, [0.75, 0.8, 0.8]);
+  return fini(a, 8, 0.6);
+}
+export function panneau_direction() {
+  const a = accumulator(), blanc = [0.92, 0.92, 0.9], bleu = [0.08, 0.3, 0.65];
+  cyl(a, 0.045, 0.045, 2.9, 0, [0.5, 0.52, 0.54]);
+  [[2.7, bleu], [2.4, blanc], [2.1, blanc]].forEach(([y, c]) => a.box(1.0, 0.24, 0.04, 0.45, y, 0.05, c));
+  return fini(a, 2.9, 0.98);
+}
+export function conteneur_verre() {
+  const a = accumulator(), v = [0.16, 0.38, 0.22], noir = [0.1, 0.1, 0.1];
+  cyl(a, 0.75, 0.68, 1.2, 0, v);
+  a.geo(new THREE.ConeGeometry(0.75, 0.4, 8).translate(0, 1.4, 0), v);
+  cyl(a, 0.13, 0.13, 0.14, 1.52, noir);
+  for (const z of [-0.72, 0.72]) a.box(0.22, 0.22, 0.04, 0, 0.95, z, noir);
+  return fini(a, 1.66, 0.75);
+}
+export function parasol() {
+  const a = accumulator(), m = [0.7, 0.72, 0.74];
+  cyl(a, 0.25, 0.28, 0.08, 0, [0.2, 0.2, 0.2]); cyl(a, 0.03, 0.03, 2.3, 0.08, m);
+  a.geo(new THREE.ConeGeometry(1.3, 0.45, 8).translate(0, 2.45, 0), [0.62, 0.13, 0.13]);
+  cyl(a, 0.45, 0.45, 0.04, 0.72, m);
+  return fini(a, 2.68, 1.3);
+}
+export const PIECES = { potelet, jardiniere, bac_de_tri, garde_corps, poteau_bois, panneau_direction, conteneur_verre, parasol };

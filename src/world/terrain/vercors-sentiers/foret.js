@@ -78,11 +78,13 @@ export function indexerBatiments(bati, cell = 50) {
  * @param {{ spacing?: number, minNormalY?: number, seed?: number }} [o]
  * @returns {{ feuillus: Array<{x,z,y,ry,s}>, coniferes: Array<{x,z,y,ry,s}>, stats: object }}
  */
-export function placerArbres({ meta, foret, terrain }, { spacing = 8, minNormalY = 0.5, seed = 1, margeVoie = 2.2 } = {}) {
+export function placerArbres({ meta, foret, terrain }, { spacing = 8, minNormalY = 0.5, seed = 1, margeVoie = 2.2, margeEau = 2 } = {}) {
   const n = meta.colonnes, cell = meta.pas, half = meta.tailleM / 2;
   const surVoie = indexerVoies(terrain.real?.routes, margeVoie), surBati = indexerBatiments(terrain.real?.batiments);
+  // Cours d'eau (BD TOPO, sans largeur) : aucun tronc à moins de `margeEau` m de l'axe (relevé de Me, 2026-12-25).
+  const surEau = indexerVoies((terrain.real?.hydro ?? []).map((h) => ({ pts: h.pts, largeur: 0.001 })), margeEau);
   const out = { feuillus: [], coniferes: [] };
-  const st = { candidats: 0, boises: 0, refuses: { pente: 0, voie: 0, batiment: 0, densite: 0 }, parType: {} };
+  const st = { candidats: 0, boises: 0, refuses: { pente: 0, voie: 0, eau: 0, batiment: 0, densite: 0 }, parType: {} };
   const code = (x, z) => { const i = Math.round((x + half) / cell), j = Math.round((z + half) / cell); return i < 0 || j < 0 || i >= n || j >= n ? 0 : foret[j * n + i]; };
   const k0 = Math.floor(-half / spacing), k1 = Math.ceil(half / spacing);
   for (let gi = k0; gi < k1; gi++) for (let gj = k0; gj < k1; gj++) {
@@ -95,6 +97,7 @@ export function placerArbres({ meta, foret, terrain }, { spacing = 8, minNormalY
     if (h01(gi, gj, seed + 2) > (DENSITE[c] ?? 1)) { st.refuses.densite++; continue; }
     if (terrain.getNormalAt(x, z).y < minNormalY) { st.refuses.pente++; continue; }
     if (surVoie(x, z)) { st.refuses.voie++; continue; }
+    if (surEau(x, z)) { st.refuses.eau++; continue; }
     if (surBati(x, z) || surBati(x + 3, z) || surBati(x - 3, z) || surBati(x, z + 3) || surBati(x, z - 3)) { st.refuses.batiment++; continue; }
     const coni = c === TYPE.CONIFERES ? true : c === TYPE.FEUILLUS ? false : c === TYPE.LANDE ? false : h01(gi, gj, seed + 3) < (PART_CONIFERE[c] ?? 0.5);
     const s = (0.78 + 0.55 * h01(gi, gj, seed + 4)) * (ECHELLE[c] ?? 1);

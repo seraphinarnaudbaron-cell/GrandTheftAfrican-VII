@@ -2,6 +2,7 @@
 // Départ : s'arrêter au volant dans le cercle vert. Le module ne parle au reste du jeu que par les API publiques et le bus ;
 // l'affichage, la prime et la sauvegarde automatique passent par les événements `mission:*` (contrat de claude/mona.md).
 import * as THREE from '../render/three.js';
+import * as stand from './stand.js';
 import { CONFIG, construireParcours, creerCourse } from './course.js';
 import { REGLAGES, creerAleatoire } from './aleatoire.js';
 
@@ -13,7 +14,7 @@ let game = null, parcours = null, course = null, voiture = null, anneaux = null,
 
 export function init(g) {
   dispose(); game = g;
-  game.activites = { etat, lancerEvenement };
+  game.activites = { etat, lancerEvenement, etatStand: stand.etatStand };
   const abandon = () => { if (course && (course.etat === 'course' || course.etat === 'decompte')) { course.remettre(); course.arme = false; game.emit('mission:aborted', { id: ID }); } };
   offs = ['player:death', 'player:busted', 'character:switched'].map((e) => game.on(e, () => { abandon(); annulerEvenement(); }));
   offs.push(game.on('mission:started', (d) => { if (d && !String(d.id).startsWith('activite:')) { abandon(); annulerEvenement(); } }));
@@ -22,6 +23,7 @@ export function init(g) {
   for (const e of ['mission:started', 'mission:failed']) offs.push(game.on(e, (d) => { if (d && !String(d.id).startsWith('activite:')) echec = false; }));
 }
 export function dispose() {
+  stand.retirer();
   for (const off of offs) off();
   offs = []; if (anneaux && game) for (const a of Object.values(anneaux)) game.render.removeFromScene(a);
   if (repere && game) game.render.removeFromScene(repere);
@@ -47,6 +49,8 @@ function preparer() {
   anneaux.depart.position.set(d.x, d.y + 0.5, d.z); anneaux.point.visible = false;
   alea = creerAleatoire(t.getRoadGraph());
   repere = anneau(0xb06cff, REGLAGES.rayon); repere.visible = false;
+  const lieu = lieuDuStand(t.getRoadGraph(), d);
+  if (lieu) stand.installer(game, lieu);
 }
 
 const bloque = () => !!((game.police && game.police.blocksActivities) || (game.missions && game.missions.current && game.missions.current()));
@@ -99,6 +103,15 @@ export function lancerEvenement(type) {
   return !!alea.actif;
 }
 
+/** Nœud de route le plus proche à au moins 90 m du départ de la course (leurs cercles ne se gênent pas), cap vers un voisin. */
+function lieuDuStand(graphe, depart) {
+  const d = (n) => Math.hypot(n.x - depart.x, n.z - depart.z);
+  const n = graphe.nodes.filter((k) => d(k) >= 90 && graphe.neighbors(k.id).length).sort((a, b) => d(a) - d(b))[0];
+  if (!n) return null;
+  const v = graphe.neighbors(n.id)[0].node;
+  return { x: n.x, y: n.y, z: n.z, heading: Math.atan2(v.x - n.x, v.z - n.z) };
+}
+
 /** Bouton « Retry » de l'écran d'échec : la voiture revient au départ. */
 function recommencer() {
   if (!echec || !course) return;
@@ -120,6 +133,8 @@ function indiquer(voulu) {
 export function update(dt) {
   if (!game || !(dt > 0)) return;
   if (!course) { preparer(); return; }
+  stand.avancer(dt, !bloque() && !(course.etat === 'decompte' || course.etat === 'course'));
+  if (stand.actif()) { annulerEvenement(); echec = false; indice = false; return; }   // le stand occupe le joueur et le HUD
   if (course.etat === 'attente' && bloque()) { course.arret = 0; indiquer(false); annulerEvenement(); return; }
   const id = game.vehicles.vehicleOf('player'); const v = id === null || id === undefined ? null : game.vehicles.get(id);
   const s = v ? { x: v.state.x, z: v.state.z, vitesse: Math.hypot(v.state.vx, v.state.vz), auVolant: true } : { x: game.player.position.x, z: game.player.position.z, vitesse: 0, auVolant: false };

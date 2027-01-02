@@ -1,8 +1,13 @@
 // Module « commerces-c2 » (Va) : pose les 6 rez-de-chaussée commerçants (assets/batiments/va/) aux places décrites par objets.json.
 // Carte du Vercors seulement ; si le terrain n'est pas réel ou si un fichier manque, rien ne se pose et le jeu continue.
-// NON FAIT : collisions (les façades n'avancent que de 1 m devant des murs existants), éclairage de nuit, tri par distance.
+// La nuit (courbe `nightFactor`, heure de game.environment), l'intérieur et les enseignes s'éclairent.
+// NON FAIT : collisions (les façades n'avancent que de 1 m devant des murs existants), tri par distance.
 import * as THREE from "../../../../render/three.js";
 import { GLTFLoader } from "../../../../import/vendor/GLTFLoader.js";
+import { nightFactor } from "../../../../art/buildings/vercors-facade.js";
+
+// Émission jour -> nuit des matériaux « fond » (intérieur) et « enseigne ».
+const EMISSION = { fond: [[0.05, 0.035, 0.018], [1, 0.62, 0.28]], enseigne: [[0.04, 0.04, 0.04], [0.55, 0.55, 0.55]] };
 
 // Fusion : un maillage pour les parties unies (couleurs par sommet), un pour les vitres, un pour l'intérieur, un par enseigne (texture).
 function fusionner(racine) {
@@ -50,7 +55,16 @@ export function init(g) {
   })().catch((e) => { stats.erreurs.push(String(e.message ?? e)); console.warn("[commerces-c2] rien posé :", e.message ?? e); });
 }
 
-export function update() {}
+export function update() {
+  if (!groupe) return;
+  const k = nightFactor(game.environment?.hour ?? 12);
+  if (k === stats.nuit) return;
+  stats.nuit = k;
+  for (const m of groupe.children) {
+    const e = EMISSION[m.material.name];
+    if (e) m.material.emissive.setRGB(...e[0].map((jour, i) => jour + (e[1][i] - jour) * k));
+  }
+}
 
 export function dispose() {
   if (groupe) { groupe.removeFromParent(); groupe.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } }); groupe = null; }

@@ -3,10 +3,10 @@
   "id": "commerce_boulangerie",
   "nom": "Au Pain des Cimes",
   "fichier": "commerce_boulangerie.glb",
-  "triangles": 1740,
+  "triangles": 912,
   "materiaux": 6,
   "textures": 1,
-  "poids_ko": 135.3,
+  "poids_ko": 78.7,
   "taille_m": {
    "l": 6.0,
    "h": 3.6
@@ -17,10 +17,10 @@
   "id": "commerce_bar",
   "nom": "Bar du Col",
   "fichier": "commerce_bar.glb",
-  "triangles": 2172,
+  "triangles": 1344,
   "materiaux": 6,
   "textures": 1,
-  "poids_ko": 161.8,
+  "poids_ko": 105.2,
   "taille_m": {
    "l": 6.0,
    "h": 3.6
@@ -45,10 +45,10 @@
   "id": "commerce_epicerie",
   "nom": "Épicerie La Combe",
   "fichier": "commerce_epicerie.glb",
-  "triangles": 2388,
+  "triangles": 1560,
   "materiaux": 6,
   "textures": 1,
-  "poids_ko": 179.0,
+  "poids_ko": 122.4,
   "taille_m": {
    "l": 6.0,
    "h": 3.6
@@ -73,10 +73,10 @@
   "id": "commerce_boucherie",
   "nom": "Boucherie des Alpages",
   "fichier": "commerce_boucherie.glb",
-  "triangles": 1860,
+  "triangles": 1032,
   "materiaux": 6,
   "textures": 1,
-  "poids_ko": 144.7,
+  "poids_ko": 88.1,
   "taille_m": {
    "l": 6.0,
    "h": 3.6

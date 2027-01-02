@@ -1,1 +1,50 @@
-[]
+[
+ {
+  "type": "cloture",
+  "modele": "fence_wood",
+  "x": -308.4,
+  "z": -298.8,
+  "rot": 0.68,
+  "echelle": 2.2
+ },
+ {
+  "type": "cloture",
+  "modele": "fence_wood",
+  "x": -303.7,
+  "z": -302.6,
+  "rot": 0.68,
+  "echelle": 2.2
+ },
+ {
+  "type": "cloture",
+  "modele": "fence_wood",
+  "x": -298.9,
+  "z": -306.5,
+  "rot": 0.68,
+  "echelle": 2.2
+ },
+ {
+  "type": "cloture",
+  "modele": "fence_wood",
+  "x": -294.2,
+  "z": -310.3,
+  "rot": 0.68,
+  "echelle": 2.2
+ },
+ {
+  "type": "cloture",
+  "modele": "fence_wood",
+  "x": -289.5,
+  "z": -314.1,
+  "rot": 0.68,
+  "echelle": 2.2
+ },
+ {
+  "type": "cloture",
+  "modele": "fence_wood",
+  "x": -284.7,
+  "z": -318.0,
+  "rot": 0.68,
+  "echelle": 2.2
+ }
+]

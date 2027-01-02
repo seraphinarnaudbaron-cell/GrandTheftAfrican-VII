@@ -1,0 +1,150 @@
+{
+ "repere": "x Est, z Sud, mètres",
+ "credit": "© les contributeurs OpenStreetMap (ODbL) ; IGN BD TOPO",
+ "points": [
+  {
+   "shop": "garage-mods",
+   "nom": "Garage de la Bourne",
+   "mode": "volant",
+   "x": -293.7,
+   "z": -144.7,
+   "source": "node/2332339432",
+   "ecart_osm": 11.3,
+   "dist_chaussee": 4.8,
+   "marge_eau": 173,
+   "usage": "modifier un véhicule"
+  },
+  {
+   "shop": "garage-mods",
+   "nom": "Garage des Bains",
+   "mode": "volant",
+   "x": 54.8,
+   "z": 395.5,
+   "source": "way/54730196",
+   "ecart_osm": 8.0,
+   "dist_chaussee": 5.0,
+   "marge_eau": 44,
+   "usage": "modifier un véhicule"
+  },
+  {
+   "shop": "laundromat",
+   "nom": "Laverie automatique",
+   "mode": "pied",
+   "x": 93.7,
+   "z": -228.1,
+   "source": "node/2329961776",
+   "ecart_osm": 11.2,
+   "dist_chaussee": 4.7,
+   "marge_eau": 111,
+   "usage": "propriété à revenu (laverie)"
+  },
+  {
+   "shop": "barber",
+   "nom": "L'Hair du Temps",
+   "mode": "pied",
+   "x": -27.1,
+   "z": 87.5,
+   "source": "node/2331259307",
+   "ecart_osm": 9.0,
+   "dist_chaussee": 3.9,
+   "marge_eau": 256,
+   "usage": "coiffeur"
+  },
+  {
+   "shop": "barber",
+   "nom": "M. Coiffure",
+   "mode": "pied",
+   "x": -183.9,
+   "z": 160.8,
+   "source": "node/2330022377",
+   "ecart_osm": 4.0,
+   "dist_chaussee": 4.6,
+   "marge_eau": 191,
+   "usage": "coiffeur"
+  },
+  {
+   "shop": "barber",
+   "nom": "Vivi Bigoudi",
+   "mode": "pied",
+   "x": -187.3,
+   "z": 195.3,
+   "source": "node/2330022381",
+   "ecart_osm": 2.5,
+   "dist_chaussee": 5.0,
+   "marge_eau": 157,
+   "usage": "coiffeur"
+  },
+  {
+   "shop": "clothes-store",
+   "nom": "Cyrilou",
+   "mode": "pied",
+   "x": -31.3,
+   "z": 87.1,
+   "source": "node/2331259297",
+   "ecart_osm": 9.0,
+   "dist_chaussee": 3.9,
+   "marge_eau": 257,
+   "usage": "acheter des vêtements"
+  },
+  {
+   "shop": "clothes-store",
+   "nom": "Prêt à porter femmes",
+   "mode": "pied",
+   "x": -146.2,
+   "z": 135.5,
+   "source": "node/2330022378",
+   "ecart_osm": 3.3,
+   "dist_chaussee": 2.5,
+   "marge_eau": 216,
+   "usage": "acheter des vêtements"
+  },
+  {
+   "shop": "clothes-store",
+   "nom": "Deux Solutions",
+   "mode": "pied",
+   "x": -54.7,
+   "z": -30.7,
+   "source": "node/2331259298",
+   "ecart_osm": 2.5,
+   "dist_chaussee": 6.3,
+   "marge_eau": 279,
+   "usage": "acheter des vêtements"
+  },
+  {
+   "shop": "ammunation",
+   "nom": "Armurerie",
+   "mode": "pied",
+   "x": -124.9,
+   "z": 21.2,
+   "source": "fictif, bâtiment IGN n° 22",
+   "ecart_osm": null,
+   "dist_chaussee": 6.1,
+   "marge_eau": 320,
+   "usage": "armes et munitions"
+  },
+  {
+   "shop": "real-estate",
+   "nom": "Agence immobilière",
+   "mode": "pied",
+   "x": 59.1,
+   "z": 55.2,
+   "source": "fictif, bâtiment IGN n° 823",
+   "ecart_osm": null,
+   "dist_chaussee": 9.1,
+   "marge_eau": 287,
+   "usage": "acheter des propriétés"
+  },
+  {
+   "shop": "car-wash",
+   "nom": "Station de lavage",
+   "mode": "volant",
+   "x": -62.8,
+   "z": -118.4,
+   "source": "fictif, rue repérée le 25/12",
+   "ecart_osm": null,
+   "dist_chaussee": 4.3,
+   "marge_eau": 193,
+   "usage": "propriété à revenu (lavage)"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 // Sans carte du Vercors, sans calque ou sans modèle : le module ne fait rien et le signale en console.
 import * as THREE from "../../render/three.js";
 import { GLTFLoader } from "../../import/vendor/GLTFLoader.js";
-import { ranger, troncsPres, sansDoublons, mobilierOSM } from "./tuiles.js";
+import { ranger, troncsPres, sansDoublons, mobilierOSM, horsEmprises } from "./tuiles.js";
 import { creerMoteur } from "./moteur.js";
 import { construireLignes } from "./lignes.js";
 
@@ -13,6 +13,8 @@ export const CALQUES = {
   lignes: ["el/cloture.json", "el/muret.json"],     // tracés dessinés par lignes.js
   osm: ["el/banc.json", "el/mobilier.json"],        // lampadaires non affichés : à coordonner avec Loïc ; panneaux : nature absente des données
 };
+// Parkings de `vercors-infra` (Po) : la végétation simulée en est écartée (#707).
+const PARKINGS = new URL("../zones/vercors-infra/parkings.json", import.meta.url).href;
 const RACINE = new URL("../../../assets/", import.meta.url).href;
 
 let jeu = null, moteur = null, lignes = null;
@@ -65,9 +67,10 @@ export function init(game) {
     const lire = async (liste) => (await Promise.all(liste.map((c) => json(`${RACINE}vercors-reference/${c}`)
       .then((d) => (Array.isArray(d) ? d : d.objets ?? []))
       .catch((e) => { console.warn("[details] calque absent :", e.message); return []; })))).flat();
-    const [{ modeles, geometries }, reels, simules, osm, correspondance, traces] = await Promise.all([chargerModeles(), lire(CALQUES.reels), lire(CALQUES.simules), lire(CALQUES.osm),
-      json(`${RACINE}vercors/eo/correspondance.json`).catch(() => ({})), lire(CALQUES.lignes)]);
-    const gardes = sansDoublons(reels, simules);
+    const [{ modeles, geometries }, reels, simules, osm, correspondance, traces, parkings] = await Promise.all([chargerModeles(), lire(CALQUES.reels), lire(CALQUES.simules), lire(CALQUES.osm),
+      json(`${RACINE}vercors/eo/correspondance.json`).catch(() => ({})), lire(CALQUES.lignes),
+      json(PARKINGS).then((d) => d.emprises ?? []).catch(() => [])]);
+    const gardes = horsEmprises(sansDoublons(reels, simules), parkings);
     const objets = reels.concat(gardes, mobilierOSM(osm, correspondance).objets);
     if (jeu !== game || !objets.length) return;
     const refuse = terrain.checkPlacement ? (x, z) => terrain.checkPlacement(x, z, 0.3) !== null : undefined;
@@ -75,9 +78,10 @@ export function init(game) {
     const material = new THREE.MeshLambertMaterial({ vertexColors: true });
     moteur = creerMoteur({ tuiles, geometries, material, hauteur: (x, z) => terrain.getHeightAt(x, z) });
     game.render.addToScene(moteur.group, { castShadow: false, receiveShadow: false });
-    lignes = construireLignes(traces, (x, z) => terrain.getHeightAt(x, z));
+    const surRoute = terrain.checkPlacement ? (x, z) => terrain.checkPlacement(x, z, 0.3) === "route" : undefined;
+    lignes = construireLignes(traces, (x, z) => terrain.getHeightAt(x, z), surRoute);
     game.render.addToScene(lignes, { castShadow: false, receiveShadow: false });
-    game.details = { stats: moteur.stats, donnees: stats, troncsPres: (x, z, r) => troncsPres(tuiles, modeles, x, z, r) };
+    game.details = { stats: moteur.stats, donnees: stats, tronconsCoupes: lignes.userData.coupes, troncsPres: (x, z, r) => troncsPres(tuiles, modeles, x, z, r) };
   })().catch((e) => console.warn("[details] rien n'est affiché :", e.message ?? e));
 }
 

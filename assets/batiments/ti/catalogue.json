@@ -121,15 +121,15 @@
   "type": "bâtiment",
   "source": "création originale (generer.py)",
   "licence": "création du projet",
-  "poids_mo": 0.127,
-  "triangles": 1168,
+  "poids_mo": 0.128,
+  "triangles": 1176,
   "maillages": 1,
   "materiaux": 1,
   "textures": 0,
   "taille_m": {
    "l": 17.9,
    "h": 9.69,
-   "p": 9.8
+   "p": 11.8
   }
  },
  {

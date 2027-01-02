@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { terrainVercors } from "../A1/generer.mjs";
 import { creerControleTerrain } from "../loader/controle.js";
 import { demiLargeur, echantillonner, ecartRoute, REGLAGES } from "../D3/trottoirs/geometrie.js";
+import { VU } from "./releve.mjs";
 import { planSignalisation, SECTEUR_D2 } from "../../../signalisation/plan.js";
 
 export const ZONE = { x0: 0, x1: 400, z0: -800, z1: -400 };
@@ -26,7 +27,7 @@ export async function generer(terrain) {
     x = rond(x); z = rond(z);
     if (x < ZONE.x0 + 1 || x > ZONE.x1 - 1 || z < ZONE.z0 + 1 || z > ZONE.z1 - 1) return false;
     const o = { type: "mobilier", modele, x, z, rot: rond(rot), echelle: 1 };
-    if (refuse(o, "D2") || proche(objets, x, z, ecart) || proche(veg, x, z, 0.8) || proche(plan.panneaux, x, z, 1.2)) return false;
+    if (refuse(o, "D2") || t.checkPlacement(x, z, 0.2) || proche(objets, x, z, ecart) || proche(veg, x, z, 0.8) || proche(plan.panneaux, x, z, 1.2)) return false;
     objets.push(o); return true;
   };
   const bati = t.real.batiments.map((b) => ({ x: b.pts.reduce((s, p) => s + p[0], 0) / b.pts.length, z: b.pts.reduce((s, p) => s + p[1], 0) / b.pts.length }));
@@ -37,7 +38,7 @@ export async function generer(terrain) {
     const wx = p.uz, wz = -p.ux, d = p.largeur / 2 + 0.35;
     for (const c of [1, -1]) for (const l of [2, -2]) poser("borne", p.x + wx * d * c + p.ux * l, p.z + wz * d * c + p.uz * l, 0, 0.8);
   }
-  // Le long des rues bâties : un lampadaire tous les 26 m (côtés alternés), puis poubelles et bancs en retrait du trottoir.
+  // Le long des rues bâties : poubelles et bancs (un repère tous les 26 m, côtés alternés) en retrait du trottoir.
   let lampes = 0, bancs = 0;
   for (const r of rues) {
     let parcouru = 13, precedent = null;
@@ -49,7 +50,7 @@ export async function generer(terrain) {
       const versRue = Math.atan2(-nx, -nz);
       const a = (d, long) => [p.x + nx * d + p.tx * long, p.z + nz * d + p.tz * long];
       if (ecartRoute(...a(demi + 0.35, 0), rues) < 0.15) continue;
-      if (!poser("lampadaire_lanterne", ...a(demi + 0.35, 0), versRue, 9)) continue;
+      // Les lampadaires viennent de src/art/eclairage/ : ici, seulement le rythme des poubelles et des bancs.
       parcouru = 0; lampes++;
       const fond = demi + REGLAGES.jeu + REGLAGES.largeur + 0.35;
       if (lampes % 3 === 0) poser("poubelle_ville", ...a(fond, 1.5), versRue, 1.2);
@@ -75,7 +76,8 @@ export async function generer(terrain) {
       voitures++;
     }
   }
-  return objets;
+  // Là où des photos existent, on ne garde que ce qu'elles montrent (reels.json).
+  return objets.filter((o) => !VU.some((c) => Math.hypot(o.x - c.x, o.z - c.z) < c.r + (o.type === "vehicule" ? 3 : 0)));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

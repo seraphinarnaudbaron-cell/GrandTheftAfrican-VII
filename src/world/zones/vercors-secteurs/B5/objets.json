@@ -1,0 +1,9 @@
+[
+  {"type":"vehicule","modele":"city_hatch","x":-453.39,"z":749.15,"rot":3.05,"echelle":1},
+  {"type":"vehicule","modele":"suv","x":-424.51,"z":755.12,"rot":-1.42,"echelle":1},
+  {"type":"vehicule","modele":"van","x":-420.19,"z":643.78,"rot":-0.06,"echelle":1},
+  {"type":"vehicule","modele":"city_hatch","x":-467.55,"z":610.75,"rot":1.51,"echelle":1},
+  {"type":"vehicule","modele":"suv","x":-449.71,"z":564.46,"rot":0.21,"echelle":1},
+  {"type":"vehicule","modele":"city_hatch","x":-490.29,"z":481.26,"rot":0.22,"echelle":1},
+  {"type":"vehicule","modele":"suv","x":-482.9,"z":508.57,"rot":0.2,"echelle":1}
+]

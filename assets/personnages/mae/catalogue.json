@@ -7,8 +7,8 @@
   "type": "personnage",
   "source": "variante de couleur de assets/personnages/pnj/nael/pnj_23/pnj_23.glb (variantes.py)",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.74,
-  "triangles": 5438,
+  "poids_mo": 0.81,
+  "triangles": 7309,
   "maillages": 5,
   "materiaux": 5,
   "textures": 6,
@@ -29,10 +29,14 @@
    "age_apparent": "~26 ans",
    "demarche": "pressée, sac à l'épaule (proposée, non animée)",
    "zones": [
-    "downtown"
+    "downtown",
+    "residential",
+    "countryside",
+    "hills",
+    "mountain"
    ]
   },
-  "remarques": "Seule la texture de la tenue change (tenue bordeaux).",
+  "remarques": "Seules les textures de tenue et, le cas échéant, de cheveux changent (tenue bordeaux).",
   "variantes": [
    {
     "fichier": "pnj_23_v1.glb",
@@ -40,8 +44,8 @@
      "materiau": "male_casualsuit05",
      "decalage_degres": 150
     },
-    "poids_mo": 0.75,
-    "triangles": 5438,
+    "poids_mo": 0.83,
+    "triangles": 7309,
     "os": 38,
     "etat": "mesure"
    }
@@ -55,8 +59,8 @@
   "type": "personnage",
   "source": "variante de couleur de assets/personnages/pnj/nael/pnj_26/pnj_26.glb (variantes.py)",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.89,
-  "triangles": 6058,
+  "poids_mo": 0.98,
+  "triangles": 7752,
   "maillages": 5,
   "materiaux": 5,
   "textures": 7,
@@ -77,10 +81,14 @@
    "age_apparent": "imposant",
    "demarche": "lente, bras écartés du corps (proposée, non animée)",
    "zones": [
-    "downtown"
+    "downtown",
+    "residential",
+    "countryside",
+    "hills",
+    "mountain"
    ]
   },
-  "remarques": "Seule la texture de la tenue change (salopette verte).",
+  "remarques": "Seules les textures de tenue et, le cas échéant, de cheveux changent (salopette verte).",
   "variantes": [
    {
     "fichier": "pnj_26_v1.glb",
@@ -88,8 +96,8 @@
      "materiau": "male_worksuit01",
      "decalage_degres": 160
     },
-    "poids_mo": 0.9,
-    "triangles": 6058,
+    "poids_mo": 0.99,
+    "triangles": 7752,
     "os": 38,
     "etat": "mesure"
    }
@@ -103,8 +111,8 @@
   "type": "personnage",
   "source": "variante de couleur de assets/personnages/pnj/nael/pnj_27/pnj_27.glb (variantes.py)",
   "licence": "CC0 (créations MakeHuman)",
-  "poids_mo": 0.8,
-  "triangles": 5839,
+  "poids_mo": 0.9,
+  "triangles": 7646,
   "maillages": 5,
   "materiaux": 5,
   "textures": 6,
@@ -126,10 +134,13 @@
    "demarche": "régulière, mesurée (proposée, non animée)",
    "zones": [
     "downtown",
-    "beach"
+    "residential",
+    "countryside",
+    "hills",
+    "mountain"
    ]
   },
-  "remarques": "Seule la texture de la tenue change (tenue violette).",
+  "remarques": "Seules les textures de tenue et, le cas échéant, de cheveux changent (tenue violette).",
   "variantes": [
    {
     "fichier": "pnj_27_v1.glb",
@@ -137,8 +148,8 @@
      "materiau": "female_casualsuit02",
      "decalage_degres": 130
     },
-    "poids_mo": 0.81,
-    "triangles": 5839,
+    "poids_mo": 0.9,
+    "triangles": 7646,
     "os": 38,
     "etat": "mesure"
    }
@@ -175,8 +186,10 @@
    "demarche": "course régulière (proposition ; aucune animation n'existe)",
    "zones": [
     "downtown",
-    "beach",
-    "countryside"
+    "residential",
+    "countryside",
+    "hills",
+    "mountain"
    ],
    "note": "zones et démarche proposées par Zia, non validées par Hugo"
   },
@@ -199,7 +212,7 @@
     "head/head-scale-horiz-decr|incr": 0.224
    }
   },
-  "remarques": "Seule la texture de la tenue change (survêtement orange)."
+  "remarques": "Seules les textures de tenue et, le cas échéant, de cheveux changent (survêtement orange)."
  },
  {
   "id": "mae_05",
@@ -230,9 +243,291 @@
    "age_apparent": "30 ans",
    "demarche": "pas rapide, un peu nerveux (intention ; non animé)",
    "zones": [
-    "downtown"
+    "downtown",
+    "residential",
+    "countryside",
+    "hills",
+    "mountain"
    ]
   },
-  "remarques": "Seule la texture de la tenue change (tailleur bleu canard)."
+  "remarques": "Seules les textures de tenue et, le cas échéant, de cheveux changent (tailleur bleu canard)."
+ },
+ {
+  "id": "mae_06",
+  "dossier": "assets/personnages/mae/mae_06",
+  "fichier": "mae_06.glb",
+  "nom": "Cadre en costume (costume bleu nuit, cheveux roux)",
+  "type": "pnj",
+  "source": "variante de couleur de assets/personnages/pnj/lya/pnj_01/pnj_01.glb (variantes.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.06,
+  "triangles": 7716,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "512x512 (peau), 256x256 (autres)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.146,
+   "h": 1.822,
+   "p": 0.508
+  },
+  "origine": "pieds à y = 0, centré en x et z (mesuré par mesure-gltf.mjs)",
+  "avant": "+z (visage tourné vers +z sur les rendus Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "cadre d'entreprise",
+   "age_apparent": "45 ans",
+   "demarche": "pas pressé et assuré (intention ; non animé)",
+   "zones": [
+    "downtown",
+    "residential",
+    "countryside",
+    "hills",
+    "mountain"
+   ]
+  },
+  "remarques": "Seules les textures de tenue et, le cas échéant, de cheveux changent (costume bleu nuit, cheveux roux)."
+ },
+ {
+  "id": "mae_07",
+  "dossier": "assets/personnages/mae/mae_07",
+  "fichier": "mae_07.glb",
+  "nom": "Vendeuse de boutique (tenue verte, cheveux blonds)",
+  "type": "pnj",
+  "source": "variante de couleur de assets/personnages/pnj/lya/pnj_05/pnj_05.glb (variantes.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 1.1,
+  "triangles": 6911,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "512x512 (peau), 256x256 (autres)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.025,
+   "h": 1.701,
+   "p": 0.433
+  },
+  "origine": "pieds à y = 0, centré en x et z (mesuré par mesure-gltf.mjs)",
+  "avant": "+z (visage tourné vers +z sur les rendus Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "vendeuse de boutique",
+   "age_apparent": "25 ans",
+   "demarche": "pas vif et léger (intention ; non animé)",
+   "zones": [
+    "downtown",
+    "residential",
+    "countryside",
+    "hills",
+    "mountain"
+   ]
+  },
+  "remarques": "Seules les textures de tenue et, le cas échéant, de cheveux changent (tenue verte, cheveux blonds)."
+ },
+ {
+  "id": "mae_08",
+  "dossier": "assets/personnages/mae/mae_08",
+  "fichier": "mae_08.glb",
+  "nom": "PNJ 12 : skateur en streetwear (tenue ocre, cheveux gris)",
+  "type": "personnage",
+  "source": "variante de couleur de assets/personnages/pnj/zia/pnj_12/pnj_12.glb (variantes.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 0.72,
+  "triangles": 5859,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (demandé ; taille réelle non mesurée)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.03,
+   "h": 1.621,
+   "p": 0.449
+  },
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (même chaîne que Colin ; vérifié sur un rendu Blender de face le 2026-12-13, pas dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "skateur en streetwear",
+   "age_apparent": 20,
+   "genre": "homme",
+   "demarche": "glissante et nonchalante, épaules relâchées (proposition ; aucune animation n'existe)",
+   "zones": [
+    "downtown",
+    "residential",
+    "countryside",
+    "hills",
+    "mountain"
+   ],
+   "note": "zones et démarche proposées par Zia, non validées par Hugo"
+  },
+  "apparence": {
+   "genre": 1.0,
+   "age": 0.3884,
+   "poids": 0.33,
+   "muscles": 0.35,
+   "taille": 0.5,
+   "vetements": [
+    "male_casualsuit06.mhclo",
+    "shoes05.mhclo"
+   ],
+   "cheveux": "short03.mhclo",
+   "peau": "young_african_male.mhmat",
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": -0.117,
+    "hip/hip-scale-horiz-decr|incr": 0.147,
+    "neck/neck-scale-vert-decr|incr": -0.152,
+    "head/head-scale-horiz-decr|incr": 0.096
+   }
+  },
+  "remarques": "Seules les textures de tenue et, le cas échéant, de cheveux changent (tenue ocre, cheveux gris)."
+ },
+ {
+  "id": "mae_09",
+  "dossier": "assets/personnages/mae/mae_09",
+  "fichier": "mae_09.glb",
+  "nom": "Docker (tenue turquoise, cheveux châtains)",
+  "type": "pnj",
+  "source": "variante de couleur de assets/personnages/pnj/tao/pnj_08/pnj_08.glb (variantes.py)",
+  "licence": "CC0 (créations MakeHuman, décision 0015)",
+  "poids_mo": 0.79,
+  "triangles": 6558,
+  "maillages": 5,
+  "materiaux": [
+   {
+    "nom": "low-poly",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   },
+   {
+    "nom": "male_casualsuit04",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "pnj_08",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "shoes03",
+    "alphaMode": "OPAQUE",
+    "doubleSided": false,
+    "alpha_texture_min_max": null
+   },
+   {
+    "nom": "short01",
+    "alphaMode": "MASK",
+    "doubleSided": true,
+    "alpha_texture_min_max": [
+     0,
+     255
+    ]
+   }
+  ],
+  "textures": 6,
+  "texture_max": "256x256",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 1.268,
+   "h": 1.937,
+   "p": 0.546
+  },
+  "taille_makehuman_cm": 189.2,
+  "age_makehuman_ans": 35.4,
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (visage de face à +z sur le rendu Blender de contrôle ; non vérifié dans le jeu)",
+  "etat": "mesure",
+  "budget": {
+   "triangles_max_8000": true,
+   "poids_max_1_5_mo": true,
+   "os_38": true
+  },
+  "remarques": "Seules les textures de tenue et, le cas échéant, de cheveux changent (tenue turquoise, cheveux châtains).",
+  "profil": {
+   "role": "docker ou déménageur",
+   "age_apparent": "~38 ans",
+   "demarche": "lourde, large",
+   "zones": [
+    "downtown",
+    "residential",
+    "countryside",
+    "hills",
+    "mountain"
+   ],
+   "tenue": "T-shirt bleu, jean, bottes noires"
+  }
+ },
+ {
+  "id": "mae_10",
+  "dossier": "assets/personnages/mae/mae_10",
+  "fichier": "mae_10.glb",
+  "nom": "PNJ 14 : sportive / supportrice de foot (tenue prune, cheveux acajou)",
+  "type": "personnage",
+  "source": "variante de couleur de assets/personnages/pnj/zia/pnj_14/pnj_14.glb (variantes.py)",
+  "licence": "CC0 (créations MakeHuman, d'après la décision 0015)",
+  "poids_mo": 0.76,
+  "triangles": 6306,
+  "maillages": 5,
+  "materiaux": 5,
+  "textures": 6,
+  "texture_max": "256x256 (demandé ; taille réelle non mesurée)",
+  "animations": [],
+  "os": 38,
+  "taille_m": {
+   "l": 0.939,
+   "h": 1.572,
+   "p": 0.382
+  },
+  "origine": "pieds à y = 0 (mesuré : piedsY = 0), centré en x et z",
+  "avant": "+z (même chaîne que Colin ; vérifié sur un rendu Blender de face le 2026-12-13, pas dans le jeu)",
+  "etat": "mesure",
+  "profil": {
+   "role": "sportive / supportrice de foot",
+   "age_apparent": 24,
+   "genre": "femme",
+   "demarche": "énergique, pas rapide (proposition ; aucune animation n'existe)",
+   "zones": [
+    "downtown",
+    "residential",
+    "countryside",
+    "hills",
+    "mountain"
+   ],
+   "note": "zones et démarche proposées par Zia, non validées par Hugo"
+  },
+  "apparence": {
+   "genre": 0.0,
+   "age": 0.4777,
+   "poids": 0.5,
+   "muscles": 0.45,
+   "taille": 0.45,
+   "vetements": [
+    "female_casualsuit02.mhclo",
+    "shoes03.mhclo"
+   ],
+   "cheveux": "braid01.mhclo",
+   "peau": "young_african_female.mhmat",
+   "variation_morphologie": {
+    "torso/torso-scale-depth-decr|incr": -0.195,
+    "hip/hip-scale-horiz-decr|incr": 0.03,
+    "neck/neck-scale-vert-decr|incr": 0.114,
+    "head/head-scale-horiz-decr|incr": -0.188
+   },
+   "teinte_vetement": "female_casualsuit02: rotation de teinte -100 degres"
+  },
+  "remarques": "Seules les textures de tenue et, le cas échéant, de cheveux changent (tenue prune, cheveux acajou)."
  }
 ]

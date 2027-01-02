@@ -7,7 +7,8 @@
 import * as THREE from "../../../../../render/three.js";
 
 export const TAILLE = 256;
-export const CLE = "sol-nu-v1";
+export const CLE = "sol-nu-v2";
+export const VILLE = { demi: 1200, n: 240, plein: 18, fin: 45 }; // carte 2400 m, cases de 10 m ; distances aux bâtiments en mètres
 
 const mod = (a, n) => ((a % n) + n) % n;
 function hachage(x, y, sel) {
@@ -41,7 +42,27 @@ export function textureBruit() {
   return texture;
 }
 
+/** Masque « en ville » : 255 à moins de `plein` m d'un sommet de bâtiment, 0 au-delà de `fin` m, fondu entre les deux. Rangées selon z, colonnes selon x. */
+export function masqueVille(batiments = []) {
+  const { demi, n, plein, fin } = VILLE, pas = (2 * demi) / n, d = new Uint8Array(n * n), r = Math.ceil(fin / pas);
+  for (const bat of batiments) for (const [x, z] of bat.pts ?? []) {
+    const ci = Math.floor((x + demi) / pas), cj = Math.floor((z + demi) / pas);
+    for (let j = Math.max(0, cj - r); j <= Math.min(n - 1, cj + r); j++) for (let i = Math.max(0, ci - r); i <= Math.min(n - 1, ci + r); i++) {
+      const dist = Math.hypot((i + 0.5) * pas - demi - x, (j + 0.5) * pas - demi - z);
+      const v = Math.round(255 * Math.max(0, Math.min(1, (fin - dist) / (fin - plein))));
+      if (v > d[j * n + i]) d[j * n + i] = v;
+    }
+  }
+  return d;
+}
+function textureVille(batiments) {
+  const t = new THREE.DataTexture(masqueVille(batiments), VILLE.n, VILLE.n, THREE.RedFormat);
+  t.magFilter = t.minFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true;
+  return t;
+}
+
 const TETE = `
+uniform sampler2D uSolVille;
 uniform sampler2D uSolBruit;
 uniform float uSolNeige;
 varying vec3 vSolPos;
@@ -75,6 +96,10 @@ const CORPS = `
   float terre = smoothstep(0.68, 0.90, b.a * 0.65 + a.a * 0.35 + (g.r - 0.5) * 0.10);
   float boue = smoothstep(0.86, 0.97, b.a * 0.65 + a.a * 0.35);
   vec3 cTerre = vec3(0.235, 0.170, 0.092) * (1.0 + (g.b - 0.5) * 0.7);
+  // entre les bâtiments : pelouse entretenue, donc ni terre ni boue, ni plaques sèches, et un grain léger seulement
+  float ville = texture2D(uSolVille, sp / ${(2 * VILLE.demi).toFixed(1)} + 0.5).r;
+  terre *= 1.0 - ville;
+  cHerbe = mix(cHerbe, base * (1.0 + (a.r - 0.5) * 0.18), ville);
   cHerbe = mix(cHerbe, mix(cTerre, vec3(0.115, 0.080, 0.045), boue), terre * 0.85);
   // forêt : litière d'aiguilles brunes et mousse
   vec3 cForet = base * (1.0 + (a.b - 0.5) * 0.6);
@@ -94,9 +119,9 @@ const CORPS = `
 }`;
 
 /** Ajoute les matières au matériau du sol. Idempotent. Le détail 2 m de Walter est mis à force nulle : nos touffes le remplacent. */
-export function appliquer(material, { neige = 0 } = {}) {
+export function appliquer(material, { neige = 0, batiments = [] } = {}) {
   if (material.userData.solNu) return material.userData.solNu;
-  const uniforms = { uSolBruit: { value: textureBruit() }, uSolNeige: { value: neige } };
+  const uniforms = { uSolBruit: { value: textureBruit() }, uSolNeige: { value: neige }, uSolVille: { value: textureVille(batiments) } };
   const avant = material.onBeforeCompile, cle = material.customProgramCacheKey;
   const cleAvant = cle ? cle.call(material) : "";
   material.onBeforeCompile = (shader, renderer) => {
@@ -135,7 +160,7 @@ export function update(dt) {
   let sol = null;
   game.render?.scene?.traverse((o) => { if (!sol && o.isMesh && o.name.startsWith("terrain-chunk-")) sol = o; });
   if (!sol) return;
-  poignee = appliquer(sol.material, { neige: etat.neige });
+  poignee = appliquer(sol.material, { neige: etat.neige, batiments: game.terrain.real.batiments });
   etat.actif = true; etat.raison = "appliqué";
 }
 

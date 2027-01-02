@@ -1,6 +1,10 @@
 // Jeu à deux (décision 0019) : calculs purs, testés sous Node. Un pair n'est PAS de confiance : tout message est validé.
 export const ENVOIS_PAR_S = 15;
 export const MAX_RECUS_PAR_S = 40;
+export const SILENCE_MAX_MS = 10000;   // signal de départ perdu (plantage, coupure) : on libère la place
+export const REFUS = Object.freeze({ plein: 1 });   // « la place est prise », envoyé au seul joueur en trop
+export const estRefus = (m) => !!m && typeof m === 'object' && m.plein === 1;
+export const silencieux = (dernierRecu, maintenant) => maintenant - dernierRecu > SILENCE_MAX_MS;
 
 /** Code de salon venu de l'URL : 8 à 40 caractères sûrs (assez long pour ne pas être deviné), sinon null. */
 export function lireSalon(recherche) {

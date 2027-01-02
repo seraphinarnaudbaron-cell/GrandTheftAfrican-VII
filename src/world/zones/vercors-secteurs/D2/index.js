@@ -4,6 +4,7 @@ import * as THREE from "../../../../render/three.js";
 import { GLTFLoader } from "../../../../import/vendor/GLTFLoader.js";
 import { loadSecteurs, buildSecteurs, creerControleTerrain } from "../loader/secteurs.js";
 import { fusionnerVoitures } from "./voitures.js";
+import { construireReels, voituresReelles } from "./reels.js";
 import { construireTrottoirs } from "../D3/trottoirs/geometrie.js";
 
 const MODELES = ["lampadaire_lanterne", "banc_bois", "poubelle_ville", "borne"];
@@ -42,17 +43,21 @@ export function init(g) {
       loadSecteurs({ base: new URL("../", import.meta.url).href, ids: ["D2"], refuse: creerControleTerrain(g.terrain) }),
     ]);
     if (game !== g) return;
-    const vehicules = secteurs.D2.objets.filter((o) => o.type === "vehicule");
+    const releve = await (await fetch(new URL("reels.json", import.meta.url))).json();
+    if (game !== g) return;
+    const hauteur = (x, z) => g.terrain.getHeightAt(x, z);
+    const vehicules = [...secteurs.D2.objets.filter((o) => o.type === "vehicule"), ...voituresReelles(releve)];
     secteurs.D2.objets = secteurs.D2.objets.filter((o) => o.type !== "vehicule");
-    const autos = fusionnerVoitures(vehicules, (x, z) => g.terrain.getHeightAt(x, z));
+    const autos = fusionnerVoitures(vehicules, hauteur);
     const z = buildSecteurs({ secteurs, terrain: g.terrain, props, rendu: { variantes: Object.fromEntries(MODELES.map((m) => [m, 1])) } });
     const sol = trottoirs(g.terrain);
     z.group.name = "sector-D2";
     if (sol) z.group.add(sol.mesh);
     z.group.add(autos);
+    z.group.add(construireReels(releve, hauteur, props));
     g.render.addToScene(z.group, { castShadow: false, receiveShadow: false });
     groupe = z.group; maj = z.update;
-    g.secteurD2 = { stats: { ...z.stats, refusees: secteurs.D2.refusees, trottoirs: sol?.stats ?? null, voitures: vehicules.length, maillagesVoitures: autos.children.length }, getGroup: () => groupe };
+    g.secteurD2 = { stats: { ...z.stats, refusees: secteurs.D2.refusees, trottoirs: sol?.stats ?? null, voitures: vehicules.length, releves: releve.objets.length, murs: releve.murs.length, maillagesVoitures: autos.children.length }, getGroup: () => groupe };
   })().catch((e) => console.warn("[secteur D2] rien de posé :", e.message ?? e));
 }
 

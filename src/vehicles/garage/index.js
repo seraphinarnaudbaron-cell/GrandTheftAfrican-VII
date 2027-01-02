@@ -1,10 +1,10 @@
 // Module « garage » (Du) : à l'atelier de modification, au volant, la touche G ouvre un panneau (couleur au choix, 4 améliorations).
 import * as THREE from '../../render/three.js';
-import { choisirPoint } from './atelier.js';
+import { ateliersVercors } from './atelier.js';
 import { acheter, NOMS, MODS, MAX_LEVEL, PAINT_COLORS, PRIX_PEINTURE, prixNiveau } from './catalogue.js';
 const RAYON = 8;                       // même rayon que l'atelier côté économie (proximity.js, vehicleRadius)
 let game = null, aide = null, panneau = null, ouvert = false, message = '';
-let vercors = null, enseigne = null;
+let vercors = null, desabonner = null, enseignes = [];
 
 const perso = () => game.state.get('activeCharacter') || 'michael';
 function vehiculeAuGarage() {
@@ -14,22 +14,28 @@ function vehiculeAuGarage() {
 }
 function lieux() {
   if (game.city) return game.city.getPOIs?.('garage-mods') || [];
-  if (!vercors && game.terrain?.real?.routes) { vercors = choisirPoint(game.terrain.real.routes, game.terrain.getSpawnPoints().player); if (vercors) planter(vercors); }
-  return vercors ? [vercors] : [];
+  if (!vercors && game.terrain?.real?.routes) { vercors = ateliersVercors(game.terrain.real.routes); vercors.forEach(planter); }
+  return vercors || [];
 }
 // Enseigne au bord de la route : poteau et panneau, sans collision.
 function planter(a) {
   const x = a.x + a.nx * (a.largeur / 2 + 1.5), z = a.z + a.nz * (a.largeur / 2 + 1.5);
   const c = document.createElement('canvas'); c.width = 512; c.height = 128; const k = c.getContext('2d');
-  k.fillStyle = '#ffcc1a'; k.fillRect(0, 0, 512, 128); k.fillStyle = '#111'; k.font = 'bold 56px system-ui, sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText('Atelier Mécano', 256, 64);
-  enseigne = new THREE.Group();
+  k.fillStyle = '#ffcc1a'; k.fillRect(0, 0, 512, 128); k.fillStyle = '#111'; k.font = 'bold 56px system-ui, sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(a.nom, 256, 64, 490);
+  const enseigne = new THREE.Group();
   const poteau = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 4, 8), new THREE.MeshBasicMaterial({ color: 0x333333 })); poteau.position.y = 2;
   const panneauSol = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) })); panneauSol.scale.set(4, 1, 1); panneauSol.position.y = 4.5;
-  enseigne.add(poteau, panneauSol); enseigne.position.set(x, game.terrain.getHeightAt(x, z), z); game.render.addToScene(enseigne);
+  enseigne.add(poteau, panneauSol); enseigne.position.set(x, game.terrain.getHeightAt(x, z), z); game.render.addToScene(enseigne); enseignes.push(enseigne);
 }
 const donnees = (id) => game.vehicles.get(id);   // lecture seule (serialize() ne donne pas les identifiants)
 // Un modèle importé sans matériau de peinture (userData.paint) ne change pas de couleur : on ne la fait pas payer.
 function sansPeinture(id) { const m = game.render.scene?.getObjectByName('vehicle-' + id); return !!(m && (m.userData.paintable === false || (m.userData.external && !m.userData.paint))); }
+// #633 : la boutique « respray » débite avant que la voiture soit repeinte. Sur un modèle non peignable, on signale l'échec : l'économie rembourse.
+function surAchat(d = {}) {
+  if (d.kind !== 'vehicle-mod' || d.data?.mod !== 'paint') return;
+  const id = d.data.vehicleId ?? game.vehicles?.vehicleOf?.(d.characterId);
+  if (id !== undefined && sansPeinture(id)) game.emit('vehicle:mod-failed', { characterId: d.characterId, itemId: d.itemId, mod: 'paint', reason: 'unpaintable', price: d.price });
+}
 function bouton(texte, style, action, inactif) {
   const b = document.createElement('button'); b.textContent = texte; b.disabled = !!inactif;
   b.style.cssText = `margin:3px;padding:7px 10px;border:1px solid #889;border-radius:5px;background:#2b3240;color:#fff;cursor:pointer;${style || ''}`;
@@ -62,6 +68,7 @@ function touche(e) {
 }
 export function init(g) {
   game = g;
+  desabonner = g.on?.('economy:purchase', surAchat);
   if (typeof document === 'undefined') return;
   aide = document.createElement('div'); aide.textContent = 'G : atelier de modification';
   aide.style.cssText = 'position:fixed;left:50%;bottom:18%;transform:translateX(-50%);z-index:40;background:#000b;color:#fff;padding:8px 14px;border-radius:6px;font:15px system-ui;display:none';
@@ -75,4 +82,4 @@ export function update() {
   aide.style.display = la && !ouvert ? 'block' : 'none';
   if (ouvert && !la) fermer();
 }
-export function dispose() { if (!aide) return; fermer(); enseigne?.removeFromParent(); enseigne = vercors = null; document.removeEventListener('keydown', touche); aide.remove(); panneau.remove(); aide = panneau = null; }
+export function dispose() { desabonner?.(); desabonner = null; if (!aide) return; fermer(); enseignes.forEach((o) => o.removeFromParent()); enseignes = []; vercors = null; document.removeEventListener('keydown', touche); aide.remove(); panneau.remove(); aide = panneau = null; }

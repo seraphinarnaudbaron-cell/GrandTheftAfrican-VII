@@ -33,6 +33,10 @@ function horsChaussee(graph, x, z) {
  * @returns {{ panneaux: Array<{type:"stop"|"cedez"|"interdit"|"sensunique", x:number, z:number, angle:number, noeud:number}>,
  *             passages: Array<{x:number, z:number, ux:number, uz:number, largeur:number, longueur:number, noeud:number}>, carrefours: number }}
  */
+// Lieux vus sur des photos (images/travail_indien/) : ni passage piéton, ni stop, ni marquage sur l'impasse de Meillarot.
+export const SANS_SIGNALISATION = [{ x: 193.9, z: -413.1, r: 32 }, { x: 214, z: -448, r: 34 }];
+const vuSansRien = (p) => SANS_SIGNALISATION.some((c) => Math.hypot(p.x - c.x, p.z - c.z) < c.r);
+
 export function planSignalisation(graph, zone = SECTEUR_D2, batiments = []) {
   const panneaux = [], passages = [], lignes = [];
   let carrefours = 0;
@@ -92,7 +96,8 @@ export function planSignalisation(graph, zone = SECTEUR_D2, batiments = []) {
     if (new Set(br.map((b) => b.edge.type)).size < 2) continue;
     const demi = node.edges.length >= 3 ? Math.max(...br.map((b) => b.edge.width)) / 2 : 0;
     for (const b of br) {
-      if (!b.sortante || !(b.edge.speed > 0)) continue;
+      // Pas de limitation sur un chemin empierré (relecture de le).
+      if (!b.sortante || !(b.edge.speed > 0) || /empierr/i.test(b.edge.bd?.nature ?? "")) continue;
       const d = Math.min(demi ? demi + 10 : 3, b.len * 0.9), k = -(b.edge.width / 2 + 0.8);
       const x = node.x + b.ux * d + b.uz * k, z = node.z + b.uz * d - b.ux * k;
       if (horsChaussee(graph, x, z)) panneaux.push({ type: "vitesse", valeur: Math.round((b.edge.speed * 3.6) / 10) * 10, x, z, angle: Math.atan2(b.ux, b.uz) + Math.PI, noeud: node.id });
@@ -100,7 +105,10 @@ export function planSignalisation(graph, zone = SECTEUR_D2, batiments = []) {
   }
   // Aucun mât dans un bâtiment (emprises BD TOPO : { pts: [[x, z], …] }).
   const libres = panneaux.filter((p) => !batiments.some((b) => dansPolygone(p.x, p.z, b.pts)));
-  return { panneaux: libres, passages, lignes, carrefours };
+  // Pas de passage piéton en pleine campagne : un bâtiment à 30 m au plus (quand les bâtiments sont connus).
+  const centres = batiments.map((b) => [b.pts.reduce((t, p) => t + p[0], 0) / b.pts.length, b.pts.reduce((t, p) => t + p[1], 0) / b.pts.length]);
+  const habite = (q) => !centres.length || centres.some(([x, z]) => Math.hypot(x - q.x, z - q.z) <= 30);
+  return { panneaux: libres.filter((p) => !vuSansRien(p)), passages: passages.filter((p) => !vuSansRien(p) && habite(p)), lignes: lignes.filter((l) => !vuSansRien(l[0])), carrefours };
 }
 
 function dansPolygone(x, z, pts) {

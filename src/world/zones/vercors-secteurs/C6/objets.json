@@ -1,0 +1,37 @@
+[
+ {
+  "type": "vehicule",
+  "modele": "motorhome",
+  "x": -395.6,
+  "z": 1038.4,
+  "rot": -0.242
+ },
+ {
+  "type": "vehicule",
+  "modele": "retro-camper",
+  "x": -374.3,
+  "z": 1133.7,
+  "rot": -0.282
+ },
+ {
+  "type": "vehicule",
+  "modele": "school-bus",
+  "x": -346.3,
+  "z": 847.8,
+  "rot": 3.092
+ },
+ {
+  "type": "vehicule",
+  "modele": "retro-camper",
+  "x": -335.0,
+  "z": 914.6,
+  "rot": 3.012
+ },
+ {
+  "type": "vehicule",
+  "modele": "motorhome",
+  "x": -308.8,
+  "z": 996.4,
+  "rot": 2.907
+ }
+]

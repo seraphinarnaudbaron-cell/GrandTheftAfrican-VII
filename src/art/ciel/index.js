@@ -3,6 +3,7 @@
 import * as THREE from '../../render/three.js';
 import { genererEtoiles } from './etoiles.js';
 import { creerNuagesHauts } from './nuages.js';
+import { installerBrume } from './brume.js';
 
 let ciel = null, points = null, nuages = null, temps = 0;
 
@@ -46,6 +47,8 @@ export function init(game) {
   };
   nuages = creerNuagesHauts(ciel);
   ciel.stars.parent.add(points, nuages);
+  // #752 : Vercors seulement.
+  if (new URLSearchParams(globalThis.location?.search).get('carte') !== 'baie-nova') installerBrume(ciel, ciel.stars.parent);
   ciel.stars.material.visible = false;   // sky.js ne réécrit jamais ce champ ; son opacité reste calculée
 }
 

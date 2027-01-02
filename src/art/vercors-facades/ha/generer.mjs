@@ -3,10 +3,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 export const BOURG = { x0: -300, x1: 200, z0: -250, z1: 350 }; // « centre » : choix plausible autour du groupe de commerces, à corriger par le propriétaire
 export const VOISIN = 25; // m : deux commerces plus proches que ça n'ont pas la même ambiance
-export const AMBIANCES = [ // store, menuiserie, soubassement (teintes claires : les foncées paraissaient noires à l'ombre)
-  ["#c0392b", "#a9713f", "#a39a8c"], ["#2f8a5c", "#e8e2d4", "#b0aaa0"], ["#3b6fb8", "#d8d2c4", "#8f8a83"],
-  ["#e0a030", "#8a5a34", "#a8957e"], ["#b8447a", "#c9bfb0", "#bdb3a6"], ["#5f9aa8", "#b5793f", "#8d857b"],
-];
+import { AMBIANCES } from "./ambiances.js";
+export { AMBIANCES };
 
 // Teintes relevées par Aristide sur photos (claude/reports/aristide/vercors-centre/devantures/devantures.json). Rattachement photo -> bâtiment SUPPOSÉ.
 export const RELEVES = {

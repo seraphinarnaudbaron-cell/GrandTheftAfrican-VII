@@ -29,7 +29,7 @@ function poser(type, modele, x, z, echelle, serre = 0.8) {
 }
 const pt = () => [200 + rnd() * 200, 200 + rnd() * 200];
 // 1. haies et buissons de jardin autour des bâtiments du secteur
-for (let i = 0, n = 0; i < 6000 && n < 70; i++) { const [x, z] = pt(), d = bati(x, z); if (d > 2 && d < 7 && poser("buisson", rnd() < 0.5 ? "bush_green" : "bush_olive", x, z, 0.7 + rnd() * 0.3)) n++; }
+for (let i = 0, n = 0; i < 6000 && n < 10; i++) { const [x, z] = pt(), d = bati(x, z); if (d > 2 && d < 7 && poser("buisson", rnd() < 0.5 ? "bush_green" : "bush_olive", x, z, 0.7 + rnd() * 0.3)) n++; }
 // 2. forêt là où la BD TOPO l'indique
 for (let i = 0, n = 0; i < 8000 && n < 70; i++) { const [x, z] = pt(); if (t.real.occupation(x, z).forest > 0.5 && poser("arbre", rnd() < 0.75 ? "tree_conifer" : "tree_broadleaf", x, z, 0.8 + rnd() * 0.4)) n++; }
 // 3. arbres isolés dans les prés
@@ -45,10 +45,23 @@ for (const q of data.routes.filter((r) => r.largeur > 0)) {
     for (let d = 0; d < l; d += 1.5, s += 1.5) {
       if (s % 20 >= 12) continue;
       const e = q.largeur / 2 + rayon.bush_green * 1.35 + 0.8, x = ax + ((bx - ax) * d) / l, z = az + ((bz - az) * d) / l;
-      for (const c of [-1, 1]) if (haies < 300 && poser("buisson", "bush_green", x - (c * e * (bz - az)) / l, z + (c * e * (bx - ax)) / l, 1.35, 0.55)) haies++;
+      for (const c of [-1, 1]) if (haies < 100 && poser("buisson", "bush_green", x - (c * e * (bz - az)) / l, z + (c * e * (bx - ax)) / l, 1.35, 0.55)) haies++;
     }
   }
 }
 console.log("haies", haies);
+// 6. rue du Professeur Debré (photos 151527 et 151536) : muret de pierre côté amont, clôture en bois côté aval
+const rue = [[353, 231.2], [375.9, 254.7], [393.8, 271.5], [408.8, 287.6]];
+for (const [modele, cote, de, a] of [["wall_stone", 1, 368, 399], ["fence_wood", -1, 384, 399]]) {
+  for (let i = 0; i + 1 < rue.length; i++) {
+    const [ax, az] = rue[i], [bx, bz] = rue[i + 1], l = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / l, uz = (bz - az) / l;
+    const g2 = PROPS[modele](0).geometry; g2.computeBoundingBox(); const bb = g2.boundingBox, enX = bb.max.x - bb.min.x > bb.max.z - bb.min.z, pas = enX ? bb.max.x - bb.min.x : bb.max.z - bb.min.z;
+    for (let d = pas / 2; d < l; d += pas) {
+      const x = ax + ux * d + uz * 3.4 * cote, z = az + uz * d - ux * 3.4 * cote;
+      if (x < de || x > a) continue;
+      objets.push({ type: "cloture", modele, x: +x.toFixed(1), z: +z.toFixed(1), rot: +(enX ? Math.atan2(-uz, ux) : Math.atan2(ux, uz)).toFixed(3), echelle: 1 });
+    }
+  }
+}
 writeFileSync(new URL("objets.json", import.meta.url), "[\n" + objets.map((o) => JSON.stringify(o)).join(",\n") + "\n]\n");
 console.log("rayons", rayon, "objets", objets.length);

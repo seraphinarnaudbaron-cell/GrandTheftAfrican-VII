@@ -1,5 +1,488 @@
 [
   {
+    "id": "distributeur",
+    "fichier": "distributeur.glb",
+    "triangles": 36,
+    "octets": 4776,
+    "taille_m": {
+      "l": 0.9,
+      "h": 1.83,
+      "p": 0.76
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "distributeur.glb",
+        "triangles": 36,
+        "hauteur": 1.83
+      }
+    ]
+  },
+  {
+    "id": "jardiniere",
+    "fichier": "jardiniere.glb",
+    "triangles": 96,
+    "octets": 11236,
+    "taille_m": {
+      "l": 1,
+      "h": 0.73,
+      "p": 0.45
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "jardiniere.glb",
+        "triangles": 96,
+        "hauteur": 0.73
+      }
+    ]
+  },
+  {
+    "id": "arret_car",
+    "fichier": "arret_car.glb",
+    "triangles": 56,
+    "octets": 6948,
+    "taille_m": {
+      "l": 0.45,
+      "h": 2.8,
+      "p": 0.09
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "arret_car.glb",
+        "triangles": 56,
+        "hauteur": 2.8
+      }
+    ]
+  },
+  {
+    "id": "fontaine_eau",
+    "fichier": "fontaine_eau.glb",
+    "triangles": 36,
+    "octets": 4772,
+    "taille_m": {
+      "l": 0.45,
+      "h": 1,
+      "p": 0.7
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "fontaine_eau.glb",
+        "triangles": 36,
+        "hauteur": 1
+      }
+    ]
+  },
+  {
+    "id": "boite_aux_lettres",
+    "fichier": "boite_aux_lettres.glb",
+    "triangles": 56,
+    "octets": 6952,
+    "taille_m": {
+      "l": 0.45,
+      "h": 1.4,
+      "p": 0.31
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "boite_aux_lettres.glb",
+        "triangles": 56,
+        "hauteur": 1.4
+      }
+    ]
+  },
+  {
+    "id": "arceau_velo",
+    "fichier": "arceau_velo.glb",
+    "triangles": 180,
+    "octets": 20312,
+    "taille_m": {
+      "l": 0.75,
+      "h": 0.83,
+      "p": 1.65
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "arceau_velo.glb",
+        "triangles": 180,
+        "hauteur": 0.83
+      }
+    ]
+  },
+  {
+    "id": "bloc_beton",
+    "fichier": "bloc_beton.glb",
+    "triangles": 12,
+    "octets": 2140,
+    "taille_m": {
+      "l": 1.2,
+      "h": 0.5,
+      "p": 0.5
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "bloc_beton.glb",
+        "triangles": 12,
+        "hauteur": 0.5
+      }
+    ]
+  },
+  {
+    "id": "defibrillateur",
+    "fichier": "defibrillateur.glb",
+    "triangles": 68,
+    "octets": 8248,
+    "taille_m": {
+      "l": 0.4,
+      "h": 1.55,
+      "p": 0.19
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "defibrillateur.glb",
+        "triangles": 68,
+        "hauteur": 1.55
+      }
+    ]
+  },
+  {
+    "id": "potelet_bois",
+    "fichier": "potelet_bois.glb",
+    "triangles": 64,
+    "octets": 7816,
+    "taille_m": {
+      "l": 0.16,
+      "h": 0.91,
+      "p": 0.16
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "potelet_bois.glb",
+        "triangles": 64,
+        "hauteur": 0.91
+      }
+    ]
+  },
+  {
+    "id": "mat_directionnel",
+    "fichier": "mat_directionnel.glb",
+    "triangles": 68,
+    "octets": 8248,
+    "taille_m": {
+      "l": 1.44,
+      "h": 2.6,
+      "p": 0.08
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "mat_directionnel.glb",
+        "triangles": 68,
+        "hauteur": 2.6
+      }
+    ]
+  },
+  {
+    "id": "panneau_information",
+    "fichier": "panneau_information.glb",
+    "triangles": 60,
+    "octets": 7388,
+    "taille_m": {
+      "l": 1.55,
+      "h": 1.98,
+      "p": 0.3
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "panneau_information.glb",
+        "triangles": 60,
+        "hauteur": 1.98
+      }
+    ]
+  },
+  {
+    "id": "panneau_agglomeration",
+    "fichier": "panneau_agglomeration.glb",
+    "triangles": 72,
+    "octets": 8684,
+    "taille_m": {
+      "l": 1.3,
+      "h": 1.6,
+      "p": 0.08
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "panneau_agglomeration.glb",
+        "triangles": 72,
+        "hauteur": 1.6
+      }
+    ]
+  },
+  {
+    "id": "radar_pedagogique",
+    "fichier": "radar_pedagogique.glb",
+    "triangles": 102,
+    "octets": 11920,
+    "taille_m": {
+      "l": 0.7,
+      "h": 3.13,
+      "p": 0.4
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "radar_pedagogique.glb",
+        "triangles": 102,
+        "hauteur": 3.13
+      }
+    ]
+  },
+  {
+    "id": "mat_oriflamme",
+    "fichier": "mat_oriflamme.glb",
+    "triangles": 68,
+    "octets": 8228,
+    "taille_m": {
+      "l": 0.65,
+      "h": 5,
+      "p": 0.1
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "mat_oriflamme.glb",
+        "triangles": 68,
+        "hauteur": 5
+      }
+    ]
+  },
+  {
+    "id": "conteneur_semi_enterre",
+    "fichier": "conteneur_semi_enterre.glb",
+    "triangles": 156,
+    "octets": 17760,
+    "taille_m": {
+      "l": 1.8,
+      "h": 1.28,
+      "p": 1.8
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "conteneur_semi_enterre.glb",
+        "triangles": 156,
+        "hauteur": 1.28
+      }
+    ]
+  },
+  {
+    "id": "armoire_technique",
+    "fichier": "armoire_technique.glb",
+    "triangles": 48,
+    "octets": 6060,
+    "taille_m": {
+      "l": 1,
+      "h": 1.32,
+      "p": 0.4
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "armoire_technique.glb",
+        "triangles": 48,
+        "hauteur": 1.32
+      }
+    ]
+  },
+  {
+    "id": "panneau_stationnement_interdit",
+    "fichier": "panneau_stationnement_interdit.glb",
+    "triangles": 100,
+    "octets": 11724,
+    "taille_m": {
+      "l": 0.6,
+      "h": 2.6,
+      "p": 0.08
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "panneau_stationnement_interdit.glb",
+        "triangles": 100,
+        "hauteur": 2.6
+      }
+    ]
+  },
+  {
+    "id": "lampadaire_crosse",
+    "fichier": "lampadaire_crosse.glb",
+    "triangles": 92,
+    "octets": 10840,
+    "taille_m": {
+      "l": 1.52,
+      "h": 7.08,
+      "p": 0.22
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "lampadaire_crosse.glb",
+        "triangles": 92,
+        "hauteur": 7.08
+      }
+    ]
+  },
+  {
+    "id": "lampadaire_crosse_double",
+    "fichier": "lampadaire_crosse_double.glb",
+    "triangles": 152,
+    "octets": 17328,
+    "taille_m": {
+      "l": 2.85,
+      "h": 5.78,
+      "p": 0.22
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "lampadaire_crosse_double.glb",
+        "triangles": 152,
+        "hauteur": 5.78
+      }
+    ]
+  },
+  {
+    "id": "potelet_boule",
+    "fichier": "potelet_boule.glb",
+    "triangles": 96,
+    "octets": 11272,
+    "taille_m": {
+      "l": 0.12,
+      "h": 1.04,
+      "p": 0.12
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "potelet_boule.glb",
+        "triangles": 96,
+        "hauteur": 1.04
+      }
+    ]
+  },
+  {
+    "id": "barriere_lisse",
+    "fichier": "barriere_lisse.glb",
+    "triangles": 156,
+    "octets": 17720,
+    "taille_m": {
+      "l": 2,
+      "h": 0.86,
+      "p": 0.09
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "barriere_lisse.glb",
+        "triangles": 156,
+        "hauteur": 0.86
+      }
+    ]
+  },
+  {
+    "id": "poubelle_dome",
+    "fichier": "poubelle_dome.glb",
+    "triangles": 120,
+    "octets": 13864,
+    "taille_m": {
+      "l": 0.6,
+      "h": 1.02,
+      "p": 0.57
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "poubelle_dome.glb",
+        "triangles": 120,
+        "hauteur": 1.02
+      }
+    ]
+  },
+  {
+    "id": "poteau_rouge_blanc",
+    "fichier": "poteau_rouge_blanc.glb",
+    "triangles": 160,
+    "octets": 18188,
+    "taille_m": {
+      "l": 0.09,
+      "h": 1.1,
+      "p": 0.09
+    },
+    "licence": "Création originale du projet, générée par code",
+    "dimensions": "estimées",
+    "niveaux": [
+      {
+        "lod": 0,
+        "fichier": "poteau_rouge_blanc.glb",
+        "triangles": 160,
+        "hauteur": 1.1
+      }
+    ]
+  },
+  {
     "id": "conteneur_tri",
     "fichier": "conteneur_tri.glb",
     "triangles": 48,

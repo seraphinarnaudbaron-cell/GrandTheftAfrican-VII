@@ -117,3 +117,22 @@ export function mobilierOSM(objets, correspondance = {}) {
   }
   return { objets: sortie, ecartes };
 }
+
+/** Vrai si (x, z) est dans le polygone [[x, z], ...] (règle pair/impair). */
+export function dansPolygone(x, z, pts) {
+  let dedans = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [ax, az] = pts[i], [bx, bz] = pts[j];
+    if (az > z !== bz > z && x < ax + (bx - ax) * (z - az) / (bz - az)) dedans = !dedans;
+  }
+  return dedans;
+}
+
+/** Retire les objets situés dans une des emprises { pts } (#707 : pas de végétation simulée sur les parkings). */
+export function horsEmprises(objets, emprises = []) {
+  const zones = emprises.filter((e) => e?.pts?.length >= 3).map((e) => {
+    const xs = e.pts.map((p) => p[0]), zs = e.pts.map((p) => p[1]);
+    return { pts: e.pts, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) };
+  });
+  return objets.filter((o) => !zones.some((e) => o.x >= e.x0 && o.x <= e.x1 && o.z >= e.z0 && o.z <= e.z1 && dansPolygone(o.x, o.z, e.pts)));
+}

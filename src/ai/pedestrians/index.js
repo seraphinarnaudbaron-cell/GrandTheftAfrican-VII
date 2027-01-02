@@ -8,7 +8,11 @@ import { skeletonOffset, THRESHOLD as SKELETON_THRESHOLD } from "./skeleton-chec
 
 const DEFAULTS = {
   maxPeds: 40, spawnMin: 35, spawnMax: 110, despawnRadius: 140, seed: 4242,
-  models: true, modelRadius: 100, maxModels: 40, modelVariety: 8, // modelVariety : nombre de modèles différents que la foule demande à charger (#615)
+  // Secteurs habités que le terrain classe « campagne » (carte Vercors seulement). E2, tâche de d2 (#786) : sans cela, 2 piétons visés pour tout le secteur. 0,3 = bourg rural, à ajuster.
+  vercorsAreas: [{ minX: 400, maxX: 800, minZ: -800, maxZ: -400, density: 0.3 }],
+  dormantRecycle: 10, // s : un piéton figé (au-delà de lodDistance) aussi longtemps est retiré, sinon la foule s'accumule entre 100 et 140 m et les rues se vident
+  models: true, modelRadius: 100, maxModels: 40, modelVariety: 8, modelVarietyMax: 24, modelVarietyEvery: 30, // puis un modèle de plus toutes les 30 s, 24 au plus : les modèles chargés restent en mémoire (#762)
+  // modelVariety : nombre de modèles différents que la foule demande à charger (#615)
    // models : personnages importés (MakeHuman, game.zinedine.assets) pour les piétons à moins de 100 m, 40 au plus (avant : 12 à 25 m) ; coût de rendu NON mesuré (#246)
   characters: false, characterRadius: 25, maxCharacters: 12, // characters : rig procédural de Paco (même corps que le joueur) ; désactivé : il remplaçait les modèles MakeHuman par des clones du joueur
   groupChance: 0.35, // part des discussions qui accueillent un troisième piéton
@@ -74,8 +78,10 @@ export function createPedestrianSystem(game, options = {}) {
   const hour = () => (game.state && game.state.get("hour")) ?? (game.environment && game.environment.hour) ?? 12;
   const rainNow = () => Math.min(1, Math.max(0, Number(game.state && game.state.get("rain")) || 0));
   const areas = []; // densités déclarées par d'autres modules (addDensityArea, #631) : un village classé « campagne » par le terrain peut ainsi être peuplé
+  let vercorsDone = false;
   const zoneDensity = (x, z) => {
-    let d = 1; const t = terrain(); try { const i = t && t.getZoneInfo && t.getZoneInfo(x, z); if (i) d = i.pedestrians; } catch { /* sans zone */ }
+    let d = 1; const t = terrain();
+    if (!vercorsDone && t && t.map) { vercorsDone = true; if (String(t.map.name).startsWith("Vercors")) areas.push(...opts.vercorsAreas); } try { const i = t && t.getZoneInfo && t.getZoneInfo(x, z); if (i) d = i.pedestrians; } catch { /* sans zone */ }
     for (const a of areas) if (x >= a.minX && x <= a.maxX && z >= a.minZ && z <= a.maxZ && a.density > d) d = a.density;
     return d;
   };
@@ -351,7 +357,7 @@ export function createPedestrianSystem(game, options = {}) {
           const f = (SEP - d) * 0.5 / d; px += dx * f; pz += dz * f;
         }
       }
-      p.x += px; p.z += pz;
+      if (!(p.look > 0)) { p.x += px; p.z += pz; } // arrêté au bord du passage pour regarder : un passant ne le fait pas glisser
       avoid(p, dt);
       pushOut(p);
     }
@@ -405,6 +411,18 @@ export function createPedestrianSystem(game, options = {}) {
   const ctx = { get net() { return net; }, rng, canCross };
 
   const toDrop = []; // piétons à retirer après la boucle (réutilisé)
+  // Le réseau interpole y en ligne droite entre deux nœuds et ne suit pas le relief : pieds enfoncés ou flottants (#756, relevé par Noa).
+  // Au-delà de GROUND_TOLERANCE, l'écart vient d'un pont ou d'un tunnel : on garde la hauteur du réseau.
+  const GROUND_TOLERANCE = 1.5;
+  function snapToGround() {
+    const t = terrain(); if (!t || !t.getHeightAt) return;
+    for (const p of peds.values()) {
+      if (p.sit) continue;
+      const h = t.getHeightAt(p.x, p.z);
+      if (Number.isFinite(h) && Math.abs(h - p.y) < GROUND_TOLERANCE) p.y = h;
+    }
+  }
+
   function update(dt) {
     if (!dt) return;
     clock += dt; frame++;
@@ -421,6 +439,8 @@ export function createPedestrianSystem(game, options = {}) {
       if (p.sit && p.state !== "idle") freeSeat(p); else if (p.sit) seated++;
       const d = focus ? Math.hypot(p.x - focus.x, p.z - focus.z) : 0;
       p.dormant = p.state !== "dead" && d > opts.lodDistance;
+      p.dormantT = p.dormant ? (p.dormantT || 0) + dt : 0;
+      if (p.dormantT > opts.dormantRecycle) { toDrop.push(p.id); continue; }
       if (p.dormant) { // très loin : pas de déplacement, seuls les minuteurs d'état avancent ; repris au retour du joueur
         if (p.onRoad || p.crossing || (p.via && p.via.length) || p.state === "flee") { toDrop.push(p.id); continue; } // jamais figé sur la chaussée (#235) : retiré, il est à plus de lodDistance donc invisible
         dormant++;
@@ -442,6 +462,8 @@ export function createPedestrianSystem(game, options = {}) {
       if (p.state === "idle" && p.face) p.heading = Math.atan2(p.face.x - p.x, p.face.z - p.z);
       else if (p.state !== "idle" && p.face) p.face = null;
     }
+    snapToGround();
+    growVariety(dt);
     syncCharacters();
     syncMesh();
   }
@@ -496,8 +518,16 @@ export function createPedestrianSystem(game, options = {}) {
     return list[hashId(p.id) % list.length];
   }
   // Sans ceci, dès qu'un modèle est prêt, pickModel ne sert plus que les prêts : les autres ne seraient jamais demandés (#615, signalé par Ka).
+  let varietyBonus = 0, varietyClock = 0;
+  function growVariety(dt) { // sans nouvel arrivant (joueur immobile), c'est ici que part la demande suivante
+    if (!opts.models || opts.modelVariety + varietyBonus >= opts.modelVarietyMax) return;
+    varietyClock += dt;
+    if (varietyClock < opts.modelVarietyEvery) return;
+    varietyClock = 0; varietyBonus++;
+    const A = modelAssets(); if (A) askVariety(A, { id: 7919 * varietyBonus });
+  }
   function askVariety(A, p) {
-    if (typeof A.ensure !== "function" || !A.sources || modelAsked.size - broken.size >= opts.modelVariety) return;
+    if (typeof A.ensure !== "function" || !A.sources || modelAsked.size - broken.size >= opts.modelVariety + varietyBonus) return;
     const missing = eligibleModels(A).filter((e) => !modelAsked.has(e.id) && !A.sources.get("personnage:" + e.id));
     if (!missing.length) return;
     const e = missing[hashId(p.id) % missing.length]; modelAsked.add(e.id);

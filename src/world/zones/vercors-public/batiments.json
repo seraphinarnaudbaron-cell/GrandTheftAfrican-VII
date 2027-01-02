@@ -1,3 +1,4 @@
 [
-  { "nom": "GENDARMERIE", "emprise": 339, "sur": true, "source": "IGN BD TOPO toponymie, Licence Ouverte 2.0 (src/world/terrain/data/villard-5m.lieux.json, POI à 3 m du centre de l'emprise)" }
+  { "nom": "GENDARMERIE", "emprise": 339, "sur": true, "source": "IGN BD TOPO toponymie, Licence Ouverte 2.0 (villard-5m.lieux.json, POI à 3 m du centre de l'emprise)" },
+  { "nom": "OFFICE DE TOURISME", "emprise": 607, "sur": true, "source": "IGN BD TOPO toponymie, Licence Ouverte 2.0 (villard-5m.lieux.json, POI à 6 m du centre de l'emprise)" }
 ]

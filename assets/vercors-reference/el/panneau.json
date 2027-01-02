@@ -11,6 +11,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/807531",
+   "sous_type": "traffic_sign=city_limit",
    "nom": "Villard-de-Lans"
   },
   {
@@ -22,6 +23,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/808019",
+   "sous_type": "traffic_sign=city_limit",
    "nom": "Villard-de-Lans"
   },
   {
@@ -32,7 +34,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/361165499"
+   "source": "osm:node/361165499",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -42,7 +45,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/364026603"
+   "source": "osm:node/364026603",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -53,6 +57,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/380025421",
+   "sous_type": "information=guidepost",
    "nom": "Bois Damier"
   },
   {
@@ -64,6 +69,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/1490928808",
+   "sous_type": "traffic_sign=city_limit",
    "nom": "Villard-de-Lans"
   },
   {
@@ -74,7 +80,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/2329655279"
+   "source": "osm:node/2329655279",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -84,7 +91,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/2329655296"
+   "source": "osm:node/2329655296",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -94,7 +102,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/2329990912"
+   "source": "osm:node/2329990912",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -104,7 +113,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/2329990915"
+   "source": "osm:node/2329990915",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -115,6 +125,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/2467859345",
+   "sous_type": "traffic_sign=city_limit",
    "nom": "Villard-de-Lans"
   },
   {
@@ -126,6 +137,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/2468007619",
+   "sous_type": "information=guidepost",
    "nom": "Galizon"
   },
   {
@@ -137,6 +149,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/2468007625",
+   "sous_type": "information=guidepost",
    "nom": "La Cote"
   },
   {
@@ -148,6 +161,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/2468007639",
+   "sous_type": "information=guidepost",
    "nom": "Les Vières"
   },
   {
@@ -159,6 +173,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/2468007641",
+   "sous_type": "information=guidepost",
    "nom": "Payonnère"
   },
   {
@@ -170,6 +185,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/2468007642",
+   "sous_type": "information=guidepost",
    "nom": "Petit Payonnère"
   },
   {
@@ -181,6 +197,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/2468007643",
+   "sous_type": "information=guidepost",
    "nom": "Plateau de Payonère"
   },
   {
@@ -191,7 +208,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/2468007736"
+   "source": "osm:node/2468007736",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -201,7 +219,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/2468007746"
+   "source": "osm:node/2468007746",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -211,7 +230,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/4375498792"
+   "source": "osm:node/4375498792",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -221,7 +241,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/4654004748"
+   "source": "osm:node/4654004748",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -231,7 +252,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/4654004749"
+   "source": "osm:node/4654004749",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -241,7 +263,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/4654004750"
+   "source": "osm:node/4654004750",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -251,7 +274,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/4818251028"
+   "source": "osm:node/4818251028",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -261,7 +285,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/4818251034"
+   "source": "osm:node/4818251034",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -271,7 +296,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/7471767719"
+   "source": "osm:node/7471767719",
+   "sous_type": "traffic_sign=stop"
   },
   {
    "type": "panneau",
@@ -281,7 +307,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/7999716101"
+   "source": "osm:node/7999716101",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -291,7 +318,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/8047185269"
+   "source": "osm:node/8047185269",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -301,7 +329,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/8047185271"
+   "source": "osm:node/8047185271",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -311,7 +340,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/8047185272"
+   "source": "osm:node/8047185272",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -321,7 +351,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/8101734313"
+   "source": "osm:node/8101734313",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -331,7 +362,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/8101734314"
+   "source": "osm:node/8101734314",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -341,7 +373,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/8101734315"
+   "source": "osm:node/8101734315",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -351,7 +384,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/8102002636"
+   "source": "osm:node/8102002636",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -361,7 +395,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/8102002637"
+   "source": "osm:node/8102002637",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -371,7 +406,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/8102002639"
+   "source": "osm:node/8102002639",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -381,7 +417,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/8102002640"
+   "source": "osm:node/8102002640",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -392,6 +429,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/8511234044",
+   "sous_type": "information=guidepost",
    "nom": "Prénatier"
   },
   {
@@ -403,6 +441,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/8511234047",
+   "sous_type": "information=guidepost",
    "nom": "Prénatier"
   },
   {
@@ -414,6 +453,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/8511234048",
+   "sous_type": "information=guidepost",
    "nom": "Val Molière"
   },
   {
@@ -425,6 +465,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/9323242429",
+   "sous_type": "information=guidepost",
    "nom": "Les Cochettes"
   },
   {
@@ -436,6 +477,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/9323248926",
+   "sous_type": "information=guidepost",
    "nom": "Les Cochettes"
   },
   {
@@ -446,7 +488,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/9396152963"
+   "source": "osm:node/9396152963",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -457,6 +500,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/9417309766",
+   "sous_type": "information=guidepost",
    "nom": "Charpichon"
   },
   {
@@ -467,7 +511,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/9932152378"
+   "source": "osm:node/9932152378",
+   "sous_type": "traffic_sign=stop"
   },
   {
    "type": "panneau",
@@ -477,7 +522,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/9932152958"
+   "source": "osm:node/9932152958",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -487,7 +533,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/9932153023"
+   "source": "osm:node/9932153023",
+   "sous_type": "traffic_sign=FR:AB3a"
   },
   {
    "type": "panneau",
@@ -497,7 +544,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/9932153024"
+   "source": "osm:node/9932153024",
+   "sous_type": "traffic_sign=FR:AB3a"
   },
   {
    "type": "panneau",
@@ -507,7 +555,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/9932153184"
+   "source": "osm:node/9932153184",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -517,7 +566,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/9932235069"
+   "source": "osm:node/9932235069",
+   "sous_type": "traffic_sign=stop"
   },
   {
    "type": "panneau",
@@ -527,7 +577,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/9932235098"
+   "source": "osm:node/9932235098",
+   "sous_type": "traffic_sign=stop"
   },
   {
    "type": "panneau",
@@ -537,7 +588,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/9932235101"
+   "source": "osm:node/9932235101",
+   "sous_type": "traffic_sign=stop"
   },
   {
    "type": "panneau",
@@ -547,7 +599,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/9932235102"
+   "source": "osm:node/9932235102",
+   "sous_type": "traffic_sign=stop"
   },
   {
    "type": "panneau",
@@ -558,6 +611,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/9970833309",
+   "sous_type": "information=guidepost",
    "nom": "Le Dessus du Corps"
   },
   {
@@ -568,7 +622,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10223979855"
+   "source": "osm:node/10223979855",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -578,7 +633,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10223979856"
+   "source": "osm:node/10223979856",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -588,7 +644,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10223979857"
+   "source": "osm:node/10223979857",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -598,7 +655,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10231364999"
+   "source": "osm:node/10231364999",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -608,7 +666,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10240889475"
+   "source": "osm:node/10240889475",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -618,7 +677,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10240889476"
+   "source": "osm:node/10240889476",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -628,7 +688,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10240889477"
+   "source": "osm:node/10240889477",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -638,7 +699,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10240889478"
+   "source": "osm:node/10240889478",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -648,7 +710,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10240889502"
+   "source": "osm:node/10240889502",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -658,7 +721,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10253561938"
+   "source": "osm:node/10253561938",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -669,6 +733,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/10276075022",
+   "sous_type": "information=guidepost",
    "nom": "Chemin des Traces"
   },
   {
@@ -680,6 +745,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/10276099654",
+   "sous_type": "information=guidepost",
    "nom": "Champ Gressaud"
   },
   {
@@ -690,7 +756,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10287443847"
+   "source": "osm:node/10287443847",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -700,7 +767,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10287443848"
+   "source": "osm:node/10287443848",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -710,7 +778,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10287443849"
+   "source": "osm:node/10287443849",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -720,7 +789,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10287443855"
+   "source": "osm:node/10287443855",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -730,7 +800,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10287443857"
+   "source": "osm:node/10287443857",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -740,7 +811,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10287443869"
+   "source": "osm:node/10287443869",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -750,7 +822,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10287443871"
+   "source": "osm:node/10287443871",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -760,7 +833,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10618034658"
+   "source": "osm:node/10618034658",
+   "sous_type": "information=board"
   },
   {
    "type": "panneau",
@@ -770,7 +844,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10674575159"
+   "source": "osm:node/10674575159",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -780,7 +855,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10748505813"
+   "source": "osm:node/10748505813",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -790,7 +866,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10778841562"
+   "source": "osm:node/10778841562",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -800,7 +877,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10778841567"
+   "source": "osm:node/10778841567",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -810,7 +888,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10779092172"
+   "source": "osm:node/10779092172",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -820,7 +899,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10779092173"
+   "source": "osm:node/10779092173",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -830,7 +910,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10779092174"
+   "source": "osm:node/10779092174",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -840,7 +921,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10779092175"
+   "source": "osm:node/10779092175",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -850,7 +932,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10779092180"
+   "source": "osm:node/10779092180",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -860,7 +943,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10779092181"
+   "source": "osm:node/10779092181",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -870,7 +954,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10779151619"
+   "source": "osm:node/10779151619",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -880,7 +965,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10779151621"
+   "source": "osm:node/10779151621",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -890,7 +976,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10905613459"
+   "source": "osm:node/10905613459",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -900,7 +987,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10912596868"
+   "source": "osm:node/10912596868",
+   "sous_type": "highway=stop"
   },
   {
    "type": "panneau",
@@ -910,7 +998,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/10914348079"
+   "source": "osm:node/10914348079",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -920,7 +1009,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11238209614"
+   "source": "osm:node/11238209614",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -930,7 +1020,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11483609680"
+   "source": "osm:node/11483609680",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -941,6 +1032,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/11483609682",
+   "sous_type": "information=guidepost",
    "nom": "Les Lèches"
   },
   {
@@ -952,6 +1044,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/11802681995",
+   "sous_type": "information=guidepost",
    "nom": "L'Écluse"
   },
   {
@@ -962,7 +1055,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11802682021"
+   "source": "osm:node/11802682021",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -973,6 +1067,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/11802682022",
+   "sous_type": "information=guidepost",
    "nom": "Villard-de-Lans"
   },
   {
@@ -983,7 +1078,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11816029303"
+   "source": "osm:node/11816029303",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -993,7 +1089,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11816029304"
+   "source": "osm:node/11816029304",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -1004,6 +1101,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/11816034656",
+   "sous_type": "information=guidepost",
    "nom": "Les Ravix"
   },
   {
@@ -1015,6 +1113,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/11816051506",
+   "sous_type": "information=guidepost",
    "nom": "Les Gauchets"
   },
   {
@@ -1026,6 +1125,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/11816051507",
+   "sous_type": "information=guidepost",
    "nom": "Colline des Bains"
   },
   {
@@ -1036,7 +1136,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11816051508"
+   "source": "osm:node/11816051508",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -1046,7 +1147,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11816051509"
+   "source": "osm:node/11816051509",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -1057,6 +1159,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/11816051523",
+   "sous_type": "information=guidepost",
    "nom": "L'Essarton"
   },
   {
@@ -1067,7 +1170,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11816051525"
+   "source": "osm:node/11816051525",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -1077,7 +1181,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11816163246"
+   "source": "osm:node/11816163246",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -1087,7 +1192,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11832035226"
+   "source": "osm:node/11832035226",
+   "sous_type": "information=board"
   },
   {
    "type": "panneau",
@@ -1097,7 +1203,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11832035227"
+   "source": "osm:node/11832035227",
+   "sous_type": "information=map"
   },
   {
    "type": "panneau",
@@ -1107,7 +1214,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/11832035228"
+   "source": "osm:node/11832035228",
+   "sous_type": "information=board"
   },
   {
    "type": "panneau",
@@ -1117,7 +1225,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/12103006888"
+   "source": "osm:node/12103006888",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -1127,7 +1236,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/13026495870"
+   "source": "osm:node/13026495870",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -1137,7 +1247,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/13026510910"
+   "source": "osm:node/13026510910",
+   "sous_type": "information=guidepost"
   },
   {
    "type": "panneau",
@@ -1147,7 +1258,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/13106044824"
+   "source": "osm:node/13106044824",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -1157,7 +1269,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/13106044825"
+   "source": "osm:node/13106044825",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -1167,7 +1280,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/13106044826"
+   "source": "osm:node/13106044826",
+   "sous_type": "highway=give_way"
   },
   {
    "type": "panneau",
@@ -1177,7 +1291,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/13110214454"
+   "source": "osm:node/13110214454",
+   "sous_type": "information=board"
   },
   {
    "type": "panneau",
@@ -1188,6 +1303,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/13112324757",
+   "sous_type": "information=guidepost",
    "nom": "Les Blachons"
   },
   {
@@ -1199,6 +1315,7 @@
    "rayon": null,
    "rot": null,
    "source": "osm:node/13112324758",
+   "sous_type": "information=guidepost",
    "nom": "Tintaine"
   },
   {
@@ -1209,7 +1326,8 @@
    "h": null,
    "rayon": null,
    "rot": null,
-   "source": "osm:node/13351349233"
+   "source": "osm:node/13351349233",
+   "sous_type": "information=board"
   }
  ]
 }

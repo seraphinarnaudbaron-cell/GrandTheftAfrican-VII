@@ -28,8 +28,8 @@ export function createHorizonMaterial() {
     s.fragmentShader = "varying float vHzDist;\n" + s.fragmentShader.replace("#include <fog_fragment>", `
       #ifdef USE_FOG
         float tf = clamp((vHzDist - fogNear) / (fogFar - fogNear), 0.0, 1.0);
-        float cap = 0.68 - 0.18 * smoothstep(fogFar, fogFar + 2100.0, vHzDist) + 0.28 * smoothstep(4000.0, 20000.0, vHzDist);
-        cap = mix(1.0, cap, clamp((fogFar - 500.0) / 900.0, 0.0, 1.0));   // temps bouché : on ne voit plus les crêtes
+        float cap = 0.55 - 0.20 * smoothstep(fogFar, fogFar + 2100.0, vHzDist) + 0.28 * smoothstep(4000.0, 20000.0, vHzDist);
+        cap = mix(1.0, cap, clamp((fogFar - 650.0) / 750.0, 0.0, 1.0));   // temps bouché : on ne voit plus les crêtes
         gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, min(tf, cap));
       #endif`);
   };

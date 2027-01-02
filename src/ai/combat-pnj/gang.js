@@ -1,19 +1,24 @@
 // Gangs et territoires (Luc, #421) : membres, hostilité, déplacements et tirs. Aucun rendu ici.
 // Le tir passe par game.combat.shootRay (Iris) ; les membres sont des cibles « gang » via registerTargets.
 import { CFG, findCover, nextState } from "./logic.js";
+import { createObstacles } from "./obstacles.js";
 import { createShooter, aimError, jitterDirection } from "../police/shooting.js";   // logique pure de Jules : lecture seule
 
 export function createGangs(game, { cfg = CFG, rng = Math.random } = {}) {
   const gangs = new Map(), members = new Map();
-  let counter = 0, unregister = null, sinceSearch = 0;
+  let counter = 0, unregister = null, sinceSearch = 0, last = null, speed = 0;
   const ground = (x, z) => game.terrain?.getHeightAt?.(x, z) ?? 0;
   const player = () => { const p = game.player?.position; return p ? { x: p.x, y: p.y ?? ground(p.x, p.z), z: p.z } : null; };
+  let walls = null;   // façades lues une fois, dès que le module des bâtiments les fournit
+  const facades = () => { if (!walls) { const b = game.vercorsBatiments?.getColliders?.(); if (b?.length) walls = createObstacles(b); } return walls; };
   const ray = (a, b) => {
+    const mur = facades()?.segment(a, b) ?? null;
     const d = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) || 1;
     const hit = game.physics?.raycastHit?.(a, { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z }, d);
-    return hit && hit.distance < d - 0.6 ? hit.distance : null;
+    const h = Math.min(hit ? hit.distance : Infinity, mur ?? Infinity);
+    return h < d - 0.6 ? h : null;
   };
-  const world = { ray, ground, walkable: (x, z) => game.navigation?.isWalkable?.(x, z) ?? true };
+  const world = { ray, ground, walkable: (x, z) => !facades()?.inside(x, z, cfg.radius) && (game.navigation?.isWalkable?.(x, z) ?? true) };
   const living = (g) => g.ids.map((id) => members.get(id)).filter((m) => m && m.state !== "dead");
 
   function register() {
@@ -56,6 +61,7 @@ export function createGangs(game, { cfg = CFG, rng = Math.random } = {}) {
     if (d < 0.05) return;
     const s = Math.min(speed * dt, d), want = { x: m.x + (dx / d) * s, y: m.y, z: m.z + (dz / d) * s };
     const r = game.physics?.resolveCapsule?.({ x: m.x, y: m.y, z: m.z }, want, { radius: cfg.radius, height: cfg.height }) || want;
+    if (facades()?.inside(r.x, r.z, cfg.radius) && !facades().inside(m.x, m.z, cfg.radius)) { r.x = m.x; r.z = m.z; }   // pas à travers une façade
     // bloqué contre un mur : on oublie cet abri, la prochaine recherche en choisira un autre
     if (Math.hypot(r.x - m.x, r.z - m.z) < s * 0.3) { m.stuck = (m.stuck || 0) + dt; if (m.stuck > 1) reject(m); } else m.stuck = 0;
     m.x = r.x; m.z = r.z; m.y = ground(m.x, m.z); m.heading = Math.atan2(dx, dz);
@@ -73,11 +79,13 @@ export function createGangs(game, { cfg = CFG, rng = Math.random } = {}) {
   }
 
   function fire(m, p, dt) {
+    const g = gangs.get(m.gangId);
     const from = { x: m.x, y: m.y + cfg.eyeY, z: m.z }, to = { x: p.x, y: p.y + 1.1, z: p.z }, dist = Math.hypot(p.x - m.x, p.z - m.z);
     const los = ray(from, to) === null;
     m.heading = Math.atan2(p.x - m.x, p.z - m.z);
-    if (m.shooter.update(dt, { weaponId: m.weaponId, distance: dist, los, allowed: !!game.combat?.shootRay })) {
-      game.combat.shootRay(m.id, m.weaponId, from, jitterDirection({ x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, aimError(m.weaponId, dist, 0), rng));
+    if (m.shooter.update(dt, { weaponId: m.weaponId, distance: dist, los, allowed: !!game.combat?.shootRay && !g.gap })) {
+      g.gap = cfg.gangShotGap;
+      game.combat.shootRay(m.id, m.weaponId, from, jitterDirection({ x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, aimError(m.weaponId, dist, speed) * cfg.aimMul, rng));
       game.emit("gang:shot", { id: m.id });
     }
   }
@@ -86,16 +94,23 @@ export function createGangs(game, { cfg = CFG, rng = Math.random } = {}) {
     register();
     const p = player(); if (!p) return;
     sinceSearch++;
+    // vitesse du joueur (m/s) : les tirs sont moins précis sur une cible rapide ; un saut (téléportation) ne compte pas
+    const v = last && dt > 0 ? Math.hypot(p.x - last.x, p.z - last.z) / dt : 0;
+    speed = v > 60 ? 0 : v; last = { x: p.x, z: p.z };
     const dead = game.player?.status && game.player.status !== "alive";
     for (const g of gangs.values()) {
       if (g.hostile && (dead || Math.hypot(p.x - g.center.x, p.z - g.center.z) > cfg.leashRadius)) { g.hostile = false; game.emit("gang:calm", { id: g.id }); }
       const alive = living(g).length;
+      g.gap = Math.max(0, (g.gap || 0) - dt);
       for (const id of g.ids) {
         const m = members.get(id); if (!m) continue;
         m.t += dt; m.wait = Math.max(0, (m.wait || 0) - dt);
         if (m.state === "dead") { if (m.t > 20) members.delete(id); continue; }
         // une seule recherche d'abri tous les `searchEvery` pas (rayons : poste le plus cher)
-        if (g.hostile && (!m.cover || (m.state === "move" && m.t > 4)) && m.state !== "flee" && !m.wait && sinceSearch >= cfg.searchEvery) {
+        // le joueur a bougé : un abri qui ne coupe plus la vue est abandonné (un rayon par seconde et par membre)
+        m.check = (m.check ?? rng() * cfg.coverCheck) - dt;
+        if (g.hostile && m.cover && m.check <= 0) { m.check = cfg.coverCheck; if (ray({ x: m.cover.x, y: ground(m.cover.x, m.cover.z) + cfg.chestY, z: m.cover.z }, { x: p.x, y: p.y + cfg.eyeY, z: p.z }) === null) reject(m); }
+        if (g.hostile && !m.cover && m.state !== "flee" && !m.wait && sinceSearch >= cfg.searchEvery) {
           sinceSearch = 0; m.t = 0;
           m.cover = findCover(m, p, world, [...living(g).filter((o) => o !== m && o.cover).map((o) => o.cover), ...(m.bad || [])], cfg);
           if (!m.cover) m.wait = cfg.retryAfter;   // rien trouvé : pas de rayons à chaque pas
@@ -118,7 +133,7 @@ export function createGangs(game, { cfg = CFG, rng = Math.random } = {}) {
   // Ce point offre-t-il un abri face à `threat` ? (sert à choisir l'emplacement du scénario)
   const hasCover = (at, threat) => !!findCover(at, threat, world, [], cfg);
 
-  return { hasCover, spawnGang, update, damage, onShot, provoke: (id) => gangs.has(id) && provoke(gangs.get(id), "api"),
+  return { playerSpeed: () => speed, hasCover, spawnGang, update, damage, onShot, provoke: (id) => gangs.has(id) && provoke(gangs.get(id), "api"),
     list: () => [...members.values()], gangs: () => [...gangs.values()],
     dispose() { unregister?.(); unregister = null; members.clear(); gangs.clear(); } };
 }

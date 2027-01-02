@@ -25,10 +25,12 @@ export function troncons(points, pas = PAS) {
 /**
  * @param {Array} objets { type, points } ; les autres types sont ignorés
  * @param {(x:number,z:number)=>number} hauteur
- * @returns {THREE.Group} un maillage par type présent
+ * @param {(x:number,z:number)=>boolean} [surRoute] un tronçon qui touche une route n'est pas dessiné (ouverture dans le mur)
+ * @returns {THREE.Group} un maillage par type présent ; userData.coupes = tronçons écartés
  */
-export function construireLignes(objets, hauteur) {
+export function construireLignes(objets, hauteur, surRoute = () => false) {
   const group = new THREE.Group(); group.name = "er-lignes";
+  group.userData.coupes = 0;
   for (const [type, style] of Object.entries(STYLES)) {
     const pos = [];
     const boite = new THREE.BoxGeometry(1, 1, 1).toNonIndexed(), base = boite.attributes.position;
@@ -41,7 +43,9 @@ export function construireLignes(objets, hauteur) {
     };
     for (const o of objets) {
       if (o?.type !== type) continue;
-      const liste = troncons(o.points);
+      const tous = troncons(o.points);
+      const liste = tous.filter(([x1, z1, x2, z2]) => !surRoute(x1, z1) && !surRoute((x1 + x2) / 2, (z1 + z2) / 2) && !surRoute(x2, z2));
+      group.userData.coupes += tous.length - liste.length;
       for (const [x1, z1, x2, z2] of liste) {
         a.set(x1, hauteur(x1, z1), z1); b.set(x2, hauteur(x2, z2), z2);
         const long = a.distanceTo(b);
@@ -51,7 +55,8 @@ export function construireLignes(objets, hauteur) {
         }
         if (style.poteau) poteau(x1, z1);
       }
-      if (style.poteau && liste.length) { const d = liste[liste.length - 1]; poteau(d[2], d[3]); }
+      // poteau de fin de chaque suite continue (avant une ouverture et en bout de tracé)
+      if (style.poteau) liste.forEach((d, i) => { const n = liste[i + 1]; if (!n || n[0] !== d[2] || n[1] !== d[3]) poteau(d[2], d[3]); });
     }
     boite.dispose();
     if (!pos.length) continue;

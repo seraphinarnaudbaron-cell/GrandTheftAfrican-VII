@@ -15,6 +15,8 @@
 // remplacement d'Elsa lit h comme hauteur totale : il sous-estime donc les bâtiments à toit pentu de la hauteur du comble.
 import * as THREE from "../../../render/three.js";
 import { penteToit, hex } from "./codes.js";
+import { decalagesDe } from "./decalages.js";
+import { mesureDe, rectangleSelonAzimut } from "./mesures.js";
 import { vercorsBuildingColors } from "../../../style/index.js"; // palette d'Urus (sRGB), convertie par `hex`
 import { facadeSpec, FACADE_METERS, FACADE_ROWS, FACADE_NO_PATTERN } from "../vercors-facade.js"; // façades (Walter, #516) : motif par emprise, UV des murs
 
@@ -57,13 +59,17 @@ export function choisirToit(b, r, aire) {
   const pente = penteToit(b);
   if (pente === null) return { forme: "plat", pente: 0 };                      // toit béton / terrasse
   if (aire < 12 || fill < 0.6 || b.pts.length > 28) return { forme: "plat", pente: 0 }; // trop petit ou trop tourmenté pour deux pans honnêtes
-  if (b.usage === "Industriel" || (b.usage === "Commercial et services" && aire > 450) || w > 24) return { forme: "pignon", pente: Math.min(pente, 12) }; // grands volumes : toit très plat à deux pans
+  if (b.usage === "Industriel" || b.usage === "Sportif" || (b.usage === "Commercial et services" && aire > 450) || w > 24) return { forme: "pignon", pente: Math.min(pente, 12) }; // grands volumes : toit très plat à deux pans
   const t = hash(b.pts[0][0], b.pts[0][1]);
-  const forme = l / w < 2.4 && t < 0.4 ? "croupe" : "pignon";
+  const forme = l / w < 2.4 && t < 0.12 ? "croupe" : "pignon";
   return { forme, pente };
 }
 
-export const DEBORD = 0.35; // débord de toit en mètres (choix de Gaspard, non mesuré)
+export const DEBORD = 0.6; // débord de toit en mètres (estimé à l'œil sur les photos C4b / D3, non mesuré)
+
+/** Les photos C4b / D3 ne montrent presque pas de toits rouges : un toit roux de la palette devient brun sombre ou anthracite (tirage déterministe). */
+const TOITS_SOMBRES = [0x5a4a42, 0x4b4a4c, 0x665349, 0x55524f];
+export const teinteToit = (c, t) => { const r = (c >> 16) & 255, g = (c >> 8) & 255; return r > g * 1.2 && r - g > 24 ? TOITS_SOMBRES[Math.floor(t * TOITS_SOMBRES.length) % TOITS_SOMBRES.length] : c; };
 
 /** Emprise élargie de `d` mètres (onglet borné). `null` si le résultat est douteux (aire incohérente) : le toit reste alors au nu des murs. */
 export function elargir(pts, d) {
@@ -111,13 +117,18 @@ export function ajouterBatiment(T, t, b) {
   const pts = b.pts; if (!pts || pts.length < 3) return null;
   if (!T.uv) { T.uv = []; T.pat = []; } // attributs de façade (Walter, #516) ; absents si l'appelant ne les a pas créés
   const n = pts.length, sgn = aireSignee(pts) >= 0 ? 1 : -1, aire = Math.abs(aireSignee(pts));
-  const r = rectangleOriente(pts); if (!r) return null;
-  const choix = choisirToit(b, r, aire);
+  let r = rectangleOriente(pts); if (!r) return null;
+  let choix = choisirToit(b, r, aire);
+  const m = mesureDe(b); // toit mesuré au LiDAR (Et) : prioritaire sur la devinette
+  if (m) {
+    const rm = m.forme === "plat" ? r : rectangleSelonAzimut(pts, m.azimut);
+    if (m.forme !== "croupe" || rm.hl >= rm.hw) { r = rm; choix = { forme: m.forme, pente: m.pente }; }
+  }
   let yMin = Infinity, yMax = -Infinity;
   for (const [x, z] of pts) { const y = t.getHeightAt(x, z); if (y < yMin) yMin = y; if (y > yMax) yMax = y; }
   const egout = b.h > 0 ? Math.min(b.h, 40) : (b.etages > 0 ? 2.8 * b.etages + 0.5 : 5.5); // hauteur à l'égout (hypothèse, voir l'en-tête)
-  const yEgout = yMax + egout, yBas = yMin - 0.6;
-  const teintes = vercorsBuildingColors(b), mur = hex(teintes.wall), toit = hex(teintes.roof), v = 0.94 + 0.12 * hash(pts[0][0], pts[0][1]);
+  const yEgout = Math.max(yMin + egout, yMax + 2.2), yBas = yMin - 0.6;
+  const teintes = vercorsBuildingColors(b), mur = hex(teintes.wall), toit = hex(teinteToit(teintes.roof, hash(pts[0][1] + 7, pts[0][0]))), v = 0.94 + 0.12 * hash(pts[0][0], pts[0][1]);
   const cm = mur.map((c) => c * v), ct = toit.map((c) => c * v);
   const loc = (x, z) => [(x - r.cx) * r.ux + (z - r.cz) * r.uz, -(x - r.cx) * r.uz + (z - r.cz) * r.ux]; // (e, v)
   const mon = (e, vv) => [r.cx + e * r.ux - vv * r.uz, r.cz + e * r.uz + vv * r.ux];                     // inverse
@@ -157,7 +168,7 @@ export function ajouterBatiment(T, t, b) {
     for (let i = 1; i + 1 < V.length; i++) tri(V[0], V[i], V[i + 1], [0, 1, 0], ct, ct, ct);
   }
   // --- murs : arêtes coupées aux droites de découpe, haut du mur = toit ---
-  const fac = facadeSpec(b), vDen = FACADE_ROWS * fac.floorH, per = []; // façade : U = périmètre cumulé / 32 m, V = (y − sol bas) / (8 étages)
+  const spec = facadeSpec(b), fac = b.usage === "Sportif" ? { ...spec, pat: FACADE_NO_PATTERN } : spec, vDen = FACADE_ROWS * fac.floorH, per = []; // façade : U = périmètre cumulé / 32 m, V = (y − sol bas) / (8 étages)
   { let acc = 0; for (let i = 0; i < n; i++) { per[i] = acc; acc += Math.hypot(pts[(i + 1) % n][0] - pts[i][0], pts[(i + 1) % n][1] - pts[i][1]); } }
   for (let i = 0; i < n; i++) {
     const [x, z] = pts[i], [x2, z2] = pts[(i + 1) % n], dx = x2 - x, dz = z2 - z, l = Math.hypot(dx, dz); if (l < 1e-6) continue;
@@ -177,8 +188,9 @@ export function ajouterBatiment(T, t, b) {
   // --- cheminée : sur le faîtage des toits à pans des logements assez grands ---
   let cheminee = false;
   if (choix.forme !== "plat" && aire >= 35 && (b.usage === "Résidentiel" || b.usage === "Indifférencié") && hash(pts[0][1], pts[0][0]) < 0.6) {
-    const kk = choix.forme === "croupe" ? Math.max(0, r.hl - r.hw) : r.hl, e = (hash(pts[0][0] + 1, pts[0][1]) < 0.5 ? -1 : 1) * kk * 0.55;
-    const [cx, cz] = mon(e, 0), hy = yEgout + H(e, 0), c = 0.3, haut = hy + 1.1;
+    const kk = choix.forme === "croupe" ? Math.max(0, r.hl - r.hw) : r.hl, sens = hash(pts[0][0] + 1, pts[0][1]) < 0.5 ? -1 : 1;
+    for (const e of kk > 7 ? [sens * kk * 0.55, -sens * kk * 0.45] : [sens * kk * 0.55]) {
+    const [cx, cz] = mon(e, 0), hy = yEgout + H(e, 0), c = 0.42, haut = hy + 1.4;
     const ang = Math.atan2(r.uz, r.ux), ca = Math.cos(ang), sa = Math.sin(ang);
     const coin = (sx, sz) => [cx + (sx * ca - sz * sa) * c, cz + (sx * sa + sz * ca) * c];
     const K = [coin(-1, -1), coin(1, -1), coin(1, 1), coin(-1, 1)], base = hy - 0.5;
@@ -189,6 +201,7 @@ export function ajouterBatiment(T, t, b) {
     }
     tri([K[0][0], haut, K[0][1]], [K[1][0], haut, K[1][1]], [K[2][0], haut, K[2][1]], [0, 1, 0], COULEUR_CHEMINEE, COULEUR_CHEMINEE, COULEUR_CHEMINEE);
     tri([K[0][0], haut, K[0][1]], [K[2][0], haut, K[2][1]], [K[3][0], haut, K[3][1]], [0, 1, 0], COULEUR_CHEMINEE, COULEUR_CHEMINEE, COULEUR_CHEMINEE);
+    }
     cheminee = true;
   }
   return { forme: choix.forme, triangles: T.pos.length / 9 - tris0, cheminee };
@@ -200,8 +213,10 @@ export function ajouterBatiment(T, t, b) {
  */
 export function buildVercorsBuildings(t, bati, material, name = "vercors-batiments") {
   const T = { pos: [], col: [], uv: [], pat: [] }, stats = { batiments: 0, triangles: 0, pignon: 0, croupe: 0, plat: 0, cheminees: 0 };
+  const dec = decalagesDe(t);
   for (const b of bati) {
-    const r = ajouterBatiment(T, t, b); if (!r) continue;
+    const debut = T.pos.length, r = ajouterBatiment(T, t, b); if (!r) continue;
+    const d = dec.get(b); if (d) for (let i = debut; i < T.pos.length; i += 3) { T.pos[i] += d[0]; T.pos[i + 2] += d[1]; }
     stats.batiments++; stats[r.forme]++; if (r.cheminee) stats.cheminees++;
   }
   stats.triangles = T.pos.length / 9;

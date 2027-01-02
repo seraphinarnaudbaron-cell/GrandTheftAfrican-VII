@@ -12,7 +12,7 @@ const estPeinture = (m) => m.vertexColors && m.color.getHex() !== 0xffffff;
 export function fusionnerVoitures(liste, hauteur) {
   const lots = new Map();
   liste.forEach((v, i) => {
-    const voiture = buildVehicle({ type: v.modele, size: TAILLES[v.modele], color: PEINTURES[i % PEINTURES.length], seed: 7919 * (i + 1) });
+    const voiture = buildVehicle({ type: v.modele, size: TAILLES[v.modele], color: v.couleur ?? PEINTURES[i % PEINTURES.length], seed: 7919 * (i + 1) });
     if (!voiture) return;
     voiture.position.set(v.x, hauteur(v.x, v.z), v.z); voiture.rotation.set(0, v.rot, 0);
     voiture.updateMatrixWorld(true);

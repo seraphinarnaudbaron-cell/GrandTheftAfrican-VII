@@ -1,4 +1,11 @@
 [
- {"bati": 753, "nom": "PHARMACIE", "fond": "#4a4d50", "texte": "#f2f2ee", "valide": false, "source": "images/6-google.png ; bâtiment 753 SUPPOSÉ (Aristide)"},
- {"bati": 678, "nom": "Pain Artisanal", "fond": "#3b2a1d", "texte": "#e8d9a8", "valide": false, "source": "images/4-google.png ; bâtiment 678 SUPPOSÉ (Aristide)"}
+ {"bati": 754, "vue": [10, -139, 156], "nom": "PHARMACIE DE VILLARD DE LANS", "fond": "#2c3a46", "texte": "#f2f2ee", "croix": true, "valide": true, "source": "images/travail_indien, R04 144907 ; bâtiment trouvé par visée (cap 156°)"},
+ {"bati": 753, "vue": [10, -139, 200], "nom": "CAFÉ LE CHALET", "fond": "#e9e4d4", "texte": "#2f4a3c", "valide": true, "source": "R04 144907 ; bâtiment déduit (visée environ 200°)"},
+ {"bati": 743, "vue": [-34, -94, 135], "nom": "RESTAURANT", "fond": "#6e2430", "texte": "#f0dcc0", "valide": true, "source": "R05 144940 ; bâtiment trouvé par visée (cap 135°)"},
+ {"bati": 678, "nom": "Pain Artisanal", "fond": "#3b2a1d", "texte": "#e8d9a8", "valide": true, "source": "images/4-google.png ; bâtiment SUPPOSÉ (Aristide), accord du propriétaire"},
+ {"bati": 553, "vue": [-185, 175, 158], "mur": true, "nom": "LA TAVERNE · RESTAURANT BAR", "fond": "#4a2a20", "texte": "#f0e4cc", "valide": true, "source": "R19 145620 ; bâtiment trouvé par visée (cap 158°)"},
+ {"bati": 554, "vue": [-192, 216, 43], "mur": true, "nom": "PIZZÉRIA", "fond": "#8fa393", "texte": "#20302a", "valide": true, "source": "R20 145739 ; bâtiment trouvé par visée (cap 43°)"},
+ {"bati": 496, "vue": [-129, 112, 2], "mur": true, "nom": "LA BERGERIE · RESTAURANT MONTAGNARD", "fond": "#5a3a2e", "texte": "#f0e4cc", "valide": true, "source": "R13 145419 ; bâtiment trouvé par visée (cap 2°)"},
+ {"bati": 469, "vue": [-129, 112, 75], "mur": true, "nom": "CRÉMERIE DU VERCORS", "fond": "#e8e0cc", "texte": "#3a2a1c", "valide": true, "source": "R13 145426 ; bâtiment trouvé par visée (cap 75°)"},
+ {"bati": 467, "vue": [-129, 112, 185], "mur": true, "nom": "LA MAISON DE LA POULAINE", "fond": "#e8e0cc", "texte": "#3a2a1c", "valide": false, "source": "R13 145426 ; bâtiment trouvé par visée (cap 185°)"}
 ]
